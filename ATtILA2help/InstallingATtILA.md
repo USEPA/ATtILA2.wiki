@@ -39,9 +39,3 @@ Installation
 ***NOTE:** When installing ATtILA for ArcGIS using ArcCatalog, it may be necessary to restart ArcMap before the ATtILA for ArcGIS toolbox can be accessed from the ArcToolbox window within ArcMap. *
 
 ***NOTE:** If installing ATtILA for ArcGIS to the ArcToolbox in ArcMap, you can either save the mxd to make the ATtILA for ArcGIS toolbox available for future sessions with the same map document, or right-click on ArcToolbox and select 'Save Settings' \> 'To Default' to make the ATtILA for ArcGIS toolbox available from any ArcMap document. For more details on using ArcToolbox, search for "Using the ArcToolbox window" in ArcGIS's help documents.*
-
-&nbsp;
-
-
-***
-_Created with the Personal Edition of HelpNDoc: [Easily create iPhone documentation](<https://www.helpndoc.com/feature-tour/iphone-website-generation>)_
