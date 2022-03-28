@@ -19,17 +19,6 @@ ATtILA2 is hosted in the [EnviroAtlas Technical Resources - GIS Toolbox](https:/
 
 User Manual
 
-&nbsp;
-
-&nbsp;
-
-&nbsp;
-
-&nbsp;
-
-&nbsp;
-
-&nbsp;
 
 Lead Programmer: Donald W. Ebert
 
