@@ -40,5 +40,4 @@ Deborah Chaloud (EPA), Megan Culler (EPA Student Services Contractor), Steven Je
 Other Contributors
 
 Rose Marie Moore (EPA) helped with coordination and planning of the project.
-***
-_Created with the Personal Edition of HelpNDoc: [Free EBook and documentation generator](<https://www.helpndoc.com>)_
+
