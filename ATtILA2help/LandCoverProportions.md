@@ -77,7 +77,3 @@ Corine:&nbsp; http://www.eea.europa.eu/publications/technical\_report\_2007\_17
 Environments
 
 Current Workspace, Scratch Workspace, Output Coordinates same as input, Processing extent min of inputs,&nbsp;
-
-
-***
-_Created with the Personal Edition of HelpNDoc: [Free EPub and documentation generator](<https://www.helpndoc.com>)_
