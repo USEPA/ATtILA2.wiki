@@ -21,6 +21,3 @@ LCC files may be created or edited to allow users to customize the properties of
 &nbsp;
 
 ***NOTE:** It is recommended that the LCC file contain entries for all values in the input Land cover grid. However, if the LCC file does not define properties for a Land cover grid value, ATtILA for ArcGIS will alert the user by providing a warning message indicating that a value occurring in the Land cover grid was not defined in the LCC file.*
-
-***
-_Created with the Personal Edition of HelpNDoc: [Generate Kindle eBooks with ease](<https://www.helpndoc.com/feature-tour/create-ebooks-for-amazon-kindle>)_
