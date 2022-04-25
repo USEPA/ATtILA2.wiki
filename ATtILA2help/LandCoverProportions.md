@@ -54,6 +54,10 @@ lcpTabArea* table - A table of areas corresponding to the values in the Land cov
 
 # Fields Added
 
+p[class]_A - The area of the rasterized reporting unit occupied by the land cover class (e.g. "pfor_A" is the name of the field for the metric representing the area of NLCD "Forest" class within the reporting unit).
+NINDEX_A - The area of the rasterized reporting unit occupied by all "natural" land use classes.
+UINDEX_A - The area of the rasterized reporting unit occupied by all "human" land use classes.
+Optional
 LCP_OVER - The percent overlap between the Reporting unit feature layer and the Land cover grid for each reporting unit.
 LCP_TOTA - The total raster zonal area for each reporting unit (zone) after the Reporting unit feature layer has been rasterized. 
 LCP_EFFA - The effective raster area of each reporting unit (zone) after excluded classes have been removed. 
