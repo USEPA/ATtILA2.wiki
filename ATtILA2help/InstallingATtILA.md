@@ -1,22 +1,14 @@
-# Installing ATtILA
-
 Requirements
 
-ATtILA for ArcGIS requires ArcGIS 10.0, service pack 4 or later and the Spatial Analyst extension.&nbsp; ATtILA for ArcGIS has not yet been tested on ArcGIS 10.1 or later versions.
-
-&nbsp;
+ATtILA for ArcGIS requires ArcGIS Pro 2.9 or later and the Spatial Analyst extension.&nbsp; 
 
 Installation
 
 1. Download the ATtILA for ArcGIS distribution zip file to a safe location, such as a Downloads directory.
 
-&nbsp;
-
 1. Extract the contents of the ATtILA.zip file to a location where you commonly store personal Toolboxes, such as your ArcGIS directory under MyDocuments.&nbsp; Ensure the ATtILA 10\_0.tbx file and the ToolboxSource folder are at the same directory level. ATILA for ArcGIS's directory structure is illustrated below.
 
-&nbsp; &nbsp; ![Image](<lib/attila%20Directory%20Structure.png>)
-
-&nbsp;
+![Image](<lib/attila%20Directory%20Structure.png>)
 
 1. Start ArcGIS catalog or ArcMap.&nbsp; Open the ArcToolbox window, right click on ArcToolbox, and click on Add Toolbox. &nbsp;
 
