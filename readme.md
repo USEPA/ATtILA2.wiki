@@ -1,6 +1,5 @@
-===========================================================================================
-Analytical Tools Interface for Landscape Assessments for ArcGIS (ATtILA for ArcGIS) ReadMe
-===========================================================================================
+
+## Analytical Tools Interface for Landscape Assessments for ArcGIS (ATtILA for ArcGIS) ReadMe
 
 ---------------
 version 1.1
