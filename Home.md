@@ -102,7 +102,6 @@ Please report bugs and forward comments to: LEBProjects@epa.gov and include “A
 
 ## Acknowledgements
 Programmers:
-------------
 Python code for ATtILA was written by Don Ebert (EPA), Michael Jackson (EPA), BaoHong Ji (EPA), and Torrin Hultgren (EPA), with special assistance from Ellen D'Amico (Dynamac Corporation), and Doug Browning (EPA Student Services Contractor).
 
 David Gottlieb (EPA Student Services Contractor) wrote the code for the Land Cover Coding Editor.
@@ -123,9 +122,7 @@ The following programmers were not directly involved with the project, but gave 
 
 
 Help Files:
------------
 Deborah Chaloud (EPA), Megan Culler (EPA Student Services Contractor), Steven Jett (Innovate!, Inc.), Caroline Erickson (EPA) and Bob Ohman (EPA Senior Environmental Employment Program) assisted with the help files.
 
 Other Contributors:
--------------------
 Rose Marie Moore (EPA) and Barbara Rosenbaum (EPA) helped with coordination and planning of the project. 
