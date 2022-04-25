@@ -1,5 +1,3 @@
-# Acknowledgements
-
 Programmers
 
 Python code for ATtILA for ArcGIS was written by Don Ebert (EPA), Michael Jackson (EPA), and Torrin Hultgren (GDIT), with special assistance from Ellen D'Amico (Dynamac Corporation), BaoHong Ji (Woolpert, Inc.), and Doug Browning (EPA Student Services Contractor).
