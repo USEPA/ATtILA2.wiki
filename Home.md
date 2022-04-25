@@ -122,10 +122,10 @@ The following programmers were not directly involved with the project, but gave 
 -Jenness, Jeff. 2005. Distance/Azimuth Tools (Version 1.4b), Jenness Enterprises (http://arcscripts.esri.com/details.asp?dbid=13239).
 
 
-## Help Files:
+Help Files:
 -----------
 Deborah Chaloud (EPA), Megan Culler (EPA Student Services Contractor), Steven Jett (Innovate!, Inc.), Caroline Erickson (EPA) and Bob Ohman (EPA Senior Environmental Employment Program) assisted with the help files.
 
-## Other Contributors:
+Other Contributors:
 -------------------
 Rose Marie Moore (EPA) and Barbara Rosenbaum (EPA) helped with coordination and planning of the project. 
