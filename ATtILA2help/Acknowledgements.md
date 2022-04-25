@@ -10,7 +10,6 @@ The original ATtILA for ArcView extension tool was written in Avenue code by Don
 
 The following programmers were not directly involved with the project, but gave permission for their code to be incorporated into the original ATtILA and we greatly appreciate their generosity:
 
-* &nbsp;
   * Laine, Jarko. 1998. Intersec Script, Novo.
   * Eichenlaub, Bill. 1998. Profiler Script (Version 1.0), National Park Service ([http://arcscripts.esri.com/details.asp?dbid=11096](<http://arcscripts.esri.com/details.asp?dbid=11096> "target=\"\_blank\"")).
   * O’Malley, Kevin. 1999. Two Theme Analyst Extension, [http://arcscripts.esri.com/details.asp?dbid=10653](<http://arcscripts.esri.com/details.asp?dbid=10653> "target=\"\_blank\"")
