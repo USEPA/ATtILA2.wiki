@@ -1,5 +1,3 @@
-# ATtILA for ArcGIS Help
-
 ## Table of contents
 
 - [Title Page](<TitlePage.md>)
