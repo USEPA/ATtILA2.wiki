@@ -1,11 +1,7 @@
-Welcome to the ATtILA2 wiki!
+# Welcome to the ATtILA2 wiki!
 
 ATtILA2 is hosted in the [EnviroAtlas Technical Resources - GIS Toolbox](https://www.epa.gov/enviroatlas/attila-toolbox) page.
 &nbsp;
-
-**Analytical Tools Interface for Landscape Assessments for ArcGIS Pro**
-**(ATtILA for ArcGIS)**
-**version 1.1**
 
 Lead Programmer: Donald W. Ebert
 U.S. Environmental Protection Agency
@@ -44,18 +40,16 @@ When this document review is complete and the comments are incorporated, then th
 
 The United States Environmental Protection Agency through its Office of Research and Development funded and managed the development of ATtILA for ArcGIS.   It has been subjected to Agency and external scientific and administrative review and approved for distribution.  Mention of trade names or commercial products does not constitute endorsement nor recommendation for use.”
 
-------------------
-Installing ATtILA
-------------------
+## Installing ATtILA
 
 This README provides basic information on installing ATtILA for ArcGIS. For more detailed instructions on installing and using ATtILA, please see the manual located in \{ATtILA Destination Folder}\ToolboxSource\ATtILA2\doc\ATtILA for ArcGIS Toolbox Help.chm. Depending on the installation location, the help manual may fail to open reporting that 'Navigation to the webpage was cancelled.' This error often occurs when the CHM Help file is located on a network drive. To resolve, copy the file onto a local drive and reopen. New users should read through the manual at least once to familiarize themselves with potential pitfalls associated with spatial data, ArcGIS limitations, or ATtILA for ArcGIS processes.
 
-REQUIREMENTS:
+### REQUIREMENTS:
 -------------
 
 ATtILA for ArcGIS requires ArcGIS Pro 2.5 and the Spatial Analyst extension.  ATtILA for ArcGIS has not yet been tested on ArcGIS 2.6.1 or later versions.
 
-INSTALLATION:
+### INSTALLATION:
 ------------
 
 1. Download the ATtILA for ArcGIS distribution zip file to a safe location, such as a Downloads directory.
@@ -75,8 +69,6 @@ INSTALLATION:
     |              |--scripts
     |                   |--bin
     |         |--LandCoverClassifications
-
-
 
 
 3. Start ArcGIS Pro. Open Catalog View or Catalog Pane, and right click on Toolboxes. Click on Add Toolbox. 
@@ -106,16 +98,10 @@ INSTALLATION:
 
 NOTE: To make the ATtILA toolbox available for any future ArcGIS Pro projects, right-click on the ATtILA Toolbox and select 'Add to New Projects'. For more details on connecting to custom toolboxes, search for "Connect to a toolbox" in ArcGIS Pro's online help.
 
--------------
-Bug Reporting
--------------
-
+## Bug Reporting
 Please report bugs and forward comments to: LEBProjects@epa.gov and include “ATtILA” in the subject line.
 
-----------------
-Acknowledgements
-----------------
-
+## Acknowledgements
 Programmers:
 ------------
 Python code for ATtILA was written by Don Ebert (EPA), Michael Jackson (EPA), BaoHong Ji (EPA), and Torrin Hultgren (EPA), with special assistance from Ellen D'Amico (Dynamac Corporation), and Doug Browning (EPA Student Services Contractor).
@@ -137,10 +123,10 @@ The following programmers were not directly involved with the project, but gave 
 -Jenness, Jeff. 2005. Distance/Azimuth Tools (Version 1.4b), Jenness Enterprises (http://arcscripts.esri.com/details.asp?dbid=13239).
 
 
-Help Files:
+## Help Files:
 -----------
 Deborah Chaloud (EPA), Megan Culler (EPA Student Services Contractor), Steven Jett (Innovate!, Inc.), Caroline Erickson (EPA) and Bob Ohman (EPA Senior Environmental Employment Program) assisted with the help files.
 
-Other Contributors:
+## Other Contributors:
 -------------------
 Rose Marie Moore (EPA) and Barbara Rosenbaum (EPA) helped with coordination and planning of the project. 
