@@ -73,10 +73,6 @@ RDM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Road\_feature, Output
 | Buffer\_distance | The distance around the Stream features in which buffer zones are created.&nbsp; The value must be an integer. If the distance linear units are not specified or are entered as Unknown, the linear unit of the input features' spatial reference is used. This parameter is required when the RNS option is checked. | Linear unit |
 | Select\_options | One tool option is available to provide additional information: Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete. | Multiple Value |
 
-### Credits
-
-May, C.W., Horner, R.R., Karr, J.R., Mar B.W., Welch, E.B. 1997. *Effects of urbanization on small streams in the Puget Sound Lowland Ecoregion*. Watershed Protection Techniques. 2:4. pp. 483−493.
-
 ### Environments
 
 Current Workspace, Scratch Workspace, Output Coordinates same as input, Processing extent min of inputs
@@ -93,3 +89,7 @@ Current Workspace, Scratch Workspace, Output Coordinates same as input, Processi
 * **rdm\_RdsXStrTbl\* table** - A table of stream lengths and stream-road crossing density within each reporting unit. The name of the intermediate table has the prefix "rdm\_RdsXStrTbl" followed by a number (e.g. rdm\_RdsXStrTbl0, rdm\_RdsXStrTbl1, rdm\_RdsXStrTbl2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
 * **rdm\_StrBuffers\* vector** - A polygon feature class containing Stream features from the StrByRU intermediate feature class buffered by the selected buffer distance. The name of the intermediate feature class has the prefix "rdm\_StrBuffers" followed by a number (e.g. rdm\_StrBuffers0, rdm\_StrBuffers1, rdm\_StrBuffers2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and results saved to the same output location.
 * **rdm\_RdsNrStrms\* vector** - A line feature class containing Road features contained within the StrBuffers intermediate feature class. The name of the intermediate feature class has the prefix "rdm\_RdsNrStrms" followed by a number (e.g. RdsNrStrms0, rdm\_RdsNrStrms1, rdm\_RdsNrStrms2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and results saved to the same output location.
+
+### Credits
+
+May, C.W., Horner, R.R., Karr, J.R., Mar B.W., Welch, E.B. 1997. *Effects of urbanization on small streams in the Puget Sound Lowland Ecoregion*. Watershed Protection Techniques. 2:4. pp. 483−493.
