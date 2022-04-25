@@ -48,20 +48,6 @@ LCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, La
 | Snap\_raster (optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing. The default Snap raster is the Land cover grid. | Raster Layer |
 | Select\_options | Three tool options are available to provide additional information: Add Quality Assurance Fields -&nbsp; Adds area fields to the Output table to facilitate quality assurance checking. Add Area Fields for All Land Cover Classes - Adds fields to the Output table that includes the areas of each land cover class and combination class selected. Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete. | Multiple Value |
 
-### Credits
-
-For additional information on the included classification schemes included in ATtILA for ArcGIS:
-
-NLCD: http://www.mrlc.gov/resources.php
-
-C-CAP: http://www.csc.noaa.gov/digitalcoast/data/ccaphighres
-
-Corine: http://www.eea.europa.eu/publications/technical\_report\_2007\_17
-
-### Environments
-
-Current Workspace, Scratch Workspace, Output Coordinates same as input, Processing extent min of inputs,&nbsp;
-
 # Intermediate File Retained
 
 lcpTabArea* table - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "lcpTabArea" followed by a number (e.g. lcpTabArea0, lcpTabArea1, lcpTabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
