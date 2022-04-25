@@ -1,7 +1,6 @@
 # Welcome to the ATtILA2 wiki!
 
 ATtILA2 is hosted in the [EnviroAtlas Technical Resources - GIS Toolbox](https://www.epa.gov/enviroatlas/attila-toolbox) page.
-&nbsp;
 
 Lead Programmer: Donald W. Ebert
 U.S. Environmental Protection Agency
@@ -11,7 +10,7 @@ Research Triangle Park, NC
 | Notice: Although this work was reviewed by EPA and approved for publication, it may not necessarily reflect official Agency policy. Mention of trade names and commercial products does not constitute endorsement or recommendation for use. |
 | :---: |
 
-## Analytical Tools Interface for Landscape Assessments 2 for ArcGIS Pro(ATtILA for ArcGIS) ReadMe
+## Analytical Tools Interface for Landscape Assessments 2 for ArcGIS Pro(ATtILA for ArcGIS)
 
 ---------------
 version 1.1
