@@ -10,11 +10,7 @@ Research Triangle Park, NC
 | Notice: Although this work was reviewed by EPA and approved for publication, it may not necessarily reflect official Agency policy. Mention of trade names and commercial products does not constitute endorsement or recommendation for use. |
 | :---: |
 
-## Analytical Tools Interface for Landscape Assessments 2 for ArcGIS Pro(ATtILA for ArcGIS)
-
----------------
-version 1.1
----------------
+Analytical Tools Interface for Landscape Assessments 2 for ArcGIS Pro(ATtILA for ArcGIS) version 1.1
 
 09-01-2020 
 
