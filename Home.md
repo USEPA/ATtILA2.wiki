@@ -53,11 +53,11 @@ Installation
 
 1. Extract the contents of the ATtILA.zip file to a location where you commonly store personal Toolboxes, such as your ArcGIS directory under MyDocuments.&nbsp; Ensure the ATtILA 10\_0.tbx file and the ToolboxSource folder are at the same directory level. ATILA for ArcGIS's directory structure is illustrated below.
 
-![Image](<lib/attila%20Directory%20Structure.png>)
+![Image](<https://github.com/USEPA/ATtILA2/blob/develop/_NotReady/Help%20Documents/HTML_ATtILA/lib/ATtILA%20LCP%20NLCD2001.png?raw=true>)
 
 1. Start ArcGIS catalog or ArcMap.&nbsp; Open the ArcToolbox window, right click on ArcToolbox, and click on Add Toolbox. &nbsp;
 
-&nbsp; &nbsp; ![Image](<lib/ATtILA%20Add%20Toolbox.png>)
+&nbsp; &nbsp; ![Image](<https://github.com/USEPA/ATtILA2/blob/develop/_NotReady/Help%20Documents/HTML_ATtILA/lib/ATtILA%20Add%20Toolbox.png?raw=true>)
 
 &nbsp;
 
