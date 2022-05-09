@@ -38,12 +38,11 @@ The United States Environmental Protection Agency through its Office of Research
 
 This README provides basic information on installing ATtILA for ArcGIS. For more detailed instructions on installing and using ATtILA, please see the manual located in \{ATtILA Destination Folder}\ToolboxSource\ATtILA2\doc\ATtILA for ArcGIS Toolbox Help.chm. Depending on the installation location, the help manual may fail to open reporting that 'Navigation to the webpage was cancelled.' This error often occurs when the CHM Help file is located on a network drive. To resolve, copy the file onto a local drive and reopen. New users should read through the manual at least once to familiarize themselves with potential pitfalls associated with spatial data, ArcGIS limitations, or ATtILA for ArcGIS processes.
 
-### NEW INSTRUCTIONS:
-Requirements
+**Requirements**
 
 ATtILA for ArcGIS requires ArcGIS Pro 2.9 or later and the Spatial Analyst extension.&nbsp; 
 
-Installation
+**Installation**
 
 1. Download the ATtILA for ArcGIS distribution zip file to a safe location, such as a Downloads directory.
 
@@ -69,60 +68,6 @@ Installation
 ***NOTE:** When installing ATtILA for ArcGIS using ArcCatalog, it may be necessary to restart ArcMap before the ATtILA for ArcGIS toolbox can be accessed from the ArcToolbox window within ArcMap. *
 
 ***NOTE:** If installing ATtILA for ArcGIS to the ArcToolbox in ArcMap, you can either save the mxd to make the ATtILA for ArcGIS toolbox available for future sessions with the same map document, or right-click on ArcToolbox and select 'Save Settings' \> 'To Default' to make the ATtILA for ArcGIS toolbox available from any ArcMap document. For more details on using ArcToolbox, search for "Using the ArcToolbox window" in ArcGIS's help documents.*
-
-### REQUIREMENTS:
--------------
-
-ATtILA for ArcGIS requires ArcGIS Pro 2.5 and the Spatial Analyst extension.  ATtILA for ArcGIS has not yet been tested on ArcGIS 2.6.1 or later versions.
-
-### INSTALLATION:
-------------
-
-1. Download the ATtILA for ArcGIS distribution zip file to a safe location, such as a Downloads directory.
-
-2. Extract the contents of the ATtILA.zip file to a location where you commonly store personal Toolboxes, such as your ArcGIS directory under MyDocuments.  Ensure the ATtILA 10_0.tbx file and the ToolboxSource folder are at the same directory level. ATtILA for ArcGIS's directory structure is illustrated below:
-
-    |
-    |--Destination Folder
-    |    |--ATtILA2.tbx
-    |    |--ToolboxSource\
-    |         |--ATtILA2
-    |              |--ATtILA2
-    |                   |--constants
-    |                   |--ToolValidator
-    |                   |--utils
-    |              |--doc
-    |              |--scripts
-    |                   |--bin
-    |         |--LandCoverClassifications
-
-
-3. Start ArcGIS Pro. Open Catalog View or Catalog Pane, and right click on Toolboxes. Click on Add Toolbox. 
-    
-4. Navigate to Attila2.tbx, select it and click Open.
-
-5. Check to see if the toolbox installed correctly, i.e., open Toolbox to see tools contained within.
- 
--ATtILA Tools
-    -Human Stressors
-        -Land Cover Coefficient Calculator
-        -Population Density Metrics
-        -Road Density Metrics
-    -Landscape Characteristics
-        -Core and Edge Metrics
-        -Land Cover Diversity
-        -Land Cover on Slope Proportions
-		-Land Cover Proportions
-		-Patch Metrics
-    -Riparian Characteristics
-        -Riparian Land Cover Proportions
-        -Sample Point Land Cover Proportions
-        -Stream Density Metric
-    -Utilities
-        -Identify Overlapping Polygons
-    -Create or Modify Land Cover Classification (.xml) File
-
-NOTE: To make the ATtILA toolbox available for any future ArcGIS Pro projects, right-click on the ATtILA Toolbox and select 'Add to New Projects'. For more details on connecting to custom toolboxes, search for "Connect to a toolbox" in ArcGIS Pro's online help.
 
 ## Bug Reporting
 Please report bugs and forward comments to: LEBProjects@epa.gov and include “ATtILA” in the subject line.
