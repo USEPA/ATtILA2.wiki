@@ -42,6 +42,38 @@ The United States Environmental Protection Agency through its Office of Research
 
 This README provides basic information on installing ATtILA for ArcGIS. For more detailed instructions on installing and using ATtILA, please see the manual located in \{ATtILA Destination Folder}\ToolboxSource\ATtILA2\doc\ATtILA for ArcGIS Toolbox Help.chm. Depending on the installation location, the help manual may fail to open reporting that 'Navigation to the webpage was cancelled.' This error often occurs when the CHM Help file is located on a network drive. To resolve, copy the file onto a local drive and reopen. New users should read through the manual at least once to familiarize themselves with potential pitfalls associated with spatial data, ArcGIS limitations, or ATtILA for ArcGIS processes.
 
+### NEW INSTRUCTIONS:
+Requirements
+
+ATtILA for ArcGIS requires ArcGIS Pro 2.9 or later and the Spatial Analyst extension.&nbsp; 
+
+Installation
+
+1. Download the ATtILA for ArcGIS distribution zip file to a safe location, such as a Downloads directory.
+
+1. Extract the contents of the ATtILA.zip file to a location where you commonly store personal Toolboxes, such as your ArcGIS directory under MyDocuments.&nbsp; Ensure the ATtILA 10\_0.tbx file and the ToolboxSource folder are at the same directory level. ATILA for ArcGIS's directory structure is illustrated below.
+
+![Image](<lib/attila%20Directory%20Structure.png>)
+
+1. Start ArcGIS catalog or ArcMap.&nbsp; Open the ArcToolbox window, right click on ArcToolbox, and click on Add Toolbox. &nbsp;
+
+&nbsp; &nbsp; ![Image](<lib/ATtILA%20Add%20Toolbox.png>)
+
+&nbsp;
+
+1. Navigate to Attila 10\_0.tbx, select it and click Open.
+
+ ![Image](<lib/ATtILA%20Open%20Toolbox.png>)
+
+1. Check to see if the toolbox installed correctly, i.e., open Toolbox to see tools contained within.&nbsp;
+
+![Image](<lib/ATtILA%20Toolsets.png>)
+
+
+***NOTE:** When installing ATtILA for ArcGIS using ArcCatalog, it may be necessary to restart ArcMap before the ATtILA for ArcGIS toolbox can be accessed from the ArcToolbox window within ArcMap. *
+
+***NOTE:** If installing ATtILA for ArcGIS to the ArcToolbox in ArcMap, you can either save the mxd to make the ATtILA for ArcGIS toolbox available for future sessions with the same map document, or right-click on ArcToolbox and select 'Save Settings' \> 'To Default' to make the ATtILA for ArcGIS toolbox available from any ArcMap document. For more details on using ArcToolbox, search for "Using the ArcToolbox window" in ArcGIS's help documents.*
+
 ### REQUIREMENTS:
 -------------
 
