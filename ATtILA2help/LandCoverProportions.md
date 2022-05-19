@@ -63,14 +63,15 @@ Optional
 * LCP_EFFA - The effective raster area of each reporting unit (zone) after excluded classes have been removed. 
 * LCP_EXCA - The raster area of the excluded classes within each reporting unit (zone) based on exclusions in the Land cover classification scheme.
 
-# Messages
+# Sample Tool Messages
 
-Start Time: Thursday, May 19, 2022 2:13:27 PM
-Started: 2022-05-19 14:13:32 Setting up environment variables
-Intermediates are stored in this directory: C:\Users\debert\OneDrive - Environmental Protection Agency (EPA)\Profile\Documents\ArcGIS\Projects\CommScripts.gdb
-Time: 2022-05-19 14:13:36 Constructing the ATtILA metric output table
-Time: 2022-05-19 14:14:06 Generating a zonal tabulate area table
-Time: 2022-05-19 14:14:09 Calculating population within each reporting unit
-Time: 2022-05-19 14:14:13 Processing the tabulate area table and computing metric values
-Succeeded at Thursday, May 19, 2022 2:14:14 PM (Elapsed Time: 46.50 seconds)
+* Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
+* Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+* Intermediates are stored in this directory: workspace path
+* Time: yyyy-mm-dd hh:mm:ss Constructing the ATtILA metric output table
+* Time: yyyy-mm-dd hh:mm:ss Generating a zonal tabulate area table
+* Time: yyyy-mm-dd hh:mm:ss Calculating population within each reporting unit
+* Time: yyyy-mm-dd hh:mm:ss Processing the tabulate area table and computing metric values
+* Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+
 
