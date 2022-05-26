@@ -7,6 +7,8 @@ The Landscape Characteristics toolset consists of four metric tools:
   * [**Land Cover on Slope Proportions**] requires a reporting unit polygon layer, a land cover raster with an accompanying land cover classification scheme, and a slope raster. This tool produces a table of the percent of specified land cover types on slopes within each reporting unit. The slope raster may contain values in either percent or degrees. This tool is commonly used to calculate the amount of agriculture on steep slopes as an indicator of water quality. Steep slopes lead to higher runoff of water, soil and fertilizer and are susceptible to erosion.
   * [**Land Cover Proportions**] requires a reporting unit polygon layer and a land cover raster with an accompanying land cover classification scheme. This tool produces a table of the percent of specified land cover types within each reporting unit. This metric is the foundation for many landscape analyses, including assessment of condition.
 
+***
+
 ## Core and Edge Metrics
 ### Summary
 Calculates the edge-to-area ratio within each reporting unit for selected land cover classes and creates an output table. Edge width is provided by the user.
@@ -231,3 +233,5 @@ The purpose of this intermediate raster product in the Land Cover on Slope Propo
 
 * **\[class\]SL\[slope threshold\]\_A** - The area of the rasterized reporting unit occupied by the land cover class on slopes that are equal to or exceed the Slope threshold (e.g. "forSL9\_A" is the name of the field for the metric representing the area of NLCD "Forest" class on land at or above a threshold slope value of 9 within the reporting unit).
 
+
+***
