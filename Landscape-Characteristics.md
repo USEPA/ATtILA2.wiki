@@ -8,6 +8,8 @@ The Landscape Characteristics toolset consists of four metric tools:
   * [**Land Cover Proportions**] requires a reporting unit polygon layer and a land cover raster with an accompanying land cover classification scheme. This tool produces a table of the percent of specified land cover types within each reporting unit. This metric is the foundation for many landscape analyses, including assessment of condition.
 
 ***
+***
+
 
 ## Core and Edge Metrics
 ### Summary
