@@ -1,7 +1,7 @@
 ## Table of contents
 
 - [Title Page](https://github.com/USEPA/ATtILA2/wiki#welcome-to-the-attila2-wiki)
-- [Notice](<Notice.md>)
+- [Notice](https://github.com/USEPA/ATtILA2/wiki#notice)
 - [Acknowledgements](<Acknowledgements.md>)
 - [What is ATtILA?](https://github.com/USEPA/ATtILA2/wiki#what-is-attila)
 - [Installing ATtILA](https://github.com/USEPA/ATtILA2/wiki#installing-attila)
