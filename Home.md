@@ -79,10 +79,14 @@ ATtILA for ArcGIS requires ArcGIS Pro 2.9 or later and the Spatial Analyst exten
 
 [Back to top](https://github.com/USEPA/ATtILA2/wiki#welcome-to-the-attila2-wiki)
 
+***
+
 ## Bug Reporting
 Please report bugs and forward comments to: LEBProjects@epa.gov and include “ATtILA” in the subject line.
 
 [Back to top](https://github.com/USEPA/ATtILA2/wiki#welcome-to-the-attila2-wiki)
+
+***
 
 ## Acknowledgements
 Programmers:
