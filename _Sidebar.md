@@ -1,6 +1,6 @@
 ## Table of contents
 
-- [Title Page](<TitlePage.md>)
+- [Title Page](https://github.com/USEPA/ATtILA2/wiki#welcome-to-the-attila2-wiki)
 - [Notice](<Notice.md>)
 - [Acknowledgements](<Acknowledgements.md>)
 - [What is ATtILA?](https://github.com/USEPA/ATtILA2/wiki#what-is-attila)
