@@ -12,7 +12,7 @@
     - [Population Density Metrics](<PopulationDensityMetrics.md>)
     - [Road Density Metrics](<RoadDensityMetrics.md>)
   - [Landscape Characteristics](https://github.com/USEPA/ATtILA2/wiki/Landscape-Characteristics)
-    - [Core and Edge Metrics](<CoreandEdgeMetrics.md>)
+    - [Core and Edge Metrics](https://github.com/USEPA/ATtILA2/wiki/Landscape-Characteristics#core-and-edge-metrics)
     - [Land Cover Diversity](<LandCoverDiversity.md>)
     - [Land Cover on Slope Proportions](<LandCoveronSlopeProportions.md>)
     - [Land Cover Proportions](https://github.com/USEPA/ATtILA2/wiki/Land-Cover-Proportions)
