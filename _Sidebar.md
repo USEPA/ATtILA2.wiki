@@ -11,7 +11,7 @@
     - [Land Cover Coefficient Calculator](<LandCoverCoefficientCalculator.md>)
     - [Population Density Metrics](<PopulationDensityMetrics.md>)
     - [Road Density Metrics](<RoadDensityMetrics.md>)
-  - [Landscape Characteristics](<LandscapeCharacteristics.md>)
+  - [Landscape Characteristics](https://github.com/USEPA/ATtILA2/wiki/Landscape-Characteristics)
     - [Core and Edge Metrics](<CoreandEdgeMetrics.md>)
     - [Land Cover Diversity](<LandCoverDiversity.md>)
     - [Land Cover on Slope Proportions](<LandCoveronSlopeProportions.md>)
