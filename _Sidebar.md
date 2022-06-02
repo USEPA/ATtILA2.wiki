@@ -4,7 +4,7 @@
 - [Notice](<Notice.md>)
 - [Acknowledgements](<Acknowledgements.md>)
 - [What is ATtILA?](https://github.com/USEPA/ATtILA2/wiki#what-is-attila)
-- [Installing ATtILA](<InstallingATtILA.md>)
+- [Installing ATtILA](https://github.com/USEPA/ATtILA2/wiki#installing-attila)
 - [Metrics](<Metrics.md>)
   - [Human Stressors](<HumanStressors.md>)
     - [Land Cover Coefficient Calculator](<LandCoverCoefficientCalculator.md>)
