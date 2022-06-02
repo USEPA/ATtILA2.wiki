@@ -5,6 +5,7 @@
 - [Acknowledgements](https://github.com/USEPA/ATtILA2/wiki#acknowledgements)
 - [What is ATtILA?](https://github.com/USEPA/ATtILA2/wiki#what-is-attila)
 - [Installing ATtILA](https://github.com/USEPA/ATtILA2/wiki#installing-attila)
+- [Bug Reporting](https://github.com/USEPA/ATtILA2/wiki#bug-reporting)
 - [Metrics](https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics)
   - [People in the Landscape](https://github.com/USEPA/ATtILA2/wiki/People-in-the-Landscape)
     - [Land Cover Coefficient Calculator](<LandCoverCoefficientCalculator.md>)
