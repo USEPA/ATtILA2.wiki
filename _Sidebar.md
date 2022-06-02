@@ -14,7 +14,7 @@
     - [Core and Edge Metrics](<CoreandEdgeMetrics.md>)
     - [Land Cover Diversity](<LandCoverDiversity.md>)
     - [Land Cover on Slope Proportions](<LandCoveronSlopeProportions.md>)
-    - [Land Cover Proportions](<LandCoverProportions.md>)
+    - [Land Cover Proportions](https://github.com/USEPA/ATtILA2/wiki/LandCoverProportions)
     - [Patch Metrics](<PatchMetrics.md>)
   - [Riparian Characteristics](<RiparianCharacteristics.md>)
     - [Riparian Land Cover Proportions](<RiparianLandCoverProportions.md>)
