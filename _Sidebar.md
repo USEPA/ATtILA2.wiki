@@ -3,7 +3,7 @@
 - [Title Page](<TitlePage.md>)
 - [Notice](<Notice.md>)
 - [Acknowledgements](<Acknowledgements.md>)
-- [What is ATtILA?](<WhatisATtILA.md>)
+- [What is ATtILA?](https://github.com/USEPA/ATtILA2/wiki#what-is-attila)
 - [Installing ATtILA](<InstallingATtILA.md>)
 - [Metrics](<Metrics.md>)
   - [Human Stressors](<HumanStressors.md>)
