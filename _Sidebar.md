@@ -2,7 +2,7 @@
 
 - [Title Page](https://github.com/USEPA/ATtILA2/wiki#welcome-to-the-attila2-wiki)
 - [Notice](https://github.com/USEPA/ATtILA2/wiki#notice)
-- [Acknowledgements](<Acknowledgements.md>)
+- [Acknowledgements](https://github.com/USEPA/ATtILA2/wiki#acknowledgements)
 - [What is ATtILA?](https://github.com/USEPA/ATtILA2/wiki#what-is-attila)
 - [Installing ATtILA](https://github.com/USEPA/ATtILA2/wiki#installing-attila)
 - [Metrics](<Metrics.md>)
