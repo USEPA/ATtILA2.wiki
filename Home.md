@@ -16,6 +16,8 @@ Analytical Tools Interface for Landscape Assessments 2 for ArcGIS Pro(ATtILA for
 
 This file is intended to give a brief overview of what ATtILA is, how to install it, and where to find more information. For more detailed documentation, please see the manual located in \{ATtILA Destination Folder}\ToolboxSource\ATtILA2\doc\ATtILA for ArcGIS Toolbox Help.chm.
 
+[Back to top](https://github.com/USEPA/ATtILA2/wiki#welcome-to-the-attila2-wiki)
+
 ---------------
 What is ATtILA?
 ---------------
