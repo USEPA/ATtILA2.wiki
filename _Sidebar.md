@@ -5,7 +5,7 @@
 - [Acknowledgements](https://github.com/USEPA/ATtILA2/wiki#acknowledgements)
 - [What is ATtILA?](https://github.com/USEPA/ATtILA2/wiki#what-is-attila)
 - [Installing ATtILA](https://github.com/USEPA/ATtILA2/wiki#installing-attila)
-- [Metrics](<Metrics.md>)
+- [Metrics](https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics)
   - [Human Stressors](<HumanStressors.md>)
     - [Land Cover Coefficient Calculator](<LandCoverCoefficientCalculator.md>)
     - [Population Density Metrics](<PopulationDensityMetrics.md>)
