@@ -85,16 +85,20 @@ Calculates land cover diversity within each reporting unit and creates an output
 Diversity metrics quantify landscape composition. These metrics are influenced by two components − richness, the number of different patch types present, and evenness, the distribution of area among the patch types. The four diversity metrics calculated in this tool are:
 
   * Shannon-Weiner index (H) - a measure of the diversity of land cover types throughout the reporting unit. The index value increases with the number of land cover types in the reporting unit.
-![Image](<lib/LCD\_Formula\_H.png>)
+
+    ![LCD_Formula_H](https://user-images.githubusercontent.com/35736294/172373993-7a32c361-e5f6-4cb2-983d-b6622d64714b.png)
 
   * Standardized Shannon-Weiner index (H') - standardizes the Shannon-Weiner index to account for the variety of distinct land cover classes present in the reporting unit.
-![Image](<lib/LCD\_Formula\_HPrime.png>)
+
+    ![LCD_Formula_HPrime](https://user-images.githubusercontent.com/35736294/172378340-f897762f-4827-4465-83c4-be5a2ac1c7e6.png)
 
   * Simpson's index (C) - a measure of the evenness of the distribution of land cover classes throughout the reporting unit. Simpson's index is most sensitive to the presence of common land cover types. Simpson's index values range from 0 to 1, with 1 representing perfect evenness of all land cover types.
-![Image](<lib/LCD\_Formula\_C.png>)
+
+    ![LCD_Formula_C](https://user-images.githubusercontent.com/35736294/172378759-af10d090-eb55-4d9d-89e8-6cc7160c26b4.png)
 
   * Simple diversity (S) - a count of the number of distinct land cover classes present in the reporting unit.
-![Image](<lib/LCD\_Formula\_S.png>)
+
+    ![LCD_Formula_S](https://user-images.githubusercontent.com/35736294/172378655-82bd5c12-940d-42cc-b7c0-d8d591322b24.png)
 
   * For all of the above,
     * *m* = the number of different land cover types in the reporting unit
