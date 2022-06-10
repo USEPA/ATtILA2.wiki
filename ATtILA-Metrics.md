@@ -1,17 +1,18 @@
 ATtILA for ArcGIS metrics are measurements of a component or components within the landscape, derived from combinations or overlays of data, which are used to characterize the composition and spatial configuration of those components in the landscape.&nbsp; A seminal work on metrics, which may be considered the genesis of ATtILA for ArcGIS, can be found in "*An Ecological Assessment of the United States Mid-Atlantic Region:&nbsp; A Landscape Atlas*" (Jones et al,1997). Many of the metrics originally conceived and developed for the atlas are included in ATtILA for ArcGIS.
 
 There are four toolsets in the ATtILA for ArcGIS toolbox: 
-* ### [**People in the Landscape**](<People in the Landscape>)
-* ### [**Landscape Characteristics**](<Landscape Characteristics>)
-* ### [**Riparian Characteristics**](<Riparian Characteristics>)
-* ### [**Utilities**](<Utilities>) 
+* ### [**People in the Landscape**](#people-land)
+* ### [**Landscape Characteristics**](#landscape-char)
+* ### [**Riparian Characteristics**](#riparian-char)
+* ### [**Utilities**](#util-list) 
+
 Each toolset is comprised of several tools for calculating metrics. Input data varies depending on the tool being used, and the dialog box for each tool guides the user, step by step, through the acceptable input data types and formats. Help is available from within each tool's dialog box by clicking the Tool Help button. Additionally, each required dataset is described in detail in the tool-specific sections of this manual.
 
 ATtILA for ArcGIS tools are extremely flexible and accept a wide range of data as input. Users are responsible for choosing data appropriate for their application or assessment.&nbsp; Spatial datasets are available from many sources, with a broad range of scales and spatial and thematic accuracy. There are numerous online clearinghouses that distribute many types of spatial data. Good places to start include the [Esri Data](<http://www.esri.com/data/data-maps/> "target=\"\_blank\"") Web site, the [Federal Geographic Data Committee's (FGDC) Geoplatform](<http://www.geoplatform.gov/resources> "target=\"\_blank\"") or the United States Geological Survey's (USGS) [National Map Viewer](<http://viewer.nationalmap.gov/> "target=\"\_blank\"").&nbsp; EPA's spatial data repository may be accessed through the [Geospatial Program](<www.epa.gov/geospatial/data.html> "target=\"\_blank\"") website. Datasets that cover the conterminous United States are available for download free of charge from these and other Internet sites. They are suitable for regional to national scale assessments. For local studies, higher resolution data is recommended, if available.
 
 ATtILA for ArcGIS tools are not restricted to use of particular datasets, but can be run with any input dataset that matches the required dataset type as defined in the tool-specific sections of this manual.&nbsp; Again, ***it is the responsibility of the user to select datasets of the appropriate type, format, and resolution for the metric analysis being performed***.
 
-## People in the Landscape
+## People in the Landscape {#people-landscape}
 
 New text needed?
 
@@ -27,8 +28,8 @@ The Human Stressors toolset includes three metrics:
 [Population Density Metrics](https://github.com/USEPA/ATtILA2/wiki/PopulationDensityMetrics.md) calculates the population count and density by reporting unit; it can also be used to calculate population change. Population density is reported as number of people per km2. Population change is reported as percentage change in population by reporting unit. The population change tool is quite versatile, like many of the metrics in ATtILA, and can be used beyond its stated purpose. For example, instead of selecting population counts from different time periods, the user could select fields containing counts of male and female members of a population at a given time. The POPCHG metric could then be used to show the percentage difference between the number of males and females for the given reporting unit. Another possible application would be to use ATtILA for ArcGIS to calculate the total area of a land cover class in a reporting unit for two different time periods. Using these two themes as inputs into the POPCHG metric, the user could then calculate the percentage change in the land cover type over the given time period.
 [Road Density Metrics](https://github.com/USEPA/ATtILA2/wiki/RoadDensityMetrics.md) includes road density, roads crossing streams, and roads near streams metrics. The road density metrics require only an input reporting unit polygon theme and a line theme of roads, although any other line theme could be substituted. To calculate roads near streams and roads crossing streams in addition to road density, a line theme of streams is also required as an input.  Again, any line theme which makes sense for the analysis could be substituted.  For example, this metric could be used to assess the density of power lines or to determine the frequency of railroad tracks crossing roads.
 
-## Landscape Characteristics
+## Landscape Characteristics {#landscape-char}
 
-## Riparian Characteristics
+## Riparian Characteristics {#riparian-char}
 
 ## Utilities
