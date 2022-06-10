@@ -1,10 +1,10 @@
 ATtILA for ArcGIS metrics are measurements of a component or components within the landscape, derived from combinations or overlays of data, which are used to characterize the composition and spatial configuration of those components in the landscape.&nbsp; A seminal work on metrics, which may be considered the genesis of ATtILA for ArcGIS, can be found in "*An Ecological Assessment of the United States Mid-Atlantic Region:&nbsp; A Landscape Atlas*" (Jones et al,1997). Many of the metrics originally conceived and developed for the atlas are included in ATtILA for ArcGIS.
 
 There are four toolsets in the ATtILA for ArcGIS toolbox: 
-* [**People in the Landscape**](#people-in-the-landscape-1)
-* [**Landscape Characteristics**](#landscape-characteristics-1)
-* [**Riparian Characteristics**](#riparian-characteristics-1)
-* [**Utilities**](#utilities-1) 
+* [**People in the Landscape**](#people-in-the-landscape)
+* [**Landscape Characteristics**](#landscape-characteristics)
+* [**Riparian Characteristics**](#riparian-characteristics)
+* [**Utilities**](#utilities) 
 
 Each toolset is comprised of several tools for calculating metrics. Input data varies depending on the tool being used, and the dialog box for each tool guides the user, step by step, through the acceptable input data types and formats. Help is available from within each tool's dialog box by clicking the Tool Help button. Additionally, each required dataset is described in detail in the tool-specific sections of this manual.
 
@@ -45,7 +45,7 @@ The Landscape Characteristics toolset consists of four metric tools:
 ### Core and Edge Metrics
 #### Summary
 Calculates the edge-to-area ratio within each reporting unit for selected land cover classes and creates an output table. Edge width is provided by the user.
-### Usage
+#### Usage
 
 * This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit land cover calculations to only selected reporting unit polygons is not supported in this release.
 - ***NOTE:** This tool is resource-intensive in terms of both processing time and disk space#8202;**.** Processing time varies depending on the extent and resolution of the input* **Land cover grid**#8202;*, the number of reporting units, and the number of classes selected for processing. To minimize processing time, consider creating a new* **Reporting unit feature** *layer that does not include unwanted reporting units. Also select only the land cover classes in the* **Report metrics for these classes** *parameter that are important for analysis. This tool creates multiple interim rasters during processing which may consume considerable disk space in the Scratch Workspace. If the Scratch Workspace resides on a disk with limited disk space, the tool may fail during processing. To prevent this, consider changing the Scratch Workspace in Environments \> Workspace \> Scratch Workspace to a location with sufficient available disk space, or free up disk space on the disk in which the current Scratch Workspace resides to accommodate the interim rasters.*
@@ -266,10 +266,7 @@ The purpose of this intermediate raster product in the Land Cover on Slope Propo
 * **LCOSP\_EFFA** - The effective raster area of each reporting unit (zone) after excluded classes have been removed.&nbsp;
 * **LCOSP\_EXCA** - The raster area of the excluded classes within each reporting unit (zone) based on exclusions in the Land cover classification scheme.
 
-#### Fields Added
-
 * **\[class\]SL\[slope threshold\]\_A** - The area of the rasterized reporting unit occupied by the land cover class on slopes that are equal to or exceed the Slope threshold (e.g. "forSL9\_A" is the name of the field for the metric representing the area of NLCD "Forest" class on land at or above a threshold slope value of 9 within the reporting unit).
-
 
 
 ## Riparian Characteristics
