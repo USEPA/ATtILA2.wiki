@@ -2,9 +2,9 @@ ATtILA for ArcGIS metrics are measurements of a component or components within t
 
 There are four toolsets in the ATtILA for ArcGIS toolbox: 
 * ### [**People in the Landscape**](#people-in-the-landscape-1)
-* ### [**Landscape Characteristics**](#landscape-char)
-* ### [**Riparian Characteristics**](#riparian-char)
-* ### [**Utilities**](#util-list) 
+* ### [**Landscape Characteristics**](#landscape-characteristics-1)
+* ### [**Riparian Characteristics**](#riparian-characteristics-1)
+* ### [**Utilities**](#utilities-1) 
 
 Each toolset is comprised of several tools for calculating metrics. Input data varies depending on the tool being used, and the dialog box for each tool guides the user, step by step, through the acceptable input data types and formats. Help is available from within each tool's dialog box by clicking the Tool Help button. Additionally, each required dataset is described in detail in the tool-specific sections of this manual.
 
