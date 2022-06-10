@@ -12,7 +12,7 @@ ATtILA for ArcGIS tools are extremely flexible and accept a wide range of data a
 
 ATtILA for ArcGIS tools are not restricted to use of particular datasets, but can be run with any input dataset that matches the required dataset type as defined in the tool-specific sections of this manual.&nbsp; Again, ***it is the responsibility of the user to select datasets of the appropriate type, format, and resolution for the metric analysis being performed***.
 
-## People in the Landscape {#people-landscape}
+## People in the Landscape
 
 New text needed?
 
@@ -28,8 +28,8 @@ The Human Stressors toolset includes three metrics:
 [Population Density Metrics](https://github.com/USEPA/ATtILA2/wiki/PopulationDensityMetrics.md) calculates the population count and density by reporting unit; it can also be used to calculate population change. Population density is reported as number of people per km2. Population change is reported as percentage change in population by reporting unit. The population change tool is quite versatile, like many of the metrics in ATtILA, and can be used beyond its stated purpose. For example, instead of selecting population counts from different time periods, the user could select fields containing counts of male and female members of a population at a given time. The POPCHG metric could then be used to show the percentage difference between the number of males and females for the given reporting unit. Another possible application would be to use ATtILA for ArcGIS to calculate the total area of a land cover class in a reporting unit for two different time periods. Using these two themes as inputs into the POPCHG metric, the user could then calculate the percentage change in the land cover type over the given time period.
 [Road Density Metrics](https://github.com/USEPA/ATtILA2/wiki/RoadDensityMetrics.md) includes road density, roads crossing streams, and roads near streams metrics. The road density metrics require only an input reporting unit polygon theme and a line theme of roads, although any other line theme could be substituted. To calculate roads near streams and roads crossing streams in addition to road density, a line theme of streams is also required as an input.  Again, any line theme which makes sense for the analysis could be substituted.  For example, this metric could be used to assess the density of power lines or to determine the frequency of railroad tracks crossing roads.
 
-## Landscape Characteristics {#landscape-char}
+## Landscape Characteristics
 
-## Riparian Characteristics {#riparian-char}
+## Riparian Characteristics
 
 ## Utilities
