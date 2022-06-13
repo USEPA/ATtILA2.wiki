@@ -117,7 +117,8 @@ Planning and Coordination: Rose Marie Moore (EPA), Anne Neale (EPA), Jeremy Bayn
 
 Technical Assistance: Jeremy Baynes (EPA), Barbara Rosenbaum (EPA), Laura Jackson (EPA), Megan Culler (Student Services Contractor), Jessica Daniel (EPA), Wei-Lun Tsai (EPA), Allison Killea (Student Services Contractor), and Talyor Minich (EPA)  
 
-[Back to top ![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Back to the top")][1]
+[Back to top ![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Back to the top")][1]  
+[Table of Contents ![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Table of Contents")][6]
 
 
 [1]: https://github.com/USEPA/ATtILA2/wiki#welcome-to-the-attila2-wiki
@@ -125,3 +126,4 @@ Technical Assistance: Jeremy Baynes (EPA), Barbara Rosenbaum (EPA), Laura Jackso
 [3]: https://github.com/USEPA/ATtILA2/wiki#notice
 [4]: https://github.com/USEPA/ATtILA2/wiki#installing-attila  
 [5]: https://github.com/USEPA/ATtILA2/wiki#bug-reporting  
+[6]: https://github.com/USEPA/ATtILA2/wiki/_Sidebar
