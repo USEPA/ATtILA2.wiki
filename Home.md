@@ -11,16 +11,18 @@ U.S. Environmental Protection Agency
 Office of Research and Development, CPHEA  
 Research Triangle Park, NC  
 
-[![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the section") Section][1]  
+[![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the section") Section][1]
+&nbsp;&nbsp;&nbsp;&nbsp;
 [![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the page")][1][![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the page") Page][1]  
 
 ---------------
 What is ATtILA?
 ---------------
 
-ATtILA for ArcGIS Pro is an Esri ArcGIS toolbox that allows users to easily calculate many common landscape metrics. GIS expertise is not required, but some experience with ArcGIS is recommended. Three metric groups (toolsets) are currently included in ATtILA: Landscape Characteristics, People in the Landscape, and Riparian Characteristics. In addition, a Utilities section is also provided. ATtILA for ArcGIS Pro is written using the Python programming language and is designed to accommodate spatial data from a variety of sources.
+ATtILA for ArcGIS Pro is an Esri ArcGIS toolbox that allows users to easily calculate many common landscape metrics. GIS expertise is not required, but some experience with ArcGIS is recommended. Three metric groups (toolsets) are currently included in ATtILA: Landscape Characteristics, People in the Landscape, and Riparian Characteristics, along with a Utilities section. ATtILA for ArcGIS Pro is written using the Python programming language and is designed to accommodate spatial data from a variety of sources.
 
-[![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the section") Section][2]  
+[![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the section") Section][2]
+&nbsp;&nbsp;&nbsp;&nbsp;
 [![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the page")][1][![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the page") Page][1] 
 
 -----------------------
@@ -35,47 +37,48 @@ When this document review is complete and the comments are incorporated, then th
 >
 >The United States Environmental Protection Agency through its Office of Research and Development funded and managed the development of ATtILA for ArcGIS Pro.   It has been subjected to Agency and external scientific and administrative review and approved for distribution.  Mention of trade names or commercial products does not constitute endorsement nor recommendation for use.
 
-[![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the section") Section][3]  
+[![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the section") Section][3]
+&nbsp;&nbsp;&nbsp;&nbsp;
 [![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the page")][1][![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the page") Page][1] 
 
 ***
 
 ## Installing ATtILA
 
-This section provides basic information on installing ATtILA for ArcGIS Pro. For more detailed instructions on installing and using custom toolboxes in ArcGIS Pro, please see ['Connect to a toolbox'](https://pro.arcgis.com/en/pro-app/latest/help/projects/connect-to-a-toolbox.htm) in ArcGIS Pro's Online Help.  New users should read through this wiki at least once to familiarize themselves with potential pitfalls associated with spatial data, ArcGIS limitations, or ATtILA for ArcGIS Pro processes.
+This section provides basic information on installing ATtILA for ArcGIS Pro. For more detailed instructions on installing and using custom toolboxes in ArcGIS Pro, please see, ['Connect to a toolbox'](https://pro.arcgis.com/en/pro-app/latest/help/projects/connect-to-a-toolbox.htm), in ArcGIS Pro's Online Help.  New users should read through this wiki at least once to familiarize themselves with potential pitfalls associated with spatial data, ArcGIS limitations, or ATtILA for ArcGIS Pro processes.
 
 **Requirements**
 
-ATtILA for ArcGIS Pro requires ArcGIS Pro 2.9 or later and the Spatial Analyst extension. 
+ATtILA for ArcGIS Pro requires ArcGIS Pro 2.6 or later and the Spatial Analyst extension. 
 
 **Installation**
 
 1. Download the ATtILA for ArcGIS Pro distribution zip file to a safe location, such as a Downloads directory.
 
-2. Extract the contents of the ATtILA.zip file to a location where you commonly store personal Toolboxes, such as your ArcGIS directory under MyDocuments. Ensure the ATtILA 10\_0.tbx file and the ToolboxSource folder are at the same directory level. ATtILA for ArcGIS Pro's directory structure is illustrated below.
+2. Extract the contents of the ATtILA zip file to a location on the file system where you commonly store personal Toolboxes. After extraction, ensure the ATtILA  v2.tbx file and the ToolboxSource folder are at the same directory level. ATtILA for ArcGIS Pro's directory structure is illustrated below.
 
-![Image](<https://github.com/USEPA/ATtILA2/blob/develop/_NotReady/Help%20Documents/HTML_ATtILA/lib/ATtILA%20LCP%20NLCD2001.png?raw=true>)
-
-3. Start ArcGIS catalog or ArcMap. Open the ArcToolbox window, right click on ArcToolbox, and click on Add Toolbox. 
-
-  ![Image](<https://github.com/USEPA/ATtILA2/blob/develop/_NotReady/Help%20Documents/HTML_ATtILA/lib/ATtILA%20Add%20Toolbox.png?raw=true>)
+    ![Image](<https://github.com/USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaDirectoryStructurePro.png?raw=true>)
 
 
+3. Start ArcGIS Pro. In the Catalog View or Catalog Pane, right click on Toolboxes, and click on Add Toolbox. 
 
-4. Navigate to Attila 10\_0.tbx, select it and click Open.
+    ![Image](<https://github.com/USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaAddToolboxPro.png?raw=true>)
 
- ![Image](<lib/ATtILA%20Open%20Toolbox.png>)
+
+
+4. Navigate to ATtILA v2.tbx, select it and click Open.
+
+    ![Image](<https://github.com/USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaOpenToolboxPro.png>)
 
 5. Check to see if the toolbox installed correctly, i.e., open Toolbox to see tools contained within.
 
-![Image](<lib/ATtILA%20Toolsets.png>)
+    ![Image](<https://github.com/USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaToolsetsPro.png>)
 
 
-***NOTE:** When installing ATtILA for ArcGIS Pro using ArcCatalog, it may be necessary to restart ArcMap before the ATtILA for ArcGIS Pro toolbox can be accessed from the ArcToolbox window within ArcMap. *
+***NOTE:** To make the ATtILA for ArcGIS Pro toolbox available to all new projects, right-click on the toolbox and select 'Add to New Projects'. This will add a link to ATtILA for ArcGIS Pro toolbox in project favorites. For more details on accessing ATtILA this was, see ['Project favorites'](https://pro.arcgis.com/en/pro-app/latest/help/projects/project-favorites.htm), in ArcGIS Pro's Online Help.*
 
-***NOTE:** If installing ATtILA for ArcGIS Pro to the ArcToolbox in ArcMap, you can either save the mxd to make the ATtILA for ArcGIS Pro toolbox available for future sessions with the same map document, or right-click on ArcToolbox and select 'Save Settings' \> 'To Default' to make the ATtILA for ArcGIS Pro toolbox available from any ArcMap document. For more details on using ArcToolbox, search for "Using the ArcToolbox window" in ArcGIS's help documents.*
-
-[![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the section") Section][4]  
+[![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the section") Section][4]
+&nbsp;&nbsp;&nbsp;&nbsp;
 [![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the page")][1][![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the page") Page][1] 
 
 ***
@@ -84,7 +87,8 @@ ATtILA for ArcGIS Pro requires ArcGIS Pro 2.9 or later and the Spatial Analyst e
 
 Please report bugs and forward comments to: LEBProjects@epa.gov and include “ATtILA” in the subject line.
 
-[![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the section") Section][5]  
+[![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the section") Section][5]
+&nbsp;&nbsp;&nbsp;&nbsp;
 [![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the page")][1][![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the page") Page][1]
 
 ***
@@ -117,13 +121,14 @@ Planning and Coordination: Rose Marie Moore (EPA), Anne Neale (EPA), Jeremy Bayn
 
 Technical Assistance: Jeremy Baynes (EPA), Barbara Rosenbaum (EPA), Laura Jackson (EPA), Megan Culler (Student Services Contractor), Jessica Daniel (EPA), Wei-Lun Tsai (EPA), Allison Killea (Student Services Contractor), and Talyor Minich (EPA)  
 
-[Back to top ![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Back to the top")][1]  
-[Table of Contents ![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Table of Contents")][6]
+[![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the section") Section][1]
+&nbsp;&nbsp;&nbsp;&nbsp;
+[![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the page")][1][![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the page") Page][6]
 
 
-[1]: https://github.com/USEPA/ATtILA2/wiki#welcome-to-the-attila2-wiki
+[1]: https://github.com/USEPA/ATtILA2/wiki/_Sidebar
 [2]: https://github.com/USEPA/ATtILA2/wiki#what-is-attila
 [3]: https://github.com/USEPA/ATtILA2/wiki#notice
 [4]: https://github.com/USEPA/ATtILA2/wiki#installing-attila  
 [5]: https://github.com/USEPA/ATtILA2/wiki#bug-reporting  
-[6]: https://github.com/USEPA/ATtILA2/wiki/_Sidebar
+[6]: https://github.com/USEPA/ATtILA2/wiki#acknowledgements
