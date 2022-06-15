@@ -57,25 +57,25 @@ ATtILA for ArcGIS Pro requires ArcGIS Pro 2.6 or later and the Spatial Analyst e
 
 2. Extract the contents of the ATtILA zip file to a location on the file system where you commonly store personal Toolboxes. After extraction, ensure the ATtILA  v2.tbx file and the ToolboxSource folder are at the same directory level. ATtILA for ArcGIS Pro's directory structure is illustrated below.
 
-    ![Image](<https://github.com/USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaDirectoryStructurePro.png?raw=true>)
+    ![Image](<https://github.com/USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaDirectoryStructurePro.png?raw=true> "ATtILA directory structure")
 
 
 3. Start ArcGIS Pro. In the Catalog View or Catalog Pane, right click on Toolboxes, and click on Add Toolbox. 
 
-    ![Image](<https://github.com/USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaAddToolboxPro.png?raw=true>)
+    ![Image](<https://github.com/USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaAddToolboxPro.png?raw=true> "Adding general toolbox")
 
 
 
-4. Navigate to ATtILA v2.tbx, select it and click Open.
+4. Navigate to ATtILA v2.tbx, select it and click OK.
 
-    ![Image](<https://github.com/USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaOpenToolboxPro.png>)
+    ![Image](<https://github.com/USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaOpenToolboxPro.png> "Adding ATtILA Toolbox")
 
 5. Check to see if the toolbox installed correctly, i.e., open Toolbox to see tools contained within.
 
-    ![Image](<https://github.com/USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaToolsetsPro.png>)
+    ![Image](<https://github.com/USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaToolsetsPro.png> "ATtILA Toolbox with expanded toolsets view")
 
 
-***NOTE:** To make the ATtILA for ArcGIS Pro toolbox available to all new projects, right-click on the toolbox and select 'Add to New Projects'. This will add a link to ATtILA for ArcGIS Pro toolbox in project favorites. For more details on accessing ATtILA this was, see ['Project favorites'](https://pro.arcgis.com/en/pro-app/latest/help/projects/project-favorites.htm), in ArcGIS Pro's Online Help.*
+***NOTE:** To make the ATtILA for ArcGIS Pro toolbox available to all new projects, right-click on the toolbox and select 'Add to New Projects'. This will add a link to ATtILA for ArcGIS Pro toolbox in project favorites. For more details on accessing ATtILA this way, see ['Project favorites'](https://pro.arcgis.com/en/pro-app/latest/help/projects/project-favorites.htm), in ArcGIS Pro's Online Help.*
 
 [![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the section") Section][4]
 &nbsp;&nbsp;&nbsp;&nbsp;
@@ -93,9 +93,9 @@ Please report bugs and forward comments to: LEBProjects@epa.gov and include “A
 
 ***
 
-## Acknowledgements
+## Acknowledgements 
 
-Programmers: Python code for ATtILA was written by Don Ebert (EPA), Michael Jackson (EPA), BaoHong Ji (EPA), and Torrin Hultgren (EPA), with special assistance from Ellen D'Amico (Dynamac Corporation), and Doug Browning (EPA Student Services Contractor).
+Python code for ATtILA was written by Don Ebert (EPA), Michael Jackson (EPA), BaoHong Ji (EPA), and Torrin Hultgren (EPA), with special assistance from Ellen D'Amico (Dynamac Corporation), and Doug Browning (EPA Student Services Contractor).
 
 David Gottlieb (EPA Student Services Contractor) wrote the code for the Land Cover Coding Editor.
 
@@ -113,17 +113,15 @@ The following programmers were not directly involved with the project, but gave 
 - Schultz, Ron. 2003. Bearing extension.   
 - Jenness, Jeff. 2005. Distance/Azimuth Tools (Version 1.4b), Jenness Enterprises.  
 
-Other Contributors:  
+Tim Wade (EPA), Deborah Chaloud (EPA), Megan Culler (EPA Student Services Contractor), Steven Jett (Innovate!, Inc.), Barabara Rosenbaum (EPA), Caroline Erickson (EPA) and Bob Ohman (EPA Senior Environmental Employment Program) wrote the help files for the  many versions of ATtILA.  
 
-Help Files: Deborah Chaloud (EPA), Megan Culler (EPA Student Services Contractor), Steven Jett (Innovate!, Inc.), Barabara Rosenbaum (EPA), Caroline Erickson (EPA) and Bob Ohman (EPA Senior Environmental Employment Program)  
+Rose Marie Moore (EPA), Anne Neale (EPA), Jeremy Baynes (EPA), and Barbara Rosenbaum (EPA) gave assistance with overall planning and budgeting.  
 
-Planning and Coordination: Rose Marie Moore (EPA), Anne Neale (EPA), Jeremy Baynes (EPA), and Barbara Rosenbaum (EPA)  
+Jeremy Baynes (EPA), Barbara Rosenbaum (EPA), Anne Neale (EPA), Laura Jackson (EPA), Megan Culler (Student Services Contractor), Jessica Daniel (EPA), Wei-Lun Tsai (EPA), Allison Killea (Student Services Contractor), Talyor Minich (EPA), and Torrin Hultgren (EPA) provided insightful and useful feedback regarding the myriad decisions that arose during ATtILA's development.   
 
-Technical Assistance: Jeremy Baynes (EPA), Barbara Rosenbaum (EPA), Laura Jackson (EPA), Megan Culler (Student Services Contractor), Jessica Daniel (EPA), Wei-Lun Tsai (EPA), Allison Killea (Student Services Contractor), and Talyor Minich (EPA)  
-
-[![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the section") Section][1]
+[![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the section") Section][6]
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the page")][1][![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the page") Page][6]
+[![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the page")][1][![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the page") Page][1]
 
 
 [1]: https://github.com/USEPA/ATtILA2/wiki/_Sidebar
