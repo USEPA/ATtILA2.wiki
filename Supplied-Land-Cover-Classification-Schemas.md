@@ -20,9 +20,10 @@ Coefficient values for impervious area calculations are based on those reported 
 
 For more information about the National Land Cover Dataset go to:  http://www.mrlc.gov
 
-| **NLCD 2011 ALL - Value Table** |  |  |  |  |  |  |
-| --- | --- | :---: | :---: | :---: | :---: | --- |
+### **NLCD 2011 ALL - Value Table**  
+
 | **Value** | **Description** | **Excluded** | **Nitrogen** | **Phosphorus** | **Impervious** | **Class(es)** |
+| --- | --- | :---: | :---: | :---: | :---: | --- |
 | 11 | Open Water |  |  |  |  | NI |
 | 12 | Perennial Ice/Snow |  |  |  |  | NI |
 | 21 | Open Space Developed |  |  |  | 0.1 | UI, dev, devo |
@@ -44,11 +45,10 @@ For more information about the National Land Cover Dataset go to:  http://www.mr
 | 90 | Woody Wetland |  |  |  | 0.02 | NI, wtl, wtlw |
 | 95 | Emergent Herbaceous Wetland |  |  |  | 0.02 | NI, wtl, wtle |
 
-<br>
+### **NLCD 2011 ALL - Class Table**
 
-| **NLCD 2011 ALL - Class Table** |  |  |
-| --- | --- | --- |
 | **Class Name** | **abbv** | **Value** |
+| --- | --- | --- |
 | All Natural Land Use | NI | 11,12,31,41,42,43,51,52,71,72,73,74,90,95 |
 | Water | wtr | 11,12 |
 | Barren | bar | 31 |
@@ -69,7 +69,7 @@ For more information about the National Land Cover Dataset go to:  http://www.mr
 | Pasture/Hay | agrp | 81 |
 | Cultivated Crop | agrc | 82 |
 
-### NLCD ALL XML FILE
+#### NLCD ALL XML FILE
 
 ```xml
 <?xml version='1.0' encoding='UTF-8'?>
@@ -318,9 +318,10 @@ Coefficient values for impervious area calculations are based on those reported 
 
 For more information about the National Land Cover Dataset 2011 go to:  http://www.mrlc.gov
 
-| **NLCD LAND - Value Table** |  |  |  |  |  |  |
-| --- | --- | :---: | :---: | :---: | :---: | --- |
+### **NLCD LAND - Value Table**
+
 | **Value** | **Description** | **Excluded** | **Nitrogen** | **Phosphorus** | **Impervious** | **Class(es)** |
+| --- | --- | :---: | :---: | :---: | :---: | --- |
 | 11 | Open Water | yes |  |  |  |  |
 | 12 | Perennial Ice/Snow | yes |  |  |  |  |
 | 21 | Open Space Developed |  |  |  | 0.1 | UI, dev, devo |
@@ -342,11 +343,10 @@ For more information about the National Land Cover Dataset 2011 go to:  http://w
 | 90 | Woody Wetland |  |  |  | 0.02 | NI, wtl, wtlw |
 | 95 | Emergent Herbaceous Wetland |  |  |  | 0.02 | NI, wtl, wtle |
 
-<br>
+### **NLCD LAND - Class Table**
 
-| **NLCD LAND - Class Table** |  |  |
-| --- | --- | --- |
 | **Class Name** | **abbv** | **Value** |
+| --- | --- | --- |
 | All Natural Land Use | NI | 31,41,42,43,51,52,71,72,73,74,90,95 |
 | Barren | bar | 31 |
 | Forest | for | 41,42,43 |
@@ -366,7 +366,7 @@ For more information about the National Land Cover Dataset 2011 go to:  http://w
 | Pasture/Hay | agrp | 81 |
 | Cultivated Crop | agrc | 82 |
 
-### NLCD LAND XML FILE
+#### NLCD LAND XML FILE
 
 ```xml
 <?xml version='1.0' encoding='UTF-8'?>
@@ -597,4 +597,4 @@ For more information about the National Land Cover Dataset 2011 go to:  http://w
 ```
 [![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the page")][1][![arrow_up](https://user-images.githubusercontent.com/35736294/172371462-650dedf7-0b0a-436c-a0c0-ac5d4865e88a.png "Top of the page") Page][1]
 
-[1]: https://github.com/USEPA/ATtILA2/wiki/_Sidebar
+[1]: https://github.com/USEPA/ATtILA2/wiki#Supplied-Land-Cover-Classification-Schemas
