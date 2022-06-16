@@ -6,6 +6,31 @@ Supplied schemes may be designated as either "ALL" or "LAND" (e.g. NLCD ALL vs. 
 
 When a classification scheme with excluded land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. This means, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit. Thus, when using a "LAND" classification scheme, a calculated output value of 70% forest in say the Land Cover Proportions tool means that 70% of the land area in the reporting unit is covered by forest.
 
+Five sets of land cover classification schemas supplied with ATtILA:
+
+  * [**C-CAP ALL**][C-CAP ALL]
+  * [**C-CAP LAND**][C-CAP LAND]
+
+<br>
+
+  * [**MULC Blended Levels ALL**][MULC ALL]
+  * [**MULC Blended Levels LAND**][MULC LAND]
+
+<br>
+
+  * [**NLCD (1992 Beta) ALL**][NLCD 1992 BETA ALL]
+  * [**NLCD (1992 Beta) LAND**][NLCD 1992 BETA LAND]
+
+<br>
+
+  * [**NLCD ALL**][NLCD ALL]
+  * [**NLCD LAND**][NLCD LAND]
+
+<br>
+
+  * [**WorldCover 2020 ALL**][WorldCover 2020 ALL]
+  * [**WorldCover 2020 LAND**][WorldCover 2020 LAND]
+
 ***
 ***
 
