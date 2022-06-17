@@ -8,28 +8,28 @@ When a classification scheme with excluded land cover classes is selected, the a
 
 Five sets of land cover classification schemas supplied with ATtILA:
 
-  * [**C-CAP ALL**][C-CAP ALL]
-  * [**C-CAP LAND**][C-CAP LAND]
+  * [**C-CAP ALL**](#c-cap-all)
+  * [**C-CAP LAND**](#c-cap-land)
 
 <br>
 
-  * [**MULC Blended Levels ALL**][MULC ALL]
-  * [**MULC Blended Levels LAND**][MULC LAND]
+  * [**MULC Blended Levels ALL**](#mulc-blended-levels-all)
+  * [**MULC Blended Levels LAND**](#mulc-blended-levels-land)
 
 <br>
 
-  * [**NLCD (1992 Beta) ALL**][NLCD 1992 BETA ALL]
-  * [**NLCD (1992 Beta) LAND**][NLCD 1992 BETA LAND]
+  * [**NLCD (1992 Beta) ALL**](#nlcd-1992-beta-all)
+  * [**NLCD (1992 Beta) LAND**](#nlcd-1992-beta-land)
 
 <br>
 
-  * [**NLCD ALL**][NLCD ALL]
-  * [**NLCD LAND**][NLCD LAND]
+  * [**NLCD ALL**](#nlcd-all)
+  * [**NLCD LAND**](#nlcd-land)
 
 <br>
 
-  * [**WorldCover 2020 ALL**][WorldCover 2020 ALL]
-  * [**WorldCover 2020 LAND**][WorldCover 2020 LAND]
+  * [**WorldCover 2020 ALL**](#worldcover-2020-all)
+  * [**WorldCover 2020 LAND**](#worldcover-2020-land)
 
 ***
 ***
@@ -368,9 +368,9 @@ For more information about the C-CAP dataset go to: https://coast.noaa.gov/digit
 </lccSchema>
 ```
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section][C-CAP ALL]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#c-cap-all)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][1][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][1]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][Page Top][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]
 
 ***
 ***
@@ -700,9 +700,9 @@ For more information about the C-CAP dataset go to: https://coast.noaa.gov/digit
 </lccSchema>
 ```
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section][C-CAP LAND]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#c-cap-land)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][1][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][1]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][Page Top][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]
 
 ***
 ***
@@ -922,9 +922,9 @@ For US EPA EnviroAtlas community specific MULC, you can access fact sheets from 
 </lccSchema>
 ```
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section][MULC ALL]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#mulc-blended-levels-all)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][1][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][1]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][Page Top][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]
 
 ***
 ***
@@ -1139,9 +1139,9 @@ For US EPA EnviroAtlas community specific MULC, you can access fact sheets from 
 </lccSchema>
 ```
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section][MULC LAND]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#mulc-blended-levels-land)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][1][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][1]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][Page Top][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]
 
 ***
 ***
@@ -1438,9 +1438,9 @@ Information for the 1992 version of the NLCD has been archived, but for general 
     </classes>
 </lccSchema>
 ```
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section][NLCD 1992 BETA ALL]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#nlcd-1992-beta-all)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][1][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][1]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][Page Top][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]
 
 ***
 ***
@@ -1733,9 +1733,9 @@ Information for the 1992 version of the NLCD has been archived, but for general 
 </lccSchema>
 ```
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section][NLCD 1992 BETA LAND]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#nlcd-1992-beta-land)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][1][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][1]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][Page Top][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]
 
 ***
 ***
@@ -2035,9 +2035,9 @@ For more information about the National Land Cover Dataset go to: http://www.mrl
 </lccSchema>
 ```
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section][NLCD ALL]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#nlcd-all)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][1][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][1] 
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][Page Top][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top] 
 
 ***
 ***
@@ -2332,9 +2332,9 @@ For more information about the National Land Cover Dataset go to: http://www.mrl
 </lccSchema>
 ```
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section][NLCD LAND]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#nlcd-land)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][1][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][1]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][Page Top][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]
 
 ***
 ***
@@ -2567,9 +2567,9 @@ For more information about the WorldCover 2020 dataset go to: https://worldcover
 </lccSchema>
 ```
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section][WorldCover 2020 ALL]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#worldcover-2020-all)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][1][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][1]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][Page Top][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]
 
 ***
 ***
@@ -2799,18 +2799,9 @@ For more information about the WorldCover 2020 dataset go to: https://worldcover
 </lccSchema>
 ```
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section][WorldCover 2020 LAND]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#worldcover-2020-land)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][1][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][1]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][Page Top][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]
 
-[1]: /USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas
-[C-CAP ALL]: /USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas#c-cap-all
-[C-CAP LAND]: /USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas#c-cap-land
-[MULC ALL]: /USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas#mulc-blended-levels-all
-[MULC LAND]: /USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas#mulc-blended-levels-land
-[NLCD 1992 BETA ALL]: /USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas#nlcd-1992-beta-all
-[NLCD 1992 BETA LAND]: /USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas#nlcd-1992-beta-land
-[NLCD ALL]: /USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas#nlcd-all
-[NLCD LAND]: /USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas#nlcd-land
-[WorldCover 2020 ALL]: /USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas#worldcover-2020-all
-[WorldCover 2020 LAND]: /USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas#worldcover-2020-land
+[Page Top]: /USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas
+
