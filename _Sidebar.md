@@ -6,7 +6,7 @@
 - [Installing ATtILA](#installing-attila)
 - [Bug Reporting](#bug-reporting)
 - [Acknowledgements](#acknowledgements)
-- [Metrics](/ATtILA-Metrics)
+- [Metrics](wiki/ATtILA-Metrics)
   - [Landscape Characteristics](/Landscape-Characteristics)
     - [Core and Edge Metrics](/Landscape-Characteristics#core-and-edge-metrics)
     - [Land Cover Diversity](/Landscape-Characteristics#land-cover-diversity)
