@@ -2,7 +2,7 @@
 
 - [Home](/USEPA/ATtILA2/wiki#welcome-to-the-attila2-wiki)
 - [What is ATtILA?](/USEPA/ATtILA2/wiki#what-is-attila)
-- [Notice](/USEPA/ATtILA2/wiki#notice)
+- [Notice](#notice)
 - [Installing ATtILA](/USEPA/ATtILA2/wiki#installing-attila)
 - [Bug Reporting](/USEPA/ATtILA2/wiki#bug-reporting)
 - [Acknowledgements](/USEPA/ATtILA2/wiki#acknowledgements)
