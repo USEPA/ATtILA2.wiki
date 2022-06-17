@@ -11,9 +11,9 @@ U.S. Environmental Protection Agency
 Office of Research and Development, CPHEA  
 Research Triangle Park, NC  
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#welcome-to-the-attila2-wiki!)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#welcome-to-the-attila2-wiki)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#welcome-to-the-attila2-wiki!)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#welcome-to-the-attila2-wiki!)  
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#welcome-to-the-attila2-wiki)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#welcome-to-the-attila2-wiki)  
 
 ***
 
@@ -21,9 +21,9 @@ Research Triangle Park, NC
 
 ATtILA for ArcGIS Pro is an Esri ArcGIS toolbox that allows users to easily calculate many common landscape metrics. GIS expertise is not required, but some experience with ArcGIS is recommended. Three metric groups (toolsets) are currently included in ATtILA: Landscape Characteristics, People in the Landscape, and Riparian Characteristics, along with a Utilities section. ATtILA for ArcGIS Pro is written using the Python programming language and is designed to accommodate spatial data from a variety of sources.
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#what-is-attila?)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#what-is-attila)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#welcome-to-the-attila2-wiki!)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#welcome-to-the-attila2-wiki!) 
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#welcome-to-the-attila2-wiki)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#welcome-to-the-attila2-wiki) 
 
 ***
 
@@ -39,7 +39,7 @@ When this document review is complete and the comments are incorporated, then th
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#notice)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#welcome-to-the-attila2-wiki!)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#welcome-to-the-attila2-wiki!) 
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#welcome-to-the-attila2-wiki)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#welcome-to-the-attila2-wiki) 
 
 ***
 
@@ -79,7 +79,7 @@ ATtILA for ArcGIS Pro requires ArcGIS Pro 2.6 or later and the Spatial Analyst e
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#installing-attila)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#welcome-to-the-attila2-wiki!)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#welcome-to-the-attila2-wiki!) 
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#welcome-to-the-attila2-wiki)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#welcome-to-the-attila2-wiki) 
 
 ***
 
@@ -89,7 +89,7 @@ Please report bugs and forward comments to: LEBProjects@epa.gov and include “A
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#bug-reporting)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#welcome-to-the-attila2-wiki!)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#welcome-to-the-attila2-wiki!)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#welcome-to-the-attila2-wiki)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#welcome-to-the-attila2-wiki)
 
 ***
 
@@ -121,4 +121,4 @@ Jeremy Baynes (EPA), Barbara Rosenbaum (EPA), Anne Neale (EPA), Laura Jackson (E
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#acknowledgements)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#welcome-to-the-attila2-wiki!)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#welcome-to-the-attila2-wiki!)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#welcome-to-the-attila2-wiki)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#welcome-to-the-attila2-wiki)
