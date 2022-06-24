@@ -1,1 +1,1 @@
-[<img src="[https://enviroatlas.epa.gov/enviroatlas/interactivemap/images/logo.png"](https://enviroatlas.epa.gov/enviroatlas/interactivemap/images/logo.png%22) title="EnviroAtlas" width=400 >](https://www.epa.gov/enviroatlas)
+![US EPA EnviroAtlas Logo](https://enviroatlas.epa.gov/enviroatlas/interactivemap/images/logo.png "US EPA EnviroAtlas Logo")
