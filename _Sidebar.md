@@ -1,11 +1,12 @@
 ## Table of contents
 
 - [Home](/USEPA/ATtILA2/wiki#welcome-to-the-attila2-wiki)
-- [What is ATtILA?](/USEPA/ATtILA2/wiki#what-is-attila)
-- [Notice](/USEPA/ATtILA2/wiki#notice)
-- [Installing ATtILA](/USEPA/ATtILA2/wiki#installing-attila)
-- [Bug Reporting](/USEPA/ATtILA2/wiki#bug-reporting)
-- [Acknowledgements](/USEPA/ATtILA2/wiki#acknowledgements)
+  - [Overview](/USEPA/ATtILA2/wiki#overview)
+  - [Installing ATtILA](/USEPA/ATtILA2/wiki#installing-attila)
+  - [Contact](/USEPA/ATtILA2/wiki#contact)
+  - [Credits](/USEPA/ATtILA2/wiki#credits)
+  - [License](/USEPA/ATtILA2/wiki#license)
+  - [EPA Disclaimer](/USEPA/ATtILA2/wiki#epa-disclaimer)
 - [Metrics](/USEPA/ATtILA2/wiki/ATtILA-Metrics)
   - [Landscape Characteristics](/USEPA/ATtILA2/wiki/Landscape-Characteristics)
     - [Core and Edge Metrics](/USEPA/ATtILA2/wiki/Landscape-Characteristics#core-and-edge-metrics)
