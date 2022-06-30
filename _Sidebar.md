@@ -59,7 +59,7 @@
       - [XML](https://github.com/USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas#worldcover-2020-all-xml)  
     - [WorldCover 2020 LAND](https://github.com/USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas#worldcover-2020-land)  
       - [XML](https://github.com/USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas#worldcover-2020-land-xml)  
-- [Utilities](<Utilities.md>)  
+- [Utilities](https://github.com/USEPA/ATtILA2/wiki/References)  
   - [Create or Modify Land Cover Classification](<CreateorModifyLandCoverClassific.md>)  
   - [Identify Overlapping Polygons](<IdentifyOverlappingPolygons.md>)  
 - [References](<References.md>)  
