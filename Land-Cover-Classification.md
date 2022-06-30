@@ -25,9 +25,9 @@ Customized LCC XML documents can exist anywhere on a local or network computer. 
 
 ***NOTE:** It is recommended that the LCC file contain entries for all values in the input Land cover grid. However, if the LCC file does not define properties for a Land cover grid value, ATtILA for ArcGIS will alert the user by providing a warning message indicating that a value occurring in the Land cover grid was not defined in the LCC file.*
 
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#introduction)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#introduction)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
 
 ***
 ***
@@ -87,9 +87,9 @@ When using the [Land Cover Classification Editor](#land-cover-classification-edi
 
 When editing an LCC XML document with a text editor, it is important to check the document for formatting errors and, more importantly, for any violations to the rules and restrictions ATtILA for ArcGIS places on document elements and attributes. The [XML Validation](#xml-validation) section of this document provides instructions for performing these checks.
 
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#attilas-lcc-xml-document)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#attilas-lcc-xml-document)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
 
 ***
 
@@ -101,9 +101,9 @@ When editing an LCC XML document with a text editor, it is important to check th
 
 The first line of the LCC XML document is an XML declaration statement. It is not required, but if it is included, it must be the first line of the document. No other character or blank space can precede the declaration statement. The declaration statement allows an XML parser to obtain a basic understanding about how the text document is encoded.
 
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#xml-declaration)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#xml-declaration)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
 
 ***
 
@@ -138,9 +138,9 @@ You can include the following line as your root element if you place your custom
 <lccSchema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="lcc" xsi:noNamespaceSchemaLocation="LCCSchema.xsd">
 ```
 
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#root-element-lccschema)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#root-element-lccschema)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
 
 ***
 
@@ -175,9 +175,9 @@ The information contained in the Metadata element is for informational purposes 
 
 ***
 
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#metadata-element)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#metadata-element)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
 
 ### Coefficients Element
 *Basic structure of ATtILA's Land Cover Classification schema XML document: **Coefficients element**.*
@@ -210,7 +210,7 @@ Example Coefficients element with three \<coefficient\> elements:
 
 Each coefficient represented by a \<coefficient\> element in the LCC XML document appears in the "Report metrics for these coefficients" parameter in the [Land Cover Coefficient Calculator][LCCC] tool dialog and is individually selectable (see below). The element's attributes are listed next to the check box as follows: **Id** - \[**fieldName**\] **Name**  
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/AttilaLcccDialogPro.png?raw=true> "ATtILA Land Cover Coefficient Calculator metric selection dropdown menu")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaLcccDialogPro.png?raw=true> "ATtILA Land Cover Coefficient Calculator metric selection dropdown menu")
 
 ***Id Attribute***  
 **Id** is a text string of any length that supplies the short name for a coefficient. In this version of ATtILA, the text string is restricted to 'NITROGEN', 'PHOSPHORUS', or 'IMPERVIOUS'. In a future release, the user will be able to use any string for the **Id** attribute. See the **method** attribute discussion below for more details.
@@ -243,9 +243,9 @@ More information on the different calculation routines can be found on the [Land
 >
 > - *You may notice that in the Metadata element, the \<name\> element is lowercase. The distinction here is that "name" in the Metadata element pertains to an *element*, and that the capitalization rule only applies to an element's *attributes*.*  
 
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#coefficients-element)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#coefficients-element)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
 
 ***
 
@@ -331,9 +331,9 @@ The attribute **value** is a decimal number representing the coefficient weighti
 >
 > - *You may notice that in the Metadata element, the \<name\> element is lowercase. The distinction here is that "name" in the Metadata element pertains to an *element*, and that the capitalization rule only applies to an element's *attributes*.*
 
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#values-element)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#values-element)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
 
 ***
 
@@ -400,7 +400,7 @@ Example Classes element with one parent \<class\> element and two child classes:
 
 Each \<class\> element in the LCC XML document will appear as a selectable metric in the "Report metrics for these classes" or the "Generate output for these classes" input parameter area for tools that utilize the LCC XML document (i.e., [caem][CAEM], [flcp][FLCP], [flcv][FLCV], [lcosp][LCOSP], [lcp][LCP], [np][NP], [plcv][PLCV], [pm][PM], [rlcp][RLCP], and [splcp][SPLCP]). An example for [lcp][LCP] is shown below using the supplied land cover classification schema, [NLCD LAND][NLCD LAND].
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/AttilaLcpNlcdLandPro.png?raw=true> "Land Cover Proportions dialog's Report metrics for these classes selection dropdown menu")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaLcpNlcdLandPro.png?raw=true> "Land Cover Proportions dialog's Report metrics for these classes selection dropdown menu")
 
 In the above example, the \<class\> element's attributes are listed next to its check box in the following order and format:
 
@@ -437,9 +437,9 @@ The \<value\> element attribute, **Id**, is an integer value representing a grid
 >
 > - *You may notice that in the Metadata element, the \<name\> element is lowercase. The distinction here is that "name" in the Metadata element pertains to an *element*, and that the capitalization rule only applies to an element's *attributes*.*
 
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#classes-element)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#classes-element)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
 
 ***
 
@@ -510,9 +510,9 @@ The [Supplied Land Cover Classification schemas][LCC Schemas] that come with ATt
 --\>
 ```
 
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#comments-optional)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#comments-optional)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
 
 ***
 
@@ -521,9 +521,9 @@ The [Supplied Land Cover Classification schemas][LCC Schemas] that come with ATt
 
 
 
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#xml-validation)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#xml-validation)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
 
 ***
 ***
@@ -533,18 +533,18 @@ The Land Cover Classification Editor provides a user-friendly interface to creat
 
 To start editing, click the Create or Modify Land Cover Classification (.xml) tool in the ATtILA Toolbox.
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/ModifyLccPro.png?raw=true> "Create or Modify Land Cover Classification utility selection")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ModifyLccPro.png?raw=true> "Create or Modify Land Cover Classification utility selection")
 
 The tool will open with the message "No Parameters." Simply click "Run" to open the LCC Editor graphical user interface.
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/ModifyLCC2Pro.png?raw=true> "Run Create or Modify Land Cover Classification utility")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ModifyLCC2Pro.png?raw=true> "Run Create or Modify Land Cover Classification utility")
 
 ***NOTE:*** *The Land Cover Classification Editor can also be opened directly by launching its executable file, LCCEditor.exe, located in the ToolboxSource \> ATtILA2 \> scripts \> bin folder in the ATtILA for ArcGIS toolbox destination folder (see [Installing ATtILA][Installing ATtILA]).*
 
 ### Land Cover Classification Editor Interface
 The LCC Editor consists of four windows ([VALUES](#values-window), [COEFFICIENTS](#coefficients-window), [METADATA](#metadata-window), and [CLASSES](#classes-window)), with buttons to edit information within the windows. In addition, the Editor contains menu dropdowns with commands to manipulate the LCC XML file and the appearance of the LCC Editor, and an icon toolbar below the menu dropdowns that also controls the Editor's appearance.
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/LccEditor1Pro.png?raw=true> "Create or Modify Land Cover Classification graphical user interface")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditor1Pro.png?raw=true> "Create or Modify Land Cover Classification graphical user interface")
 
 ### Menu Items
 **File**
@@ -585,13 +585,13 @@ The Help menu provides access to the ATtILA for ArcGIS help document and provide
   * **About LCCEditor** - *Provides system information about the editor.*
 
 ### Icon Toolbar
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/LccIconToolbarPro.png?raw=true> "Land Cover Classification editor toolbar")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccIconToolbarPro.png?raw=true> "Land Cover Classification editor toolbar")
 
 The Icon Toolbar provides the same functionality as View.
 
-  * ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/IconShowHideValues.png?raw=true> "Values window button") **Show/Hide Values** - *Toggles the [VALUES Window](<ValuesWindow.md>) on or off.*
-  * ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/IconShowHideMetadata.png?raw=true> "Metadata window button") **Show/Hide Metadata** - *Toggles the [METADATA Window](<MetadataWindow.md>) on or off.*
-  * ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/IconShowHideCoefficients.png?raw=true> "Coefficients window button") **Show/Hide Coefficients** - *Toggles the [COEFFICIENTS Window](<CoefficientsWindow.md>) on or off.*
+  * ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconShowHideValues.png?raw=true> "Values window button") **Show/Hide Values** - *Toggles the [VALUES Window](<ValuesWindow.md>) on or off.*
+  * ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconShowHideMetadata.png?raw=true> "Metadata window button") **Show/Hide Metadata** - *Toggles the [METADATA Window](<MetadataWindow.md>) on or off.*
+  * ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconShowHideCoefficients.png?raw=true> "Coefficients window button") **Show/Hide Coefficients** - *Toggles the [COEFFICIENTS Window](<CoefficientsWindow.md>) on or off.*
 
 ### Entering and Editing Data
 Information is entered into the [VALUES Window](#values-window), the [METADATA Window](#metadata-window) and the [CLASSES Window](#classes-window). In this version of ATtILA for ArcGIS, the [COEFFICIENTS Window](#coefficients-window) is uneditable. Future versions will allow for editing within the [COEFFICIENTS Window](#coefficients-window).
@@ -603,20 +603,20 @@ The general workflow is as follows with additional detail in the specific table 
    1. Items from the Values table are added to the appropriate categories(s) in the Classes tree.
    1. Metadata containing the name and description of the Land Cover Classification schema are added to the Metadata section.
 
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#land-cover-classification-editor)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#land-cover-classification-editor)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
 
 ***
 
 ### Values Window
 The Values Window consists of three buttons and a table:
 
-   1. ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/IconAdd.png?raw=true> "Add value button") **Add Value** - *Enter new values into the table*
-   1. ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/IconRemove.png?raw=true> "Remove value button") **Remove Value** - *Remove values from the table*
-   1. ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/IconExcluded.png?raw=true> "Remove exclusion button") **Deselect Exclusion** - *Remove all exclusions set*
+   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconAdd.png?raw=true> "Add value button") **Add Value** - *Enter new values into the table*
+   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconRemove.png?raw=true> "Remove value button") **Remove Value** - *Remove values from the table*
+   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconExcluded.png?raw=true> "Remove exclusion button") **Deselect Exclusion** - *Remove all exclusions set*
   
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/LccEditorValuesWindow.png?raw=true> "LCC Editor VALUES window with editing buttons")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorValuesWindow.png?raw=true> "LCC Editor VALUES window with editing buttons")
 
 **Add Value**
 
@@ -633,57 +633,57 @@ The Add Row button may be clicked to add one or more additional values, if neede
 
 ***NOTE:** Once in the Values table, the Value cannot be modified. However, the Description, e[X]clusion or Coefficients may be modified from the table.*
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/LccEditorAddValueDialogPro.png> "LCC Editor Add Value Dialog")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorAddValueDialogPro.png> "LCC Editor Add Value Dialog")
 
 **Remove Value**
 
 To delete a single value from the Values table, click on the value to be deleted in the table, then click the Remove Value button. To remove multiple values, click the Remove Value button *without* selecting a value. The Remove Value dialog will appear. Select multiple values by holding the Shift key while selecting the values with the mouse, and then click OK to delete.
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/LccEditorRemoveValueDialogPro.png> "LCC Editor Remove Value Dialog")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorRemoveValueDialogPro.png> "LCC Editor Remove Value Dialog")
 
 **Deselect Exclusion**
 
 To remove all exclusions set on the values in the Values table, click the Deselect Exclusions button. To reset exclusions, simply click the X checkbox for each value to be excluded.
 
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#values-window)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#values-window)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
 
 ***
 
 ### Coefficients Window
 The Coefficients Window lists the three coefficients that are utilized in this version of ATtILA for ArcGIS. These are not editable. Future versions of ATtILA for ArcGIS will provide users the opportunity to add coefficients.
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/LccEditorCoefficientsWindowPro.png> "LCC Editor COEFFICIENTS window")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorCoefficientsWindowPro.png> "LCC Editor COEFFICIENTS window")
 
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#coefficients-window)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#coefficients-window)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
 
 ***
 
 ### Metadata Window
 The Land Cover Classification name and description are entered in these fields. To minimize errors, it is recommended that the Name be consistent with the name of the LCC XML file.
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/LccEditorMetadataWindowPro.png> "LCC Editor METADATA window")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorMetadataWindowPro.png> "LCC Editor METADATA window")
 
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#metadata-window)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#metadata-window)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
 
 ***
 
 ### Classes Window
 The Classes Window provides an expandable and collapsible view of the classes, class groups, and the land cover values that belong to the classes. This window is used to start, edit, and view the Classes tree with the following buttons:
 
-   1. ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/IconStartAddSiblingClass.png?raw=true> "Start/Add Sibling Class button") **Start Tree/Add Sibling Class** - *Start a Classes tree or add a sibling class to the Classes tree*
-   1. ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/IconAddChildClass.png?raw=true> "Add Child Class button") **Add Child Class** - *Add a child class to the Classes tree*
-   1. ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/IconEditClass.png?raw=true> "Edit Class button") **Edit Class** - *Edit a class*
-   1. ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/IconInsertValues.png?raw=true> "Insert Values button") **Insert Values** - *Insert values into the Classes tree*
-   1. ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/IconRemoveClassValue.png?raw=true> "Remove Class/Value button") **Remove Class/Value** - *Remove class or value from Classes tree*
-   1. ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/IconExpandTree.png?raw=true> "Expand Tree button") / ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/IconCollapseTree.png?raw=true> "Collapse Tree button") **Expand/Collapse** - *Expand or collapse the entire Classes tree*
+   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconStartAddSiblingClass.png?raw=true> "Start/Add Sibling Class button") **Start Tree/Add Sibling Class** - *Start a Classes tree or add a sibling class to the Classes tree*
+   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconAddChildClass.png?raw=true> "Add Child Class button") **Add Child Class** - *Add a child class to the Classes tree*
+   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconEditClass.png?raw=true> "Edit Class button") **Edit Class** - *Edit a class*
+   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconInsertValues.png?raw=true> "Insert Values button") **Insert Values** - *Insert values into the Classes tree*
+   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconRemoveClassValue.png?raw=true> "Remove Class/Value button") **Remove Class/Value** - *Remove class or value from Classes tree*
+   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconExpandTree.png?raw=true> "Expand Tree button") / ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconCollapseTree.png?raw=true> "Collapse Tree button") **Expand/Collapse** - *Expand or collapse the entire Classes tree*
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/LccEditorClassesWindowPro.png> "LCC Editor CLASSES window")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorClassesWindowPro.png> "LCC Editor CLASSES window")
 
 **Entering a Class**
 
@@ -699,15 +699,15 @@ The first step to creating a land classification scheme is to start the Classes 
 
 Once a class is entered into the Classes tree, a new class may be added by selecting a class and clicking either the Start Tree/Add Sibling Class or Add Child Class buttons. A "sibling" is a class at the same level as the selected class, while a "child" is a subclass that has membership within the upper-level class. The fields for entry are the same as described above. Once the entry is complete, click OK to accept the class. The class will now be visible in the Classes tree.
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/LccEditorAddSiblingDialogPro.png> "LCC Editor Add Sibling Class Dialog")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorAddSiblingDialogPro.png> "LCC Editor Add Sibling Class Dialog")
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/LccEditorAddChildClassDialogPro.png> "LCC Editor Add Child Class Dialog")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorAddChildClassDialogPro.png> "LCC Editor Add Child Class Dialog")
 
 **Editing a Class**
 
 To edit a class, click the Edit Class button. The Edit Class Dialog pop-up will appear, allowing modifications in each of the fields. Press OK to accept the modifications.
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/LccEditorEditClassDialogPro.png> "LCC Editor Edit Class Dialog")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorEditClassDialogPro.png> "LCC Editor Edit Class Dialog")
 
 **Inserting Values into the Classes Tree**
 
@@ -717,13 +717,13 @@ The Classes tree is populated with items from the Values table in one of three w
   * Insert a value using the Insert Values button - Select the class in the Classes Table in which the value is to be inserted. Click Insert Values, which will display the Add Value to Class Tree Dialog. Select the value or values to be inserted and click OK.
   * Right click on the class and select Insert Value - Right-click on the class in which the value is to be inserted. Click Insert Values, which will display the Add Value to Class Tree Dialog. Select the value or values to be inserted and click OK.
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/LccEditorAddValueToClassTreeDialogPro.png> "LCC Editor Add Value to Class Dialog")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorAddValueToClassTreeDialogPro.png> "LCC Editor Add Value to Class Dialog")
 
 **Removing a Class or a Value from the Classes Tree**
 
 Classes or values may be removed from the classes tree in one of two ways:
 
-  * Remove Class/Value button - Select the class or value to be removed and click the Remove Class/Value button ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/IconRemoveClassValue.png?raw=true> "Remove Class/Value button").
+  * Remove Class/Value button - Select the class or value to be removed and click the Remove Class/Value button ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconRemoveClassValue.png?raw=true> "Remove Class/Value button").
   * Right click on the class and select Remove - Right-click on the class or value to be removed and click Remove.
 
 ***CAUTION:** This action will erase all child classes and values in the tree below the selected class. This action cannot be undone.*
@@ -734,12 +734,12 @@ Classes or values may be removed from the classes tree in one of two ways:
 
 To expand or collapse the Classes tree, click the Expand/Collapse Tree button. This will expand or collapse the entire tree. To expand or collapse an individual group, click the plus or minus sign next to the class name or double-click the class description.
 
-   1. ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/IconExpandTree.png?raw=true> "Expand classes button") **Expand** - *Expand all classes in the Classes tree*
-   1. ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/IconCollapseTree.png?raw=true> "Collapse classes button") **Collapse** - *Collapse all classes in the Classes tree*
+   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconExpandTree.png?raw=true> "Expand classes button") **Expand** - *Expand all classes in the Classes tree*
+   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconCollapseTree.png?raw=true> "Collapse classes button") **Collapse** - *Collapse all classes in the Classes tree*
 
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#classes-window)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#classes-window)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
 
 ***
 
@@ -780,24 +780,24 @@ To expand or collapse the Classes tree, click the Expand/Collapse Tree button. T
 | Insert Values | Alt+I |
 | Expand/Collapse | Alt+T |
 
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#shortcut-keys)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#shortcut-keys)
 &nbsp;&nbsp;&nbsp;&nbsp;
-[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](D:/ATtILA2/src/Wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
 
 
 
 
-[Installing ATtILA]:https://github.comD:/ATtILA2/src/Wiki#installing-attila
-[LCC Schemas]:https://github.comD:/ATtILA2/src/Wiki/Supplied-Land-Cover-Classification-Schemas
-[NLCD LAND]:https://github.comD:/ATtILA2/src/Wiki/Supplied-Land-Cover-Classification-Schemas#nlcd-land
-[CAEM]:https://github.comD:/ATtILA2/src/Wiki/ATtILA-Metrics#core-and-edge-metrics
-[FLCP]:https://github.comD:/ATtILA2/src/Wiki/ATtILA-Metrics#floodplain-land-cover-proportions
-[FLCV]:https://github.comD:/ATtILA2/src/Wiki/ATtILA-Metrics#facility-land-cover-views
-[LCCC]:https://github.comD:/ATtILA2/src/Wiki/ATtILA-Metrics#land-cover-coefficients-calculator
-[LCOSP]:https://github.comD:/ATtILA2/src/Wiki/ATtILA-Metrics#land-cover-on-slope-proportions
-[LCP]:https://github.comD:/ATtILA2/src/Wiki/ATtILA-Metrics#land-cover-proportions
-[NP]:https://github.comD:/ATtILA2/src/Wiki/ATtILA-Metrics#neighborhood-proportions
-[PLCV]:https://github.comD:/ATtILA2/src/Wiki/ATtILA-Metrics#population-land-cover-views
-[PM]:https://github.comD:/ATtILA2/src/Wiki/ATtILA-Metrics#patch-metrics
-[RLCP]:https://github.comD:/ATtILA2/src/Wiki/ATtILA-Metrics#riparian-land-cover-proportions
-[SPLCP]:https://github.comD:/ATtILA2/src/Wiki/ATtILA-Metrics#sample-point-land-cover-proportions
+[Installing ATtILA]:https://github.com/USEPA/ATtILA2/wiki#installing-attila
+[LCC Schemas]:https://github.com/USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas
+[NLCD LAND]:https://github.com/USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas#nlcd-land
+[CAEM]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#core-and-edge-metrics
+[FLCP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#floodplain-land-cover-proportions
+[FLCV]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#facility-land-cover-views
+[LCCC]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#land-cover-coefficients-calculator
+[LCOSP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#land-cover-on-slope-proportions
+[LCP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#land-cover-proportions
+[NP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#neighborhood-proportions
+[PLCV]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#population-land-cover-views
+[PM]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#patch-metrics
+[RLCP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#riparian-land-cover-proportions
+[SPLCP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#sample-point-land-cover-proportions
