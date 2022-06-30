@@ -14,7 +14,7 @@ LCC files may be created or edited to allow users to customize the properties of
   
 It is recommended that users create or edit LCC schema XML documents using the [Land Cover Classification Editor](#land-cover-classification-editor) that accompanies ATtILA for ArcGIS to reduce the possibility of introducing errors. See [Create or Modify Land Cover Classification](<CreateorModifyLandCoverClassific>) for more information on this tool. No previous experience editing XML files is necessary to edit the XML using the LCC Editor, which provides an easy-to-use interface. 
 
-LCC XML documents may also be created or edited using any standard text editor following the syntax guidelines provided in [ATtILA's LCC XML Document](attilas-lcc-xml-document) section.
+LCC XML documents may also be created or edited using any standard text editor following the syntax guidelines provided in [ATtILA's LCC XML Document](#attilas-lcc-xml-document) section.
 
 ***
 ### LCC XML Document Storage
