@@ -11,7 +11,7 @@
   - [Landscape Characteristics](https://github.com/USEPA/ATtILA2/wiki/Landscape-Characteristics)  
     - [Core and Edge Metrics](https://github.com/USEPA/ATtILA2/wiki/Landscape-Characteristics#core-and-edge-metrics)  
     - [Land Cover Diversity](https://github.com/USEPA/ATtILA2/wiki/Landscape-Characteristics#land-cover-diversity)  
-    - [Land Cover on Slope Proportions(https://github.com/USEPA/ATtILA2/wiki/Landscape-Characteristics#land-cover-on-slope-proportions)
+    - [Land Cover on Slope Proportions(https://github.com/USEPA/ATtILA2/wiki/Landscape-Characteristics#land-cover-on-slope-proportions)  
     - [Land Cover Proportions](https://github.com/USEPA/ATtILA2/wiki/Land-Cover-Proportions)  
     - [Patch Metrics](<PatchMetrics.md>)  
   - [People in the Landscape](https://github.com/USEPA/ATtILA2/wiki/People-in-the-Landscape)  
