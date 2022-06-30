@@ -210,7 +210,7 @@ Example Coefficients element with three \<coefficient\> elements:
 
 Each coefficient represented by a \<coefficient\> element in the LCC XML document appears in the "Report metrics for these coefficients" parameter in the [Land Cover Coefficient Calculator][LCCC] tool dialog and is individually selectable (see below). The element's attributes are listed next to the check box as follows: **Id** - \[**fieldName**\] **Name**  
 
-  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaLcccDialogPro.png?raw=true> "ATtILA Land Cover Coefficient Calculator metric selection dropdown menu")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaLcccDialog.png?raw=true> "ATtILA Land Cover Coefficient Calculator metric selection dropdown menu")
 
 ***Id Attribute***  
 **Id** is a text string of any length that supplies the short name for a coefficient. In this version of ATtILA, the text string is restricted to 'NITROGEN', 'PHOSPHORUS', or 'IMPERVIOUS'. In a future release, the user will be able to use any string for the **Id** attribute. See the **method** attribute discussion below for more details.
