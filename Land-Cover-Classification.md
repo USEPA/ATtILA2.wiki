@@ -787,7 +787,7 @@ To expand or collapse the Classes tree, click the Expand/Collapse Tree button. T
 
 
 
-[Installing ATtILA]:https://github.com/USEPA/ATtILA2/wiki#installing-attila
+[Installing ATtILA]:https://github.com/USEPA/ATtILA2/wiki##installing-attila
 [LCC Schemas]:https://github.com/USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas
 [NLCD LAND]:https://github.com/USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas#nlcd-land
 [CAEM]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#core-and-edge-metrics
