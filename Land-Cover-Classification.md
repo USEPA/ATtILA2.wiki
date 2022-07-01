@@ -527,7 +527,10 @@ The [Supplied Land Cover Classification schemas][LCC Schemas] that come with ATt
 
 ***
 
-### XSD File
+### XML Schema Definition (XSD) File
+An XML Schema Definition (XSD) file is a type of file used to define the structure and content of an XML file. The supplied file, LCCSchema.xsd, located in the ToolboxSource \> LandCoverClassifications folder in the ATtILA for ArcGIS toolbox destination folder (see [Installing ATtILA][Installing ATtILA]), is provided to the user to help verify any Land Cover Classification Schema XML file created outside of the LCCEditor application contains the necessary XML elements needed by ATtILA. How to use the XSD to validate a custom XML file is described in the [XML Validation](#xml-validation) section of this document.
+
+A copy of LCCSchema.xsd is supplied below:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -939,40 +942,30 @@ To expand or collapse the Classes tree, click the Expand/Collapse Tree button. T
 
 ### Shortcut Keys
 
-**File Menu**
-
-| Action | Shortcut |
-| --- | --- |
-| New... | Ctrl+N |
-| Open... | Ctrl+O |
-| Restore AutoSave | Ctrl+R |
-| Save | Ctrl+S |
-| Save As... | F12 |
-| Quit | Ctrl+Q |
- 
-**Help Menu**
-
-| Action | Shortcut |
-| --- | --- |
-| LCC Editor Help | F1 |
-
-**VALUES Window**
-
-| Action | Shortcut |
-| --- | --- |
-| Add Value | Ctrl+A |
-| Remove Value | Ctrl+D |
-| Deselect Exclusion | Ctrl+I |
-
-**CLASSES Window**
-
-| Action | Shortcut |
-| --- | --- |
-| Start Tree/Add Sibling Class | Alt+S |
-| Add Child Class | Alt+C |
-| Edit Class | Alt+E |
-| Insert Values | Alt+I |
-| Expand/Collapse | Alt+T |
+| **Action** | **Ctrl** | **Function** | **Alt** |
+| --- | --- | --- | --- |
+| **Menu Items:** |  |  |  |
+|  New | Ctrl+N |  |  |
+|  Open | Ctrl+O |  |  |
+|  Restore AutoSave | Ctrl+R |  |  |
+|  Save | Ctrl+S |  |  |
+|  SaveAs |  | F12 |  |
+|  Quit | Ctrl+Q |  |  |
+|  Help |  | F1 |  |
+|  |  |  |  |
+| **Buttons:** |  |  |  |
+| **ValueTable** |  |  |  |
+|  Add Value | Ctrl+A |  |  |
+|  Remove Values(s) | Ctrl+D |  |  |
+|  Remove Exclusion | Ctrl+I |  |  |
+|  |  |  |  |
+| **Class Tree** |  |  |  |
+|  Start Tree/Add Sibling |  |  | Alt+S |
+|  Add Child |  |  | Alt+C |
+|  Edit Class |  |  | Alt+E |
+|  Insert Value |  |  | Alt+I |
+|  Remove Value |  |  | Alt+D |
+|  Expend/Collapse Tree |  |  | Alt+T |
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#shortcut-keys)
 &nbsp;&nbsp;&nbsp;&nbsp;
