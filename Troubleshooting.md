@@ -1,5 +1,5 @@
 ## Introduction
-When ATtILA for ArcGIS encounters a potential problem or an unexpected occurrence during the execution of one of its tools, it will attempt to relay that information to the user via the tool's View Details box and the Geoprocessing \> History window. Depending on the situation, ATtILA for ArcGIS may provide potential solutions, possible consequences, or some other piece of information deigned useful to the user. In most cases, the message provided in the Results window will be sufficient to inform the user fully of the situation. In other cases, a more detailed explanation than what can be readily expressed is necessary and a referral to the ATtILA for ArcGIS Help document is provided.
+When ATtILA for ArcGIS encounters a potential problem or an unexpected occurrence during the execution of one of its tools, it will attempt to relay that information to the user via the tool's View Details box and the Geoprocessing \> History window. Depending on the situation, ATtILA for ArcGIS may provide potential solutions, possible consequences, or some other piece of information deigned useful to the user. In most cases, the message provided in the tool's View Details box and the Geoprocessing \> History window will be sufficient to inform the user fully of the situation. In other cases, a more detailed explanation than what can be readily expressed is necessary and a referral to this document is provided.
 
 Common errors encountered:
 * [**Background Processing error**](#background-processing-error)  
@@ -16,7 +16,7 @@ Common errors encountered:
 ## Background Processing error  
 When running a tool in which the output and intermediate files are directed to be saved to a file geodatabase, the following Background Processing error may occur:
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/ErrorBackgroundProcessing.png> "Background Processing error dialog")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ErrorBackgroundProcessing.png> "Background Processing error dialog")
 
 This error may be due to an incompletely deleted file geodatabase, such as the attilaScratchWorkspace.gdb. This occurs periodically when the attilaScratchWorkspace.gdb is deleted using ArcCatalog. While the geodatabase may be successfully deleted and no longer appear in the ArcCatalog interface, some folders and files may linger.
 
@@ -83,7 +83,7 @@ pForest = 22.22
 ## Failed to execute (TabulateArea)  
 When running a tool that uses a Land cover grid (Land Cover Coefficient Calculator, Core and Edge Metrics, Land Cover Diversity, Land Cover on Slope Proportions, Land Cover Proportions, Riparian Land Cover Proportions, and Sample Point Land Cover Proportions), an error may occur indicating that TabulateArea failed to execute:
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/ErrorFailedToExecuteTabulateArea.png> "Example TabulateArea failure screenshot")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ErrorFailedToExecuteTabulateArea.png> "Example TabulateArea failure screenshot")
 
 The issue is that raster geoprocessing tools convert other formats to GRID format internally, then perform the analysis, then re-convert the GRID back out to the desired format. The limit is reached at the conversion to the GRID format; GRID's have an upper limit of 2.1 billion cells in their INFO table. The only workaround for this is breaking your data down into smaller chunks before running the tabulate area tool or by selecting a larger processing cell size. The larger processing cell size may allow the process to finish, but the output results will be of a more generalized nature.
 
@@ -96,7 +96,7 @@ The issue is that raster geoprocessing tools convert other formats to GRID forma
 ## Failed to execute (Intersect)  
 This error been detected when executing the [Riparian Land Cover Proportions][RLCP] tool. Please report any additional instances of this error to: https://www.epa.gov/enviroatlas/forms/contact-us-about-enviroatlas and include “ATtILA” in the subject line.
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/ErrorFailedToExecuteIntersect.png> "Example Intersect failure screenshot")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ErrorFailedToExecuteIntersect.png> "Example Intersect failure screenshot")
 
 This problem appears to occur when the input reporting unit feature consists of a large number of reporting units and/or covers a large geographic area. When the ArcGIS software tries to tile the data to process the dataset, the tiling process appears to fails, usually during the reassembly stage. This is an inconsistent error. Sometimes when the metric run is reattempted, using the exact same inputs, the metric run will finish.
 
@@ -115,7 +115,7 @@ If the metric run fails with only one reporting unit feature as the input report
 ## \{FIELD\} already exists error  
 When running the Road Density Metrics or the Stream Density Metrics tool, an error may occur indicating that a field already exists:
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/ErrorFieldAlreadyExists.png> "Example Field already exists error screenshot")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ErrorFieldAlreadyExists.png> "Example Field already exists error screenshot")
 
 This error may be caused by problems with the field used to classify the different road or stream features (Road class field or Stream order field, respectively). Specific rules for the length of the fields and the characters contained within the fields are found in each tool's help section.
 
@@ -128,7 +128,7 @@ This error may be caused by problems with the field used to classify the differe
 ## \{FIELD\} does not exist within table error  
 When running the Road Density Metrics or the Stream Density Metrics tool, an error may occur indicating that a field does not exists:
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/ErrorOrderFieldNotFound.png> "Example field does not exist error screenshot")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ErrorOrderFieldNotFound.png> "Example field does not exist error screenshot")
 
 This error may be caused by problems with the field used to classify the different road or stream features (Road class field or Stream order field, respectively).
 
@@ -143,7 +143,7 @@ If an input feature layer contains a reserved keyword such as ORDER as a field n
 ## Navigation to the webpage was canceled  
 When opening ATtILA for ArcGIS"s CHM Help file, the following message is displayed:
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/ErrorChmFailsOnNetwork.png> "CHM Help Document failure to launch screenshot")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ErrorChmFailsOnNetwork.png> "CHM Help Document failure to launch screenshot")
 
 This error often occurs when the CHM Help file is located on a network drive. To resolve, copy the file onto a local drive and reopen.
 
@@ -161,7 +161,7 @@ If one of ATtILA for ArcGIS's tools 'hangs' (i.e., you enter all the necessary t
 * Right-click on the tool and open it's properties
 * Check under the source tab to be sure that the 'Run Python script in process' box is checked
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/ATtILAToolPropertiesSource.png>)
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ATtILAToolPropertiesSource.png>)
 
 That should solve the problem.
 
