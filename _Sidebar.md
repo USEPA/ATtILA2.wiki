@@ -64,7 +64,7 @@
   - [Create or Modify Land Cover Classification](<CreateorModifyLandCoverClassific.md>)  
   - [Identify Overlapping Polygons](<IdentifyOverlappingPolygons.md>)  
 - [References](https://github.com/USEPA/ATtILA2/wiki/References)  
-- [Troubleshooting](<Troubleshooting.md>)  
+- [Troubleshooting](https://github.com/USEPA/ATtILA2/wiki/Troubleshooting)  
   - [Background Processing error](<BackgroundProcessingerror.md>)  
   - [Excluded Values in Class Definitions](<ExcludedValuesinClassDefinitions.md>)  
   - [Failed to execute (TabulateArea)](<FailedtoexecuteTabulateArea.md>)  
