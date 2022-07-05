@@ -82,4 +82,4 @@
 - [Undefined Values in LCC XML Document](https://github.com/USEPA/ATtILA2/wiki/Troubleshooting#undefined-values-in-lcc-xml-document)  
 
 [**Appendix**](<Appendix.md>)  
-- [Conversion Factors](<ConversionFactors.md>)   
+- [Conversion Factors](https://github.com/USEPA/ATtILA2/wiki/ConversionFactors)   
