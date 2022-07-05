@@ -106,6 +106,9 @@ For more information about the C-CAP dataset go to: https://coast.noaa.gov/digit
 | Pasture/Hay | agrp | 7 |
 | Unclassified | UC | 1 |
 
+<details><summary>C-CAP ALL XML</summary>
+<p>
+
 ### C-CAP ALL XML
 
 ```xml
@@ -371,6 +374,8 @@ For more information about the C-CAP dataset go to: https://coast.noaa.gov/digit
     </classes>
 </lccSchema>
 ```
+</p>
+</details>
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#c-cap-all)
 &nbsp;&nbsp;&nbsp;&nbsp;
@@ -445,6 +450,9 @@ For more information about the C-CAP dataset go to: https://coast.noaa.gov/digit
 | Cultivated Crop | agrc | 6 |
 | Pasture/Hay | agrp | 7 |
 | Unclassified | UC | 1 |
+
+<details><summary>C-CAP LAND XML</summary>
+<p>
 
 ### C-CAP LAND XML
 
@@ -703,6 +711,8 @@ For more information about the C-CAP dataset go to: https://coast.noaa.gov/digit
     </classes>
 </lccSchema>
 ```
+</p>
+</details>
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#c-cap-land)
 &nbsp;&nbsp;&nbsp;&nbsp;
@@ -760,6 +770,9 @@ For US EPA EnviroAtlas community specific MULC, you can access fact sheets from 
 | Impervious Surface | imp | 20 |
 | Water | wtr | 10 |
 
+
+<details><summary>MULC Blended Levels ALL XML</summary>
+<p>
 
 ### MULC Blended Levels ALL XML
 
@@ -925,6 +938,8 @@ For US EPA EnviroAtlas community specific MULC, you can access fact sheets from 
     </classes>
 </lccSchema>
 ```
+</p>
+</details>
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#mulc-blended-levels-all)
 &nbsp;&nbsp;&nbsp;&nbsp;
@@ -980,6 +995,9 @@ For US EPA EnviroAtlas community specific MULC, you can access fact sheets from 
 | Emergent Wetlands | wete | 92 |
 | Soil and Barren | bar | 30 |
 | Impervious Surface | imp | 20 |
+
+<details><summary>MULC Blended Levels LAND XML</summary>
+<p>
 
 ### MULC Blended Levels LAND XML
 
@@ -1142,6 +1160,8 @@ For US EPA EnviroAtlas community specific MULC, you can access fact sheets from 
     </classes>
 </lccSchema>
 ```
+</p>
+</details>
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#mulc-blended-levels-land)
 &nbsp;&nbsp;&nbsp;&nbsp;
@@ -1207,6 +1227,9 @@ Information for the 1992 version of the NLCD has been archived, but for general 
 | Agriculture | agr | 61,81,82,83,84 |
 | Pasture/Hay | agrp | 81 |
 | Cultivated Crop | agrc | 61,82,83,84 |
+
+<details><summary>NLCD (1992 Beta) ALL XML</summary>
+<p>
 
 ### NLCD (1992 Beta) ALL XML
 
@@ -1442,6 +1465,9 @@ Information for the 1992 version of the NLCD has been archived, but for general 
     </classes>
 </lccSchema>
 ```
+</p>
+</details>
+
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#nlcd-1992-beta-all)
 &nbsp;&nbsp;&nbsp;&nbsp;
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")][Page Top][![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]
@@ -1505,6 +1531,9 @@ Information for the 1992 version of the NLCD has been archived, but for general 
 | Agriculture | agr | 61,81,82,83,84 |
 | Pasture/Hay | agrp | 81 |
 | Cultivated Crop | agrc | 61,82,83,84 |
+
+<details><summary>NLCD (1992 Beta) LAND XML</summary>
+<p>
 
 ### NLCD (1992 Beta) LAND XML
 
@@ -1736,6 +1765,8 @@ Information for the 1992 version of the NLCD has been archived, but for general 
     </classes>
 </lccSchema>
 ```
+</p>
+</details>
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#nlcd-1992-beta-land)
 &nbsp;&nbsp;&nbsp;&nbsp;
@@ -1804,6 +1835,9 @@ For more information about the National Land Cover Dataset go to: http://www.mrl
 | Agriculture | agr | 81,82 |
 | Pasture/Hay | agrp | 81 |
 | Cultivated Crop | agrc | 82 |
+
+<details><summary>NLCD ALL XML</summary>
+<p>
 
 ### NLCD ALL XML
 
@@ -2038,6 +2072,8 @@ For more information about the National Land Cover Dataset go to: http://www.mrl
     </classes>
 </lccSchema>
 ```
+</p>
+</details>
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#nlcd-all)
 &nbsp;&nbsp;&nbsp;&nbsp;
@@ -2105,6 +2141,9 @@ For more information about the National Land Cover Dataset go to: http://www.mrl
 | Agriculture | agr | 81,82 |
 | Pasture/Hay | agrp | 81 |
 | Cultivated Crop | agrc | 82 |
+
+<details><summary>NLCD LAND XML</summary>
+<p>
 
 ### NLCD LAND XML
 
@@ -2335,6 +2374,8 @@ For more information about the National Land Cover Dataset go to: http://www.mrl
     </classes>
 </lccSchema>
 ```
+</p>
+</details>
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#nlcd-land)
 &nbsp;&nbsp;&nbsp;&nbsp;
@@ -2392,6 +2433,9 @@ For more information about the WorldCover 2020 dataset go to: https://worldcover
 | Impervious Surface | imp | 50 |
 | Agriculture | ag | 40 |
 | Row Crops | agrc | 40 |
+
+<details><summary>WorldCover 2020 ALL XML</summary>
+<p>
 
 ### WorldCover 2020 ALL XML
 
@@ -2570,6 +2614,8 @@ For more information about the WorldCover 2020 dataset go to: https://worldcover
     </classes>
 </lccSchema>
 ```
+</p>
+</details>
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#worldcover-2020-all)
 &nbsp;&nbsp;&nbsp;&nbsp;
@@ -2627,6 +2673,9 @@ For more information about the WorldCover 2020 dataset go to: https://worldcover
 | Impervious Surface | imp | 50 |
 | Agriculture | ag | 40 |
 | Row Crops | agrc | 40 |
+
+<details><summary>WorldCover 2020 LAND XML</summary>
+<p>
 
 ### WorldCover 2020 LAND XML
 
@@ -2802,6 +2851,8 @@ For more information about the WorldCover 2020 dataset go to: https://worldcover
     </classes>
 </lccSchema>
 ```
+</p>
+</details>
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#worldcover-2020-land)
 &nbsp;&nbsp;&nbsp;&nbsp;
