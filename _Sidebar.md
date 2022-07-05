@@ -1,6 +1,6 @@
 ## Table of contents
 
-[Home](https://github.com/USEPA/ATtILA2/wiki#analytical-tools-interface-for-landscape-assessments)  
+[**Home**](https://github.com/USEPA/ATtILA2/wiki#analytical-tools-interface-for-landscape-assessments)  
 - [Overview](https://github.com/USEPA/ATtILA2/wiki#overview)  
 - [Installing ATtILA](https://github.com/USEPA/ATtILA2/wiki#installing-attila)  
 - [Contact](https://github.com/USEPA/ATtILA2/wiki#contact)  
@@ -8,8 +8,7 @@
 - [License](https://github.com/USEPA/ATtILA2/wiki#license)  
 - [EPA Disclaimer](https://github.com/USEPA/ATtILA2/wiki#epa-disclaimer)  
 
-[Metrics](https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics)  
-
+[**Metrics**](https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics)  
 - [Landscape Characteristics](https://github.com/USEPA/ATtILA2/wiki/Landscape-Characteristics)  
   - [Core and Edge Metrics](https://github.com/USEPA/ATtILA2/wiki/Landscape-Characteristics#core-and-edge-metrics)  
   - [Land Cover Diversity](https://github.com/USEPA/ATtILA2/wiki/Landscape-Characteristics#land-cover-diversity)  
@@ -25,13 +24,11 @@
   - [Sample Point Land Cover Proportions](<SamplePointLandCoverProportions.md>)  
   - [Stream Density Metrics](<StreamDensityMetrics.md>)  
 
-[Utilities](<Utilities.md>)  
-
+[**Utilities**](<Utilities.md>)  
 - [Create or Modify Land Cover Classification](<CreateorModifyLandCoverClassific.md>)  
 - [Identify Overlapping Polygons](<IdentifyOverlappingPolygons.md>)  
 
-[Land Cover Classification](https://github.com/USEPA/ATtILA2/wiki/Land-Cover-Classification)  
-
+[**Land Cover Classification**](https://github.com/USEPA/ATtILA2/wiki/Land-Cover-Classification)  
 - [ATtILA's LCC XML Document](https://github.com/USEPA/ATtILA2/wiki/Land-Cover-Classification#attilas-lcc-xml-document)  
   - [XML Declaration](https://github.com/USEPA/ATtILA2/wiki/Land-Cover-Classification#xml-declaration)  
   - [Root Element: lccSchema](https://github.com/USEPA/ATtILA2/wiki/Land-Cover-Classification#root-element-lccschema)  
@@ -41,8 +38,7 @@
   - [Classes Element](https://github.com/USEPA/ATtILA2/wiki/Land-Cover-Classification#classes-element)  
   - [Comments (optional)](https://github.com/USEPA/ATtILA2/wiki/Land-Cover-Classification#comments-optional)  
   - [XML Validation](https://github.com/USEPA/ATtILA2/wiki/Land-Cover-Classification#xml-validation)  
-  - [XML Schema Definition File](https://github.com/USEPA/ATtILA2/wiki/Land-Cover-Classification#xsd-file) 
-  
+  - [XML Schema Definition File](https://github.com/USEPA/ATtILA2/wiki/Land-Cover-Classification#xsd-file)   
 - [Land Cover Classification Editor](https://github.com/USEPA/ATtILA2/wiki/Land-Cover-Classification#land-cover-classification-editor)  
   - [Values Window](https://github.com/USEPA/ATtILA2/wiki/Land-Cover-Classification#values-window)  
   - [Coefficients Window](https://github.com/USEPA/ATtILA2/wiki/Land-Cover-Classification#coefficients-window)  
@@ -71,10 +67,9 @@
   - [WorldCover 2020 LAND](https://github.com/USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas#worldcover-2020-land)  
     - [XML](https://github.com/USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas#worldcover-2020-land-xml)  
 	
-[References](https://github.com/USEPA/ATtILA2/wiki/References)  
+[**References**](https://github.com/USEPA/ATtILA2/wiki/References)  
 
-[Troubleshooting](https://github.com/USEPA/ATtILA2/wiki/Troubleshooting)  
-
+[**Troubleshooting**](https://github.com/USEPA/ATtILA2/wiki/Troubleshooting)  
 - [Background Processing error](https://github.com/USEPA/ATtILA2/wiki/Troubleshooting#background-processing-error)  
 - [Excluded Values in Class Definitions](https://github.com/USEPA/ATtILA2/wiki/Troubleshooting#excluded-values-in-class-definitions)  
 - [Failed to execute (TabulateArea)](https://github.com/USEPA/ATtILA2/wiki/Troubleshooting#failed-to-execute-tabulatearea)  
@@ -86,5 +81,5 @@
 - [Unable to Determine Conversion Factor](https://github.com/USEPA/ATtILA2/wiki/Troubleshooting#unable-to-determine-conversion-factor)  
 - [Undefined Values in LCC XML Document](https://github.com/USEPA/ATtILA2/wiki/Troubleshooting#undefined-values-in-lcc-xml-document)  
 
-[Appendix](<Appendix.md>)  
+[**Appendix**](<Appendix.md>)  
 - [Conversion Factors](<ConversionFactors.md>)   
