@@ -234,4 +234,4 @@ Example:
 [RLCP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#riparian-land-cover-proportions  
 [SDM]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#stream-density-metrics  
 [SPLCP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#sample-point-land-cover-proportions  
-[ConversionFactors]:https://github.comD:/ATtILA2/src/Wiki/ConversionFactors  
+[ConversionFactors]:https://github.com/USEPA/ATtILA2/wiki/ConversionFactors  
