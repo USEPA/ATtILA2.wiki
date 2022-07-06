@@ -217,9 +217,9 @@ Example:
 
 
 
-[Values Element]:https://github.comD:/ATtILA2/src/Wiki/Land-Cover-Classification#values-element  
-[Classes Element]:https://github.comD:/ATtILA2/src/Wiki/Land-Cover-Classification#classes-element  
-[LccXmlDocument]:https://github.comD:/ATtILA2/src/Wiki/Land-Cover-Classification#attilas-lcc-xml-document 
+[Values Element]:https://github.com/ATtILA2/src/Wiki/Land-Cover-Classification#values-element  
+[Classes Element]:https://github.com/ATtILA2/src/Wiki/Land-Cover-Classification#classes-element  
+[LccXmlDocument]:https://github.com/ATtILA2/src/Wiki/Land-Cover-Classification#attilas-lcc-xml-document 
 [CAEM]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#core-and-edge-metrics  
 [FLCP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#floodplain-land-cover-proportions  
 [FLCV]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#facility-land-cover-views  
