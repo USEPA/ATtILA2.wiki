@@ -75,5 +75,5 @@
   - [Tool appears to run but does not finish](https://github.com/USEPA/ATtILA2/wiki/Troubleshooting#tool-appears-to-run-but-does-not-finish)  
   - [Unable to Determine Conversion Factor](https://github.com/USEPA/ATtILA2/wiki/Troubleshooting#unable-to-determine-conversion-factor)  
   - [Undefined Values in LCC XML Document](https://github.com/USEPA/ATtILA2/wiki/Troubleshooting#undefined-values-in-lcc-xml-document)  
-- [**Appendix**](<Appendix.md>)  
-  - [Conversion Factors](https://github.com/USEPA/ATtILA2/wiki/ConversionFactors)   
+- [**Appendix**](https://github.com/USEPA/ATtILA2/wiki/Appendix)  
+  - [Conversion Factors](https://github.com/USEPA/ATtILA2/wiki/Appendix#conversion-factors)   
