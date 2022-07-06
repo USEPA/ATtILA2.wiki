@@ -1,21 +1,35 @@
 ## Introduction
+
 When ATtILA for ArcGIS encounters a potential problem or an unexpected occurrence during the execution of one of its tools, it will attempt to relay that information to the user via the tool's View Details box and the Geoprocessing \> History window. Depending on the situation, ATtILA for ArcGIS may provide potential solutions, possible consequences, or some other piece of information deigned useful to the user. In most cases, the message provided in the tool's View Details box and the Geoprocessing \> History window will be sufficient to inform the user fully of the situation. In other cases, a more detailed explanation than what can be readily expressed is necessary and a referral to this document is provided.
 
 ***NOTE:** The errors listed below have been encountered over the lifetime of ATtILA's development. While several of them may not still be an issue with the current iteration of ATtILA for ArcGIS Pro, they are included here as a precaution.*
 
 Errors encountered:
+
 * [**Background Processing error**](#background-processing-error)  
+
 * [**Excluded Values in Class Definitions**](#excluded-values-in-class-definitions)  
+
 * [**Failed to execute (TabulateArea)**](#failed-to-execute-tabulate-area)  
+
 * [**Failed to execute (Intersect)**](#failed-to-execute-intersect)  
+
 * [**\{FIELD\} already exists error**](#field-already-exists-error)  
+
 * [**\{FIELD\} does not exist within table error**](#field-does-not-exist-within-table-error)  
+
 * [**CHM Help document does not display content**](#chm-help-document-does-not-display-content)  
+
 * [**Tool appears to run but does not finish**](#tool-appears-to-run-but-does-not-finish)  
+
 * [**Unable to Determine Conversion Factor**](#unable-to-determine-conversion-factor)  
+
 * [**Undefined Values in LCC XML Document**](#undefined-values-in-lcc-xml-document)  
 
+***
+
 ## Background Processing error  
+
 When running a tool in which the output and intermediate files are directed to be saved to a file geodatabase, the following Background Processing error may occur:
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ErrorBackgroundProcessing.png> "Background Processing error dialog")
@@ -33,6 +47,7 @@ To correct this, simply open Windows Explorer, navigate to the disk location whe
 ***
   
 ## Excluded Values in Class Definitions  
+
 This warning message is triggered when a value is marked as excluded = "true" in the [Values Element][Values Element] section of the LCC XML document, but is also included in one or more class definitions in the [Classes Element][Classes Element] section. The warning message will also provide the class name that contains the value tagged as excluded.
 
 Example: 
@@ -88,6 +103,7 @@ pForest = 22.22
 ***
 
 ## Failed to execute (TabulateArea)  
+
 When running a tool that uses a Land cover grid ([Core and Edge Metrics][CAEM], [Floodplain Land Cover Proportions][FLCP], [Facility Land Cover Views][FLCV], [Land Cover Coefficient Calculator][LCCC], [Land Cover Diversity][LCD] [Land Cover on Slope Proportions][LCOSP], [Land Cover Proportions][LCP], [Population Land Cover Views][PLCV], [Patch Metrics][PM], [Riparian Land Cover Proportions][RLCP], and [Sample Point Land Cover Proportions][SPLCP]), an error may occur indicating that TabulateArea failed to execute:
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ErrorFailedToExecuteTabulateArea.png> "Example TabulateArea failure screenshot")
@@ -101,6 +117,7 @@ The issue is that raster geoprocessing tools convert other formats to GRID forma
 ***
 
 ## Failed to execute (Intersect)  
+
 This error been detected when executing the [Riparian Land Cover Proportions][RLCP] tool. Please report any additional instances of this error to: https://www.epa.gov/enviroatlas/forms/contact-us-about-enviroatlas and include “ATtILA” in the subject line.
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ErrorFailedToExecuteIntersect.png> "Example Intersect failure screenshot")
@@ -133,6 +150,7 @@ This error may be caused by problems with the field used to classify the differe
 ***
 
 ## \{FIELD\} does not exist within table error  
+
 When running the Road Density Metrics or the Stream Density Metrics tool, an error may occur indicating that a field does not exists:
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ErrorOrderFieldNotFound.png> "Example field does not exist error screenshot")
@@ -148,6 +166,7 @@ If an input feature layer contains a reserved keyword such as ORDER as a field n
 ***
 
 ## CHM Help document does not display content  
+
 When opening ATtILA for ArcGIS"s CHM Help file, one of the following screenshots is displayed:
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ErrorChmFailsOnNetwork.png> "CHM Help Document failure to launch screenshot")
@@ -163,6 +182,7 @@ This error often occurs when the CHM Help file is located on a network drive. To
 ***
 
 ## Tool appears to run but does not finish  
+
 If one of ATtILA for ArcGIS's tools 'hangs' (i.e., you enter all the necessary tool inputs and click OK, but the tool never finishes):
 
 * Open Windows Task Manager and select the hung ArcGIS application in the Applications Tab - Click End Task
@@ -187,6 +207,7 @@ To relaunch the tool with all it's previously set parameters, checkboxes, and op
 ***
 
 ## Unable to Determine Conversion Factor  
+
 This error is triggered when ATtILA for ArcGIS is unable to determine the conversion factor necessary to convert output linear units to metric units. The following two possible scenario's have been identified when this may occur.
 
 1. Output Coordinates are not set to a system defined with angular units of Decimal Degrees.  
@@ -204,6 +225,7 @@ This error is triggered when ATtILA for ArcGIS is unable to determine the conver
 ***
 
 ## Undefined Values in LCC XML Document  
+
 For tools in ATtILA for ArcGIS that utilize an [LCC XML document][LccXmlDocument], (i.e., tools that utilize a land cover raster input) ATtILA for ArcGIS will examine all of the values found in that tool's selected land cover raster and compare them to those values supplied in the LCC XML document. The values in the LCC XML document are gathered from both the [Values Element][Values Element] section of the document and the [Classes Element][Classes Element] section. Any values found in the grid but not found in the LCC XML document will be reported to the user with a warning message is added to the tool's View Details box and the Geoprocessing \> History window. The user can then determine if the reported values were either accidentally or purposely omitted from the LCC XML document or were possibly incorrectly transcribed. A report of missing values may also indicate that the wrong LCC Schema was selected for the input raster layer, or that the wrong raster layer was input for the selected LCC Schema.
 
 Example:
@@ -218,20 +240,38 @@ Example:
 
 
 [Values Element]:https://github.com/USEPA/ATtILA2/wiki/Land-Cover-Classification#values-element  
+
 [Classes Element]:https://github.com/USEPA/ATtILA2/wiki/Land-Cover-Classification#classes-element  
-[LccXmlDocument]:https://github.com/USEPA/ATtILA2/wiki/Land-Cover-Classification#attilas-lcc-xml-document 
+
+[LccXmlDocument]:https://github.com/USEPA/ATtILA2/wiki/Land-Cover-Classification#attilas-lcc-xml-document  
+
 [CAEM]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#core-and-edge-metrics  
+
 [FLCP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#floodplain-land-cover-proportions  
+
 [FLCV]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#facility-land-cover-views  
+
 [LCCC]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#land-cover-coefficients-calculator  
+
 [LCD]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#land-cover-diversity  
+
 [LCOSP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#land-cover-on-slope-proportions  
+
 [LCP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#land-cover-proportions  
+
 [NP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#neighborhood-proportions  
+
 [PLCV]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#population-land-cover-views  
+
 [PM]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#patch-metrics  
+
 [RDM]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#road-density-metrics  
+
 [RLCP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#riparian-land-cover-proportions  
+
 [SDM]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#stream-density-metrics  
+
 [SPLCP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#sample-point-land-cover-proportions  
+
 [ConversionFactors]:https://github.com/USEPA/ATtILA2/wiki/ConversionFactors  
+
