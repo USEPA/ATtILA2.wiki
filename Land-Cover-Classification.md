@@ -179,6 +179,8 @@ The information contained in the Metadata element is for informational purposes 
 &nbsp;&nbsp;&nbsp;&nbsp;
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
 
+***
+
 ### Coefficients Element
 *Basic structure of ATtILA's Land Cover Classification schema XML document: **Coefficients element**.*
 ```xml
