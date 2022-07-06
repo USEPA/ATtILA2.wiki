@@ -273,5 +273,5 @@ Example:
 
 [SPLCP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#sample-point-land-cover-proportions  
 
-[ConversionFactors]:https://github.com/USEPA/ATtILA2/wiki/ConversionFactors  
+[ConversionFactors]:https://github.com/USEPA/ATtILA2/wiki/Appendix#conversion-factors  
 
