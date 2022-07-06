@@ -1,6 +1,6 @@
 ## Table of contents
 
-- [**Home**](https://github.com/USEPA/ATtILA2/wiki#analytical-tools-interface-for-landscape-assessments)  
+- [**Home**](/wiki#analytical-tools-interface-for-landscape-assessments)  
   - [Overview](https://github.com/USEPA/ATtILA2/wiki#overview)  
   - [Installing ATtILA](https://github.com/USEPA/ATtILA2/wiki#installing-attila)  
   - [Contact](https://github.com/USEPA/ATtILA2/wiki#contact)  
