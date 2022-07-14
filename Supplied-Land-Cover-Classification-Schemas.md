@@ -33,7 +33,7 @@ Five sets of land cover classification schemas supplied with ATtILA:
   * [**WorldCover 2020 ALL**](#worldcover-2020-all)
   * [**WorldCover 2020 LAND**](#worldcover-2020-land)
 
-They are stored in the ToolboxSource \> LandCoverClassifications folder in the ATtILA for ArcGIS toolbox destination folder (see [Installing ATtILA][Installing ATtILA]).
+They are stored in the ToolboxSource \> LandCoverClassifications folder in the ATtILA toolbox destination folder (see [Installing ATtILA][Installing ATtILA]).
 
 ***
 ***

@@ -1,8 +1,8 @@
 ## Introduction
 
-When ATtILA for ArcGIS encounters a potential problem or an unexpected occurrence during the execution of one of its tools, it will attempt to relay that information to the user via the tool's View Details box and the Geoprocessing \> History window. Depending on the situation, ATtILA for ArcGIS may provide potential solutions, possible consequences, or some other piece of information deigned useful to the user. In most cases, the message provided in the tool's View Details box and the Geoprocessing \> History window will be sufficient to inform the user fully of the situation. In other cases, a more detailed explanation than what can be readily expressed is necessary and a referral to this document is provided.
+When ATtILA encounters a potential problem or an unexpected occurrence during the execution of one of its tools, it will attempt to relay that information to the user via the tool's View Details box and the Geoprocessing \> History window. Depending on the situation, ATtILA may provide potential solutions, possible consequences, or some other piece of information deigned useful to the user. In most cases, the message provided in the tool's View Details box and the Geoprocessing \> History window will be sufficient to inform the user fully of the situation. In other cases, a more detailed explanation than what can be readily expressed is necessary and a referral to this document is provided.
 
-***NOTE:** The errors listed below have been encountered over the lifetime of ATtILA's development. While several of them may not still be an issue with the current iteration of ATtILA for ArcGIS Pro, they are included here as a precaution.*
+***NOTE:** The errors listed below have been encountered over the lifetime of ATtILA's development. While several of them may not still be an issue with the current iteration of ATtILA, they are included here as a precaution.*
 
 Errors encountered:
 
@@ -57,7 +57,7 @@ Example:
 
 The value attribute, ***excluded,*** (see [Values Element][Values Element] in [ATtILA's LCC XML Document][LccXmlDocument]) is used to identify grid codes whose area is to be excluded from the reporting unit's effective area calculation. Effective area can be thought of as the area of interest within a reporting unit that the user wishes to use for percentage based metric calculations. For example, the user may be interested in basing their metric calculations on just the land area in a reporting unit versus the overall total area of the reporting unit. To make the effective area equal to that of the land area, the user would set the ***excluded*** attribute of any water related grid value to "true".
 
-Values attributed as excluded = "true" included in any class definition in the [Classes Element][Classes Element] section of the LCC XML document create an ambiguous situation for ATtILA for ArcGIS. When this occurs, ATtILA for ArcGIS will ignore the area of that excluded value when summing up the area of the selected class for metric calculations, as well as ignoring its area in the calculation of the effective area.
+Values attributed as excluded = "true" included in any class definition in the [Classes Element][Classes Element] section of the LCC XML document create an ambiguous situation for ATtILA. When this occurs, ATtILA will ignore the area of that excluded value when summing up the area of the selected class for metric calculations, as well as ignoring its area in the calculation of the effective area.
 
 The following example illustrates the point.
 
@@ -177,7 +177,7 @@ When running the Road Density Metrics or the Stream Density Metrics tool, an err
 
 This error may be caused by problems with the field used to classify the different road or stream features (Road class field or Stream order field, respectively).
 
-If an input feature layer contains a reserved keyword such as ORDER as a field name, that field name is altered slightly by ArcGIS when the input feature layer is copied. ATtILA for ArcGIS copies several of the input feature layers while processing selected metrics. This can result in ATtILA for ArcGIS being unable to located the specified field in the copied dataset. For more guidelines on the naming of fields, search on "Fundamentals of adding and deleting fields" in the ArcGIS help documentation.
+If an input feature layer contains a reserved keyword such as ORDER as a field name, that field name is altered slightly by ArcGIS when the input feature layer is copied. ATtILA copies several of the input feature layers while processing selected metrics. This can result in ATtILA being unable to located the specified field in the copied dataset. For more guidelines on the naming of fields, search on "Fundamentals of adding and deleting fields" in the ArcGIS help documentation.
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#field-does-not-exist-within-table-error)
 &nbsp;&nbsp;&nbsp;&nbsp;
@@ -187,7 +187,7 @@ If an input feature layer contains a reserved keyword such as ORDER as a field n
 
 ## CHM Help document does not display content  
 
-When opening ATtILA for ArcGIS"s CHM Help file, one of the following screenshots is displayed:
+When opening ATtILA's CHM Help file, one of the following screenshots is displayed:
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ErrorChmFailsOnNetwork.png> "CHM Help Document failure to launch screenshot")
   
@@ -203,7 +203,7 @@ This error often occurs when the CHM Help file is located on a network drive. To
 
 ## Tool appears to run but does not finish  
 
-If one of ATtILA for ArcGIS's tools 'hangs' (i.e., you enter all the necessary tool inputs and click OK, but the tool never finishes):
+If one of ATtILA's tools 'hangs' (i.e., you enter all the necessary tool inputs and click OK, but the tool never finishes):
 
 * Open Windows Task Manager and select the hung ArcGIS application in the Applications Tab - Click End Task
 * Reopen the ArcGIS application where the problem occurred
@@ -228,15 +228,15 @@ To relaunch the tool with all it's previously set parameters, checkboxes, and op
 
 ## Unable to Determine Conversion Factor  
 
-This error is triggered when ATtILA for ArcGIS is unable to determine the conversion factor necessary to convert output linear units to metric units. The following two possible scenario's have been identified when this may occur.
+This error is triggered when ATtILA is unable to determine the conversion factor necessary to convert output linear units to metric units. The following two possible scenario's have been identified when this may occur.
 
 1. Output Coordinates are not set to a system defined with angular units of Decimal Degrees.  
 
     Please be sure that the Environment Settings \> Output Coordinates are not set to a system defined with angular units of Decimal Degrees. If an Environment Settings \> Output Coordinates is not set, please be sure to select an 'Input reporting unit feature' that does not have a spatial reference defined with angular units of decimal degrees.
 
-2. Output Coordinates unit name is not found in the look up tables used by ATtILA for ArcGIS for metric conversions  
+2. Output Coordinates unit name is not found in the look up tables used by ATtILA for metric conversions  
 
-    It is also possible for this error to occur if the linear units name defined in the Output Coordinates, if one is set, or the linear units property of the 'Input reporting unit feature', if an Output Coordinates is not set, is not found in ATtILA for ArcGIS's look up table for metric conversion factors. Please compare your linear units with those found in the list of [Conversion Factors][ConversionFactors] located in the appendix. If the linear units name is not found, it will be necessary to change the Output Coordinates in the Environment Settings to one found in the look table or to project the 'Input reporting unit feature' to a projection with a linear units property known to ATtILA for ArcGIS.
+    It is also possible for this error to occur if the linear units name defined in the Output Coordinates, if one is set, or the linear units property of the 'Input reporting unit feature', if an Output Coordinates is not set, is not found in ATtILA's look up table for metric conversion factors. Please compare your linear units with those found in the list of [Conversion Factors][ConversionFactors] located in the appendix. If the linear units name is not found, it will be necessary to change the Output Coordinates in the Environment Settings to one found in the look table or to project the 'Input reporting unit feature' to a projection with a linear units property known to ATtILA.
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#unable-to-determine-conversion-factor)
 &nbsp;&nbsp;&nbsp;&nbsp;
@@ -246,7 +246,7 @@ This error is triggered when ATtILA for ArcGIS is unable to determine the conver
 
 ## Undefined Values in LCC XML Document  
 
-For tools in ATtILA for ArcGIS that utilize an [LCC XML document][LccXmlDocument], (i.e., tools that utilize a land cover raster input) ATtILA for ArcGIS will examine all of the values found in that tool's selected land cover raster and compare them to those values supplied in the LCC XML document. The values in the LCC XML document are gathered from both the [Values Element][Values Element] section of the document and the [Classes Element][Classes Element] section. Any values found in the grid but not found in the LCC XML document will be reported to the user with a warning message is added to the tool's View Details box and the Geoprocessing \> History window. The user can then determine if the reported values were either accidentally or purposely omitted from the LCC XML document or were possibly incorrectly transcribed. A report of missing values may also indicate that the wrong LCC Schema was selected for the input raster layer, or that the wrong raster layer was input for the selected LCC Schema.
+For tools in ATtILA that utilize an [LCC XML document][LccXmlDocument], (i.e., tools that utilize a land cover raster input) ATtILA will examine all of the values found in that tool's selected land cover raster and compare them to those values supplied in the LCC XML document. The values in the LCC XML document are gathered from both the [Values Element][Values Element] section of the document and the [Classes Element][Classes Element] section. Any values found in the grid but not found in the LCC XML document will be reported to the user with a warning message is added to the tool's View Details box and the Geoprocessing \> History window. The user can then determine if the reported values were either accidentally or purposely omitted from the LCC XML document or were possibly incorrectly transcribed. A report of missing values may also indicate that the wrong LCC Schema was selected for the input raster layer, or that the wrong raster layer was input for the selected LCC Schema.
 
 Example:
 >LCC XML file: grid value(s) [31, 41, 42, 43, 52, 71, 81, 82, 90, 95] undefined in LCC XML file - Please refer to the ATtILA documentation regarding undefined values.

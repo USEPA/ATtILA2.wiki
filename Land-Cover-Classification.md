@@ -1,6 +1,6 @@
 ## Introduction
 
-Many ATtILA for ArcGIS Pro tools require a Land Cover Classification (LCC) file as one of their input parameters. The LCC file dictates how a tool processes the input Land cover grid. It:
+Many ATtILA tools require a Land Cover Classification (LCC) file as one of their input parameters. The LCC file dictates how a tool processes the input Land cover grid. It:
 
   * Defines the text description of land cover classes based on the raster integer value.
   * Determines the inclusion or exclusion of specific land cover classes in metric calculations (e.g. limiting calculations to only terrestrial land cover types via the exclusion of water and ice/snow classes).
@@ -8,22 +8,22 @@ Many ATtILA for ArcGIS Pro tools require a Land Cover Classification (LCC) file 
   * Allows for the assignment of coefficients associated with specific land cover classes to calculate coefficient-based metrics (e.g. impervious percent, nitrogen loading, and phosphorous loading).
 
 
-LCC files utilize XML formatting to define these properties for an associated Land cover grid. For the user's convenience, ATtILA for ArcGIS Pro includes LCC files for some commonly-used Land cover datasets including the National Land Cover Database (NLCD), the Coast Change Analysis Program (C-CAP), and the US EPA EnviroAtlas Meter-Scale Urban Land Cover (MULC). Descriptions of the LCC files that accompany ATtILA for ArcGIS Pro are in the [Supplied Land Cover Classification Schemas][LCC Schemas] section of this document. 
+LCC files utilize XML formatting to define these properties for an associated Land cover grid. For the user's convenience, ATtILA includes LCC files for some commonly-used Land cover datasets including the National Land Cover Database (NLCD), the Coast Change Analysis Program (C-CAP), and the US EPA EnviroAtlas Meter-Scale Urban Land Cover (MULC). Descriptions of the LCC files that accompany ATtILA are in the [Supplied Land Cover Classification Schemas][LCC Schemas] section of this document. 
 
 LCC files may be created or edited to allow users to customize the properties of the land cover classes to meet their objectives.
   
-It is recommended that users create or edit LCC schema XML documents using the [Land Cover Classification Editor](#land-cover-classification-editor) that accompanies ATtILA for ArcGIS to reduce the possibility of introducing errors. See [Create or Modify Land Cover Classification](<CreateorModifyLandCoverClassific>) for more information on this tool. No previous experience editing XML files is necessary to edit the XML using the LCC Editor, which provides an easy-to-use interface. 
+It is recommended that users create or edit LCC schema XML documents using the [Land Cover Classification Editor](#land-cover-classification-editor) that accompanies ATtILA to reduce the possibility of introducing errors. See [Create or Modify Land Cover Classification](<CreateorModifyLandCoverClassific>) for more information on this tool. No previous experience editing XML files is necessary to edit the XML using the LCC Editor, which provides an easy-to-use interface. 
 
 LCC XML documents may also be created or edited using any standard text editor following the syntax guidelines provided in [ATtILA's LCC XML Document](#attilas-lcc-xml-document) section.
 
 ***
 ### LCC XML Document Storage
 
-The [Supplied Land Cover Classification Schemas][LCC Schemas] that accompany ATtILA for ArcGIS are stored in the ToolboxSource \> LandCoverClassifications folder in the ATtILA for ArcGIS toolbox destination folder (see [Installing ATtILA][Installing ATtILA]). LCC XML documents stored here automatically populate the "Land cover classification scheme" dropdown in each ATtILA tool that requires a land cover classification file ([Core and Edge Metrics][CAEM], [Floodplain Land Cover Proportions][FLCP], [Facility Land Cover Views][FLCV], [Land Cover on Slopes Proportions][LCOSP], [Land Cover Proportions][LCP], [Neighborhood Proportions][NP], [Population Land Cover Views][PLCV], [Patch Metrics][PM], [Riparian Land Cover Proportions][RLCP], and [Sample Point Land Cover Proportions][SPLCP]).
+The [Supplied Land Cover Classification Schemas][LCC Schemas] that accompany ATtILA are stored in the ToolboxSource \> LandCoverClassifications folder in the ATtILA toolbox destination folder (see [Installing ATtILA][Installing ATtILA]). LCC XML documents stored here automatically populate the "Land cover classification scheme" dropdown in each ATtILA tool that requires a land cover classification file ([Core and Edge Metrics][CAEM], [Floodplain Land Cover Proportions][FLCP], [Facility Land Cover Views][FLCV], [Land Cover on Slopes Proportions][LCOSP], [Land Cover Proportions][LCP], [Neighborhood Proportions][NP], [Population Land Cover Views][PLCV], [Patch Metrics][PM], [Riparian Land Cover Proportions][RLCP], and [Sample Point Land Cover Proportions][SPLCP]).
 
 Customized LCC XML documents can exist anywhere on a local or network computer. Each tool that requires an LCC XML document includes a parameter for navigating to the local or network path at which the XML file is stored. However, users may find it more convenient to access their customized LCC XML documents from the "Land cover classification scheme" dropdown in the ATtILA tools, particularly for frequently-used customized LCC XML documents. To facilitate this, store the customized XML files in the ToolboxSource \> LandCoverClassifications folder as indicated above.
 
-***NOTE:** It is recommended that the LCC file contain entries for all values in the input Land cover grid. However, if the LCC file does not define properties for a Land cover grid value, ATtILA for ArcGIS will alert the user by providing a warning message indicating that a value occurring in the Land cover grid was not defined in the LCC file.*
+***NOTE:** It is recommended that the LCC file contain entries for all values in the input Land cover grid. However, if the LCC file does not define properties for a Land cover grid value, ATtILA will alert the user by providing a warning message indicating that a value occurring in the Land cover grid was not defined in the LCC file.*
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#introduction)
 &nbsp;&nbsp;&nbsp;&nbsp;
@@ -34,7 +34,7 @@ Customized LCC XML documents can exist anywhere on a local or network computer. 
 
 ## ATtILA's LCC XML Document
 
-ATtILA for ArcGIS Pro Land Cover Classification (LCC) schema documents require a precise XML structure that consists of the following:
+ATtILA Land Cover Classification (LCC) schema documents require a precise XML structure that consists of the following:
 
   * [XML declaration statement](#xml-declaration)
   * [Root element (lccSchema)](#root-element-lcc-schema)
@@ -44,7 +44,7 @@ ATtILA for ArcGIS Pro Land Cover Classification (LCC) schema documents require a
   * [Classes element](#classes-element)
   * [Comments](#comments-optional)
 
-Detailed descriptions, applications, and possible restrictions for each element are provided their respective sections in this document. The [Supplied Land Cover Classification Schemas][LCC Schemas] that accompany ATtILA for ArcGIS may be useful to review while reading through the following sections. What may initially appear to be complex, hard to decipher documents will become easier to interpret with the background information provided below.
+Detailed descriptions, applications, and possible restrictions for each element are provided their respective sections in this document. The [Supplied Land Cover Classification Schemas][LCC Schemas] that accompany ATtILA may be useful to review while reading through the following sections. What may initially appear to be complex, hard to decipher documents will become easier to interpret with the background information provided below.
 
 *Basic structure of ATtILA's Land Cover Classification schema XML document: all required elements.*
 ```xml
@@ -70,22 +70,22 @@ Detailed descriptions, applications, and possible restrictions for each element 
 </lccSchema>
 ```
 
-It is recommended that users create or edit LCC schema XML documents using the [Land Cover Classification Editor](#land-cover-classification-editor) that accompanies ATtILA for ArcGIS to reduce the possibility of introducing errors. However, LCC XML documents may also be created or edited using any standard text editor and the syntax guidelines provided in each section.
+It is recommended that users create or edit LCC schema XML documents using the [Land Cover Classification Editor](#land-cover-classification-editor) that accompanies ATtILA to reduce the possibility of introducing errors. However, LCC XML documents may also be created or edited using any standard text editor and the syntax guidelines provided in each section.
 
-Regardless of how a user chooses to create their LCC XML documents, it is strongly recommended that they first become acquainted with the details on LCC XML formatting. This will give the user a better understanding of how ATtILA for ArcGIS interacts with the land cover grid and will provide a background for understanding how ATtILA for ArcGIS may be customized for user-specific needs.
+Regardless of how a user chooses to create their LCC XML documents, it is strongly recommended that they first become acquainted with the details on LCC XML formatting. This will give the user a better understanding of how ATtILA interacts with the land cover grid and will provide a background for understanding how ATtILA may be customized for user-specific needs.
 
 **XML Fundamentals**
 
 An XML document is composed of text content marked up with tags describing the data. These tags look similar to HTML mark-up tags, but unlike HTML, the tags are customized to define what an item is (i.e., a book, a person, a telephone number, etc.) and particular attributes of each defined item (i.e. the book's title, a person's first and last name, whether the telephone number is for a home, business, or mobile device, etc.). In order for an application to correctly parse an XML document into its various pieces, the XML document must be "well-formed"; in other words, it must follow certain rules.
 
-When using the [Land Cover Classification Editor](#land-cover-classification-editor) in ATtILA for ArcGIS to modify or create an LCC XML document, the resulting output document will be well-formed with regard to the ATtILA for ArcGIS application. When editing the LCC XML document with a text editor, these general XML rules must be observed:
+When using the [Land Cover Classification Editor](#land-cover-classification-editor) in ATtILA to modify or create an LCC XML document, the resulting output document will be well-formed with regard to the ATtILA application. When editing the LCC XML document with a text editor, these general XML rules must be observed:
 
   * Each start-tag (**\<tag\>**) must have a matching end-tag. The end-tag can be either a non-empty element, (**\</tag\>**), or an empty element (**/\>**).
   * Attribute values must be quoted.
   * Attribute names must be unique, and XML is case-sensitive: "**name**" is different from "**Name**" which is different from "**NAME**".
   * Comments and processing commands cannot appear inside tags.
 
-When editing an LCC XML document with a text editor, it is important to check the document for formatting errors and, more importantly, for any violations to the rules and restrictions ATtILA for ArcGIS places on document elements and attributes. The [XML Validation](#xml-validation) section of this document provides instructions for performing these checks.
+When editing an LCC XML document with a text editor, it is important to check the document for formatting errors and, more importantly, for any violations to the rules and restrictions ATtILA places on document elements and attributes. The [XML Validation](#xml-validation) section of this document provides instructions for performing these checks.
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#attilas-lcc-xml-document)
 &nbsp;&nbsp;&nbsp;&nbsp;
@@ -130,7 +130,7 @@ The XSD information, if included, appears in the following form:
 
 where XSD\_FILE\_PATH is the relative or absolute path of the XML schema file. When the XML file is located in the same folder as the designated XSD file, the XSD\_FILE\_PATH is simply the name of the XSD file.
 
-The XSD file prepared for validating ATtILA's XML documents is named LCCSchema.xsd. It is located in the ToolboxSource \> LandCoverClassifications folder in the ATtILA for ArcGIS toolbox destination folder ([see Installing ATtILA][Installing ATtILA]).
+The XSD file prepared for validating ATtILA's XML documents is named LCCSchema.xsd. It is located in the ToolboxSource \> LandCoverClassifications folder in the ATtILA toolbox destination folder ([see Installing ATtILA][Installing ATtILA]).
 
 You can include the following line as your root element if you place your custom XML document in the same folder as the XSD file:
 
@@ -153,7 +153,7 @@ You can include the following line as your root element if you place your custom
 </metadata>
 ```
 
-The Metadata element contains the name of the coding schema along with a brief description. ATtILA for ArcGIS requires the Metadata element to be present when it parses the the XML document, and it cannot be empty. The Metadata element must contain the following two elements:
+The Metadata element contains the name of the coding schema along with a brief description. ATtILA requires the Metadata element to be present when it parses the the XML document, and it cannot be empty. The Metadata element must contain the following two elements:
 
   * **name** - text, land cover coding schema name
   * **description** - text, description of land cover coding schema
@@ -187,7 +187,7 @@ The information contained in the Metadata element is for informational purposes 
 </coefficients>
 ```
 
-The Coefficients element is used to identify and to parameterize the coefficient-based metrics available in the [Land Cover Coefficient Calculator][LCCC] tool. This element is required by ATtILA for ArcGIS to parse the LCC XML document, but it can be empty (i.e., it does not have to contain any \<coefficient\> elements).
+The Coefficients element is used to identify and to parameterize the coefficient-based metrics available in the [Land Cover Coefficient Calculator][LCCC] tool. This element is required by ATtILA to parse the LCC XML document, but it can be empty (i.e., it does not have to contain any \<coefficient\> elements).
 
 
 ***NOTE:** If no \<coefficient\> element is in the XML document when the user attempts to use the [Land Cover Coefficient Calculator*][LCCC] tool, the tool dialog will not populate the "Report metrics for these coefficients" input box when a "Land cover classification scheme" is selected. Despite the missing information, the user is still able to click the OK button to begin the calculation run, but the run will result in an error.*
@@ -259,7 +259,7 @@ More information on the different calculation routines can be found on the [Land
 </values>
 ```
 
-The Values element defines the set of values that can exist in a land cover raster. This element is required by ATtILA for ArcGIS to parse the XML document, but it can be empty (i.e., it does not have to contain any \<value\> elements). Value elements are only necessary in two cases:
+The Values element defines the set of values that can exist in a land cover raster. This element is required by ATtILA to parse the XML document, but it can be empty (i.e., it does not have to contain any \<value\> elements). Value elements are only necessary in two cases:
 
    1. if the user wants to exclude the area occupied by a given grid value when determining a reporting unit's effective area (e.g., basing metric calculations on the land area in a reporting unit vs. the total area of the reporting unit), or
    1. if the user is planning to calculate any metrics with the [Land Cover Coefficient Calculator][LCCC]. In this case \<value\> elements should be added where coefficient weights are known (e.g., the nitrogen loading coefficient for a particular agriculture type).
@@ -283,7 +283,7 @@ Example Values element with two \<value\> elements:
 ***Id Attribute***  
 **Id** is an integer value representing a grid code that may be found in a land cover raster. Values included in the LCC XML document can span the range of expected values of a particular land cover dataset (e.g., NLCD, C-CAP, MULC), but all of the values provided in the document do not have to exist in the actual land cover layer. This is often the case when a national-level land cover coding schema is selected by the user, but the input land cover raster has been clipped to a regional study area.
 
-A potentially more important issue is when all the values located in a land cover raster are not accounted for in the LCC XML document. ATtILA for ArcGIS will examine all of the values provided in the LCC XML document from both the Values section of the document and those provided in the [Classes Element](#classes-element) section and compare them to those found in the land cover raster. Any values in the grid not found in the LCC XML document will be reported to the user with a warning message in the tool's View Details box and the Geoprocessing \> History window. The user can then determine if the reported values were accidentally omitted from the LCC XML document or incorrectly recorded. A report of missing values may also indicate that the wrong LCC Schema was selected for the input raster layer, or that the wrong raster layer was input for the selected LCC Schema.
+A potentially more important issue is when all the values located in a land cover raster are not accounted for in the LCC XML document. ATtILA will examine all of the values provided in the LCC XML document from both the Values section of the document and those provided in the [Classes Element](#classes-element) section and compare them to those found in the land cover raster. Any values in the grid not found in the LCC XML document will be reported to the user with a warning message in the tool's View Details box and the Geoprocessing \> History window. The user can then determine if the reported values were accidentally omitted from the LCC XML document or incorrectly recorded. A report of missing values may also indicate that the wrong LCC Schema was selected for the input raster layer, or that the wrong raster layer was input for the selected LCC Schema.
 
 ***Name Attribute (optional)***  
 **Name** is a text string of any length used to supply a more detailed description of the grid code and/or provide other useful information regarding the value. The **Name** attribute may be an empty string (e.g., Name="").
@@ -347,7 +347,7 @@ The attribute **value** is a decimal number representing the coefficient weighti
 </classes>
 ```
 
-The \<classes\> element contains values from a land cover raster grouped into one or more \<class\> elements. The \<classes\> element is required by ATtILA for ArcGIS to parse the XML document, and it must contain at least one \<class\> element. Any provided \<class\> element needs to contain an **Id** attribute. The attributes, ***Name***, ***filter***, and ***xxxField*** (where ***xxxx*** equals a tool name abbreviation), are allowed, but are not necessary. Properties for the \<class\> element attributes are:
+The \<classes\> element contains values from a land cover raster grouped into one or more \<class\> elements. The \<classes\> element is required by ATtILA to parse the XML document, and it must contain at least one \<class\> element. Any provided \<class\> element needs to contain an **Id** attribute. The attributes, ***Name***, ***filter***, and ***xxxField*** (where ***xxxx*** equals a tool name abbreviation), are allowed, but are not necessary. Properties for the \<class\> element attributes are:
 
   * **Id** - text, unique identifier
   
@@ -394,9 +394,9 @@ Example Classes element with one parent \<class\> element and two child classes:
 
 ***NOTE:** When a \<class\> element (parent class) has additional \<class\> elements nested within it (child classes), the \<value\> elements from all child classes are combined to define the parent class. For example, if a class, "nat", contains two classes, "for" and "shrb", and "for" is comprised of values 41, 42, and 43 and "shrb" is defined as values 51 and 52, "nat" would be defined as having values 41, 42, 43, 51, and 52.*
 
-***NOTE:** Empty \<class\> elements are ignored by ATtILA for ArcGIS.*
+***NOTE:** Empty \<class\> elements are ignored by ATtILA.*
 
-***NOTE:** if a value is marked as excluded = "true" in the [Values Element](#values-element) section, but is included in a class definition, ATtILA for ArcGIS will ignore the area of that excluded value when summing up the area of the selected class for metric calculations. If all values assigned to the class are tagged as excluded, the output metric is calculated as 0%.*
+***NOTE:** if a value is marked as excluded = "true" in the [Values Element](#values-element) section, but is included in a class definition, ATtILA will ignore the area of that excluded value when summing up the area of the selected class for metric calculations. If all values assigned to the class are tagged as excluded, the output metric is calculated as 0%.*
 
 Each \<class\> element in the LCC XML document will appear as a selectable metric in the "Report metrics for these classes" or the "Generate output for these classes" input parameter area for tools that utilize the LCC XML document (i.e., [caem][CAEM], [flcp][FLCP], [flcv][FLCV], [lcosp][LCOSP], [lcp][LCP], [np][NP], [plcv][PLCV], [pm][PM], [rlcp][RLCP], and [splcp][SPLCP]). An example for [lcp][LCP] is shown below using the supplied land cover classification schema, [NLCD LAND][NLCD LAND].
 
@@ -407,17 +407,17 @@ In the above example, the \<class\> element's attributes are listed next to its 
   * **Id** - \[***xxxxField*** or auto-generated field name\] ***Name***
 
 ***Id Attribute***  
-**Id** is a text string used to identify the defined set of raster grid values as a group (i.e., class) for analysis. In addition, the class **Id** attribute is used as a base to auto-generate output metric field names when no ***xxxxField*** class attribute is provided (see below) or if the ***xxxxField*** attribute is an empty string. Each ATtILA for ArcGIS tool has a predefined prefix and/or suffix which it will use in conjunction with the **Id** attribute string to auto-generate field names. See the help section for each individual tool ([caem][CAEM], [flcp][FLCP], [flcv][FLCV], [lcosp][LCOSP], [lcp][LCP], [np][NP], [plcv][PLCV], [pm][PM], [rlcp][RLCP], and [splcp][SPLCP]) to learn more.
+**Id** is a text string used to identify the defined set of raster grid values as a group (i.e., class) for analysis. In addition, the class **Id** attribute is used as a base to auto-generate output metric field names when no ***xxxxField*** class attribute is provided (see below) or if the ***xxxxField*** attribute is an empty string. Each ATtILA tool has a predefined prefix and/or suffix which it will use in conjunction with the **Id** attribute string to auto-generate field names. See the help section for each individual tool ([caem][CAEM], [flcp][FLCP], [flcv][FLCV], [lcosp][LCOSP], [lcp][LCP], [np][NP], [plcv][PLCV], [pm][PM], [rlcp][RLCP], and [splcp][SPLCP]) to learn more.
 
 ***xxxxField Attribute (optional)***  
-The attribute, ***xxxxField***, where xxxx equals a tool name abbreviation, is a text string used as the default output field name. Only the tools [flcp](<FloodplainLandCoverProportions>), [lcosp](<LandCoveronSlopeProportions.md>), [lcp](<LandCoverProportions.md>), [rlcp](<RiparianLandCoverProportions.md>), and [splcp](<SamplePointLandCoverProportions.md>) can make use of the ***xxxxField*** attribute. If no ***xxxxField*** attribute is provided or if the ***xxxxField*** attribute contains an empty string, ATtILA for ArcGIS will auto-generate an output field name using the class **Id** attribute as a base (see above). A separate ***xxxxField*** attribute can exist in the \<class\> element for each applicable tool (e.g., \<class Id="nat" Name="All natural land use" filter="" lcpField="NINDEX" rlcpField="RNatural"\>).
+The attribute, ***xxxxField***, where xxxx equals a tool name abbreviation, is a text string used as the default output field name. Only the tools [flcp](<FloodplainLandCoverProportions>), [lcosp](<LandCoveronSlopeProportions.md>), [lcp](<LandCoverProportions.md>), [rlcp](<RiparianLandCoverProportions.md>), and [splcp](<SamplePointLandCoverProportions.md>) can make use of the ***xxxxField*** attribute. If no ***xxxxField*** attribute is provided or if the ***xxxxField*** attribute contains an empty string, ATtILA will auto-generate an output field name using the class **Id** attribute as a base (see above). A separate ***xxxxField*** attribute can exist in the \<class\> element for each applicable tool (e.g., \<class Id="nat" Name="All natural land use" filter="" lcpField="NINDEX" rlcpField="RNatural"\>).
 
 ***CAUTION:** The **Id** attribute, if used for output field naming, or the **xxxxField** attribute, if provided, must be unique among the different \<class\> elements or identical field names can be generated between classes. If duplicate field names are present, only one is added to the output table. During metric runs, all previous values calculated for that field will be overwritten by the last metric processed with the duplicate field name.*
 
 ***CAUTION**: Field name size is limited by the Output table type: dBASE table field names can be 10 characters in length, and File Geodatabase table field names can be 64 characters in length.*
 
-  * *For **xxxxField** attribute strings: ATtILA for ArcGIS will truncate strings that are longer than those allowed, and check to see if the truncated field name is already in the output table. If the truncated field name already exists, the text string will be truncated further to allow a numerical value to be appended to the field name to create a unique entity. A warning message will then be added to the tool's View Details box and the Geoprocessing \> History window informing the user of what the provided **xxxxField** attribute text string was changed to for the output table.*
-  * *For auto-generated field names: If the auto-generated field name is longer than what is allowed, ATtILA for ArcGIS will truncate the field name base (i.e., the class **Id** attribute string), keeping the metric's predefined prefix and/or suffix intact, to shorten the field name. If the truncated field name already exists in the output table, the base string will be truncated further to allow a numerical value to be appended to it to create a unique entity. A warning message will then be added to the tool's View Details box and the Geoprocessing \> History window informing the user of what the auto-generated field name was changed to before adding it to the output table.*
+  * *For **xxxxField** attribute strings: ATtILA will truncate strings that are longer than those allowed, and check to see if the truncated field name is already in the output table. If the truncated field name already exists, the text string will be truncated further to allow a numerical value to be appended to the field name to create a unique entity. A warning message will then be added to the tool's View Details box and the Geoprocessing \> History window informing the user of what the provided **xxxxField** attribute text string was changed to for the output table.*
+  * *For auto-generated field names: If the auto-generated field name is longer than what is allowed, ATtILA will truncate the field name base (i.e., the class **Id** attribute string), keeping the metric's predefined prefix and/or suffix intact, to shorten the field name. If the truncated field name already exists in the output table, the base string will be truncated further to allow a numerical value to be appended to it to create a unique entity. A warning message will then be added to the tool's View Details box and the Geoprocessing \> History window informing the user of what the auto-generated field name was changed to before adding it to the output table.*
 
 ***CAUTION:** In addition to size limitations, the **Id** attribute, if used for output field naming, or the **xxxxField** attribute, if provided, must conform to the field naming conventions dictated by the different database systems (dBASE, or geodatabase). In general, try to restrict field names to just alphanumeric characters and underscores. Use of spaces and special characters should be avoided, as well as beginning a field name with a number or an underscore. Also, avoid using field names that contain words that are considered reserved keywords, such as date, day, month, order, table, text, user, when, where, year, and zone. For more guidelines on the naming of fields, search on "Fundamentals of adding and deleting fields" in the ArcGIS help documentation.*
 
@@ -446,7 +446,7 @@ The \<value\> element attribute, **Id**, is an integer value representing a grid
 ### Comments (optional)
 XML documents can contain commented characters for notes and brief descriptions of sections. Comments are delimited by \<\!-- and end with the first occurrence of --\>.
 
-The [Supplied Land Cover Classification schemas][LCC Schemas] that come with ATtILA for ArcGIS come with a standardized set of comments (see below). They provide information to the user regarding the contents of the following elements: \<coefficients\>, \<values\>, and \<classes\>. These standardized comments are also inserted when LCC XML documents are created with the [Land Cover Classification Editor](#land-cover-classification-editor). Although comments are supplied by the program, they are unnecessary for the functioning of the XML document, and can be deleted. Any LCC XML document created by the user outside of the [Land Cover Classification Editor](#land-cover-classification-editor) can omit comments.
+The [Supplied Land Cover Classification schemas][LCC Schemas] that come with ATtILA come with a standardized set of comments (see below). They provide information to the user regarding the contents of the following elements: \<coefficients\>, \<values\>, and \<classes\>. These standardized comments are also inserted when LCC XML documents are created with the [Land Cover Classification Editor](#land-cover-classification-editor). Although comments are supplied by the program, they are unnecessary for the functioning of the XML document, and can be deleted. Any LCC XML document created by the user outside of the [Land Cover Classification Editor](#land-cover-classification-editor) can omit comments.
 
 ```xml
 <\!--
@@ -528,7 +528,7 @@ The [Supplied Land Cover Classification schemas][LCC Schemas] that come with ATt
 ***
 
 ### XML Schema Definition (XSD) File
-An XML Schema Definition (XSD) file is a type of file used to define the structure and content of an XML file. The supplied file, LCCSchema.xsd, located in the ToolboxSource \> LandCoverClassifications folder in the ATtILA for ArcGIS toolbox destination folder (see [Installing ATtILA][Installing ATtILA]), is provided to the user to help verify any Land Cover Classification Schema XML file created outside of the LCCEditor application contains the necessary XML elements needed by ATtILA. How to use the XSD to validate a custom XML file is described in the [XML Validation](#xml-validation) section of this document.
+An XML Schema Definition (XSD) file is a type of file used to define the structure and content of an XML file. The supplied file, LCCSchema.xsd, located in the ToolboxSource \> LandCoverClassifications folder in the ATtILA toolbox destination folder (see [Installing ATtILA][Installing ATtILA]), is provided to the user to help verify any Land Cover Classification Schema XML file created outside of the LCCEditor application contains the necessary XML elements needed by ATtILA. How to use the XSD to validate a custom XML file is described in the [XML Validation](#xml-validation) section of this document.
 
 A copy of LCCSchema.xsd is supplied below:
 
@@ -726,7 +726,7 @@ A copy of LCCSchema.xsd is supplied below:
 ***
 
 ## Land Cover Classification Editor
-The Land Cover Classification Editor provides a user-friendly interface to create or edit a Land Cover Classification XML file for use in ATtILA for ArcGIS.
+The Land Cover Classification Editor provides a user-friendly interface to create or edit a Land Cover Classification XML file for use in ATtILA.
 
 To start editing, click the Create or Modify Land Cover Classification (.xml) tool in the ATtILA Toolbox.
 
@@ -736,7 +736,7 @@ The tool will open with the message "No Parameters." Simply click "Run" to open 
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ModifyLCC2Pro.png?raw=true> "Run Create or Modify Land Cover Classification utility")
 
-***NOTE:*** *The Land Cover Classification Editor can also be opened directly by launching its executable file, LCCEditor.exe, located in the ToolboxSource \> ATtILA2 \> scripts \> bin folder in the ATtILA for ArcGIS toolbox destination folder (see [Installing ATtILA][Installing ATtILA]).*
+***NOTE:*** *The Land Cover Classification Editor can also be opened directly by launching its executable file, LCCEditor.exe, located in the ToolboxSource \> ATtILA2 \> scripts \> bin folder in the ATtILA toolbox destination folder (see [Installing ATtILA][Installing ATtILA]).*
 
 ### Land Cover Classification Editor Interface
 The LCC Editor consists of four windows ([VALUES](#values-window), [COEFFICIENTS](#coefficients-window), [METADATA](#metadata-window), and [CLASSES](#classes-window)), with buttons to edit information within the windows. In addition, the Editor contains menu dropdowns with commands to manipulate the LCC XML file and the appearance of the LCC Editor, and an icon toolbar below the menu dropdowns that also controls the Editor's appearance.
@@ -776,9 +776,9 @@ Reserved for future use.
 
 **Help**
 
-The Help menu provides access to the ATtILA for ArcGIS help document and provides information about the editor.
+The Help menu provides access to the ATtILA help document and provides information about the editor.
  
-  * **LCCEditor Help** - *Opens the ATtILA for ArcGIS help document.*
+  * **LCCEditor Help** - *Opens the ATtILA help document.*
   * **About LCCEditor** - *Provides system information about the editor.*
 
 ### Icon Toolbar
@@ -791,7 +791,7 @@ The Icon Toolbar provides the same functionality as View.
   * ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconShowHideCoefficients.png?raw=true> "Coefficients window button") **Show/Hide Coefficients** - *Toggles the [COEFFICIENTS Window](<CoefficientsWindow.md>) on or off.*
 
 ### Entering and Editing Data
-Information is entered into the [VALUES Window](#values-window), the [METADATA Window](#metadata-window) and the [CLASSES Window](#classes-window). In this version of ATtILA for ArcGIS, the [COEFFICIENTS Window](#coefficients-window) is uneditable. Future versions will allow for editing within the [COEFFICIENTS Window](#coefficients-window).
+Information is entered into the [VALUES Window](#values-window), the [METADATA Window](#metadata-window) and the [CLASSES Window](#classes-window). In this version of ATtILA, the [COEFFICIENTS Window](#coefficients-window) is uneditable. Future versions will allow for editing within the [COEFFICIENTS Window](#coefficients-window).
 
 The general workflow is as follows with additional detail in the specific table sections:
 
@@ -821,7 +821,7 @@ Values are entered into the Values Table by pressing the Add Value button. Here,
 
   * **Value** (required) - The integer value of the land cover class in the Land cover grid.
   * **Description** (required) - A text description of the land cover value.
-  * **X** - A checkbox that determines whether the land cover value will be excluded from ATtILA for ArcGIS metric calculations. This is frequently checked when the user elects to exclude open water and perennial snow/ice values out of calculations, but may be used on any value.
+  * **X** - A checkbox that determines whether the land cover value will be excluded from ATtILA metric calculations. This is frequently checked when the user elects to exclude open water and perennial snow/ice values out of calculations, but may be used on any value.
   * **IMPERVIOUS** - Numerical coefficient that estimates the percent of impervious surfaces that is generally found within the land cover type. This coefficient is frequently used with developed land cover types. ***NOTE:** The coefficient should be entered as a decimal value rather than a percentage.*
   * **NITROGEN** - Numerical coefficient that estimates the amount of nitrogen output (stream loading) in kilograms per hectare per year that is generally found within the land cover type. This coefficient is frequently used with developed and agricultural land cover types.
   * **PHOSPHORUS** - Numerical coefficient that estimates the amount of phosphorus output (stream loading) in kilograms per hectare per year that is generally found within the land cover type. This coefficient is frequently used with developed and agricultural land cover types.
@@ -849,7 +849,7 @@ To remove all exclusions set on the values in the Values table, click the Desele
 ***
 
 ### Coefficients Window
-The Coefficients Window lists the three coefficients that are utilized in this version of ATtILA for ArcGIS. These are not editable. Future versions of ATtILA for ArcGIS will provide users the opportunity to add coefficients.
+The Coefficients Window lists the three coefficients that are utilized in this version of ATtILA. These are not editable. Future versions of ATtILA will provide users the opportunity to add coefficients.
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorCoefficientsWindowPro.png> "LCC Editor COEFFICIENTS window")
 
@@ -925,7 +925,7 @@ Classes or values may be removed from the classes tree in one of two ways:
 
 ***CAUTION:** This action will erase all child classes and values in the tree below the selected class. This action cannot be undone.*
 
-***NOTE**: An alternative way to exclude classes from ATtILA for ArcGIS metric calculations is to utilize the exclusion checkboxes in the Values table. This removes all occurrences of the selected values from the Classes tree and therefore should be used with caution. The values may be restored in the Classes tree by unchecking the checkboxes.*
+***NOTE**: An alternative way to exclude classes from ATtILA metric calculations is to utilize the exclusion checkboxes in the Values table. This removes all occurrences of the selected values from the Classes tree and therefore should be used with caution. The values may be restored in the Classes tree by unchecking the checkboxes.*
 
 **Expanding or Collapsing the Class Tree**
 
