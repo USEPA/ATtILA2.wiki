@@ -106,17 +106,17 @@ For more information about the C-CAP dataset go to: https://coast.noaa.gov/digit
 | Pasture/Hay | agrp | 7 |
 | Unclassified | UC | 1 |
 
-<details><summary>C-CAP ALL XML</summary>
+<details><summary><b>View</b> C-CAP ALL XML</summary>
 <p>
 
 ### C-CAP ALL XML
 
 ```xml
 <?xml version='1.0' encoding='UTF-8'?>
-<lccSchema xmlns="lcc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="LCCSchema.xsd">
+<lccSchema xmlns="lcc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="lcc LCCSchema.xsd">
     <metadata>
         <name>C-CAP ALL</name>
-        <description>C-CAP ALL Land Cover Classification Schema. No raster values except those representing NODATA are excluded from the calculation of reporting unit effective area (i.e., effective area equals the total raster area within a reporting unit). Coefficient values for impervious area calculations are based on those reported in Caraco et al. (1998). Those supplied for the nitrogen loading and phosphorous loading estimates were obtained from Reckhow et al. (1980). As coefficient values can vary considerably for a given land cover type across locations, all provided values should be evaluated critically before use and altered when necessary. Complete literature citations are provided in the ATtILA for ArcGIS help file.</description>
+        <description>C-CAP ALL Land Cover Classification Schema. No raster values except those representing NODATA are excluded from the calculation of reporting unit effective area (i.e., effective area equals the total raster area within a reporting unit). Coefficient values for impervious area calculations are based on those reported in Caraco et al. (1998). Those supplied for the nitrogen loading and phosphorous loading estimates were obtained from Reckhow et al. (1980). As coefficient values can vary considerably for a given land cover type across locations, all provided values should be evaluated critically before use and altered when necessary. Complete literature citations are provided in the ATtILA online help (https://github.com/USEPA/ATtILA2/wiki).</description>
     </metadata>
     <!--  
         * The coefficients node contains coefficients to be assigned to values.
@@ -293,11 +293,11 @@ For more information about the C-CAP dataset go to: https://coast.noaa.gov/digit
         * OPTIONAL ATTRIBUTES
         * Name - text, word or phrase describing class
         * filter - text, a string of one or more tool name abbreviations separated by a ";"
-        *        - possible abbreviations are: caem, flcp, lcosp, lcp, pm, rlcp, and splcp
+        *        - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, np, plcv, pm, rlcp, and splcp
         *        - used to exclude the class from the selectable classes in the tool's GUI
         * xxxxField - text, overrides ATtILA-generated field name for output
         *           - where xxxx equals a tool name abbreviation
-        *           - possible abbreviations are: flcp, lcosp, lcp, rlcp, and splcp
+        *           - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, rlcp, and splcp
         *           - a separate xxxxField attribute can exist for each tool
         *           - must conform to the field naming conventions dictated by the output database system
 
@@ -451,17 +451,17 @@ For more information about the C-CAP dataset go to: https://coast.noaa.gov/digit
 | Pasture/Hay | agrp | 7 |
 | Unclassified | UC | 1 |
 
-<details><summary>C-CAP LAND XML</summary>
+<details><summary><b>View</b> C-CAP LAND XML</summary>
 <p>
 
 ### C-CAP LAND XML
 
 ```xml
 <?xml version='1.0' encoding='UTF-8'?>
-<lccSchema xmlns="lcc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="LCCSchema.xsd">
+<lccSchema xmlns="lcc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="lcc LCCSchema.xsd">
     <metadata>
         <name>C-CAP LAND</name>
-        <description>C-CAP LAND Land Cover Classification Schema. Water-related raster values are tagged as EXCLUDED. Excluded values are ignored when calculating the effective area of a reporting unit. Percentage metrics are based on the effective area of a reporting unit, not the total area. Coefficient values for impervious area calculations are based on those reported in Caraco et al. (1998). Those supplied for the nitrogen loading and phosphorous loading estimates were obtained from Reckhow et al. (1980). As coefficient values can vary considerably for a given land cover type across locations, all provided values should be evaluated critically before use and altered when necessary. Complete literature citations are provided in the ATtILA for ArcGIS help file.</description>
+        <description>C-CAP LAND Land Cover Classification Schema. Water-related raster values are tagged as EXCLUDED. Excluded values are ignored when calculating the effective area of a reporting unit. Percentage metrics are based on the effective area of a reporting unit, not the total area. Coefficient values for impervious area calculations are based on those reported in Caraco et al. (1998). Those supplied for the nitrogen loading and phosphorous loading estimates were obtained from Reckhow et al. (1980). As coefficient values can vary considerably for a given land cover type across locations, all provided values should be evaluated critically before use and altered when necessary. Complete literature citations are provided in the ATtILA online help (https://github.com/USEPA/ATtILA2/wiki).</description>
     </metadata>
     <!--  
         * The coefficients node contains coefficients to be assigned to values.
@@ -638,11 +638,11 @@ For more information about the C-CAP dataset go to: https://coast.noaa.gov/digit
         * OPTIONAL ATTRIBUTES
         * Name - text, word or phrase describing class
         * filter - text, a string of one or more tool name abbreviations separated by a ";"
-        *        - possible abbreviations are: caem, flcp, lcosp, lcp, pm, rlcp, and splcp
+        *        - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, np, plcv, pm, rlcp, and splcp
         *        - used to exclude the class from the selectable classes in the tool's GUI
         * xxxxField - text, overrides ATtILA-generated field name for output
         *           - where xxxx equals a tool name abbreviation
-        *           - possible abbreviations are: flcp, lcosp, lcp, rlcp, and splcp
+        *           - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, rlcp, and splcp
         *           - a separate xxxxField attribute can exist for each tool
         *           - must conform to the field naming conventions dictated by the output database system
 
@@ -771,14 +771,14 @@ For US EPA EnviroAtlas community specific MULC, you can access fact sheets from 
 | Water | wtr | 10 |
 
 
-<details><summary>MULC Blended Levels ALL XML</summary>
+<details><summary><b>View</b> MULC Blended Levels ALL XML</summary>
 <p>
 
 ### MULC Blended Levels ALL XML
 
 ```xml
 <?xml version='1.0' encoding='UTF-8'?>
-<lccSchema xmlns="lcc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="LCCSchema.xsd">
+<lccSchema xmlns="lcc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="lcc LCCSchema.xsd">
     <metadata>
         <name>EnviroAtlas Meter-Scale Urban Land Cover LAND</name>
         <description>The EnviroAtlas One Meter-scale Urban Land Cover (MULC) Data were generated individually for each EnviroAtlas community. Source imagery varies by community. Land cover classes mapped also vary by community and include the following: water, impervious surfaces, soil and barren land, trees, shrub, grass and herbaceous, agriculture, orchards, woody wetlands, and emergent wetlands. No raster values except those representing NODATA are excluded from the calculation of reporting unit effective area (i.e., effective area equals the total raster area within a reporting unit). Percentage metrics are based on the effective area of a reporting unit, not necessarily its total area.</description>
@@ -878,11 +878,11 @@ For US EPA EnviroAtlas community specific MULC, you can access fact sheets from 
         * OPTIONAL ATTRIBUTES
         * Name - text, word or phrase describing class
         * filter - text, a string of one or more tool name abbreviations separated by a ";"
-        *        - possible abbreviations are: caem, flcp, lcosp, lcp, pm, rlcp, and splcp
+        *        - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, np, plcv, pm, rlcp, and splcp
         *        - used to exclude the class from the selectable classes in the tool's GUI
         * xxxxField - text, overrides ATtILA-generated field name for output
         *           - where xxxx equals a tool name abbreviation
-        *           - possible abbreviations are: flcp, lcosp, lcp, rlcp, and splcp
+        *           - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, rlcp, and splcp
         *           - a separate xxxxField attribute can exist for each tool
         *           - must conform to the field naming conventions dictated by the output database system
 
@@ -996,14 +996,14 @@ For US EPA EnviroAtlas community specific MULC, you can access fact sheets from 
 | Soil and Barren | bar | 30 |
 | Impervious Surface | imp | 20 |
 
-<details><summary>MULC Blended Levels LAND XML</summary>
+<details><summary><b>View</b> MULC Blended Levels LAND XML</summary>
 <p>
 
 ### MULC Blended Levels LAND XML
 
 ```xml
 <?xml version='1.0' encoding='UTF-8'?>
-<lccSchema xmlns="lcc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="LCCSchema.xsd">
+<lccSchema xmlns="lcc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="lcc LCCSchema.xsd">
     <metadata>
         <name>EnviroAtlas Meter-Scale Urban Land Cover LAND</name>
         <description>The EnviroAtlas One Meter-scale Urban Land Cover (MULC) Data were generated individually for each EnviroAtlas community. Source imagery varies by community. Land cover classes mapped also vary by community and include the following: water, impervious surfaces, soil and barren land, trees, shrub, grass and herbaceous, agriculture, orchards, woody wetlands, and emergent wetlands. Water-related raster values are tagged as EXCLUDED. Excluded values are ignored when calculating the effective area of a reporting unit. Percentage metrics are based on the effective area of a reporting unit, not its total area.</description>
@@ -1103,11 +1103,11 @@ For US EPA EnviroAtlas community specific MULC, you can access fact sheets from 
         * OPTIONAL ATTRIBUTES
         * Name - text, word or phrase describing class
         * filter - text, a string of one or more tool name abbreviations separated by a ";"
-        *        - possible abbreviations are: caem, flcp, lcosp, lcp, pm, rlcp, and splcp
+        *        - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, np, plcv, pm, rlcp, and splcp
         *        - used to exclude the class from the selectable classes in the tool's GUI
         * xxxxField - text, overrides ATtILA-generated field name for output
         *           - where xxxx equals a tool name abbreviation
-        *           - possible abbreviations are: flcp, lcosp, lcp, rlcp, and splcp
+        *           - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, rlcp, and splcp
         *           - a separate xxxxField attribute can exist for each tool
         *           - must conform to the field naming conventions dictated by the output database system
 
@@ -1228,17 +1228,17 @@ Information for the 1992 version of the NLCD has been archived, but for general 
 | Pasture/Hay | agrp | 81 |
 | Cultivated Crop | agrc | 61,82,83,84 |
 
-<details><summary>NLCD (1992 Beta) ALL XML</summary>
+<details><summary><b>View</b> NLCD (1992 Beta) ALL XML</summary>
 <p>
 
 ### NLCD (1992 Beta) ALL XML
 
 ```xml
 <?xml version='1.0' encoding='UTF-8'?>
-<lccSchema xmlns="lcc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="LCCSchema.xsd">
+<lccSchema xmlns="lcc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="lcc LCCSchema.xsd">
     <metadata>
         <name>NLCD (1992 Beta) ALL</name>
-        <description>National Land Cover Database (1992 Beta) ALL Land Cover Classification Schema. Only viable for the NLCD dataset produced in 1992. No raster values except those representing NODATA are excluded from the calculation of reporting unit effective area (i.e., effective area equals the total raster area within a reporting unit). Coefficient values for impervious area calculations are based on those reported in Caraco et al. (1998). Those supplied for the nitrogen loading and phosphorous loading estimates were obtained from Reckhow et al. (1980). As coefficient values can vary considerably for a given land cover type across locations, all provided values should be evaluated critically before use and altered when necessary. Complete literature citations are provided in the ATtILA for ArcGIS help file.</description>
+        <description>National Land Cover Database (1992 Beta) ALL Land Cover Classification Schema. Only viable for the NLCD dataset produced in 1992. No raster values except those representing NODATA are excluded from the calculation of reporting unit effective area (i.e., effective area equals the total raster area within a reporting unit). Coefficient values for impervious area calculations are based on those reported in Caraco et al. (1998). Those supplied for the nitrogen loading and phosphorous loading estimates were obtained from Reckhow et al. (1980). As coefficient values can vary considerably for a given land cover type across locations, all provided values should be evaluated critically before use and altered when necessary. Complete literature citations are provided in the ATtILA online help (https://github.com/USEPA/ATtILA2/wiki).</description>
     </metadata>
     <!--  
         * The coefficients node contains coefficients to be assigned to values.
@@ -1390,11 +1390,11 @@ Information for the 1992 version of the NLCD has been archived, but for general 
         * OPTIONAL ATTRIBUTES
         * Name - text, word or phrase describing class
         * filter - text, a string of one or more tool name abbreviations separated by a ";"
-        *        - possible abbreviations are: caem, flcp, lcosp, lcp, pm, rlcp, and splcp
+        *        - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, np, plcv, pm, rlcp, and splcp
         *        - used to exclude the class from the selectable classes in the tool's GUI
         * xxxxField - text, overrides ATtILA-generated field name for output
         *           - where xxxx equals a tool name abbreviation
-        *           - possible abbreviations are: flcp, lcosp, lcp, rlcp, and splcp
+        *           - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, rlcp, and splcp
         *           - a separate xxxxField attribute can exist for each tool
         *           - must conform to the field naming conventions dictated by the output database system
 
@@ -1532,17 +1532,17 @@ Information for the 1992 version of the NLCD has been archived, but for general 
 | Pasture/Hay | agrp | 81 |
 | Cultivated Crop | agrc | 61,82,83,84 |
 
-<details><summary>NLCD (1992 Beta) LAND XML</summary>
+<details><summary><b>View</b> NLCD (1992 Beta) LAND XML</summary>
 <p>
 
 ### NLCD (1992 Beta) LAND XML
 
 ```xml
 <?xml version='1.0' encoding='UTF-8'?>
-<lccSchema xmlns="lcc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="LCCSchema.xsd">
+<lccSchema xmlns="lcc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="lcc LCCSchema.xsd">
     <metadata>
         <name>NLCD (1992 Beta) LAND</name>
-        <description>National Land Cover Database 1992 LAND Land Cover Classification Schema. Only viable for the NLCD dataset produced in 1992. Water-related raster values are tagged as EXCLUDED. Excluded values are ignored when calculating the effective area of a reporting unit. Percentage metrics are based on the effective area of a reporting unit, not the total area. Coefficient values for impervious area calculations are based on those reported in Caraco et al. (1998). Those supplied for the nitrogen loading and phosphorous loading estimates were obtained from Reckhow et al. (1980). As coefficient values can vary considerably for a given land cover type across locations, all provided values should be evaluated critically before use and altered when necessary. Complete literature citations are provided in the ATtILA for ArcGIS help file.</description>
+        <description>National Land Cover Database 1992 LAND Land Cover Classification Schema. Only viable for the NLCD dataset produced in 1992. Water-related raster values are tagged as EXCLUDED. Excluded values are ignored when calculating the effective area of a reporting unit. Percentage metrics are based on the effective area of a reporting unit, not the total area. Coefficient values for impervious area calculations are based on those reported in Caraco et al. (1998). Those supplied for the nitrogen loading and phosphorous loading estimates were obtained from Reckhow et al. (1980). As coefficient values can vary considerably for a given land cover type across locations, all provided values should be evaluated critically before use and altered when necessary. Complete literature citations are provided in the ATtILA online help (https://github.com/USEPA/ATtILA2/wiki).</description>
     </metadata>
     <!--  
         * The coefficients node contains coefficients to be assigned to values.
@@ -1694,11 +1694,11 @@ Information for the 1992 version of the NLCD has been archived, but for general 
         * OPTIONAL ATTRIBUTES
         * Name - text, word or phrase describing class
         * filter - text, a string of one or more tool name abbreviations separated by a ";"
-        *        - possible abbreviations are: caem, flcp, lcosp, lcp, pm, rlcp, and splcp
+        *        - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, np, plcv, pm, rlcp, and splcp
         *        - used to exclude the class from the selectable classes in the tool's GUI
         * xxxxField - text, overrides ATtILA-generated field name for output
         *           - where xxxx equals a tool name abbreviation
-        *           - possible abbreviations are: flcp, lcosp, lcp, rlcp, and splcp
+        *           - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, rlcp, and splcp
         *           - a separate xxxxField attribute can exist for each tool
         *           - must conform to the field naming conventions dictated by the output database system
 
@@ -1836,17 +1836,17 @@ For more information about the National Land Cover Dataset go to: http://www.mrl
 | Pasture/Hay | agrp | 81 |
 | Cultivated Crop | agrc | 82 |
 
-<details><summary>NLCD ALL XML</summary>
+<details><summary><b>View</b> NLCD ALL XML</summary>
 <p>
 
 ### NLCD ALL XML
 
 ```xml
 <?xml version='1.0' encoding='UTF-8'?>
-<lccSchema xmlns="lcc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="LCCSchema.xsd">
+<lccSchema xmlns="lcc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="lcc LCCSchema.xsd">
     <metadata>
         <name>NLCD ALL</name>
-        <description>National Land Cover Database ALL Land Cover Classification Schema. Viable for the NLCD datasets produced in 2001 or later. No raster values except those representing NODATA are excluded from the calculation of reporting unit effective area (i.e., effective area equals the total raster area within a reporting unit). Coefficient values for impervious area calculations are based on those reported in Caraco et al. (1998). Those supplied for the nitrogen loading and phosphorous loading estimates were obtained from Reckhow et al. (1980). As coefficient values can vary considerably for a given land cover type across locations, all provided values should be evaluated critically before use and altered when necessary. Complete literature citations are provided in the ATtILA for ArcGIS help file.</description>
+        <description>National Land Cover Database ALL Land Cover Classification Schema. Viable for the NLCD datasets produced in 2001 or later. No raster values except those representing NODATA are excluded from the calculation of reporting unit effective area (i.e., effective area equals the total raster area within a reporting unit). Coefficient values for impervious area calculations are based on those reported in Caraco et al. (1998). Those supplied for the nitrogen loading and phosphorous loading estimates were obtained from Reckhow et al. (1980). As coefficient values can vary considerably for a given land cover type across locations, all provided values should be evaluated critically before use and altered when necessary. Complete literature citations are provided in the ATtILA online help (https://github.com/USEPA/ATtILA2/wiki).</description>
     </metadata>
     <!--  
         * The coefficients node contains coefficients to be assigned to values.
@@ -1998,11 +1998,11 @@ For more information about the National Land Cover Dataset go to: http://www.mrl
         * OPTIONAL ATTRIBUTES
         * Name - text, word or phrase describing class
         * filter - text, a string of one or more tool name abbreviations separated by a ";"
-        *        - possible abbreviations are: caem, flcp, lcosp, lcp, pm, rlcp, and splcp
+        *        - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, np, plcv, pm, rlcp, and splcp
         *        - used to exclude the class from the selectable classes in the tool's GUI
         * xxxxField - text, overrides ATtILA-generated field name for output
         *           - where xxxx equals a tool name abbreviation
-        *           - possible abbreviations are: flcp, lcosp, lcp, rlcp, and splcp
+        *           - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, rlcp, and splcp
         *           - a separate xxxxField attribute can exist for each tool
         *           - must conform to the field naming conventions dictated by the output database system
 
@@ -2142,17 +2142,17 @@ For more information about the National Land Cover Dataset go to: http://www.mrl
 | Pasture/Hay | agrp | 81 |
 | Cultivated Crop | agrc | 82 |
 
-<details><summary>NLCD LAND XML</summary>
+<details><summary><b>View</b> NLCD LAND XML</summary>
 <p>
 
 ### NLCD LAND XML
 
 ```xml
 <?xml version='1.0' encoding='UTF-8'?>
-<lccSchema xmlns="lcc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="LCCSchema.xsd">
+<lccSchema xmlns="lcc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="lcc LCCSchema.xsd">
     <metadata>
         <name>NLCD LAND</name>
-        <description>National Land Cover Database LAND Land Cover Classification Schema. Viable for the NLCD datasets produced in 2001 or later. Water-related raster values are tagged as EXCLUDED. Excluded values are ignored when calculating the effective area of a reporting unit. Percentage metrics are based on the effective area of a reporting unit, not the total area. Coefficient values for impervious area calculations are based on those reported in Caraco et al. (1998). Those supplied for the nitrogen loading and phosphorous loading estimates were obtained from Reckhow et al. (1980). As coefficient values can vary considerably for a given land cover type across locations, all provided values should be evaluated critically before use and altered when necessary. Complete literature citations are provided in the ATtILA for ArcGIS help file.</description>
+        <description>National Land Cover Database LAND Land Cover Classification Schema. Viable for the NLCD datasets produced in 2001 or later. Water-related raster values are tagged as EXCLUDED. Excluded values are ignored when calculating the effective area of a reporting unit. Percentage metrics are based on the effective area of a reporting unit, not the total area. Coefficient values for impervious area calculations are based on those reported in Caraco et al. (1998). Those supplied for the nitrogen loading and phosphorous loading estimates were obtained from Reckhow et al. (1980). As coefficient values can vary considerably for a given land cover type across locations, all provided values should be evaluated critically before use and altered when necessary. Complete literature citations are provided in the ATtILA online help (https://github.com/USEPA/ATtILA2/wiki).</description>
     </metadata>
     <!--  
         * The coefficients node contains coefficients to be assigned to values.
@@ -2304,11 +2304,11 @@ For more information about the National Land Cover Dataset go to: http://www.mrl
         * OPTIONAL ATTRIBUTES
         * Name - text, word or phrase describing class
         * filter - text, a string of one or more tool name abbreviations separated by a ";"
-        *        - possible abbreviations are: caem, flcp, lcosp, lcp, pm, rlcp, and splcp
+        *        - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, np, plcv, pm, rlcp, and splcp
         *        - used to exclude the class from the selectable classes in the tool's GUI
         * xxxxField - text, overrides ATtILA-generated field name for output
         *           - where xxxx equals a tool name abbreviation
-        *           - possible abbreviations are: flcp, lcosp, lcp, rlcp, and splcp
+        *           - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, rlcp, and splcp
         *           - a separate xxxxField attribute can exist for each tool
         *           - must conform to the field naming conventions dictated by the output database system
 
@@ -2434,14 +2434,14 @@ For more information about the WorldCover 2020 dataset go to: https://worldcover
 | Agriculture | ag | 40 |
 | Row Crops | agrc | 40 |
 
-<details><summary>WorldCover 2020 ALL XML</summary>
+<details><summary><b>View</b> WorldCover 2020 ALL XML</summary>
 <p>
 
 ### WorldCover 2020 ALL XML
 
 ```xml
 <?xml version='1.0' encoding='UTF-8'?>
-<lccSchema xmlns="lcc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="LCCSchema.xsd">
+<lccSchema xmlns="lcc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="lcc LCCSchema.xsd">
     <metadata>
         <name>WorldCover 2020 ALL</name>
         <description>WorldCover 2020 ALL Land Cover Classification Schema. WorldCover is a 10 m resolution 2020 global land cover product from the European Space Agency (ESA) based on both Sentinel-1 and Sentinel-2 data, containing 11 land cover classes. No raster values except those representing NODATA are excluded from the calculation of reporting unit effective area (i.e., effective area equals the total raster area within a reporting unit). Percentage metrics are based on the effective area of a reporting unit, not necessarily its total area.</description>
@@ -2480,7 +2480,7 @@ For more information about the WorldCover 2020 dataset go to: https://worldcover
         * value - decimal, weighting/calculation factor
      -->
     <values>
-	      <value Id="0" Name="NODATA" excluded="true">
+        <value Id="0" Name="NODATA" excluded="true">
             <coefficient Id="IMPERVIOUS" value="0.0" />
             <coefficient Id="NITROGEN" value="0.0" />
             <coefficient Id="PHOSPHORUS" value="0.0" />
@@ -2510,7 +2510,7 @@ For more information about the WorldCover 2020 dataset go to: https://worldcover
             <coefficient Id="NITROGEN" value="0.0" />
             <coefficient Id="PHOSPHORUS" value="0.0" />
         </value>
-		<value Id="60" Name="Bare/Sparse Vegetation">
+        <value Id="60" Name="Bare/Sparse Vegetation">
             <coefficient Id="IMPERVIOUS" value="0.0" />
             <coefficient Id="NITROGEN" value="0.0" />
             <coefficient Id="PHOSPHORUS" value="0.0" />
@@ -2551,11 +2551,11 @@ For more information about the WorldCover 2020 dataset go to: https://worldcover
         * OPTIONAL ATTRIBUTES
         * Name - text, word or phrase describing class
         * filter - text, a string of one or more tool name abbreviations separated by a ";"
-        *        - possible abbreviations are: caem, flcp, lcosp, lcp, pm, rlcp, and splcp
+        *        - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, np, plcv, pm, rlcp, and splcp
         *        - used to exclude the class from the selectable classes in the tool's GUI
         * xxxxField - text, overrides ATtILA-generated field name for output
         *           - where xxxx equals a tool name abbreviation
-        *           - possible abbreviations are: flcp, lcosp, lcp, rlcp, and splcp
+        *           - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, rlcp, and splcp
         *           - a separate xxxxField attribute can exist for each tool
         *           - must conform to the field naming conventions dictated by the output database system
 
@@ -2566,12 +2566,12 @@ For more information about the WorldCover 2020 dataset go to: https://worldcover
     <classes>
         <class Id="NI" Name="All Natural Land Use" filter="" lcpField="NINDEX">
             <class Id="veg" Name="Natural Vegetation" filter="">
-				<class Id="for" Name="Trees/Forest" filter="">
-					<value Id="10" />
-				</class>
+                <class Id="for" Name="Trees/Forest" filter="">
+                    <value Id="10" />
+                </class>
                 <class Id="mfor" Name="Trees/Forest, Orchards, and Woody Wetlands" filter="">
-					<value Id="10" />
-					<value Id="95" />
+                    <value Id="10" />
+                    <value Id="95" />
                 </class>
                 <class Id="grs" Name="Grass and Herbaceous" filter="">
                     <value Id="30" />
@@ -2579,7 +2579,7 @@ For more information about the WorldCover 2020 dataset go to: https://worldcover
                 <class Id="shb" Name="Shrub" filter="">
                     <value Id="20" />
                 </class>
-				<class Id="tun" Name="Tundra" filter="">
+                <class Id="tun" Name="Tundra" filter="">
                     <value Id="100" />
                 </class>
                 <class Id="wet" Name="Wetlands" filter="">
@@ -2591,26 +2591,26 @@ For more information about the WorldCover 2020 dataset go to: https://worldcover
                     </class>
                 </class>
             </class>
-			<class Id="bar" Name="Soil and Barren" filter="">
-				<value Id="60" />
-			</class>
-			<class Id="ice" Name="Snow and Ice" filter="">
-				<value Id="70" />
-			</class>
-			<class Id="wtr" Name="Water" filter="">
-				<value Id="80" />
-			</class>
+            <class Id="bar" Name="Soil and Barren" filter="">
+                <value Id="60" />
+            </class>
+            <class Id="ice" Name="Snow and Ice" filter="">
+                <value Id="70" />
+            </class>
+            <class Id="wtr" Name="Water" filter="">
+                <value Id="80" />
+            </class>
         </class>
-		<class Id="UI" Name="All Human Land Use" filter="" lcpField="UINDEX">
-			<class Id="imp" Name="Impervious Surface" filter="">
-				<value Id="50" />
-			</class>
-			<class Id="ag" Name="Agriculture" filter="">
-				<class Id="agrc" Name="Row Crops" filter="">
-					<value Id="40" />
-				</class>
-			</class>
-		</class>
+        <class Id="UI" Name="All Human Land Use" filter="" lcpField="UINDEX">
+            <class Id="imp" Name="Impervious Surface" filter="">
+                <value Id="50" />
+            </class>
+            <class Id="ag" Name="Agriculture" filter="">
+                <class Id="agrc" Name="Row Crops" filter="">
+                    <value Id="40" />
+                </class>
+            </class>
+        </class>
     </classes>
 </lccSchema>
 ```
@@ -2674,14 +2674,14 @@ For more information about the WorldCover 2020 dataset go to: https://worldcover
 | Agriculture | ag | 40 |
 | Row Crops | agrc | 40 |
 
-<details><summary>WorldCover 2020 LAND XML</summary>
+<details><summary><b>View</b> WorldCover 2020 LAND XML</summary>
 <p>
 
 ### WorldCover 2020 LAND XML
 
 ```xml
 <?xml version='1.0' encoding='UTF-8'?>
-<lccSchema xmlns="lcc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="LCCSchema.xsd">
+<lccSchema xmlns="lcc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="lcc LCCSchema.xsd">
     <metadata>
         <name>WorldCover 2020 LAND</name>
         <description>WorldCover 2020 LAND Land Cover Classification Schema. Water-related raster values are tagged as EXCLUDED. Excluded values are ignored when calculating the effective area of a reporting unit. Percentage metrics are based on the effective area of a reporting unit, not its total area (i.e., class area / effective area * 100 = metric value).  WorldCover is a 10 m resolution 2020 global land cover product from the European Space Agency (ESA) based on both Sentinel-1 and Sentinel-2 data, containing 11 land cover classes.</description>
@@ -2720,7 +2720,7 @@ For more information about the WorldCover 2020 dataset go to: https://worldcover
         * value - decimal, weighting/calculation factor
      -->
     <values>
-	      <value Id="0" Name="NODATA" excluded="true">
+        <value Id="0" Name="NODATA" excluded="true">
             <coefficient Id="IMPERVIOUS" value="0.0" />
             <coefficient Id="NITROGEN" value="0.0" />
             <coefficient Id="PHOSPHORUS" value="0.0" />
@@ -2791,11 +2791,11 @@ For more information about the WorldCover 2020 dataset go to: https://worldcover
         * OPTIONAL ATTRIBUTES
         * Name - text, word or phrase describing class
         * filter - text, a string of one or more tool name abbreviations separated by a ";"
-        *        - possible abbreviations are: caem, flcp, lcosp, lcp, pm, rlcp, and splcp
+        *        - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, np, plcv, pm, rlcp, and splcp
         *        - used to exclude the class from the selectable classes in the tool's GUI
         * xxxxField - text, overrides ATtILA-generated field name for output
         *           - where xxxx equals a tool name abbreviation
-        *           - possible abbreviations are: flcp, lcosp, lcp, rlcp, and splcp
+        *           - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, rlcp, and splcp
         *           - a separate xxxxField attribute can exist for each tool
         *           - must conform to the field naming conventions dictated by the output database system
 
