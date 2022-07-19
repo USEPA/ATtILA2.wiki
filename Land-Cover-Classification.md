@@ -530,15 +530,15 @@ While many programs/websites are available, the procedure for conducting syntax 
 
 To use Notepad++ for validation, the XML plugin must be installed. To install the plugin, select 'Plugins Admin...' from the Plugins dropdown menu.
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/NppPluginsMenu.png?raw=true> "Screenshot of the Notepad++ application window with the Plugins Admin selection highlighted")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/NppPluginsMenu.png?raw=true> "Screenshot of the Notepad++ application window with the Plugins Admin selection highlighted")
 
 Once the Plugin Manager dialog box opens, select the Available tab and then click on XML Tools. Select Install. Notepad++ will typically ask to close and restart to finish the installation. If not, after installation is complete, close the Plugin Manager dialog.
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/NppPluginManager.png?raw=true> "Screenshot of the Plugins Admin manager dialog in Notepad++")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/NppPluginManager.png?raw=true> "Screenshot of the Plugins Admin manager dialog in Notepad++")
 
 The XML Tools item will now be available from the Plugins dropdown menu.
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/NppPluginsMenuXmlAddedPro.png?raw=true> "Example of Plugins Menu for Notepad++ with XML Tools added")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/NppPluginsMenuXmlAddedPro.png?raw=true> "Example of Plugins Menu for Notepad++ with XML Tools added")
 
 #### XML Validation - Step One
 
@@ -551,32 +551,32 @@ Validation is typically a two step process. The first step ensures that the XML 
 
 Checking of XML syntax rules is rather straightforward. Once your XML LCC documented is loaded into Notepad++, select "Check XML syntax now" from the XML Tools plugin menu.
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/NppXmlToolsDropdown.png?raw=true> "Screenshot of XML Tools menu options")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/NppXmlToolsDropdown.png?raw=true> "Screenshot of XML Tools menu options")
 
 If all is correct, a message similar to the one below should appear indicating that no errors were detected, and you can proceed to step two.
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlNoSyntaxError.png?raw=true> "Screenshot of XML Tools' No syntax error detected notice")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlNoSyntaxError.png?raw=true> "Screenshot of XML Tools' No syntax error detected notice")
 
 If an error does exist, an error dialog will appear, and the error must be located and corrected before continuing. A couple examples of error messages are provided below.
 
   Example: End tag error. 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlToolsEndTagError.png?raw=true> "Screenshot of an XML end tag validation error")  
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlToolsEndTagError.png?raw=true> "Screenshot of an XML end tag validation error")  
   On line four, in the metadata element, the end-tag for the \<name\> attribute is missing a backslash. Each start-tag (e.g., **\<name\>**) must have a matching end-tag. The end-tag can be either a non-empty element, (e.g., **\</name\>**), or an empty element (**/\>**).
 
   Example: Mismatched tags error
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlToolsMismatchedTagsError.png?raw=true> "Screenshot of an XML mismatched tags validation error")  
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlToolsMismatchedTagsError.png?raw=true> "Screenshot of an XML mismatched tags validation error")  
   On line 45, the end-tag is \</Value\> while the start tag on line 41 was \<value\>. This causes an error because XML is case-sensitive. This error can be corrected by changing the end-tag from \<Value\> to \<value\>.  
 
   Example: Unquoted attribute error  
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlToolsUnquotedAttributeError.png?raw=true> "Screenshot of XML unquoted attribute validation error")  
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlToolsUnquotedAttributeError.png?raw=true> "Screenshot of XML unquoted attribute validation error")  
   On line 174, the value for the Id attribute is missing quotation marks. Attribute values must be quoted. This error can be correct by changing the attribute assignment from, Id=for, to Id="for".
   
   Example: Misquoted attribute error  
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlToolsMisquotedAttributeError.png?raw=true> "Screenshot of XML misquoted attribute validation error")  
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlToolsMisquotedAttributeError.png?raw=true> "Screenshot of XML misquoted attribute validation error")  
   On line 174, the error is caused by not closing the quotations for the Id attribute value. The value assignment of 'for' is missing its end-quote. Correct this error by changing the attribute assignment from, Id="for, to Id="for".
   
   Example: Missing bracket error  
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlToolsSharpBracketError.png?raw=true> "Screenshot of XML missing bracket validation error")  
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlToolsSharpBracketError.png?raw=true> "Screenshot of XML missing bracket validation error")  
   On line 175, an XML Parsing error occurred. This error may be more difficult to troubleshoot than previous examples. It is caused by the class start-tag on line 174 missing its closing sharp bracket. The correct start-tag phrasing for this example is: <class Id="for" Name="Forest" filter=""**>**.  
 
 Using the information from the error message will often quickly lead to the problem area in the text, but in certain cases, such as in our last example error message, locating and correcting the cause of the error requires a careful examination of the entire XML document. If the errors are not readily apparent, forgo manually editing your LCC XML document, and perform your final edits in the [LCC Editor](#land-cover-classification-editor).
@@ -595,27 +595,27 @@ You perform the validation step in much the same way as checking the XML's synta
 
 If you have placed a reference to the XSD file in the [root element of the LCC XML document](#root-element-lccschema), the XML editor should be able to locate the XSD file and perform the validation checks. If the XSD file is not found in the referenced location or if there is an error in the [root element](#root-element-lccschema), the following error message may appear:
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlToolsSchemaNotFound.png?raw=true> "XSD file not found error message")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlToolsSchemaNotFound.png?raw=true> "XSD file not found error message")
 
 If the LCC XML document does not contain a reference to an XSD file in its [root element](<RootElementlccSchema.md>), Notepad++ will open a "Select file..." dialog allowing you to locate the XSD file yourself.
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XMLToolsSelectXSDPro.png?raw=true> "XSD file selection dialog box")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XMLToolsSelectXSDPro.png?raw=true> "XSD file selection dialog box")
 
 Again, the ATtILA XSD file is located in the ToolboxSource \> LandCoverClassifications folder in the ATtILA toolbox destination folder ([see Installing ATtILA][Installing ATtILA]. It is named, "LCCSchema.xsd", and a copy of its contents can be found [here](#xml-schema-definition-xsd-file).
 
 If all goes well, a "No error detected" statement will appear.
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlNoSyntaxError.png?raw=true> "No error detected dialog box")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlNoSyntaxError.png?raw=true> "No error detected dialog box")
 
 If any problems are encountered, Notepad++ will alert you with an Information dialog describing the problem. The descriptions tend to be detailed, but, depending on your validation application, the exact location of the troublesome element in the LCC XML document may or may not be difficult to locate (see example errors below).
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlToolsSchemaError1.png?raw=true> "Example missing attribute XSD validation error screenshot")  
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlToolsSchemaError1.png?raw=true> "Example missing attribute XSD validation error screenshot")  
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlToolsSchemaError2.png?raw=true> "Example undefined attribute XSD validation error screenshot")  
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlToolsSchemaError2.png?raw=true> "Example undefined attribute XSD validation error screenshot")  
 
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlToolsSchemaError3.png?raw=true> "Example undefined attribute XSD validation error screenshot")  
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlToolsSchemaError3.png?raw=true> "Example undefined attribute XSD validation error screenshot")  
   
-  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlToolsSchemaError4.png?raw=true> "Example invalid data content attribute XSD validation error screenshot")  
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlToolsSchemaError4.png?raw=true> "Example invalid data content attribute XSD validation error screenshot")  
 
 Once validation steps one and two are performed without error reports, your LCC XML document should be ready for use with ATtILA. If any problems do occur during tool execution, please reread the section, [ATtILA's LCC XML Document](#attilas-lcc-xml-document), and amend your file as necessary. As mentioned above, if the errors are not readily apparent, forgo manually editing your LCC XML document, and perform your final edits in the [LCC Editor](#land-cover-classification-editor).
 
