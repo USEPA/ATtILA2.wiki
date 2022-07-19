@@ -565,7 +565,7 @@ If an error does exist, an error dialog will appear, and the error must be locat
 
   Example: Mismatched tags error
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlToolsMismatchedTagsError.png?raw=true> "Screenshot of an XML mismatched tags validation error")  
-  On line 45, the end-tag is \</Value\> while the start tag on line 41 was \<value\>. This causes an error because XML is case-sensitive. This error can be corrected by changing the end-tag from \<Value\> to \<value\>.  
+  On line 45, the end-tag is \</Value\> while the start tag on line 41 was \<value\>. This causes an error because XML is case-sensitive. This error can be corrected by changing the end-tag from \</Value\> to \</value\>.  
 
   Example: Unquoted attribute error  
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlToolsUnquotedAttributeError.png?raw=true> "Screenshot of XML unquoted attribute validation error")  
