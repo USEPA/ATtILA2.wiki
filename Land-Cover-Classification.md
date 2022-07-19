@@ -12,7 +12,7 @@ LCC files utilize XML formatting to define these properties for an associated La
 
 LCC files may be created or edited to allow users to customize the properties of the land cover classes to meet their objectives.
   
-It is recommended that users create or edit LCC schema XML documents using the [Land Cover Classification Editor](#land-cover-classification-editor) that accompanies ATtILA to reduce the possibility of introducing errors. See [Create or Modify Land Cover Classification](<CreateorModifyLandCoverClassific>) for more information on this tool. No previous experience editing XML files is necessary to edit the XML using the LCC Editor, which provides an easy-to-use interface. 
+It is recommended that users create or edit LCC schema XML documents using the [Land Cover Classification Editor](#land-cover-classification-editor) (LCC Editor) that accompanies ATtILA to reduce the possibility of introducing errors. See [Create or Modify Land Cover Classification](<CreateorModifyLandCoverClassific>) for more information on this tool. No previous experience editing XML files is necessary to edit the XML using the LCC Editor, which provides an easy-to-use interface. 
 
 LCC XML documents may also be created or edited using any standard text editor following the syntax guidelines provided in [ATtILA's LCC XML Document](#attilas-lcc-xml-document) section.
 
@@ -49,7 +49,7 @@ Detailed descriptions, applications, and possible restrictions for each element 
 *Basic structure of ATtILA's Land Cover Classification schema XML document: all required elements.*
 ```xml
 <?xml version='1.0' encoding='utf-8'?>
-<lccSchema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="lcc" xsi:noNamespaceSchemaLocation="XSD_FILE_PATH">
+<lccSchema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="lcc" xsi:schemaLocation="lcc XSD_FILE_PATH">
 	<metadata>
 		<name></name>
 		<description></description>
@@ -110,7 +110,7 @@ The first line of the LCC XML document is an XML declaration statement. It is no
 ### Root Element: lccSchema
 *Basic structure of ATtILA's Land Cover Classification schema XML document: **Root element (lccSchema)**.*
 ```xml
-<lccSchema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="lcc" xsi:noNamespaceSchemaLocation="XSD_FILE_PATH">
+<lccSchema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="lcc" xsi:schemaLocation="lcc XSD_FILE_PATH">
     .  
     .
     .
@@ -125,7 +125,7 @@ The XSD information, if included, appears in the following form:
 
 
 ```xml
-<lccSchema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="lcc" xsi:noNamespaceSchemaLocation="XSD_FILE_PATH">
+<lccSchema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="lcc" xsi:schemaLocation="lcc XSD_FILE_PATH">
 ```
 
 where XSD\_FILE\_PATH is the relative or absolute path of the XML schema file. When the XML file is located in the same folder as the designated XSD file, the XSD\_FILE\_PATH is simply the name of the XSD file.
@@ -135,7 +135,7 @@ The XSD file prepared for validating ATtILA's XML documents is named LCCSchema.x
 You can include the following line as your root element if you place your custom XML document in the same folder as the XSD file:
 
 ```xml
-<lccSchema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="lcc" xsi:noNamespaceSchemaLocation="LCCSchema.xsd">
+<lccSchema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="lcc" xsi:schemaLocation="lcc LCCSchema.xsd">
 ```
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#root-element-lccschema)
@@ -297,7 +297,7 @@ The default setting for the **excluded** attribute is excluded="false" (i.e., if
 
 <br>
 
-#### VALUE ELEMENTS WITH COEFFICIENT ELEMENTS  
+#### Value Elements with Coefficient Elements  
 A Value element can also contain one or more Coefficient elements. These Coefficient elements are optional unless the user is planning on generating metrics using the [Land Cover Coefficient Calculator][LCCC] tool. See the caution note below for more specifics on when \<coefficient\> elements must be supplied. If any \<coefficient\> element is provided, it needs to contain the following attributes:
 
   * **Id** - text (Either 'NITROGEN', 'PHOSPHORUS', or 'IMPERVIOUS').
@@ -355,7 +355,7 @@ The \<classes\> element contains values from a land cover raster grouped into on
   
   * ***filter** - text, a string of one or more tool name abbreviations ([caem][CAEM], [flcp][FLCP], [flcv][FLCV], [lcosp][LCOSP], [lcp][LCP], [np][NP], [plcv][PLCV], [pm][PM], [rlcp][RLCP], or [splcp][SPLCP]) separated by a ";" (optional, can be the empty string, "")*
   
-  * ***xxxxField** - text, where xxxx equals a tool name abbreviation ([flcp][FLCP], [lcosp][LCOSP], [lcp][LCP], [rlcp][RLCP], or [splcp][SPLCP]). A separate xxxxField attribute can exist for each tool (optional, can be the empty string, "")*
+  * ***xxxxField** - text, where xxxx equals a tool name abbreviation ([caem][CAEM], [flcp][FLCP], [flcv][FLCV], [lcosp][LCOSP], [lcp][LCP], [rlcp][RLCP], or [splcp][SPLCP]). A separate xxxxField attribute can exist for each tool (optional, can be the empty string, "")*
 
 A \<class\> element can contain either \<value\> elements or additional \<class\> elements but not both types. A \<class\> element contained within another \<class\> element is known as a child class. The containing \<class\> element is the parent class. A \<value\> element within a \<class\> element has only one attribute:
 
@@ -410,7 +410,7 @@ In the above example, the \<class\> element's attributes are listed next to its 
 **Id** is a text string used to identify the defined set of raster grid values as a group (i.e., class) for analysis. In addition, the class **Id** attribute is used as a base to auto-generate output metric field names when no ***xxxxField*** class attribute is provided (see below) or if the ***xxxxField*** attribute is an empty string. Each ATtILA tool has a predefined prefix and/or suffix which it will use in conjunction with the **Id** attribute string to auto-generate field names. See the help section for each individual tool ([caem][CAEM], [flcp][FLCP], [flcv][FLCV], [lcosp][LCOSP], [lcp][LCP], [np][NP], [plcv][PLCV], [pm][PM], [rlcp][RLCP], and [splcp][SPLCP]) to learn more.
 
 ***xxxxField Attribute (optional)***  
-The attribute, ***xxxxField***, where xxxx equals a tool name abbreviation, is a text string used as the default output field name. Only the tools [flcp](<FloodplainLandCoverProportions>), [lcosp](<LandCoveronSlopeProportions.md>), [lcp](<LandCoverProportions.md>), [rlcp](<RiparianLandCoverProportions.md>), and [splcp](<SamplePointLandCoverProportions.md>) can make use of the ***xxxxField*** attribute. If no ***xxxxField*** attribute is provided or if the ***xxxxField*** attribute contains an empty string, ATtILA will auto-generate an output field name using the class **Id** attribute as a base (see above). A separate ***xxxxField*** attribute can exist in the \<class\> element for each applicable tool (e.g., \<class Id="nat" Name="All natural land use" filter="" lcpField="NINDEX" rlcpField="RNatural"\>).
+The attribute, ***xxxxField***, where xxxx equals a tool name abbreviation, is a text string used as the default output field name. Only the tools [caem](<CoreAndEdgeMetrics.md>), [flcp](<FloodplainLandCoverProportions>), [flcv](<FacilityLandCoverViews.md>), [lcosp](<LandCoveronSlopeProportions.md>), [lcp](<LandCoverProportions.md>), [rlcp](<RiparianLandCoverProportions.md>), and [splcp](<SamplePointLandCoverProportions.md>) can make use of the ***xxxxField*** attribute. If no ***xxxxField*** attribute is provided or if the ***xxxxField*** attribute contains an empty string, ATtILA will auto-generate an output field name using the class **Id** attribute as a base (see above). A separate ***xxxxField*** attribute can exist in the \<class\> element for each applicable tool (e.g., \<class Id="nat" Name="All natural land use" filter="" lcpField="NINDEX" rlcpField="RNatural"\>).
 
 ***CAUTION:** The **Id** attribute, if used for output field naming, or the **xxxxField** attribute, if provided, must be unique among the different \<class\> elements or identical field names can be generated between classes. If duplicate field names are present, only one is added to the output table. During metric runs, all previous values calculated for that field will be overwritten by the last metric processed with the duplicate field name.*
 
@@ -500,7 +500,7 @@ The [Supplied Land Cover Classification schemas][LCC Schemas] that come with ATt
 	*	- used to exclude the class from the selectable classes in the tool's GUI
 	* xxxxField - text, overrides ATtILA-generated field name for output
 	*	- where xxxx equals a tool name abbreviation
-	*	- possible abbreviations are: flcp, lcosp, lcp, rlcp, and splcp
+	*	- possible abbreviations are: caem, flcp, flcv, lcosp, lcp, rlcp, and splcp
 	*	- a separate xxxxField attribute can exist for each tool
 	*	- must conform to the field naming conventions dictated by the output database system
 	
@@ -518,8 +518,106 @@ The [Supplied Land Cover Classification schemas][LCC Schemas] that come with ATt
 
 ### XML Validation
 
+Validation ensures that any self-edited LCC XML document is both properly formatted as an XML document, and that all elements necessary for ATtILA are present and correctly populated.
 
+Validation is not necessary for any LCC XML documents created with the [LCC Editor](#land-cover-classification-editor) or for any of the [Supplied Land Cover Classification Schemas][LCC Schemas] that came with ATtILA . If you have used the [LCC Editor](#land-cover-classification-editor) to create your LCC XML document, you may skip this section.
 
+**Validation is only recommended for LCC XML documents constructed outside of the [LCC Editor](#land-cover-classification-editor)**. If you have created a self-edited LCC XML file, please continue reading.
+
+To perform validations, it is necessary to have either an XML editor/validator installed on your computer or by having access to the Internet and to one of several websites that provide validation service. If you do not currently have access to an XML program, an internet search using the phrase, "validation of XML", will locate several options.
+
+While many programs/websites are available, the procedure for conducting syntax checks and validations are similar between them. We will describe the steps used within the Notepad++ v7.8.9 free source code editor. Notepad++ is available for download from [https://notepad-plus-plus.org](<https://notepad-plus-plus.org/> "target=\"\_blank\"").
+
+To use Notepad++ for validation, the XML plugin must be installed. To install the plugin, select 'Plugins Admin...' from the Plugins dropdown menu.
+
+  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/NppPluginsMenu.png?raw=true> "Screenshot of the Notepad++ application window with the Plugins Admin selection highlighted")
+
+Once the Plugin Manager dialog box opens, select the Available tab and then click on XML Tools. Select Install. Notepad++ will typically ask to close and restart to finish the installation. If not, after installation is complete, close the Plugin Manager dialog.
+
+  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/NppPluginManager.png?raw=true> "Screenshot of the Plugins Admin manager dialog in Notepad++")
+
+The XML Tools item will now be available from the Plugins dropdown menu.
+
+  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/NppPluginsMenuXmlAddedPro.png?raw=true> "Example of Plugins Menu for Notepad++ with XML Tools added")
+
+#### XML Validation - Step One
+
+Validation is typically a two step process. The first step ensures that the XML document follows standard formatting rules. Some standard rules include:
+
+  * Each start-tag (**\<tag\>**) must have a matching end-tag. The end-tag can be either a non-empty element, (**\</tag\>**), or an empty element (**/\>**).
+  * Attribute values must be quoted.
+  * Attribute names must be unique, but XML is case-sensitive so "name" is different from "Name" which is different from "NAME".
+  * Comments and processing commands cannot appear inside tags.
+
+Checking of XML syntax rules is rather straightforward. Once your XML LCC documented is loaded into Notepad++, select "Check XML syntax now" from the XML Tools plugin menu.
+
+  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/NppXmlToolsDropdown.png?raw=true> "Screenshot of XML Tools menu options")
+
+If all is correct, a message similar to the one below should appear indicating that no errors were detected, and you can proceed to step two.
+
+  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlNoSyntaxError.png?raw=true> "Screenshot of XML Tools' No syntax error detected notice")
+
+If an error does exist, an error dialog will appear, and the error must be located and corrected before continuing. A couple examples of error messages are provided below.
+
+  Example: End tag error. 
+  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlToolsEndTagError.png?raw=true> "Screenshot of an XML end tag validation error")  
+  On line four, in the metadata element, the end-tag for the \<name\> attribute is missing a backslash. Each start-tag (e.g., **\<name\>**) must have a matching end-tag. The end-tag can be either a non-empty element, (e.g., **\</name\>**), or an empty element (**/\>**).
+
+  Example: Mismatched tags error
+  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlToolsMismatchedTagsError.png?raw=true> "Screenshot of an XML mismatched tags validation error")  
+  On line 45, the end-tag is \</Value\> while the start tag on line 41 was \<value\>. This causes an error because XML is case-sensitive. This error can be corrected by changing the end-tag from \<Value\> to \<value\>.  
+
+  Example: Unquoted attribute error  
+  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlToolsUnquotedAttributeError.png?raw=true> "Screenshot of XML unquoted attribute validation error")  
+  On line 174, the value for the Id attribute is missing quotation marks. Attribute values must be quoted. This error can be correct by changing the attribute assignment from, Id=for, to Id="for".
+  
+  Example: Misquoted attribute error  
+  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlToolsMisquotedAttributeError.png?raw=true> "Screenshot of XML misquoted attribute validation error")  
+  On line 174, the error is caused by not closing the quotations for the Id attribute value. The value assignment of 'for' is missing its end-quote. Correct this error by changing the attribute assignment from, Id="for, to Id="for".
+  
+  Example: Missing bracket error  
+  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlToolsSharpBracketError.png?raw=true> "Screenshot of XML missing bracket validation error")  
+  On line 175, an XML Parsing error occurred. This error may be more difficult to troubleshoot than previous examples. It is caused by the class start-tag on line 174 missing its closing sharp bracket. The correct start-tag phrasing for this example is: <class Id="for" Name="Forest" filter=""**>**.  
+
+Using the information from the error message will often quickly lead to the problem area in the text, but in certain cases, such as in our last example error message, locating and correcting the cause of the error requires a careful examination of the entire XML document. If the errors are not readily apparent, forgo manually editing your LCC XML document, and perform your final edits in the [LCC Editor](#land-cover-classification-editor).
+
+Once all syntax errors have been corrected, you can proceed to step two.
+
+#### XML Validation - Step Two
+
+The second step of the validation process is ensuring that all XML elements necessary for ATtILA are present and correctly populated. ATtILA requires several customized elements and attributes to also be in the XML document (see [ATtILA's LCC XML Document](#attilas-lcc-xml-document)). If these items are missing or their content rules are not followed, ATtILA may fail to operate or, worse yet, produce incorrect results.
+
+To assist with this step of the validation, an XML Schema Definition (XSD) file has been provided for the ATtILA user. An XSD is a type of file that is used to formally describe the elements of an XML document, and to constrain and verify their contents. The XSD provided for ATtILA specifically controls which elements and attributes are permitted in the LCC XML document, the contents of those items, their order, and whether or not the items are required or optional.
+
+ATtILA's XSD file is located in the ToolboxSource \> LandCoverClassifications folder in the ATtILA toolbox destination folder ([see Installing ATtILA][Installing ATtILA]). It is named, "LCCSchema.xsd". A copy of its contents can be found [here](#xml-schema-definition-xsd-file).
+
+You perform the validation step in much the same way as checking the XML's syntax, but you select "Validate now" from the XML Tools plugin menu instead.
+
+If you have placed a reference to the XSD file in the [root element of the LCC XML document](#root-element-lccschema), the XML editor should be able to locate the XSD file and perform the validation checks. If the XSD file is not found in the referenced location or if there is an error in the [root element](#root-element-lccschema), the following error message may appear:
+
+  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlToolsSchemaNotFound.png?raw=true> "XSD file not found error message")
+
+If the LCC XML document does not contain a reference to an XSD file in its [root element](<RootElementlccSchema.md>), Notepad++ will open a "Select file..." dialog allowing you to locate the XSD file yourself.
+
+  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XMLToolsSelectXSDPro.png?raw=true> "XSD file selection dialog box")
+
+Again, the ATtILA XSD file is located in the ToolboxSource \> LandCoverClassifications folder in the ATtILA toolbox destination folder ([see Installing ATtILA][Installing ATtILA]. It is named, "LCCSchema.xsd", and a copy of its contents can be found [here](#xml-schema-definition-xsd-file).
+
+If all goes well, a "No error detected" statement will appear.
+
+  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlNoSyntaxError.png?raw=true> "No error detected dialog box")
+
+If any problems are encountered, Notepad++ will alert you with an Information dialog describing the problem. The descriptions tend to be detailed, but, depending on your validation application, the exact location of the troublesome element in the LCC XML document may or may not be difficult to locate (see example errors below).
+
+  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlToolsSchemaError1.png?raw=true> "Example missing attribute XSD validation error screenshot")  
+
+  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlToolsSchemaError2.png?raw=true> "Example undefined attribute XSD validation error screenshot")  
+
+  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlToolsSchemaError3.png?raw=true> "Example undefined attribute XSD validation error screenshot")  
+  
+  ![Image](<D:/ATtILA2/src/Wiki/ATtILA2help/lib/XmlToolsSchemaError4.png?raw=true> "Example invalid data content attribute XSD validation error screenshot")  
+
+Once validation steps one and two are performed without error reports, your LCC XML document should be ready for use with ATtILA. If any problems do occur during tool execution, please reread the section, [ATtILA's LCC XML Document](#attilas-lcc-xml-document), and amend your file as necessary. As mentioned above, if the errors are not readily apparent, forgo manually editing your LCC XML document, and perform your final edits in the [LCC Editor](#land-cover-classification-editor).
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#xml-validation)
 &nbsp;&nbsp;&nbsp;&nbsp;
@@ -528,7 +626,7 @@ The [Supplied Land Cover Classification schemas][LCC Schemas] that come with ATt
 ***
 
 ### XML Schema Definition (XSD) File
-An XML Schema Definition (XSD) file is a type of file used to define the structure and content of an XML file. The supplied file, LCCSchema.xsd, located in the ToolboxSource \> LandCoverClassifications folder in the ATtILA toolbox destination folder (see [Installing ATtILA][Installing ATtILA]), is provided to the user to help verify any Land Cover Classification Schema XML file created outside of the LCCEditor application contains the necessary XML elements needed by ATtILA. How to use the XSD to validate a custom XML file is described in the [XML Validation](#xml-validation) section of this document.
+An XML Schema Definition (XSD) file is a type of file used to define the structure and content of an XML file. The supplied file, LCCSchema.xsd, located in the ToolboxSource \> LandCoverClassifications folder in the ATtILA toolbox destination folder (see [Installing ATtILA][Installing ATtILA]), is provided to the user to help verify that any Land Cover Classification Schema XML file created outside of the LCCEditor application contains the necessary XML elements needed by ATtILA. How to use the XSD to validate a custom XML file is described in the [XML Validation](#xml-validation) section of this document.
 
 A copy of LCCSchema.xsd is supplied below:
 
@@ -655,11 +753,11 @@ A copy of LCCSchema.xsd is supplied below:
 			  * OPTIONAL ATTRIBUTES
 			  * Name - text, word or phrase describing class
 			  * filter - text, a string of one or more tool name abbreviations separated by a ";"
-			  *        - possible abbreviations are: caem, flcp, lcp, pm, rlcp, lcosp, and splcp
+			  *        - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, np, plcv, pm, rlcp, and splcp
 			  *        - used to exclude the class from the selectable classes in the tool's GUI
 			  * xxxxField - text, overrides ATtILA-generated field name for output
 			  *           - where xxxx equals a tool name abbreviation
-			  *           - possible abbreviations are: flcp, lcp, rlcp, lcosp, and splcp
+			  *           - possible abbreviations are: caem, flcp, flcv, lcosp, lcp, rlcp, and splcp
 			  *           - a separate xxxxField attribute can exist for each tool
 			  *           - must conform to the field naming conventions dictated by the output database system
 
@@ -708,7 +806,9 @@ A copy of LCCSchema.xsd is supplied below:
 		</xs:simpleType>
 	</xs:attribute>
     <xs:attribute type="xs:string" name="Name" use="optional"/>
+	<xs:attribute type="xs:string" name="caemField" use="optional"/>
 	<xs:attribute type="xs:string" name="flcpField" use="optional"/>
+	<xs:attribute type="xs:string" name="flcvField" use="optional"/>
     <xs:attribute type="xs:string" name="lcpField" use="optional"/>
     <xs:attribute type="xs:string" name="rlcpField" use="optional"/>
     <xs:attribute type="xs:string" name="lcospField" use="optional"/>
@@ -782,7 +882,7 @@ The Help menu provides access to the ATtILA help document and provides informati
   * **About LCCEditor** - *Provides system information about the editor.*
 
 ### Icon Toolbar
-  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccIconToolbarPro.png?raw=true> "Land Cover Classification editor toolbar")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorIconToolbarPro.png?raw=true> "Land Cover Classification editor toolbar")
 
 The Icon Toolbar provides the same functionality as View.
 
@@ -830,13 +930,13 @@ The Add Row button may be clicked to add one or more additional values, if neede
 
 ***NOTE:** Once in the Values table, the Value cannot be modified. However, the Description, e[X]clusion or Coefficients may be modified from the table.*
 
-  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorAddValueDialogPro.png> "LCC Editor Add Value Dialog")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorAddValueDialogPro.png?raw=true> "LCC Editor Add Value Dialog")
 
 **Remove Value**
 
 To delete a single value from the Values table, click on the value to be deleted in the table, then click the Remove Value button. To remove multiple values, click the Remove Value button *without* selecting a value. The Remove Value dialog will appear. Select multiple values by holding the Shift key while selecting the values with the mouse, and then click OK to delete.
 
-  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorRemoveValueDialogPro.png> "LCC Editor Remove Value Dialog")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorRemoveValueDialogPro.png?raw=true> "LCC Editor Remove Value Dialog")
 
 **Deselect Exclusion**
 
@@ -851,7 +951,7 @@ To remove all exclusions set on the values in the Values table, click the Desele
 ### Coefficients Window
 The Coefficients Window lists the three coefficients that are utilized in this version of ATtILA. These are not editable. Future versions of ATtILA will provide users the opportunity to add coefficients.
 
-  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorCoefficientsWindowPro.png> "LCC Editor COEFFICIENTS window")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorCoefficientsWindowPro.png?raw=true> "LCC Editor COEFFICIENTS window")
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#coefficients-window)
 &nbsp;&nbsp;&nbsp;&nbsp;
@@ -862,7 +962,7 @@ The Coefficients Window lists the three coefficients that are utilized in this v
 ### Metadata Window
 The Land Cover Classification name and description are entered in these fields. To minimize errors, it is recommended that the Name be consistent with the name of the LCC XML file.
 
-  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorMetadataWindowPro.png> "LCC Editor METADATA window")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorMetadataWindowPro.png?raw=true> "LCC Editor METADATA window")
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#metadata-window)
 &nbsp;&nbsp;&nbsp;&nbsp;
@@ -880,7 +980,7 @@ The Classes Window provides an expandable and collapsible view of the classes, c
    1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconRemoveClassValue.png?raw=true> "Remove Class/Value button") **Remove Class/Value** - *Remove class or value from Classes tree*
    1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconExpandTree.png?raw=true> "Expand Tree button") / ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconCollapseTree.png?raw=true> "Collapse Tree button") **Expand/Collapse** - *Expand or collapse the entire Classes tree*
 
-  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorClassesWindowPro.png> "LCC Editor CLASSES window")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorClassesWindowPro.png?raw=true> "LCC Editor CLASSES window")
 
 **Entering a Class**
 
@@ -896,15 +996,15 @@ The first step to creating a land classification scheme is to start the Classes 
 
 Once a class is entered into the Classes tree, a new class may be added by selecting a class and clicking either the Start Tree/Add Sibling Class or Add Child Class buttons. A "sibling" is a class at the same level as the selected class, while a "child" is a subclass that has membership within the upper-level class. The fields for entry are the same as described above. Once the entry is complete, click OK to accept the class. The class will now be visible in the Classes tree.
 
-  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorAddSiblingDialogPro.png> "LCC Editor Add Sibling Class Dialog")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorAddSiblingDialogPro.png?raw=true> "LCC Editor Add Sibling Class Dialog")
 
-  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorAddChildClassDialogPro.png> "LCC Editor Add Child Class Dialog")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorAddChildClassDialogPro.png?raw=true> "LCC Editor Add Child Class Dialog")
 
 **Editing a Class**
 
 To edit a class, click the Edit Class button. The Edit Class Dialog pop-up will appear, allowing modifications in each of the fields. Press OK to accept the modifications.
 
-  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorEditClassDialogPro.png> "LCC Editor Edit Class Dialog")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorEditClassDialogPro.png?raw=true> "LCC Editor Edit Class Dialog")
 
 **Inserting Values into the Classes Tree**
 
@@ -914,7 +1014,7 @@ The Classes tree is populated with items from the Values table in one of three w
   * Insert a value using the Insert Values button - Select the class in the Classes Table in which the value is to be inserted. Click Insert Values, which will display the Add Value to Class Tree Dialog. Select the value or values to be inserted and click OK.
   * Right click on the class and select Insert Value - Right-click on the class in which the value is to be inserted. Click Insert Values, which will display the Add Value to Class Tree Dialog. Select the value or values to be inserted and click OK.
 
-  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorAddValueToClassTreeDialogPro.png> "LCC Editor Add Value to Class Dialog")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorAddValueToClassTreeDialogPro.png?raw=true> "LCC Editor Add Value to Class Dialog")
 
 **Removing a Class or a Value from the Classes Tree**
 

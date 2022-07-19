@@ -45,11 +45,11 @@ ATtILA for ArcGIS Pro requires ArcGIS Pro 2.6 or later and the Spatial Analyst e
 
 4. Navigate to ATtILA v2.tbx, select it and click OK.
 
-    ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaOpenToolboxPro.png> "Adding ATtILA Toolbox")
+    ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaOpenToolboxPro.png?raw=true> "Adding ATtILA Toolbox")
 
 5. Check to see if the toolbox installed correctly, i.e., open Toolbox to see tools contained within.
 
-    ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaToolsetsPro.png> "ATtILA Toolbox with expanded toolsets view")
+    ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaToolsetsPro.png?raw=true> "ATtILA Toolbox with expanded toolsets view")
 
 
 ***NOTE:** To make the ATtILA for ArcGIS Pro toolbox available to all new projects, right-click on the toolbox and select 'Add to New Projects'. This will add a link to ATtILA for ArcGIS Pro toolbox in project favorites. For more details on accessing ATtILA this way, see ['Project favorites'](https://pro.arcgis.com/en/pro-app/latest/help/projects/project-favorites.htm), in ArcGIS Pro's Online Help.*
@@ -65,7 +65,7 @@ ATtILA for ArcGIS Pro requires ArcGIS Pro 2.6 or later and the Spatial Analyst e
 U.S. Environmental Protection Agency  
 Office of Research and Development  
 Durham, NC 27709  
-https://www.epa.gov/enviroatlas/forms/contact-us-about-enviroatlas  
+https://ecomments.epa.gov/enviroatlas/  
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#contact)
 &nbsp;&nbsp;&nbsp;&nbsp;
