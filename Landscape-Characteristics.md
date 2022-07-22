@@ -1,3 +1,5 @@
+## Introduction
+
 Natural land cover and anthropogenic land use have a profound effect on landscapes and environmental stressors.&nbsp; For example, cutting down forests reduces uptakes of nitrogen and other nutrients, disrupts habitats for various fauna, and exposes soils to increased runoff.&nbsp; Erosion may be further accelerated if the exposed area is on a slope.&nbsp; The proportions of various land cover/use types within a watershed can provide information about the expected condition of surface waters and aquatic habitats within that watershed.
 
 The Landscape Characteristics toolset consists of four metric tools:
@@ -8,6 +10,12 @@ The Landscape Characteristics toolset consists of four metric tools:
   * [**Land Cover Proportions**] requires a reporting unit polygon layer and a land cover raster with an accompanying land cover classification scheme. This tool produces a table of the percent of specified land cover types within each reporting unit. This metric is the foundation for many landscape analyses, including assessment of condition.
 
 ***
+***
+
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#introduction)
+&nbsp;&nbsp;&nbsp;&nbsp;
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+
 ***
 
 
@@ -77,6 +85,13 @@ CAEM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 * **CAEM\_TOTA** - The total raster zonal area for each reporting unit (zone) after the Reporting unit feature layer has been rasterized.&nbsp;
 * **CAEM\_EFFA** - The effective raster area of each reporting unit (zone) after excluded classes have been removed.&nbsp;
 * **CAEM\_EXCA** - The raster area of the excluded classes within each reporting unit (zone) based on exclusions in the Land cover classification scheme.
+
+
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#core-and-edge-metrics)
+&nbsp;&nbsp;&nbsp;&nbsp;
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+land-cover-diversity
+***
 
 ## Land Cover Diversity
 ### Summary
@@ -155,6 +170,13 @@ Current Workspace, Scratch Workspace, Output Coordinates same as input, Processi
 
 ### Fields Added
 * **LCD\_OVER** - The percent overlap between the Reporting unit feature layer and the Land cover grid for each reporting unit.
+
+
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#land-cover-diversity)
+&nbsp;&nbsp;&nbsp;&nbsp;
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+
+***
 
 ## Land Cover on Slope Proportions
 ### Summary
@@ -240,4 +262,9 @@ The purpose of this intermediate raster product in the Land Cover on Slope Propo
 * **\[class\]SL\[slope threshold\]\_A** - The area of the rasterized reporting unit occupied by the land cover class on slopes that are equal to or exceed the Slope threshold (e.g. "forSL9\_A" is the name of the field for the metric representing the area of NLCD "Forest" class on land at or above a threshold slope value of 9 within the reporting unit).
 
 
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the section") Section](#land-cover-on-slope-proportions)
+&nbsp;&nbsp;&nbsp;&nbsp;
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#introduction)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+
+***
 ***
