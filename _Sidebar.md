@@ -2,11 +2,11 @@
 
 - [**Home**](https://github.com/USEPA/ATtILA2/wiki#analytical-tools-interface-for-landscape-assessments)  
   - [Overview](https://github.com/USEPA/ATtILA2/wiki#overview)  
-  - [Installing ATtILA](https://github.com/USEPA/ATtILA2/wiki#installing-attila)  
   - [Contact](https://github.com/USEPA/ATtILA2/wiki#contact)  
   - [Credits](https://github.com/USEPA/ATtILA2/wiki#credits)  
   - [License](https://github.com/USEPA/ATtILA2/wiki#license)  
   - [EPA Disclaimer](https://github.com/USEPA/ATtILA2/wiki#epa-disclaimer)  
+- [**Installing ATtILA**](https://github.com/USEPA/ATtILA2/installing-attila)  
 - [**Metrics**](https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics)  
   - [Landscape Characteristics](https://github.com/USEPA/ATtILA2/wiki/Landscape-Characteristics)  
     - [Core and Edge Metrics](https://github.com/USEPA/ATtILA2/wiki/Landscape-Characteristics#core-and-edge-metrics)  
