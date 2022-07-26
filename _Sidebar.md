@@ -6,7 +6,7 @@
   - [Credits](https://github.com/USEPA/ATtILA2/wiki#credits)  
   - [License](https://github.com/USEPA/ATtILA2/wiki#license)  
   - [EPA Disclaimer](https://github.com/USEPA/ATtILA2/wiki#epa-disclaimer)  
-- [**Installing ATtILA**](https://github.com/USEPA/ATtILA2/installing-attila)  
+- [**Installing ATtILA**](https://github.com/USEPA/ATtILA2/wiki/Installing-ATtILA)  
 - [**Metrics**](https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics)  
   - [Landscape Characteristics](https://github.com/USEPA/ATtILA2/wiki/Landscape-Characteristics)  
     - [Core and Edge Metrics](https://github.com/USEPA/ATtILA2/wiki/Landscape-Characteristics#core-and-edge-metrics)  
