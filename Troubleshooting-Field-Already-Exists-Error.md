@@ -9,3 +9,7 @@ This error may be caused by problems with the field used to classify the differe
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
 
 [Page Top]: #field-already-exists-error  
+
+[RDM]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#road-density-metrics  
+
+[SDM]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#stream-density-metrics  
