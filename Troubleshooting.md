@@ -12,7 +12,7 @@ Errors encountered:
 
 * [**Failed to execute (AddField)**](/USEPA/ATtILA2/wiki/Troubleshooting-Failed-To-Execute-Addfield)  
 
-* [**Failed to execute (TabulateArea)**](/USEPA/ATtILA2/wiki/Troubleshooting-Failed-To-Execute-Tabulate-Area)  
+* [**Failed to execute (TabulateArea)**](/USEPA/ATtILA2/wiki/Troubleshooting-Failed-To-Execute-TabulateArea)  
 
 * [**Failed to execute (Intersect)**](/USEPA/ATtILA2/wiki/Troubleshooting-Failed-To-Execute-Intersect)  
 
