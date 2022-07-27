@@ -8,7 +8,7 @@ The issue is that raster geoprocessing tools convert other formats to GRID forma
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
 
-[Page Top]: #failed-to-execute-tabulate-area  
+[Page Top]: #failed-to-execute-tabulatearea  
 [CAEM]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#core-and-edge-metrics  
 
 [FLCP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#floodplain-land-cover-proportions  
