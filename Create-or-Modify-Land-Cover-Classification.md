@@ -2,7 +2,7 @@
 
 Create custom Land Cover Classification (LCC) files or modify existing files.
 
-The [Land Cover Classification Editor](<LCC-Editor.md>) will be launched separately from ArcGIS. You may close ArcGIS without disrupting the editor. A LCC file defines the classification scheme and is a required input for some tools.
+The [Land Cover Classification Editor][LCC Editor] will be launched separately from ArcGIS. You may close ArcGIS without disrupting the editor. A LCC file defines the classification scheme and is a required input for some tools.
 
 ### Illustration
 
@@ -25,4 +25,6 @@ This tool has no parameters.
 
 ### Use limitations
 
-There are no access and use limitations for this item.
+There are no access and use limitations for this item.  
+
+[LCC Editor]:https://github.com/USEPA/ATtILA2/wiki/Editor
