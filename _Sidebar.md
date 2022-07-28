@@ -28,7 +28,7 @@
     - [Sample Point Land Cover Proportions](<SamplePointLandCoverProportions.md>)  
     - [Stream Density Metrics](<StreamDensityMetrics.md>)  
 - [**Utilities**](<Utilities.md>)  
-  - [Create or Modify Land Cover Classification](<CreateorModifyLandCoverClassific.md>)  
+  - [Create or Modify Land Cover Classification](/USEPA/ATtILA2/wiki/Create-or-Modify-Land-Cover-Classification)  
   - [Identify Overlapping Polygons](<IdentifyOverlappingPolygons.md>)  
   - [Process NAVTEQ for EnviroAtlas Analyses](<ProcessNAVTEQForEnviroAtlasAnalyses.md>)  
   - [Process NHD for EnviroAtlas Analysis](<ProcessNHDForEnviroAtlasAnalysis.md>)  
