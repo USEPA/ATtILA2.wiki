@@ -16,13 +16,13 @@ The first step to creating a land classification scheme is to start the Classes 
 
   * **Class** (required) - The alphanumeric value to assign to the class. It is recommended that this be a recognizable short (three to five characters) abbreviation of the class description.
   * **Description** (required) - A text description of the class.
-  * **caemField** - The abbreviation assigned to the field(s) that represent metrics for the class in the Core and Edge Metrics output table. If left blank, the same abbreviation entered in the Class field is used.  
-  * **flcpField** - The abbreviation assigned to the field(s) that represent metrics for the class in the Floodplain Land Cover Proportions output table. If left blank, the same abbreviation entered in the Class field is used.  
-  * **flcvField** - The abbreviation assigned to the field(s) that represent metrics for the class in the Facility Land Cover Views output table. If left blank, the same abbreviation entered in the Class field is used.  
-  * **lcospField** - The abbreviation assigned to the field(s) that represent metrics for the class in the Land Cover on Slope Proportions output table. If left blank, the same abbreviation entered in the Class field is used.  
-  * **lcpField** - The abbreviation assigned to the field(s) that represent metrics for the class in the Land Cover Proportions output table. If left blank, the same abbreviation entered in the Class field is used.  
-  * **rlcpField** - The abbreviation assigned to the field(s) that represent metrics for the class in the Riparian Land Cover Proportions output table. If left blank, the same abbreviation entered in the Class field is used.  
-  * **splcpField** - The abbreviation assigned to the field(s) that represent metrics for the class in the Sample Point Land Cover Proportions output table. If left blank, the same abbreviation entered in the Class field is used.  
+  * **caemField** - A text string used as the default output field name in the Core and Edge Metrics output table. If no attribute is provided, ATtILA will auto-generate an output field name using the **Class** entry as a base.  
+  * **flcpField** - A text string used as the default output field name in the Floodplain Land Cover Proportions output table. If no attribute is provided, ATtILA will auto-generate an output field name using the **Class** entry as a base.  
+  * **flcvField** - A text string used as the default output field name in the Facility Land Cover Views output table. If no attribute is provided, ATtILA will auto-generate an output field name using the **Class** entry as a base.  
+  * **lcospField** - A text string used as the default output field name in the Land Cover on Slope Proportions output table. If no attribute is provided, ATtILA will auto-generate an output field name using the **Class** entry as a base.  
+  * **lcpField** - A text string used as the default output field name in the Land Cover Proportions output table. If no attribute is provided, ATtILA will auto-generate an output field name using the **Class** entry as a base.  
+  * **rlcpField** - A text string used as the default output field name in the Riparian Land Cover Proportions output table. If no attribute is provided, ATtILA will auto-generate an output field name using the **Class** entry as a base.  
+  * **splcpField** - A text string used as the default output field name in the Sample Point Land Cover Proportions output table. If no attribute is provided, ATtILA will auto-generate an output field name using the **Class** entry as a base.  
 
 Once a class is entered into the Classes tree, a new class may be added by selecting a class and clicking either the Start Tree/Add Sibling Class or Add Child Class buttons. A "sibling" is a class at the same level as the selected class, while a "child" is a subclass that has membership within the upper-level class. The fields for entry are the same as described above. Once the entry is complete, click OK to accept the class. The class will now be visible in the Classes tree.
 
@@ -67,3 +67,5 @@ To expand or collapse the Classes tree, click the Expand/Collapse Tree button. T
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
 
 [Page Top]: #classes-window
+
+[Class Element]:/USEPA/ATtILA2/LCC-XML-Class-Element

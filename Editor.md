@@ -75,7 +75,7 @@ The general workflow is as follows with additional detail in the specific table 
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
 
-[Page Top]: #land-cover-classification-editor
+[Page Top]: #land-cover-classification-editor  
 
 [Installing ATtILA]:/USEPA/ATtILA2/wiki/Installing-ATtILA  
 [VALUES Window]:/USEPA/ATtILA2/wiki/Editor-Values-Window  
