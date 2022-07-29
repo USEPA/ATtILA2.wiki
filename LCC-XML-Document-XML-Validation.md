@@ -2,9 +2,9 @@
 
 Validation ensures that any self-edited LCC XML document is both properly formatted as an XML document, and that all elements necessary for ATtILA are present and correctly populated.
 
-Validation is not necessary for any LCC XML documents created with the [LCC Editor][LCC Editor] or for any of the [Supplied Land Cover Classification Schemas][LCC Schemas] that came with ATtILA . If you have used the [LCC Editor][LCC Editor] to create your LCC XML document, you may skip this section.
+Validation is not necessary for any LCC XML documents created with the [Land Cover Classification Editor][LCC Editor] or for any of the [Supplied Land Cover Classification Schemas][LCC Schemas] that came with ATtILA . If you have used the [Land Cover Classification Editor][LCC Editor] to create your LCC XML document, you may skip this section.
 
-**Validation is only recommended for LCC XML documents constructed outside of the [LCC Editor][LCC Editor]**. If you have created a self-edited LCC XML file, please continue reading.
+**Validation is only recommended for LCC XML documents constructed outside of the [Land Cover Classification Editor][LCC Editor]**. If you have created a self-edited LCC XML file, please continue reading.
 
 To perform validations, it is necessary to have either an XML editor/validator installed on your computer or by having access to the Internet and to one of several websites that provide validation service. If you do not currently have access to an XML program, an internet search using the phrase, "validation of XML", will locate several options.
 
@@ -61,7 +61,7 @@ If an error does exist, an error dialog will appear, and the error must be locat
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlToolsSharpBracketError.png?raw=true> "Screenshot of XML missing bracket validation error")  
   On line 175, an XML Parsing error occurred. This error may be more difficult to troubleshoot than previous examples. It is caused by the class start-tag on line 174 missing its closing sharp bracket. The correct start-tag phrasing for this example is: <class Id="for" Name="Forest" filter=""**>**.  
 
-Using the information from the error message will often quickly lead to the problem area in the text, but in certain cases, such as in our last example error message, locating and correcting the cause of the error requires a careful examination of the entire XML document. If the errors are not readily apparent, forgo manually editing your LCC XML document, and perform your final edits in the [LCC Editor][LCC Editor].
+Using the information from the error message will often quickly lead to the problem area in the text, but in certain cases, such as in our last example error message, locating and correcting the cause of the error requires a careful examination of the entire XML document. If the errors are not readily apparent, forgo manually editing your LCC XML document, and perform your final edits in the [Land Cover Classification Editor][LCC Editor].
 
 Once all syntax errors have been corrected, you can proceed to step two.
 
@@ -71,7 +71,7 @@ The second step of the validation process is ensuring that all XML elements nece
 
 To assist with this step of the validation, an XML Schema Definition (XSD) file has been provided for the ATtILA user. An XSD is a type of file that is used to formally describe the elements of an XML document, and to constrain and verify their contents. The XSD provided for ATtILA specifically controls which elements and attributes are permitted in the LCC XML document, the contents of those items, their order, and whether or not the items are required or optional.
 
-ATtILA's XSD file is located in the ToolboxSource \> LandCoverClassifications folder in the ATtILA toolbox destination folder ([see Installing ATtILA][Installing ATtILA]). It is named, "LCCSchema.xsd". A copy of its contents can be found [here][XSD Document].
+ATtILA's XSD file is located in the ToolboxSource \> LandCoverClassifications folder in the ATtILA toolbox destination folder (see [Installing ATtILA][Installing ATtILA]). It is named, "LCCSchema.xsd". A copy of its contents can be found [here][XSD Document].
 
 You perform the validation step in much the same way as checking the XML's syntax, but you select "Validate now" from the XML Tools plugin menu instead.
 
@@ -79,11 +79,11 @@ If you have placed a reference to the XSD file in the [root element of the LCC X
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlToolsSchemaNotFound.png?raw=true> "XSD file not found error message")
 
-If the LCC XML document does not contain a reference to an XSD file in its [root element](<RootElementlccSchema.md>), Notepad++ will open a "Select file..." dialog allowing you to locate the XSD file yourself.
+If the LCC XML document does not contain a reference to an XSD file in its [root element][XML Root], Notepad++ will open a "Select file..." dialog allowing you to locate the XSD file yourself.
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XMLToolsSelectXSDPro.png?raw=true> "XSD file selection dialog box")
 
-Again, the ATtILA XSD file is located in the ToolboxSource \> LandCoverClassifications folder in the ATtILA toolbox destination folder ([see Installing ATtILA][Installing ATtILA]. It is named, "LCCSchema.xsd", and a copy of its contents can be found [here][XSD Document].
+Again, the ATtILA XSD file is located in the ToolboxSource \> LandCoverClassifications folder in the ATtILA toolbox destination folder (see [Installing ATtILA][Installing ATtILA]. It is named, "LCCSchema.xsd", and a copy of its contents can be found [here][XSD Document].
 
 If all goes well, a "No error detected" statement will appear.
 
@@ -99,7 +99,7 @@ If any problems are encountered, Notepad++ will alert you with an Information di
   
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlToolsSchemaError4.png?raw=true> "Example invalid data content attribute XSD validation error screenshot")  
 
-Once validation steps one and two are performed without error reports, your LCC XML document should be ready for use with ATtILA. If any problems do occur during tool execution, please reread the section, [ATtILA's LCC XML Document][LCC Document], and amend your file as necessary. As mentioned above, if the errors are not readily apparent, forgo manually editing your LCC XML document, and perform your final edits in the [LCC Editor][LCC Editor].
+Once validation steps one and two are performed without error reports, your LCC XML document should be ready for use with ATtILA. If any problems do occur during tool execution, please reread the section, [ATtILA's LCC XML Document][LCC Document], and amend your file as necessary. As mentioned above, if the errors are not readily apparent, forgo manually editing your LCC XML document, and perform your final edits in the [Land Cover Classification Editor][LCC Editor].
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]
 

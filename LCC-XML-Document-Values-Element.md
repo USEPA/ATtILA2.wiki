@@ -13,7 +13,7 @@ The Values element defines the set of values that can exist in a land cover rast
    1. if the user wants to exclude the area occupied by a given grid value when determining a reporting unit's effective area (e.g., basing metric calculations on the land area in a reporting unit vs. the total area of the reporting unit), or
    1. if the user is planning to calculate any metrics with the [Land Cover Coefficient Calculator][LCCC]. In this case \<value\> elements should be added where coefficient weights are known (e.g., the nitrogen loading coefficient for a particular agriculture type).
 
-***NOTE:** Although values are not necessary in the XML document, if one is using the LCC Editor to construct an LCC XML document, you will be required to have value elements defined in order to assign values to a class element (see [Classes Element*][Classes Element]*).*
+***NOTE:** Although values are not necessary in the XML document, if one is using the LCC Editor to construct an LCC XML document, you will be required to have value elements defined in order to assign values to a class element (see [Classes Element][Classes Element]).*
 
 If any \<value\> element is provided, it must have the **Id** attribute. The attributes, ***Name*** and ***excluded***, are allowed, but are not necessary. Properties for the \<value\> element attributes are:
 
@@ -42,11 +42,11 @@ The attribute, **excluded**, is used to identify grid codes whose area is to be 
 
 The default setting for the **excluded** attribute is excluded="false" (i.e., if no **excluded** attribute is provided in the \<value\> element, the area associated with that grid value is not excluded from the reporting unit's effective area calculation). When all **excluded** attributes are tagged as 'false', the effective area is equal to the total overall area of the reporting unit.
 
-***CAUTION:** any value tagged as **excluded** = "true", should not be used in any \<class\> element definition within the LCC XML document. The \<class\> element is discussed in the [Classes Element*][Classes Element] *section.*
+***CAUTION:** any value tagged as **excluded** = "true", should not be used in any \<class\> element definition within the LCC XML document. The \<class\> element is discussed in the [Classes Element][Classes Element] section.*
 
-<br>
+***
 
-#### Value Elements with Coefficient Elements  
+### Value Elements with Coefficient Elements  
 A Value element can also contain one or more Coefficient elements. These Coefficient elements are optional unless the user is planning on generating metrics using the [Land Cover Coefficient Calculator][LCCC] tool. See the caution note below for more specifics on when \<coefficient\> elements must be supplied. If any \<coefficient\> element is provided, it needs to contain the following attributes:
 
   * **Id** - text (Either 'NITROGEN', 'PHOSPHORUS', or 'IMPERVIOUS').
