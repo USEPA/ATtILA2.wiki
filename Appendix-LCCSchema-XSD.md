@@ -195,4 +195,4 @@ A copy of LCCSchema.xsd is supplied below:
 
 [Page Top]: #xml-schema-definition-xsd-file
 [Installing ATtILA]:/USEPA/ATtILA2/wiki/Installing-ATtILA  
-[XML Validation]:/USEPA/ATtILA2/wiki/LCC-XML-Validation  
+[XML Validation]:/USEPA/ATtILA2/wiki/LCC-XML-Document-XML-Validation  
