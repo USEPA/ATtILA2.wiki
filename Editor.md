@@ -77,8 +77,8 @@ The general workflow is as follows with additional detail in the specific table 
 
 [Page Top]: #land-cover-classification-editor
 
-[Installing ATtILA]:https://github.com/USEPA/ATtILA2/wiki/Installing-ATtILA  
-[VALUES Window]:https://github.com/USEPA/ATtILA2/wiki/Editor-Values-Window  
-[METADATA Window]:https://github.com/USEPA/ATtILA2/wiki/Editor-Metadata-Window  
-[COEFFICIENTS Window]:https://github.com/USEPA/ATtILA2/wiki/Editor-Coefficients-Window  
-[CLASSES Window]:https://github.com/USEPA/ATtILA2/wiki/Editor-Classes-Window  
+[Installing ATtILA]:/USEPA/ATtILA2/wiki/Installing-ATtILA  
+[VALUES Window]:/USEPA/ATtILA2/wiki/Editor-Values-Window  
+[METADATA Window]:/USEPA/ATtILA2/wiki/Editor-Metadata-Window  
+[COEFFICIENTS Window]:/USEPA/ATtILA2/wiki/Editor-Coefficients-Window  
+[CLASSES Window]:/USEPA/ATtILA2/wiki/Editor-Classes-Window  
