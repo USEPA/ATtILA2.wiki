@@ -14,7 +14,7 @@ LCC files may be created or edited to allow users to customize the properties of
   
 It is recommended that users create or edit LCC schema XML documents using the [Land Cover Classification Editor][LCC Editor] (LCC Editor) that accompanies ATtILA to reduce the possibility of introducing errors. See [Land Cover Classification Editor][LCC Editor] for more information on this tool. No previous experience editing XML files is necessary to edit the XML using the LCC Editor, which provides an easy-to-use interface. 
 
-LCC XML documents may also be created or edited using any standard text editor following the syntax guidelines provided in [ATtILA's LCC XML Document](#attilas-lcc-xml-document) section.
+LCC XML documents may also be created or edited using any standard text editor following the syntax guidelines provided in [ATtILA's LCC XML Document][LCC Document] section.  
 
 ***
 ### LCC XML Document Storage
@@ -31,6 +31,7 @@ Customized LCC XML documents can exist anywhere on a local or network computer. 
 [Installing ATtILA]:/USEPA/ATtILA2/wiki/Installing-ATtILA
 [LCC Schemas]:/USEPA/ATtILA2/wiki/Supplied-Land-Cover-Classification-Schemas
 [LCC Editor]:/USEPA/ATtILA2/wiki/Editor  
+[LCC Document]:/USEPA/ATtILA2/wiki/LCC-XML-Document  
 [CAEM]:/USEPA/ATtILA2/wiki/ATtILA-Metrics#core-and-edge-metrics
 [FLCP]:/USEPA/ATtILA2/wiki/ATtILA-Metrics#floodplain-land-cover-proportions
 [FLCV]:/USEPA/ATtILA2/wiki/ATtILA-Metrics#facility-land-cover-views
