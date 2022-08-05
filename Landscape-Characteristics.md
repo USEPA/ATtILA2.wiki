@@ -8,4 +8,4 @@ The Landscape Characteristics toolset consists of four metric tools:
   * [**Land Cover Diversity**](<tool-land-cover-diversity>) Calculates land cover diversity within each reporting unit and creates an output table. Metrics include Shannon-Weiner index, standardized Shannon-Weiner index, Simpson's index, and simple diversity.
   * [**Land Cover on Slope Proportions**](<tool-land-cover-on-slope-proportions>) Calculates percentages of land cover types on slopes greater than a specified threshold value within reporting unit polygons and creates an output table.
   * [**Land Cover Proportions**](<tool-Land-Cover-Proportions>) Calculates percentages of selected land cover types within reporting unit polygons and creates an output table.
-
+  * [**Patch Metrics**](<tool-patch-metrics>) Calculates percentages of selected land cover types within reporting unit polygons and creates an output table.
