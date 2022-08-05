@@ -29,4 +29,7 @@ This tool has no parameters.
 
 There are no access and use limitations for this item.  
 
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+
+[Page Top]: #create-or-modify-land-cover-classification 
 [LCC Editor]:https://github.com/USEPA/ATtILA2/wiki/Editor
