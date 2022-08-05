@@ -1,5 +1,5 @@
-
-# Summary
+#Land Cover Proportions
+## Summary
 Calculates percentages of selected land cover types within reporting unit polygons and creates an output table.
 
 Usage
@@ -31,7 +31,7 @@ Usage
   * ***NOTE:** The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes.***
   * ***NOTE:** Output field names can be altered by [editing*](<CreateorModifyLandCoverClassific.md>) *the **Land cover classification file**.*
 
-# Syntax
+## Syntax
 
 LCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classification\_file, Report\_metrics\_for\_these\_classes, Output\_table, {Processing\_cell\_size}, {Snap\_raster}, Select\_options)&nbsp;
 
@@ -48,11 +48,11 @@ LCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, La
 | Snap\_raster (optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing. The default Snap raster is the Land cover grid. | Raster Layer |
 | Select\_options | Three tool options are available to provide additional information: Add Quality Assurance Fields -&nbsp; Adds area fields to the Output table to facilitate quality assurance checking. Add Area Fields for All Land Cover Classes - Adds fields to the Output table that includes the areas of each land cover class and combination class selected. Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete. | Multiple Value |
 
-# Intermediate File Retained
+## Intermediate File Retained
 
 lcpTabArea* table - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "lcpTabArea" followed by a number (e.g. lcpTabArea0, lcpTabArea1, lcpTabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
 
-# Fields Added
+## Fields Added
 
 * p[class]_A - The area of the rasterized reporting unit occupied by the land cover class (e.g. "pfor_A" is the name of the field for the metric representing the area of NLCD "Forest" class within the reporting unit).
 * NINDEX_A - The area of the rasterized reporting unit occupied by all "natural" land use classes.
@@ -63,7 +63,7 @@ Optional
 * LCP_EFFA - The effective raster area of each reporting unit (zone) after excluded classes have been removed. 
 * LCP_EXCA - The raster area of the excluded classes within each reporting unit (zone) based on exclusions in the Land cover classification scheme.
 
-# Sample Tool Messages
+## Sample Tool Messages
 
 * Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
 * Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
@@ -74,4 +74,5 @@ Optional
 * Time: yyyy-mm-dd hh:mm:ss Processing the tabulate area table and computing metric values
 * Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#summary)
 
