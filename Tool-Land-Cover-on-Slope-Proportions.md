@@ -1,7 +1,8 @@
-### Summary
+# Land Cover on Slope Proportions
+## Summary
 Calculates percentages of land cover types on slopes greater than a specified threshold value within reporting unit polygons and creates an output table.
 
-### Usage
+## Usage
 * This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit land cover calculations to only selected reporting unit polygons is not supported in this release.
 * ***NOTE:** To ensure desired results, the* **Land cover grid** *must be in a projected coordinate systems with linear units of measure. *
 * The **Reporting unit feature** is a zone dataset.&nbsp;
@@ -31,7 +32,7 @@ Calculates percentages of land cover types on slopes greater than a specified th
   * ***NOTE:** The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes.***
   * ***NOTE:** Output field names can be altered by [editing*](<CreateorModifyLandCoverClassific.md>) *the **Land cover classification file**.*
 
-### Syntax
+## Syntax
 LCOSP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classification\_file, Report\_metrics\_for\_these\_classes, Slope\_grid, Slope\_threshold, Output\_table, {Processing\_cell\_size}, {Snap\_raster}, Select\_options, {Reduce\_land\_cover\_grid\_to\_smallest\_recommended\_size})&nbsp;
 
 | Parameter | Explanation | Data Type |
@@ -50,13 +51,13 @@ LCOSP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, 
 | Select\_options | Three tool options are available to provide additional information: Add Quality Assurance Fields -&nbsp; Adds area fields to the Output table to facilitate quality assurance checking. Add Area Fields for All Land Cover Classes - Adds fields to the Output table that includes the areas of each land cover class and combination class selected. Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete. | Multiple Value |
 | Reduce\_land\_cover\_grid\_to\_smallest\_recommended\_size (optional) | Specifies whether the Land cover grid extent will be clipped to that of the Reporting unit feature layer during processing. false - The Land cover grid will not be clipped. This is the default. true - The Land cover grid will be clipped. This option may save processing time if the Land cover grid extent is larger than the extent of the Reporting unit feature layer. | Boolean |
 
-### Credits
+## Credits
 There are no credits for this item.
 
-### Environments
+## Environments
 Current Workspace, Scratch Workspace, Output Coordinates same as input, Processing extent min of inputs,
 
-### Intermediate Files Retained
+## Intermediate Files Retained
 * **lcosp\_\[Land cover grid name\]\* raster** - A land cover raster that is the result of checking the "Reduce land cover grid to smallest recommended size" optional checkbox in the tool dialog. This raster is created by limiting the Land cover grid to the extent of the Reporting unit feature layer. The name of the intermediate raster has the prefix "lcosp\_" followed by the name of the Land cover grid, then appended with a number (e.g. lcosp\_NLCD060, lcosp\_FLAGAP0, lcosp\_CCAP1, etc.). The number at the end of the intermediate raster name is added when the raster is saved in order to give each successive raster a unique name when the tool is executed more than once and the results are saved to the same output location.
 * **lcosp\_RasterSL\[slope threshold\]\* raster** - A land cover raster resulting from the overlay between all Land cover grid cells and Slope grid cells that do not meet the Slope threshold. Land cover cells in overlay areas are reclassed with a new value that is outside of the range of valid class values as recognized by the Land cover classification file. The processes involved in creating this raster are as follows:
 1) &nbsp;
@@ -69,18 +70,16 @@ The purpose of this intermediate raster product in the Land Cover on Slope Propo
 
 * **lcospTabArea\* table** - A table of areas corresponding to the values in the intermediate raster within each reporting unit. Areas with reclassed values that do not meet the Slope threshold are included. The name of the intermediate table has the prefix "lcospTabArea" followed by a number (e.g. lcospTabArea0, lcospTabArea1, lcospTabArea2, etc.). As with the intermediate raster, the number at the end of the intermediate table name is added when saving to create a unique name.
 
-### Fields Added
+## Fields Added
 
 * **LCOSP\_OVER** - The percent overlap between the Reporting unit feature layer and the Land cover grid for each reporting unit.
 * **LCOSP\_TOTA** - The total raster zonal area for each reporting unit (zone) after the Reporting unit feature layer has been rasterized.&nbsp;
 * **LCOSP\_EFFA** - The effective raster area of each reporting unit (zone) after excluded classes have been removed.&nbsp;
 * **LCOSP\_EXCA** - The raster area of the excluded classes within each reporting unit (zone) based on exclusions in the Land cover classification scheme.
 
-### Fields Added
+## Fields Added
 
 * **\[class\]SL\[slope threshold\]\_A** - The area of the rasterized reporting unit occupied by the land cover class on slopes that are equal to or exceed the Slope threshold (e.g. "forSL9\_A" is the name of the field for the metric representing the area of NLCD "Forest" class on land at or above a threshold slope value of 9 within the reporting unit).
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#summary)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#summary)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#summary)
 
-***
-***
