@@ -20,22 +20,19 @@ Calculates the number of patches (NUM), largest patch size (LRG), average patch 
   * If the extent of the **Reporting unit feature** is smaller than that of the **Land cover grid**, the user may wish to check the **Reduce land cover grid to smallest recommended size** option. This creates a temporary land cover raster with the processing extent equal to that of the **Reporting unit feature** to avoid unnecessary processing.
 - The **Land cover classification scheme** must correspond to the **Land cover grid**.&nbsp;
   - Schemes for common land cover datasets are included with ATtILA for ArcGIS. Supplied schemes may be designated as either "ALL" or "LAND" (e.g. NLCD 2001 ALL vs. NLCD 2001 LAND). Schemes designated as "ALL" include all land cover classes in reporting unit area calculations, while those designated as "LAND" include only terrestrial land cover classes, with non-terrestrial land cover classes such as water and snow/ice excluded. More information about each of the classification schemes supplied with ATtILA for ArcGIS may be found in [Supplied Land Cover Classification Schemas](<SuppliedLandCoverClassificationS.md>).
-* &nbsp;
+
   * In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file** (.xml). Refer to [Land Cover Classification](<LandCoverClassification.md>) for more information.
   * ***NOTE:** When a classification scheme with excluded land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit. *
 - **Minimum patch size** sets the lower threshold of connected grid cells necessary to be considered a distinct patch. An eight-cell neighborhood is used to determine connectivity.
 - The **Maximum separation** is the maximum distance in raster cells for disjunct patches to be considered continuous. The default is zero, requiring all cells in a patch to be continuous.
   - ***NOTE**: Due to the nature of the algorithm, the number entered is half the amount used in processing. For example, entering a 1 will result in patches 2 cells apart to be considered continuous.*
 * Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, a dBASE Table, or an INFO Table.
-- &nbsp;
   - ***NOTE:** For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.*
   - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase.
   - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.
   - When saving as an INFO Table, no extension is necessary for the **Output table** name. INFO tables may not be saved in a file geodatabase. A new directory in the output directory called "info" is automatically created in which the INFO tables are stored. INFO tables have limited portability, so it is recommended that output not be saved as an INFO Table if data sharing is important.
 - The user may elect to [Add Quality Assurance Fields](<PatchMetrics2.md>) and/or [Retain Intermediate Layers Generated During Metric Processing](<PatchMetrics1.md>).
   - Choosing to Retain Intermediate Layers saves the intermediate products to one of the following locations:
-* &nbsp;
-  * &nbsp;
     * When output is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
     * When ouput is saved as a dBASE Table or an INFO Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
 * Field names in the **Output table** follow this naming scheme:
@@ -51,7 +48,6 @@ Calculates the number of patches (NUM), largest patch size (LRG), average patch 
   * When the **MDCP** option is selected:
     * \[class\]\_MDCP - measures the shortest edge-to-edge distance between distinct patches and calculates the mean value in the reporting unit.
     * ***NOTE:**&nbsp; The \[class\]\_MDCP field will populated with a value of -9999 when no patches of \[class\] are located in the reporting unit.*
-
 
 ## Syntax
 
