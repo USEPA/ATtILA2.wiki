@@ -114,8 +114,6 @@ The purpose of this intermediate raster product is to identify individual patche
   - ***NOTE:** Due to the complex pattern of some patches, the dissolve function may not create a single multipart polygon for each distinct patch. A quick check to see if duplicate values are found in the gridcode field by using either the Frequency tool or by the field Summarize... option.*
 * **pm\_\[class name\]\_PatchCentroids\* vector** - A point feature class depicting the cell centroids of cells delimiting patches in the pm\_\[class name\]\_PatchRast\* raster with the unique patch identifier found in the grid\_code field. The name of the intermediate feature class has the prefix "pm\_" followed by the land cover class abbreviation, the suffix "\_PatchCentroids", and another number (e.g. pm\_wtl\_PatchCentroids0, pm\_wtl\_PatchCentroids1, pm\_wtl\_PatchCentroids2, etc.). The final number in the file name is added when the feature class is saved in order to give each feature class a unique name when the tool is executed more than once with results saved to the same output location.
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#summary)
-
 ## Fields Added
 
 * **PM\_OVER** - The percent overlap between the Reporting unit feature layer and the Land cover grid for each reporting unit.
