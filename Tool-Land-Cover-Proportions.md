@@ -1,4 +1,4 @@
-#Land Cover Proportions
+# Land Cover Proportions
 ## Summary
 Calculates percentages of selected land cover types within reporting unit polygons and creates an output table.
 
