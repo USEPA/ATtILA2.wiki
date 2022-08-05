@@ -1,4 +1,5 @@
-### Summary
+# Road Density Metrics
+## Summary
 
 Calculates metrics based on input vector line dataset(s) for each reporting unit polygon and creates an output table.
 
@@ -11,7 +12,7 @@ In addition to the default metrics, the tool allows for several optional metrics
   * Metrics that measure the length of the Road feature lines within a specified buffer distance from Stream feature lines within each reporting unit. Measurements by Road feature class are also available.
   * Both.
 
-### Usage
+## Usage
 
 * This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit land cover calculations to only selected reporting unit polygons is not supported in this release.
 - This tool is designed to use vector line datasets that represent roads and streams, but any vector line dataset may be used. Caution should be exercised when interpreting results, particularly when using line datasets that do not represent roads and/or streams.
@@ -56,7 +57,9 @@ In addition to the default metrics, the tool allows for several optional metrics
     - STXRD - The density of stream-road crossings for each class per stream km within the reporting unit.
     - RNS\[buffer distance\] - The proportion of the total length of **Road feature** lines within the **Buffer distance** to the total length of **Stream feature** lines in the reporting unit for each class.
 
-### Syntax
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#summary)
+
+## Syntax
 
 RDM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Road\_feature, Output\_table, Road\_class\_field, STXRD, RNS, Stream\_feature, Buffer\_distance, Select\_options)&nbsp;
 
@@ -73,11 +76,11 @@ RDM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Road\_feature, Output
 | Buffer\_distance | The distance around the Stream features in which buffer zones are created.&nbsp; The value must be an integer. If the distance linear units are not specified or are entered as Unknown, the linear unit of the input features' spatial reference is used. This parameter is required when the RNS option is checked. | Linear unit |
 | Select\_options | One tool option is available to provide additional information: Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete. | Multiple Value |
 
-### Environments
+## Environments
 
 Current Workspace, Scratch Workspace, Output Coordinates same as input, Processing extent min of inputs
 
-### Intermediate Files Retained
+## Intermediate Files Retained
 
 * **rdm\_\[Reporting unit feature\]\* vector** - A polygon feature class containing reporting units with a new area field in km². The name of the intermediate feature class has the prefix "rdm\_" followed by a the name of the Reporting unit feature, then followed by a number (e.g. rdm\_WI\_Counties0, rdm\_HUC120, rdm\_HUC121, etc.). The number is appended when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.
 * **rdm\_\[Road feature\]\* vector** - A line feature class containing road features. The name of the intermediate feature class has the prefix "rdm\_" followed by a the name of the Road feature, then followed by a number (e.g. rdm\_WI\_Roads0, rdm\_Interstates0, rdm\_Interstates1, etc.). The number is appended when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location. This intermediate vector is only generated if the geometry coordinates for the input Road feature include M or Z values. These values are stripped off in the intermediate file.
@@ -90,6 +93,8 @@ Current Workspace, Scratch Workspace, Output Coordinates same as input, Processi
 * **rdm\_StrBuffers\* vector** - A polygon feature class containing Stream features from the StrByRU intermediate feature class buffered by the selected buffer distance. The name of the intermediate feature class has the prefix "rdm\_StrBuffers" followed by a number (e.g. rdm\_StrBuffers0, rdm\_StrBuffers1, rdm\_StrBuffers2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and results saved to the same output location.
 * **rdm\_RdsNrStrms\* vector** - A line feature class containing Road features contained within the StrBuffers intermediate feature class. The name of the intermediate feature class has the prefix "rdm\_RdsNrStrms" followed by a number (e.g. RdsNrStrms0, rdm\_RdsNrStrms1, rdm\_RdsNrStrms2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and results saved to the same output location.
 
-### Credits
+## Credits
 
 May, C.W., Horner, R.R., Karr, J.R., Mar B.W., Welch, E.B. 1997. *Effects of urbanization on small streams in the Puget Sound Lowland Ecoregion*. Watershed Protection Techniques. 2:4. pp. 483−493.
+
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#summary)
