@@ -8,7 +8,7 @@
     - [Land Cover Diversity](/USEPA/ATtILA2/wiki/tool-land-cover-diversity)  
     - [Land Cover on Slope Proportions](/USEPA/ATtILA2/wiki/tool-land-cover-on-slope-proportions)  
     - [Land Cover Proportions](/USEPA/ATtILA2/wiki/tool-Land-Cover-Proportions)  
-    - [Patch Metrics](<tool-Patch-Metrics.md>)  
+    - [Patch Metrics](<tool-Patch-Metrics>)  
   - [People in the Landscape](/USEPA/ATtILA2/wiki/People-in-the-Landscape)  
     - [Facility Land Cover Views](<FacilityLandCoverViews.md>)  
     - [Intersection Density](<IntersectionDensity.md>)  
