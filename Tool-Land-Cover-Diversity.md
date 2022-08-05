@@ -1,4 +1,5 @@
-### Summary
+# Land Cover Diversity
+## Summary
 Calculates land cover diversity within each reporting unit and creates an output table. Metrics include Shannon-Weiner index, standardized Shannon-Weiner index, Simpson's index, and simple diversity.
 
 Diversity metrics quantify landscape composition. These metrics are influenced by two components - richness, the number of different patch types present, and evenness, the distribution of area among the patch types. The four diversity metrics calculated in this tool are:
@@ -23,7 +24,7 @@ Diversity metrics quantify landscape composition. These metrics are influenced b
     * *m* = the number of different land cover types in the reporting unit
     * P*i* = the proportion of the reporting unit comprised of land cover type *i*
 
-### Usage
+## Usage
 
 * This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit land cover calculations to only selected reporting unit polygons is not supported in this release.
 - The **Reporting unit feature** is a zone dataset.
@@ -49,7 +50,7 @@ Diversity metrics quantify landscape composition. These metrics are influenced b
   - C - The Simpson's index metric for the reporting unit.
   - S - The simple diversity metric for the reporting unit.
 
-### Syntax
+## Syntax
 LCD (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Output\_table, {Processing\_cell\_size}, {Snap\_raster}, Select\_options)
 
 | Parameter | Explanation | Data Type |
@@ -62,20 +63,19 @@ LCD (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Ou
 | Snap\_raster (optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing. The default Snap raster is the Land cover grid. | Raster Layer |
 | Select\_options | Two tool options are available to provide additional information: Add Quality Assurance Fields -&nbsp; Adds area fields to the Output table to facilitate quality assurance checking. Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete. | Multiple Value |
 
-### Credits
+## Credits
 Shannon, C. E. (1948). A mathematical theory of communication. *The Bell System Technical Journal, 27*, 379-423.
 Simpson, E. H. (1949). Measurement of diversity. *Nature,* 163, 4148, 688-688.
 
-### Environments
+## Environments
 Current Workspace, Scratch Workspace, Output Coordinates same as input, Processing extent min of inputs,
 
-### Intermediate File Retained
+## Intermediate File Retained
 * **lcd\_TabArea\* table** - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "lcd\_TabArea" followed by a number (e.g. lcd\_TabArea0, lcd\_TabArea1, lcd\_TabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
 
-### Fields Added
+## Fields Added
 * **LCD\_OVER** - The percent overlap between the Reporting unit feature layer and the Land cover grid for each reporting unit.
 
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page")](#summary)[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#summary)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#summary)
 
-***
