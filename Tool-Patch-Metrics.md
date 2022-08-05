@@ -80,6 +80,8 @@ There are no credits for this item.
 
 Current Workspace, Scratch Workspace, Output Coordinates same as input, Processing extent min of inputs.
 
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#summary)
+
 ## Intermediate Files Retained
 
 * **pm\_\[class name\]\_PatchRast\* raster** - Rasters created for each class selected in the **Report metrics for these classes** parameter of the tool, with values corresponding to the following scheme:&nbsp;
