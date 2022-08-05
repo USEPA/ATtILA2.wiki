@@ -1,4 +1,4 @@
-## Introduction
+# Introduction
 
 Natural land cover and anthropogenic land use have a profound effect on landscapes and environmental stressors.&nbsp; For example, cutting down forests reduces uptakes of nitrogen and other nutrients, disrupts habitats for various fauna, and exposes soils to increased runoff.&nbsp; Erosion may be further accelerated if the exposed area is on a slope.&nbsp; The proportions of various land cover/use types within a watershed can provide information about the expected condition of surface waters and aquatic habitats within that watershed.
 
