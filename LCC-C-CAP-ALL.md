@@ -1,4 +1,4 @@
-## C-CAP ALL
+# C-CAP ALL
 
 **Coastal Change Analysis Program ALL**
 
