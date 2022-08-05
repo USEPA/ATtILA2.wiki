@@ -4,7 +4,7 @@
 - [**Installing ATtILA**](/USEPA/ATtILA2/wiki/Installing-ATtILA)  
 - [**Metrics**](/USEPA/ATtILA2/wiki/ATtILA-Metrics)  
   - [Landscape Characteristics](/USEPA/ATtILA2/wiki/Landscape-Characteristics)  
-    - [Core and Edge Metrics](/USEPA/ATtILA2/wiki/Landscape-Characteristics#core-and-edge-metrics)  
+    - [Core and Edge Metrics](/USEPA/ATtILA2/wiki/Tool-core-and-edge-metrics)  
     - [Land Cover Diversity](/USEPA/ATtILA2/wiki/Landscape-Characteristics#land-cover-diversity)  
     - [Land Cover on Slope Proportions](/USEPA/ATtILA2/wiki/Landscape-Characteristics#land-cover-on-slope-proportions)  
     - [Land Cover Proportions](/USEPA/ATtILA2/wiki/Land-Cover-Proportions)  
