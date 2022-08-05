@@ -6,8 +6,6 @@ The Landscape Characteristics toolset consists of four metric tools:
 
   * [**Core and Edge Metrics**](<tool-core-and-edge-metrics>) Calculates the edge-to-area ratio within each reporting unit for selected land cover classes and creates an output table. Edge width is provided by the user.&nbsp;
   * [**Land Cover Diversity**](<tool-land-cover-diversity>) Calculates land cover diversity within each reporting unit and creates an output table. Metrics include Shannon-Weiner index, standardized Shannon-Weiner index, Simpson's index, and simple diversity.
-  * [**Land Cover on Slope Proportions**](<land-cover-on-slope-proportions>) requires a reporting unit polygon layer, a land cover raster with an accompanying land cover classification scheme, and a slope raster. This tool produces a table of the percent of specified land cover types on slopes within each reporting unit. The slope raster may contain values in either percent or degrees. This tool is commonly used to calculate the amount of agriculture on steep slopes as an indicator of water quality. Steep slopes lead to higher runoff of water, soil and fertilizer and are susceptible to erosion.
-  * [**Land Cover Proportions**](<Land-Cover-Proportions>) requires a reporting unit polygon layer and a land cover raster with an accompanying land cover classification scheme. This tool produces a table of the percent of specified land cover types within each reporting unit. This metric is the foundation for many landscape analyses, including assessment of condition.
+  * [**Land Cover on Slope Proportions**](<tool-land-cover-on-slope-proportions>) Calculates percentages of land cover types on slopes greater than a specified threshold value within reporting unit polygons and creates an output table.
+  * [**Land Cover Proportions**](<tool-Land-Cover-Proportions>) Calculates percentages of selected land cover types within reporting unit polygons and creates an output table.
 
-
-***
