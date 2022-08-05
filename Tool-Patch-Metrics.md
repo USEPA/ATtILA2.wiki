@@ -48,6 +48,8 @@ Calculates the number of patches (NUM), largest patch size (LRG), average patch 
     * \[class\]\_MDCP - measures the shortest edge-to-edge distance between distinct patches and calculates the mean value in the reporting unit.
     * ***NOTE:**&nbsp; The \[class\]\_MDCP field will populated with a value of -9999 when no patches of \[class\] are located in the reporting unit.*
 
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#summary)
+
 ## Syntax
 
 PM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classification\_file, Report\_metrics\_for\_these\_classes, Minimum\_Patch\_Size, Maximum\_Separation, Output\_table, {MDCP}, {Processing\_cell\_size}, {Snap\_raster}, Select\_options, {Reduce\_land\_cover\_grid\_to\_smallest\_recommended\_size}) \
@@ -70,14 +72,58 @@ PM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Lan
 | Select\_options | Two tool options are available to provide additional information: Add Quality Assurance Fields -&nbsp; Adds Patches With Neighbors (PWN) and Patches Without Neighbors (PWON) fields to the Output table to facilitate quality assurance checking. Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete. | Multiple Value |
 | Reduce\_land\_cover\_grid\_to\_smallest\_recommended\_size (optional) | Specifies whether the Land cover grid extent will be clipped to that of the Reporting unit feature layer during processing. false - The Land cover grid will not be clipped. This is the default. true - The Land cover grid will be clipped. This option may save processing time if the Land cover grid extent is larger than the extent of the Reporting unit feature layer. | Boolean |
 
-
 ## Credits
 
 There are no credits for this item.
 
-
 ## Environments
 
-Current Workspace, Scratch Workspace, Output Coordinates same as input, Processing extent min of inputs
+Current Workspace, Scratch Workspace, Output Coordinates same as input, Processing extent min of inputs.
+
+## Intermediate Files Retained
+
+* **pm\_\[class name\]\_PatchRast\* raster** - Rasters created for each class selected in the **Report metrics for these classes** parameter of the tool, with values corresponding to the following scheme:&nbsp;
+  * \-9999 - Excluded
+  * &nbsp;0 - Other&nbsp;
+  * &#49; - n, a unique number assigned to each distinct patch of the selected class&nbsp;
+
+The names of the intermediate rasters have the prefix "pm\_" followed by the land cover class abbreviation, the suffix "\_PatchRast", and another number (e.g. pm\_wtl\_PatchRast0, pm\_wtl\_PatchRast1, pm\_wtl\_PatchRast2, etc.). The final number in the file name is added when the raster is saved in order to give each raster a unique name when the tool is executed more than once with results saved to the same output location.
+
+The processes involved in creating this raster are as follows:
+
+1. &nbsp;
+   1. Reclass the input land cover grid so that cells representing the selected class = 3), cells with values marked as excluded = -9999, and all other land cover cells = 0.
+   1. If a **Maximum separation** value is NOT provided:
+      1. Assign unique values to each distinct clump of class cells by use of the regiongroup command. Use the eight neighbor rule to determine connectivity.
+   1. If a **Maximum separation** value is provided:
+      1. Create a single value class raster by setting to NULL cells in the reclassed raster with values less than 3.
+      1. Use a euclidean distance operation on the class patch and NULL raster to buffer the classes out by the supplied maximum separation distance.
+      1. Assign unique values to each distinct clump of class cells by use of the regiongroup command. Use the eight neighbor rule to determine connectivity.
+      1. Trim the buffered regiongroup patches to the original boundaries of the patch clumps by use of the con statement and the reclass grid (if it's a patch in the reclass grid (value = 3) assign it the regiongroup number, else leave the other values (-9999, 0) alone).
+   1. If a **Minimum patch size** value is provided:
+      1. Eliminate all patches below the **Minimum patch size** (any regiongroup value with a value in the COUNT field less than the **Minimum patch size**, set its value to 0.
+   1. Add the excluded class areas back to the raster if any are indicated.
+
+The purpose of this intermediate raster product is to identify individual patches, non-patch areas, and excluded land cover cells for metric calculations.
+
+* **pm\_\[class name\]\_PatchPoly\* vector** - A polygon feature class of all patches of \[class name\] derived from the pm\_\[class name\_PatchRast using the Raster to Polygon conversion operation. The Simplify polygons option was unchecked to force the polygon edges to conform to the cell boundaries of the input raster. The gridcode field contains the unique identifier for each distinct patch. The name of the intermediate feature class has the prefix "pm\_" followed by the land cover class abbreviation, the suffix "\_PatchPoly", and another number (e.g. pm\_wtl\_PatchPoly0, pm\_wtl\_PatchPoly1, pm\_wtl\_PatchPoly2, etc.). The final number in the file name is added when the feature class is saved in order to give each feature class a unique name when the tool is executed more than once with results saved to the same output location.
+* **pm\_\[class name\]\_PatchPoly\_Diss\* vector** - A polygon feature class of all patches of \[class name\] after performing a Dissolve on the pm\_\[class name\_PatchPoly feature class using gridcode as the dissolve field. Gridcode is the unique identifier for each distinct patch. The name of the intermediate feature class has the prefix "pm\_" followed by the land cover class abbreviation, the suffix "\_PatchPoly\_Diss", and another number (e.g. pm\_wtl\_PatchPoly\_Diss0, pm\_wtl\_PatchPoly\_Diss1, pm\_wtl\_PatchPoly\_Diss2, etc.). The final number in the file name is added when the feature class is saved in order to give each feature class a unique name when the tool is executed more than once with results saved to the same output location.
+- &nbsp;
+  - ***NOTE:** Due to the complex pattern of some patches, the dissolve function may not create a single multipart polygon for each distinct patch. A quick check to see if duplicate values are found in the gridcode field by using either the Frequency tool or by the field Summarize... option.*
+* **pm\_\[class name\]\_PatchCentroids\* vector** - A point feature class depicting the cell centroids of cells delimiting patches in the pm\_\[class name\]\_PatchRast\* raster with the unique patch identifier found in the grid\_code field. The name of the intermediate feature class has the prefix "pm\_" followed by the land cover class abbreviation, the suffix "\_PatchCentroids", and another number (e.g. pm\_wtl\_PatchCentroids0, pm\_wtl\_PatchCentroids1, pm\_wtl\_PatchCentroids2, etc.). The final number in the file name is added when the feature class is saved in order to give each feature class a unique name when the tool is executed more than once with results saved to the same output location.
+
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#summary)
+
+## Fields Added
+
+* **PM\_OVER** - The percent overlap between the Reporting unit feature layer and the Land cover grid for each reporting unit.
+* **PM\_TOTA** - The total raster zonal area for each reporting unit (zone) after the Reporting unit feature layer has been rasterized.&nbsp;
+* **PM\_EFFA** - The effective raster area of each reporting unit (zone) after excluded classes have been removed.&nbsp;
+* **PM\_EXCA** - The raster area of the excluded classes within each reporting unit (zone) based on exclusions in the Land cover classification scheme.
+* **\[class\]\_PWN**&nbsp; - The number of patches of the selected class **with** a neighboring patch within the reporting unit (e.g. "for\_PWN" is the number of patches of the "Forest" class in the NLCD **with** at least one neighboring patch).
+  * ***NOTE:** This value should equal the number of patches recorded in the \[class\]\_NUM field except for reporting units where the number of patches = 1 or 0.* Reporting units with only one patch will have a zero value recorded in this field. Those with no patches will have a value of -9999.
+* **\[class\]\_PWON** - The number of patches of the selected class **without** a neighboring patch within the reporting unit (e.g. "for\_PWON" is the number of patches of the "Forest" class in the NLCD **without** a neighboring patch).
+  * ***NOTE:** This value should be 0 for all reporting units with two or more patches recorded in the \[class\]\_NUM field,1 where only a single patch is reported, and -9999 for reporting units with no patches.*
+
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#summary)
