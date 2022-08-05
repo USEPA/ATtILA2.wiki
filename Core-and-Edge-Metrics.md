@@ -1,9 +1,9 @@
-### Summary
+## Summary
 Calculates the edge-to-area ratio within each reporting unit for selected land cover classes and creates an output table. Edge width is provided by the user.
 
 ***
 
-### Usage
+## Usage
 
 * This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit land cover calculations to only selected reporting unit polygons is not supported in this release.
 - ***NOTE:** This tool is resource-intensive in terms of both processing time and disk space**.** Processing time varies depending on the extent and resolution of the input* **Land cover grid** *, the number of reporting units, and the number of classes selected for processing. To minimize processing time, consider creating a new* **Reporting unit feature** *layer that does not include unwanted reporting units. Also select only the land cover classes in the* **Report metrics for these classes** *parameter that are important for analysis. This tool creates multiple interim rasters during processing which may consume considerable disk space in the Scratch Workspace. If the Scratch Workspace resides on a disk with limited disk space, the tool may fail during processing. To prevent this, consider changing the Scratch Workspace in Environments \> Workspace \> Scratch Workspace to a location with sufficient available disk space, or free up disk space on the disk in which the current Scratch Workspace resides to accommodate the interim rasters.*
@@ -60,13 +60,13 @@ CAEM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 
 ***
 
-### Intermediate Files Retained
+## Intermediate Files Retained
 * **caem\_Raster\[class name\]\[edge width\]\* raster** - Rasters created for each class selected in the "Report metrics for these classes" parameter of the tool, with reclassed values corresponding to the following scheme: 1 - Excluded, 2 - Other, 3 - Edge, 4 - Core. The names of the intermediate rasters have the prefix "caem\_Raster" followed by the land cover class abbreviation, the edge width, and another number (e.g. caem\_Rasterfor30, caem\_Rasterwtlt30, caem\_Rasterfor31, etc.). The final number in the file name is added when the raster is saved in order to give each raster a unique name when the tool is executed more than once with results saved to the same output location.
 * **caem\_TabArea\[class name\]\[edge width\]\* table** - A table of areas corresponding to the values in the caem\_Raster\* within each reporting unit. The name of the intermediate table has the prefix "caem\_TabArea" followed by the land cover class abbreviation, the edge width, and another number (e.g. caem\_TabAreafor30, caem\_TabAreawtlt30, caem\_TabAreafor31, etc.). The suffix corresponds to the suffix in the caem\_Raster\*, and, like the raster suffix, is added to give each table a unique name when multiple classes are selected in the tool and when the tool is executed more than once with results saved to the same output location.
 
 ***
 
-### Fields Added
+## Fields Added
 
 * **CAEM\_OVER** - The percent raster overlap between the rasterized Reporting unit feature layer and the Land cover grid for each reporting unit when both are in the same coordinate system.
 * **CAEM\_TOTA** - The total raster zonal area for each reporting unit (zone) after the Reporting unit feature layer has been rasterized.&nbsp;
