@@ -25,7 +25,7 @@
 - [**Utilities**](<Utilities.md>)  
   - [Create or Modify Land Cover Classification](/USEPA/ATtILA2/wiki/Utility-Create-or-Modify-Land-Cover-Classification)  
   - [Identify Overlapping Polygons](/USEPA/ATtILA2/wiki/Utility-Identify-Overlapping-Polygons)  
-  - [Process NAVTEQ for EnviroAtlas Analyses](/USEPA/ATtILA2/wiki/Utility-ProcessNAVTEQForEnviroAtlasAnalyses)  
+  - [Process NAVTEQ for EnviroAtlas Analyses](/USEPA/ATtILA2/wiki/Utility-Process-NAVTEQ-for-EnviroAtlas-Analyses)  
   - [Process NHD for EnviroAtlas Analysis](/USEPA/ATtILA2/wiki/Utility-Process-NHD-For-EnviroAtlas-Analysis)  
 - [**Land Cover Classification**](/USEPA/ATtILA2/wiki/Land-Cover-Classification)  
   - [ATtILA's LCC XML Document](/USEPA/ATtILA2/wiki/LCC-XML-Document)  
