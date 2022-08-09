@@ -51,9 +51,9 @@ PNFEA (NAVTEQ_geodatabase, {Walkable\_roads}, {Intersection\_density_roads}, {In
 | Parameter | Explanation | Data Type |
 | --- | --- | --- |
 | NAVTEQ\_geodatabase | The path to the geodatabase. | Workspace |  
-| Walkable\_roads (Optional) | Specifies whether the Walkable Roads feature class will be generated.<br>  <ul><li>false - Walkable Roads feature class will not be output. This is the default.</li><li>true - Walkable Roads feature class will be output. | Boolean |  
-| Intersection\_density\_roads (Optional) | Specifies whether the Intersection Density Roads feature class will be generated.<br>  <ul><li>false - Intersection Density Roads feature class will not be output. This is the default.<br>  </li><li>true - Intersection Density Roads feature class will be output.</li></ul> | Boolean |  
-| Interstates,\_arterials,\_and\_collectors (Optional) | Specifies whether the Interstate, Arterial, and Collector Roads feature class will be generated.<br>  <ul><li>false - Interstate, Arterial, and Collector Roads feature class will not be output. This is the default.</li><li>true - Interstate, Arterial, and Collector Roads feature class will be output.</li></ul> | Boolean |  
+| Walkable\_roads (Optional) | Specifies whether the Walkable Roads feature class will be generated.<br><br>  <ul><li>false - Walkable Roads feature class will not be output. This is the default.</li><li>true - Walkable Roads feature class will be output. | Boolean |  
+| Intersection\_density\_roads (Optional) | Specifies whether the Intersection Density Roads feature class will be generated.<br><br>  <ul><li>false - Intersection Density Roads feature class will not be output. This is the default.<br>  </li><li>true - Intersection Density Roads feature class will be output.</li></ul> | Boolean |  
+| Interstates,\_arterials,\_and\_collectors (Optional) | Specifies whether the Interstate, Arterial, and Collector Roads feature class will be generated.<br><br>  <ul><li>false - Interstate, Arterial, and Collector Roads feature class will not be output. This is the default.</li><li>true - Interstate, Arterial, and Collector Roads feature class will be output.</li></ul> | Boolean |  
 | Output\_workspace | The path to the Output workspace.<br><br> If the Output workspace is a file folder, new layers will be saved as shapefiles. If the Output workspace is a geodatabase, new layers will be saved as geodatabase feature classes. | Workspace |  
 | File\_base\_name | A character string used as the file name prefix for all output feature classes. | String |  
 
