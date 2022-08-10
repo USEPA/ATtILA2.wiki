@@ -46,7 +46,7 @@ Interstates, Arterials, and Connectors
 
 ## Syntax
 
-PNFEA (NAVTEQ_geodatabase, {Walkable\_roads}, {Intersection\_density_roads}, {Interstates,\_arterials,\_and\_collectors}, Output\_workspace, File\_base\_name)  
+PNFEA (NAVTEQ\_geodatabase, {Walkable\_roads}, {Intersection\_density_roads}, {Interstates,\_arterials,\_and\_collectors}, Output\_workspace, File\_base\_name)  
 
 | Parameter | Explanation | Data Type |
 | --- | --- | --- |
