@@ -50,15 +50,15 @@ Counts the number of facilities in each reporting unit polygon that have less th
 
 - Generated intermediate layers produced are:
 
-  1. flcv_Facility - Copy of the **Facility feature** with all but the OBJECTID and Shape fields removed.
+  - flcv_Facility - Copy of the **Facility feature** with all but the OBJECTID and Shape fields removed.
 
-  1. flcv_FacilityRUID - Copy of the flcv_Facility feature with the overlying **Reporting unit feature**'s ID attached via Identity. A facility point that occurs in overlapping **Reporting Unit feature** areas will produce a separate output feature for each of the Reporting unit features it occurs in.
+  - flcv_FacilityRUID - Copy of the flcv_Facility feature with the overlying **Reporting unit feature**'s ID attached via Identity. A facility point that occurs in overlapping **Reporting Unit feature** areas will produce a separate output feature for each of the Reporting unit features it occurs in.
 
-  1. flcv_ViewBuffer - flcv_FacilityRUID feature buffered to the **View radius**. The attribute table will contain fields for the **Reporting unit feature** ID, the buffer distance (**View radius**), and a field named, 'ORIG_FID'. The ORIG_FID is used as a unique identifier for future operations to tag each facility/reporting unit combination.
+  - flcv_ViewBuffer - flcv_FacilityRUID feature buffered to the **View radius**. The attribute table will contain fields for the **Reporting unit feature** ID, the buffer distance (**View radius**), and a field named, 'ORIG_FID'. The ORIG_FID is used as a unique identifier for future operations to tag each facility/reporting unit combination.
 
-  1. flcv_TabArea - Tabulate Area output table using flcv_ViewBuffer's ORIG_FID field as the zone identifier and the **Land cover grid** as the raster to be summarized.
+  - flcv_TabArea - Tabulate Area output table using flcv_ViewBuffer's ORIG_FID field as the zone identifier and the **Land cover grid** as the raster to be summarized.
 
-  1. flcv_ViewLCP - Table containing the percentage of each facility's view buffer area composed of selected land cover classes. Additional fields in the attribute table include FLCV_TOTA, FLCV_EFFA, FLCV_EXCA, and a separate field for each selected land cover class named, \<class\>_Below.
+  - flcv_ViewLCP - Table containing the percentage of each facility's view buffer area composed of selected land cover classes. Additional fields in the attribute table include FLCV_TOTA, FLCV_EFFA, FLCV_EXCA, and a separate field for each selected land cover class named, \<class\>_Below.
 
     - FLCV_TOTA is the sum of the **Land cover grid** cell areas within the **View radius**.
 
@@ -68,9 +68,9 @@ Counts the number of facilities in each reporting unit polygon that have less th
 
     - \<class\>_Below is a binary field where land cover class percentage below **View threshold** = 1, and land cover class percentage at or above **View threshold** = 0.
 
-  1. flcv_ViewLCP_RUID - The flcv_ViewLCP table with the **Reporting unit feature ID field** attached. The ID was obtained by a join with the flcv_FacilityRUID table and the common 'ORIG_FID' field.
+  - flcv_ViewLCP_RUID - The flcv_ViewLCP table with the **Reporting unit feature ID field** attached. The ID was obtained by a join with the flcv_FacilityRUID table and the common 'ORIG_FID' field.
 
-  1. flcv_ViewStats - Summary Statistics output table where each \<class\>_Below field in the flcv_ViewLCP_RUID table is summed by Reporting unit feature ID.
+  - flcv_ViewStats - Summary Statistics output table where each \<class\>_Below field in the flcv_ViewLCP_RUID table is summed by Reporting unit feature ID.
 
   ***NOTE:** All filenames, with the exception of flcv_TabArea, will  end in the string, '###_X', where ### is the supplied **View radius**, and X is a generated incremental number to provide a unique filename. Flcv_TabArea will not have the **View radius** in its filename.*
 
