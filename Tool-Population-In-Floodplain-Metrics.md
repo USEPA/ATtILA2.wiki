@@ -22,7 +22,7 @@ PIFM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Population\_raster\_
 | Population\_field (Optional) | The field in the Population raster or polygon feature layer that contains population data.<br><br> The behavior of this parameter is dependent on the input for the Population or polygon feature:<br><br>  <ul> <li>The field selection dropdown is available when the input is a polygon feature.</li> <li>The field selection will default to 'Value' when the input is an integer grid.</li> <li>The field selection will be empty when the input is a non-integer grid.</li> </ul> | Field |  
 | Floodplain\_raster\_or\_polygon\_feature | The raster or vector polygon dataset that delineates floodplain areas.<br><br> Floodplains are defined as:<br><br> <ul> <li>Grid cells with value = 1 for raster datasets.</li> <li>Any polygon feature for polygon datasets.</li> </ul> |  |  
 | Output\_table | The output reporting unit metrics table to be created.<br><br> It is recommended that the Output table be saved within a file geodatabase. | Table |  
-| Select\\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul><li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li></ul> | Multiple Value |  
+| Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul><li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li></ul> | Multiple Value |  
 
 ## Credits
 

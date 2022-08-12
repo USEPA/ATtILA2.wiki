@@ -25,7 +25,7 @@ ID (Road\_feature, {Merge\_divided\_roads}, {Merge\_field}, Merge\_distance, Out
 | Density\_raster\_search\_radius | The search radius within which to calculate density. Units are based on the linear unit of the projection of the output spatial reference.<br><br> For example, if the units are meters—to include all features within a one-mile neighborhood—set the search radius equal to 1609.344 (1 mile = 1609.344 meters).<br><br> The default search radius is computed specifically for the input dataset using a spatial variant of Silverman's Rule of Thumb (Silverman, 1986) that is robust enough for spatial outliers (points that are far away from the rest of the points). See the usage tips for a description of the algorithm. | Double |  
 | Density\_raster\_area\_units | The area units of the output density values. | String |  
 | Output\_raster | The output intersection density raster.<br><br> It is always a floating point raster. | Raster Dataset |  
-| Select\\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul><li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li></ul> | Multiple Value |  
+| Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul><li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li></ul> | Multiple Value |  
 
 ## Credits
 
