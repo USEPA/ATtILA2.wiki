@@ -32,6 +32,6 @@ PIFM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Population\_raster\_
 
 There are no access and use limitations for this item.  
 
-[![arrow\\\_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow\\\_up.png "Top of the page") Page][Page Top]  
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top] 
 
 [Page Top]: #population-in-floodplain-metrics   

@@ -97,6 +97,6 @@ PNHD (Single\_or\_multiple\_files, Geodatabase\_file, Geodatabase\_folder, Geoda
 
 There are no access and use limitations for this item.  
 
-[![arrow\_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow\_up.png "Top of the page") Page][Page Top]  
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
 
 [Page Top]: #process-nhd-for-enviroatlas-analysis  
