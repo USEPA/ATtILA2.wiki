@@ -16,7 +16,9 @@ Counts the number of facilities in each reporting unit polygon that have less th
 
   - When more than one polygon has the same reporting unit ID, the areas for each polygon are combined and metrics are reported as a single record in the **Output table**. 
 
-  - ***NOTE:** Reporting units without overlapping data in the secondary inputs (e.g., land cover grid), may be excluded from the **Output table**.*
+  - ***NOTE:** Reporting units without overlapping data in the secondary inputs (e.g., land cover grid), may be excluded from the **Output table**.*  
+  
+- ***WARNING:** If a feature in the **Reporting unit feature** zone data does not overlap any cell centers of the **Land cover grid** class raster, those zones will not get converted to the internal zone raster. As a result, those zones will not be represented in the output.* 
 
 - The tool buffers a copy of the points in the **Facility feature** and uses Tabulate Area to calculate the percentage of the buffer area that is a selected land cover class. Tabulate Area performs a vector to raster conversion of the buffer area to use as zones for its operation. Results may vary depending on the settings of the Raster Analysis Cell Size and Snap Raster Environment settings
 
@@ -76,7 +78,7 @@ Counts the number of facilities in each reporting unit polygon that have less th
 
 - Field names in the **Output table** follow this naming scheme: 
 
-  - Low\_[class][view threshold] - The number of facilities in the reporting unit with percentages of the selected land cover class below the **View threshold** value in facility's buffer area. For example, values in a field named "Low\_for25" would represent the number of facilities in the reporting unit that have less than 25 percent of land occupied by the NLCD "Forest" class within their 25-meter view buffers. 
+  - [class]\_Low[view threshold] - The number of facilities in the reporting unit with percentages of the selected land cover class below the **View threshold** value in facility's buffer area. For example, values in a field named "for\_25" would represent the number of facilities in the reporting unit that have less than 25 percent of land occupied by the NLCD "Forest" class within their view buffers. 
 
   - ***NOTE:** The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.* 
 
