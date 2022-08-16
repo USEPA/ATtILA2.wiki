@@ -1,4 +1,4 @@
-### Shortcut Keys
+# Shortcut Keys
 
 | **Action** | **Ctrl** | **Function** | **Alt** |
 | --- | --- | --- | --- |

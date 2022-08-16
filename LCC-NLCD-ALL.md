@@ -1,4 +1,4 @@
-## NLCD ALL
+# NLCD ALL
 
 **National Land Cover Database ALL**
 

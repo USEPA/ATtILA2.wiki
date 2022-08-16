@@ -17,7 +17,7 @@
     - [Population in Floodplain Metrics](<Tool-Population-In-Floodplain-Metrics>)  
     - [Population Land Cover Views](<Tool-Population-Land-Cover-Views>)  
     - [Road Density Metrics](<Tool-Road-Density-Metrics>)  
-  - [Riparian Characteristics](<RiparianCharacteristics.md>)  
+  - [Riparian Characteristics](<Riparian-Characteristics>)  
     - [Floodplain Land Cover Proportions](<Tool-Floodplain-Land-Cover-Proportions>)  
     - [Riparian Land Cover Proportions](<Tool-Riparian-Land-Cover-Proportions>)  
     - [Sample Point Land Cover Proportions](<Tool-Sample-Point-Land-Cover-Proportions>)  

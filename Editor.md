@@ -1,4 +1,4 @@
-## Land Cover Classification Editor
+# Land Cover Classification Editor
 The Land Cover Classification Editor provides a user-friendly interface to create or edit a Land Cover Classification XML file for use in ATtILA.
 
 To start editing, click the Create or Modify Land Cover Classification (.xml) tool in the ATtILA Toolbox.
@@ -9,33 +9,33 @@ The tool will open with the message "No Parameters." Simply click "Run" to open 
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ModifyLCC2Pro.png?raw=true> "Run Create or Modify Land Cover Classification utility")
 
-***NOTE:*** *The Land Cover Classification Editor can also be opened directly by launching its executable file, LCCEditor.exe, located in the ToolboxSource \> ATtILA2 \> scripts \> bin folder in the ATtILA toolbox destination folder (see [Installing ATtILA][Installing ATtILA]).*
+***NOTE:** The Land Cover Classification Editor can also be opened directly by launching its executable file, LCCEditor.exe, located in the ToolboxSource \> ATtILA2 \> scripts \> bin folder in the ATtILA toolbox destination folder (see [Installing ATtILA](<Installing-ATtILA>)).*
 
-### Land Cover Classification Editor Interface
-The LCC Editor consists of four windows ([VALUES][VALUES Window], [COEFFICIENTS][COEFFICIENTS Window], [METADATA][METADATA Window], and [CLASSES][CLASSES Window]), with buttons to edit information within the windows. In addition, the Editor contains menu dropdowns with commands to manipulate the LCC XML file and the appearance of the LCC Editor, and an icon toolbar below the menu dropdowns that also controls the Editor's appearance.
+## Land Cover Classification Editor Interface
+The LCC Editor consists of four windows ([VALUES](<Editor-Values-Window>), [COEFFICIENTS](<Editor-Coefficients-Window>), [METADATA](<Editor-Metadata-Window>), and [CLASSES](<Editor-Classes-Window>), with buttons to edit information within the windows. In addition, the Editor contains menu dropdowns with commands to manipulate the LCC XML file and the appearance of the LCC Editor, and an icon toolbar below the menu dropdowns that also controls the Editor's appearance.
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditor1Pro.png?raw=true> "Create or Modify Land Cover Classification graphical user interface")
 
-### Menu Items
+## Menu Items
 **File**
 
 The File menu contains file utilities necessary for manipulation of the XML files:
  
-  * **New** - *Clears the Editor for a new file or for a clean start.*
-  * **Open** - *Opens an existing XML file.*
-  * **Open Recent** - *Allows for quick navigation to the five most recent XML files viewed.*
-  * **Restore AutoSave** - *Restores an auto-saved version of the current work. AutoSave occurs every five seconds; select to restore the last saved version of the file.*
-  * **Save** - *Saves the existing work in the LCC editor to a new XML file if none exists, or to the opened file name.*
-  * **Save As** - *Saves the existing work in the LCC editor with a new file name.*
-  * **Quit** - *Closes the Editor*
+  - **New** - *Clears the Editor for a new file or for a clean start.*
+  - **Open** - *Opens an existing XML file.*
+  - **Open Recent** - *Allows for quick navigation to the five most recent XML files viewed.*
+  - **Restore AutoSave** - *Restores an auto-saved version of the current work. AutoSave occurs every five seconds; select to restore the last saved version of the file.*
+  - **Save** - *Saves the existing work in the LCC editor to a new XML file if none exists, or to the opened file name.*
+  - **Save As** - *Saves the existing work in the LCC editor with a new file name.*
+  - **Quit** - *Closes the Editor*
 
 **View**
 
 The View menu allows the user to turn on or off the three dockable windows on the left side of the tool: Values, Coefficients, and Metadata.
 
-  * **Show/Hide Values Window Dock** - *Toggles the Values Window on or off.*
-  * **Show/Hide Coefficients Window Dock** - *Toggles the Coefficients Window on or off.*
-  * **Show/Hide Metadata Window Dock** - *Toggles the Metadata Window on or off.*
+  - **Show/Hide Values Window Dock** - *Toggles the Values Window on or off.*
+  - **Show/Hide Coefficients Window Dock** - *Toggles the Coefficients Window on or off.*
+  - **Show/Hide Metadata Window Dock** - *Toggles the Metadata Window on or off.*
 
 The Icon Toolbar provides the same functionality.
 
@@ -51,20 +51,20 @@ Reserved for future use.
 
 The Help menu provides access to the ATtILA help document and provides information about the editor.
  
-  * **LCCEditor Help** - *Opens the ATtILA help document.*
-  * **About LCCEditor** - *Provides system information about the editor.*
+  - **LCCEditor Help** - *Opens the ATtILA help document.*
+  - **About LCCEditor** - *Provides system information about the editor.*
 
-### Icon Toolbar
+## Icon Toolbar
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorIconToolbarPro.png?raw=true> "Land Cover Classification editor toolbar")
 
 The Icon Toolbar provides the same functionality as View.
 
-  * ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconShowHideValues.png?raw=true> "Values window button") **Show/Hide Values** - *Toggles the [VALUES Window][VALUES Window] on or off.*
-  * ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconShowHideMetadata.png?raw=true> "Metadata window button") **Show/Hide Metadata** - *Toggles the [METADATA Window][METADATA Window] on or off.*
-  * ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconShowHideCoefficients.png?raw=true> "Coefficients window button") **Show/Hide Coefficients** - *Toggles the [COEFFICIENTS Window][COEFFICIENTS Window] on or off.*
+  - ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconShowHideValues.png?raw=true> "Values window button") **Show/Hide Values** - *Toggles the [VALUES Window][VALUES Window] on or off.*
+  - ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconShowHideMetadata.png?raw=true> "Metadata window button") **Show/Hide Metadata** - *Toggles the [METADATA Window](<Editor-Metadata-Window>) on or off.*
+  - ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconShowHideCoefficients.png?raw=true> "Coefficients window button") **Show/Hide Coefficients** - *Toggles the [COEFFICIENTS Window](<Editor-Coefficients-Window>) on or off.*
 
-### Entering and Editing Data
-Information is entered into the [VALUES Window][VALUES Window], the [METADATA Window][METADATA Window] and the [CLASSES Window][CLASSES Window]. In this version of ATtILA, the [COEFFICIENTS Window][COEFFICIENTS Window] is uneditable. Future versions will allow for editing within the [COEFFICIENTS Window][COEFFICIENTS Window].
+## Entering and Editing Data
+Information is entered into the [VALUES Window][VALUES Window], the [METADATA Window](<Editor-Metadata-Window>) and the [CLASSES Window](<Editor-Classes-Window>). In this version of ATtILA, the [COEFFICIENTS Window](<Editor-Coefficients-Window>) is uneditable. Future versions will allow for editing within the [COEFFICIENTS Window](<Editor-Coefficients-Window>).
 
 The general workflow is as follows with additional detail in the specific table sections:
 
@@ -77,8 +77,3 @@ The general workflow is as follows with additional detail in the specific table 
 
 [Page Top]: #land-cover-classification-editor  
 
-[Installing ATtILA]:/USEPA/ATtILA2/wiki/Installing-ATtILA  
-[VALUES Window]:/USEPA/ATtILA2/wiki/Editor-Values-Window  
-[METADATA Window]:/USEPA/ATtILA2/wiki/Editor-Metadata-Window  
-[COEFFICIENTS Window]:/USEPA/ATtILA2/wiki/Editor-Coefficients-Window  
-[CLASSES Window]:/USEPA/ATtILA2/wiki/Editor-Classes-Window  

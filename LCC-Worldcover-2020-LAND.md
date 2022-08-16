@@ -1,4 +1,4 @@
-## WorldCover 2020 LAND
+# WorldCover 2020 LAND
 
 **European Space Agency WorldCover 2020 LAND**
 

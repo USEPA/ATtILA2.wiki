@@ -30,8 +30,6 @@ PLCV (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 
 ## Credits
 
-## Environments
-
 ## Use limitations
 
 There are no access and use limitations for this item.  

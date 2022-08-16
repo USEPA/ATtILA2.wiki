@@ -1,4 +1,4 @@
-## Failed to execute (TabulateArea)  
+# Failed to execute (TabulateArea)  
 
 When running a tool that uses a Land cover grid ([Core and Edge Metrics][CAEM], [Floodplain Land Cover Proportions][FLCP], [Facility Land Cover Views][FLCV], [Land Cover Coefficient Calculator][LCCC], [Land Cover Diversity][LCD] [Land Cover on Slope Proportions][LCOSP], [Land Cover Proportions][LCP], [Population Land Cover Views][PLCV], [Patch Metrics][PM], [Riparian Land Cover Proportions][RLCP], and [Sample Point Land Cover Proportions][SPLCP]), an error may occur indicating that TabulateArea failed to execute:
 

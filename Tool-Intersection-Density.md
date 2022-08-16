@@ -8,7 +8,7 @@ The kernel density operation uses the Planar option for calculations. For accura
 
 ## Usage  
 
-To be edited...
+To be edited.
 
 ## Syntax  
 
@@ -28,8 +28,6 @@ ID (Road\_feature, \{Merge\_divided\_roads\}, \{Merge\_field\}, Merge\_distance,
 | Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li> </ul> | Multiple Value |  
 
 ## Credits
-
-## Environments
 
 ## Use limitations
 

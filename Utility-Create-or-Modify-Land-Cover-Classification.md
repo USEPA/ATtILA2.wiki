@@ -23,8 +23,6 @@ This tool has no parameters.
 
 ## Credits
 
-## Environments
-
 ## Use limitations
 
 There are no access and use limitations for this item.  

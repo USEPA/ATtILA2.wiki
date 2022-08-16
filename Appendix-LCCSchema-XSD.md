@@ -1,5 +1,5 @@
-### XML Schema Definition (XSD) File
-An XML Schema Definition (XSD) file is a type of file used to define the structure and content of an XML file. The supplied file, LCCSchema.xsd, located in the ToolboxSource \> LandCoverClassifications folder in the ATtILA toolbox destination folder (see [Installing ATtILA][Installing ATtILA]), is provided to the user to help verify that any Land Cover Classification Schema XML file created outside of the LCCEditor application contains the necessary XML elements needed by ATtILA. How to use the XSD to validate a custom XML file is described in the [XML Validation][XML Validation] section of this document.
+# XML Schema Definition (XSD) File
+An XML Schema Definition (XSD) file is a type of file used to define the structure and content of an XML file. The supplied file, LCCSchema.xsd, located in the ToolboxSource \> LandCoverClassifications folder in the ATtILA toolbox destination folder (see [Installing ATtILA](<Installing-ATtILA>)), is provided to the user to help verify that any Land Cover Classification Schema XML file created outside of the LCCEditor application contains the necessary XML elements needed by ATtILA. How to use the XSD to validate a custom XML file is described in the [XML Validation](<LCC-XML-Document-XML-Validation>) section of this document.
 
 A copy of LCCSchema.xsd is supplied below:
 
@@ -194,5 +194,4 @@ A copy of LCCSchema.xsd is supplied below:
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
 
 [Page Top]: #xml-schema-definition-xsd-file
-[Installing ATtILA]:/USEPA/ATtILA2/wiki/Installing-ATtILA  
-[XML Validation]:/USEPA/ATtILA2/wiki/LCC-XML-Document-XML-Validation  
+  

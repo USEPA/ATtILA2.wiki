@@ -59,8 +59,6 @@ PNFEA (NAVTEQ\_geodatabase, \{Walkable\_roads\}, \{Intersection\_density_roads\}
 
 ## Credits
 
-## Environments
-
 ## Use limitations
 
 There are no access and use limitations for this item.  

@@ -1,4 +1,4 @@
-## Excluded Values in Class Definitions  
+# Excluded Values in Class Definitions  
 
 This warning message is triggered when a value is marked as excluded = "true" in the [Values Element][Values Element] section of the LCC XML document, but is also included in one or more class definitions in the [Classes Element][Classes Element] section. The warning message will also provide the class name that contains the value tagged as excluded.
 

@@ -1,4 +1,4 @@
-## Failed to execute (Intersect)  
+# Failed to execute (Intersect)  
 
 This error has been detected when executing the [Riparian Land Cover Proportions][RLCP] tool. Please report any additional instances of this error to: https://ecomments.epa.gov/enviroatlas/ and include “ATtILA” in the subject line.
 

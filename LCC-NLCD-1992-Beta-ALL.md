@@ -1,4 +1,4 @@
-## NLCD (1992 Beta) ALL
+# NLCD (1992 Beta) ALL
 
 **National Land Cover Database (1992 Beta) ALL**
 

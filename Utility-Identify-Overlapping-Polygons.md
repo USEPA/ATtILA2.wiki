@@ -23,10 +23,9 @@ IOP (Input\_polygon\_features, Output\_workspace, Check\_for\_overlaps\_only)
 
 ## Credits
 
-## Environments
+## Use limitations
 
-Current Workspace, Scratch Workspace, Output Coordinates same as input, Processing extent min of inputs
-
+There are no access and use limitations for this item.  
 
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  

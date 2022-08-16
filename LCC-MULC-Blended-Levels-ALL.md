@@ -1,4 +1,4 @@
-## MULC Blended Levels ALL
+# MULC Blended Levels ALL
 
 **US EPA EnviroAtlas Meter-Scale Urban Land Cover ALL**
 

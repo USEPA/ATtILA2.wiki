@@ -1,4 +1,4 @@
-### Classes Element
+# Classes Element
 *Basic structure of ATtILA's Land Cover Classification schema XML document: **Classes element**.*
 ```xml
 <classes>
@@ -14,9 +14,9 @@ The \<classes\> element contains values from a land cover raster grouped into on
   
   * ***Name** - text (optional, can be the empty string, "")*
   
-  * ***filter** - text, a string of one or more tool name abbreviations ([caem][CAEM], [flcp][FLCP], [flcv][FLCV], [lcosp][LCOSP], [lcp][LCP], [np][NP], [plcv][PLCV], [pm][PM], [rlcp][RLCP], or [splcp][SPLCP]) separated by a ";" (optional, can be the empty string, "")*
+  * ***filter** - text, a string of one or more tool name abbreviations ([caem](<Tool-Core-and-Edge-Metrics>), [flcp](<Tool-Floodplain-Land-Cover-Proportions>), [flcv](<Tool-Facility-Land-Cover-Views>), [lcosp](<Tool-Land-Cover-On-Slope-Proportions>), [lcp](<Tool-Land-Cover-Proportions>), [np](<Tool-Neighborhood-Proportions>), [plcv](<Tool-Population-Land-Cover-Views>), [pm](<Tool-Population-Land-Cover-Views>), [rlcp](<Tool-Riparian-Land-Cover-Proportions>), or [splcp](<Tool-Sample-Point-Land-Cover-Proportions>)) separated by a ";" (optional, can be the empty string, "")*
   
-  * ***xxxxField** - text, where xxxx equals a tool name abbreviation ([caem][CAEM], [flcp][FLCP], [flcv][FLCV], [lcosp][LCOSP], [lcp][LCP], [rlcp][RLCP], or [splcp][SPLCP]). A separate xxxxField attribute can exist for each tool (optional, can be the empty string, "")*
+  * ***xxxxField** - text, where xxxx equals a tool name abbreviation ([caem](<Tool-Core-and-Edge-Metrics>), [flcp](<Tool-Floodplain-Land-Cover-Proportions>), [flcv](<Tool-Facility-Land-Cover-Views>), [lcosp](<Tool-Land-Cover-On-Slope-Proportions>), [lcp](<Tool-Land-Cover-Proportions>), [rlcp](<Tool-Riparian-Land-Cover-Proportions>), or [splcp](<Tool-Sample-Point-Land-Cover-Proportions>)). A separate xxxxField attribute can exist for each tool (optional, can be the empty string, "")*
 
 A \<class\> element can contain either \<value\> elements or additional \<class\> elements but not both types. A \<class\> element contained within another \<class\> element is known as a child class. The containing \<class\> element is the parent class. A \<value\> element within a \<class\> element has only one attribute:
 
@@ -57,9 +57,9 @@ Example Classes element with one parent \<class\> element and two child classes:
 
 ***NOTE:** Empty \<class\> elements are ignored by ATtILA.*
 
-***NOTE:** if a value is marked as excluded = "true" in the [Values Element][Values Element] section, but is included in a class definition, ATtILA will ignore the area of that excluded value when summing up the area of the selected class for metric calculations. If all values assigned to the class are tagged as excluded, the output metric is calculated as 0%.*
+***NOTE:** if a value is marked as excluded = "true" in the [Values Element](<LCC-XML-Document-Values-Element>) section, but is included in a class definition, ATtILA will ignore the area of that excluded value when summing up the area of the selected class for metric calculations. If all values assigned to the class are tagged as excluded, the output metric is calculated as 0%.*
 
-Each \<class\> element in the LCC XML document will appear as a selectable metric in the "Report metrics for these classes" or the "Generate output for these classes" input parameter area for tools that utilize the LCC XML document (i.e., [caem][CAEM], [flcp][FLCP], [flcv][FLCV], [lcosp][LCOSP], [lcp][LCP], [np][NP], [plcv][PLCV], [pm][PM], [rlcp][RLCP], and [splcp][SPLCP]). An example for [lcp][LCP] is shown below using the supplied land cover classification schema, [NLCD LAND][NLCD LAND].
+Each \<class\> element in the LCC XML document will appear as a selectable metric in the "Report metrics for these classes" or the "Generate output for these classes" input parameter area for tools that utilize the LCC XML document (i.e., [caem](<Tool-Core-and-Edge-Metrics>), [flcp](<Tool-Floodplain-Land-Cover-Proportions>), [flcv](<Tool-Facility-Land-Cover-Views>), [lcosp](<Tool-Land-Cover-On-Slope-Proportions>), [lcp](<Tool-Land-Cover-Proportions>), [np](<Tool-Neighborhood-Proportions>), [plcv](<Tool-Population-Land-Cover-Views>), [pm](<Tool-Population-Land-Cover-Views>), [rlcp](<Tool-Riparian-Land-Cover-Proportions>), and [splcp](<Tool-Sample-Point-Land-Cover-Proportions>)). An example for [lcp](<Tool-Land-Cover-Proportions>) is shown below using the supplied land cover classification schema, [NLCD LAND](<LCC-NLCD-LAND>).
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaLcpNlcdLandPro.png?raw=true> "Land Cover Proportions dialog's Report metrics for these classes selection dropdown menu")
 
@@ -67,11 +67,11 @@ In the above example, the \<class\> element's attributes are listed next to its 
 
   * **Id** - \[***xxxxField*** or auto-generated field name\] ***Name***
 
-***Id Attribute***  
-**Id** is a text string used to identify the defined set of raster grid values as a group (i.e., class) for analysis. In addition, the class **Id** attribute is used as a base to auto-generate output metric field names when no ***xxxxField*** class attribute is provided (see below) or if the ***xxxxField*** attribute is an empty string. Each ATtILA tool has a predefined prefix and/or suffix which it will use in conjunction with the **Id** attribute string to auto-generate field names. See the help section for each individual tool ([caem][CAEM], [flcp][FLCP], [flcv][FLCV], [lcosp][LCOSP], [lcp][LCP], [np][NP], [plcv][PLCV], [pm][PM], [rlcp][RLCP], and [splcp][SPLCP]) to learn more.
+## Id Attribute 
+**Id** is a text string used to identify the defined set of raster grid values as a group (i.e., class) for analysis. In addition, the class **Id** attribute is used as a base to auto-generate output metric field names when no ***xxxxField*** class attribute is provided (see below) or if the ***xxxxField*** attribute is an empty string. Each ATtILA tool has a predefined prefix and/or suffix which it will use in conjunction with the **Id** attribute string to auto-generate field names. See the help section for each individual tool ([caem](<Tool-Core-and-Edge-Metrics>), [flcp](<Tool-Floodplain-Land-Cover-Proportions>), [flcv](<Tool-Facility-Land-Cover-Views>), [lcosp](<Tool-Land-Cover-On-Slope-Proportions>), [lcp](<Tool-Land-Cover-Proportions>), [np](<Tool-Neighborhood-Proportions>), [plcv](<Tool-Population-Land-Cover-Views>), [pm](<Tool-Population-Land-Cover-Views>), [rlcp](<Tool-Riparian-Land-Cover-Proportions>), and [splcp](<Tool-Sample-Point-Land-Cover-Proportions>)) to learn more.
 
-***xxxxField Attribute (optional)***  
-The attribute, ***xxxxField***, where xxxx equals a tool name abbreviation, is a text string used as the default output field name. Only the tools [caem](<CoreAndEdgeMetrics.md>), [flcp](<FloodplainLandCoverProportions>), [flcv](<FacilityLandCoverViews.md>), [lcosp](<LandCoveronSlopeProportions.md>), [lcp](<LandCoverProportions.md>), [rlcp](<RiparianLandCoverProportions.md>), and [splcp](<SamplePointLandCoverProportions.md>) can make use of the ***xxxxField*** attribute. If no ***xxxxField*** attribute is provided or if the ***xxxxField*** attribute contains an empty string, ATtILA will auto-generate an output field name using the class **Id** attribute as a base (see above). A separate ***xxxxField*** attribute can exist in the \<class\> element for each applicable tool (e.g., \<class Id="nat" Name="All natural land use" filter="" lcpField="NINDEX" rlcpField="RNatural"\>).
+## xxxxField Attribute (optional)  
+The attribute, ***xxxxField***, where xxxx equals a tool name abbreviation, is a text string used as the default output field name. Only the tools [caem](<Tool-Core-And-Edge-Metrics>), [flcp](<Floodplain-Land-Cover-Proportions>), [flcv](<Tool-Facility-Land-Cover-Views>), [lcosp](<Tool-Land-Cover-On-Slope-Proportions>), [lcp](<Tool-Land-Cover-Proportions>), [rlcp](<Tool-Riparian-Land-Cover-Proportions>), and [splcp](<Tool-Sample-Point-Land-Cover-Proportions>) can make use of the ***xxxxField*** attribute. If no ***xxxxField*** attribute is provided or if the ***xxxxField*** attribute contains an empty string, ATtILA will auto-generate an output field name using the class **Id** attribute as a base (see above). A separate ***xxxxField*** attribute can exist in the \<class\> element for each applicable tool (e.g., \<class Id="nat" Name="All natural land use" filter="" lcpField="NINDEX" rlcpField="RNatural"\>).
 
 ***CAUTION:** The **Id** attribute, if used for output field naming, or the **xxxxField** attribute, if provided, must be unique among the different \<class\> elements or identical field names can be generated between classes. If duplicate field names are present, only one is added to the output table. During metric runs, all previous values calculated for that field will be overwritten by the last metric processed with the duplicate field name.*
 
@@ -84,35 +84,22 @@ The attribute, ***xxxxField***, where xxxx equals a tool name abbreviation, is a
 
 ***CAUTION:** If an invalid field name is provided in the **xxxxField** attribute, such as a string of spaces, the metric run will fail during execution, and an "Invalid field name" error message will appear in the tool's View Details box and the Geoprocessing \> History window.*
 
-***Name Attribute (optional)***  
+## Name Attribute (optional)  
 ***Name***, is a text string of any length used to supply a more detailed description of the class and/or provide other useful information regarding it. The ***Name*** attribute may be an empty string (e.g., Name=""). The ***Name*** attribute is not used in metric calculations or output field naming routines.
 
-***filter Attribute (optional)***  
-The ***filter*** attribute is a string of one or more tool name abbreviations ([caem][CAEM], [flcp][FLCP], [flcv][FLCV], [lcosp][LCOSP], [lcp][LCP], [np][NP], [plcv][PLCV], [pm][PM], [rlcp][RLCP], or [splcp][SPLCP]) separated by a semi-colon. It is used to exclude a class from a tool's list of selectable classes in the "Report metrics for these classes" or the "Generate output for these classes" input parameter area. This can be done to reduce clutter within a tool's GUI (e.g., dropping all classes except those related to agriculture for the Land Cover on Slopes Proportions tool) or to prevent classes incongruous for the analysis from being selected (e.g., \<class Id="wetl" Name="All wetland land cover" filter="lcosp"\> will eliminate the wetl class from the Land Cover on Slopes Proportions tool).
+## filter Attribute (optional)  
+The ***filter*** attribute is a string of one or more tool name abbreviations ([caem](<Tool-Core-and-Edge-Metrics>), [flcp](<Tool-Floodplain-Land-Cover-Proportions>), [flcv](<Tool-Facility-Land-Cover-Views>), [lcosp](<Tool-Land-Cover-On-Slope-Proportions>), [lcp](<Tool-Land-Cover-Proportions>), [np](<Tool-Neighborhood-Proportions>), [plcv](<Tool-Population-Land-Cover-Views>), [pm](<Tool-Population-Land-Cover-Views>), [rlcp](<Tool-Riparian-Land-Cover-Proportions>), or [splcp](<Tool-Sample-Point-Land-Cover-Proportions>)) separated by a semi-colon. It is used to exclude a class from a tool's list of selectable classes in the "Report metrics for these classes" or the "Generate output for these classes" input parameter area. This can be done to reduce clutter within a tool's GUI (e.g., dropping all classes except those related to agriculture for the Land Cover on Slopes Proportions tool) or to prevent classes incongruous for the analysis from being selected (e.g., \<class Id="wetl" Name="All wetland land cover" filter="lcosp"\> will eliminate the wetl class from the Land Cover on Slopes Proportions tool).
 
-***Value element: Id Attribute***  
+## Value element: Id Attribute  
 The \<value\> element attribute, **Id**, is an integer value representing a grid code that may be found in a land cover raster. Groupings of \<value\> elements within a \<class\> element is dictated solely by the research needs of the user.
 
 >***XML Note***  
-> - *XML is case-sensitive and care should be used when editing the LCC XML documents using a text editor. Wherever possible, element and attribute names for the document have been defined using lowercase characters. The only current exceptions are the attributes "**Id**" and "**Name**" in the Coefficients, Values, and Classes elements. If editing an LCC XML document outside of the [Land Cover Classification Editor][LCC Editor], these attributes should be capitalized wherever they appear.*
+> - *XML is case-sensitive and care should be used when editing the LCC XML documents using a text editor. Wherever possible, element and attribute names for the document have been defined using lowercase characters. The only current exceptions are the attributes "**Id**" and "**Name**" in the Coefficients, Values, and Classes elements. If editing an LCC XML document outside of the [Land Cover Classification Editor](<Editor>), these attributes should be capitalized wherever they appear.*
 >
-> - *You may notice that in the Metadata element, the \<name\> element is lowercase. The distinction here is that "name" in the Metadata element pertains to an *element*, and that the capitalization rule only applies to an element's *attributes*.*
+> - *You may notice that in the Metadata element, the \<name\> element is lowercase. The distinction here is that "name" in the Metadata element pertains to an **element**, and that the capitalization rule only applies to an element's *attributes*.*
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
 
 
 [Page Top]: #classes-element  
-[LCC Editor]:/USEPA/ATtILA2/wiki/Editor  
-[Values Element]:/USEPA/ATtILA2/wiki/LCC-XML-Document-Values-Element  
-[NLCD LAND]:/USEPA/ATtILA2/wiki/LCC-NLCD-LAND  
-[CAEM]:/USEPA/ATtILA2/wiki/ATtILA-Metrics#core-and-edge-metrics  
-[FLCP]:/USEPA/ATtILA2/wiki/ATtILA-Metrics#floodplain-land-cover-proportions  
-[FLCV]:/USEPA/ATtILA2/wiki/ATtILA-Metrics#facility-land-cover-views  
-[LCCC]:/USEPA/ATtILA2/wiki/ATtILA-Metrics#land-cover-coefficients-calculator  
-[LCOSP]:/USEPA/ATtILA2/wiki/ATtILA-Metrics#land-cover-on-slope-proportions  
-[LCP]:/USEPA/ATtILA2/wiki/ATtILA-Metrics#land-cover-proportions  
-[NP]:/USEPA/ATtILA2/wiki/ATtILA-Metrics#neighborhood-proportions  
-[PLCV]:/USEPA/ATtILA2/wiki/ATtILA-Metrics#population-land-cover-views  
-[PM]:/USEPA/ATtILA2/wiki/ATtILA-Metrics#patch-metrics  
-[RLCP]:/USEPA/ATtILA2/wiki/ATtILA-Metrics#riparian-land-cover-proportions  
-[SPLCP]:/USEPA/ATtILA2/wiki/ATtILA-Metrics#sample-point-land-cover-proportions  
+ 

@@ -29,12 +29,6 @@ FLCP (Reporting_unit_feature, Reporting_unit_ID_field, Land_cover_grid, Land_cov
 
 ## Credits
 
-
-
-## Environments
-
-
-
 ## Use limitations
 
 There are no access and use limitations for this item.  

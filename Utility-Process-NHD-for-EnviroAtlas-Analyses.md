@@ -91,8 +91,6 @@ PNHD (Single\_or\_multiple\_files, Geodatabase\_file, Geodatabase\_folder, Geoda
 
 ## Credits
 
-## Environments
-
 ## Use limitations
 
 There are no access and use limitations for this item.  

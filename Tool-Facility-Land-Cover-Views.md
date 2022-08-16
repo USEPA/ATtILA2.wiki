@@ -24,7 +24,7 @@ Counts the number of facilities in each reporting unit polygon that have less th
 
   - To better control the vector to raster conversion, the tool defaults the Snap raster and the Processing cell size to that of the **Land cover grid**. These may be changed from within the tool. 
 
-  - If a significant disparity exists between the extents of the **Reporting unit feature** and the **Land cover grid**, the user may wish to set the Extent in Environment Settings > Processing Extent to the smaller of the two to avoid unnecessary processing. 
+  - If a significant disparity exists between the extents of the **Reporting unit feature** and the **Land cover grid**, the user may wish to set the Extent in Environment Settings \> Processing Extent to the smaller of the two to avoid unnecessary processing. 
 
 - The **Land cover classification scheme** must correspond to the Land cover grid. 
 
@@ -107,8 +107,6 @@ FLCV (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 | Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li> </ul> | Multiple Value |  
 
 ## Credits
-
-## Environments
 
 ## Use limitations
 

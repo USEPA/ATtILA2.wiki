@@ -1,4 +1,4 @@
-## WorldCover 2020 ALL
+# WorldCover 2020 ALL
 
 **European Space Agency WorldCover 2020 ALL**
 

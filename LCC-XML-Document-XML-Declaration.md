@@ -1,4 +1,4 @@
-### XML Declaration
+# XML Declaration
 *Basic structure of ATtILA's Land Cover Classification schema XML document: **XML declaration**.*
 ```xml
 <?xml version='1.0' encoding='utf-8'?>

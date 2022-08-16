@@ -1,4 +1,4 @@
-### Values Window
+# Values Window
 The Values Window consists of three buttons and a table:
 
    1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconAdd.png?raw=true> "Add value button") **Add Value** - *Enter new values into the table*
@@ -7,7 +7,7 @@ The Values Window consists of three buttons and a table:
   
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorValuesWindow.png?raw=true> "LCC Editor VALUES window with editing buttons")
 
-**Add Value**
+## Add Value
 
 Values are entered into the Values Table by pressing the Add Value button. Here, the user may then enter the following:
 
@@ -24,13 +24,13 @@ The Add Row button may be clicked to add one or more additional values, if neede
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorAddValueDialogPro.png?raw=true> "LCC Editor Add Value Dialog")
 
-**Remove Value**
+## Remove Value
 
 To delete a single value from the Values table, click on the value to be deleted in the table, then click the Remove Value button. To remove multiple values, click the Remove Value button *without* selecting a value. The Remove Value dialog will appear. Select multiple values by holding the Shift key while selecting the values with the mouse, and then click OK to delete.
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorRemoveValueDialogPro.png?raw=true> "LCC Editor Remove Value Dialog")
 
-**Deselect Exclusion**
+## Deselect Exclusion
 
 To remove all exclusions set on the values in the Values table, click the Deselect Exclusions button. To reset exclusions, simply click the X checkbox for each value to be excluded.
 

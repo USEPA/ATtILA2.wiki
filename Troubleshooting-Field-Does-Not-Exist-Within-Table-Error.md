@@ -1,4 +1,4 @@
-## \{FIELD\} does not exist within table error  
+# \{FIELD\} does not exist within table error  
 
 When running the [Road Density Metrics][RDM] or the [Stream Density Metrics][SDM] tool, an error may occur indicating that a field does not exists:
 

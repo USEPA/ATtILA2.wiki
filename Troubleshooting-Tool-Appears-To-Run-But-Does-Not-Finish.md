@@ -1,4 +1,4 @@
-## Tool appears to run but does not finish  
+# Tool appears to run but does not finish  
 
 If one of ATtILA's tools 'hangs' (i.e., you enter all the necessary tool inputs and click OK, but the tool never finishes):
 

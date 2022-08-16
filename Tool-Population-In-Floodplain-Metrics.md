@@ -26,8 +26,6 @@ PIFM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Population\_raster\_
 
 ## Credits
 
-## Environments
-
 ## Use limitations
 
 There are no access and use limitations for this item.  

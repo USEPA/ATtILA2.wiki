@@ -1,4 +1,4 @@
-## Background Processing error  
+# Background Processing error  
 
 When running a tool in which the output and intermediate files are directed to be saved to a file geodatabase, the following Background Processing error may occur:
 

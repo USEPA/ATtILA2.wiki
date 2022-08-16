@@ -1,4 +1,4 @@
-## \{FIELD\} already exists error  
+# \{FIELD\} already exists error  
 
 When running the [Road Density Metrics][RDM] or the [Stream Density Metrics][SDM] tool, an error may occur indicating that a field already exists:
 

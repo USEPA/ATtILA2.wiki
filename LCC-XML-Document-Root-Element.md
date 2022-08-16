@@ -1,4 +1,4 @@
-### Root Element: lccSchema
+# Root Element: lccSchema
 *Basic structure of ATtILA's Land Cover Classification schema XML document: **Root element (lccSchema)**.*
 ```xml
 <lccSchema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="lcc" xsi:schemaLocation="lcc XSD_FILE_PATH">
@@ -32,4 +32,3 @@ You can include the following line as your root element if you place your custom
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
 
 [Page Top]: ##root-element-lccschema 
-[LCC Editor]:/USEPA/ATtILA2/wiki/Editor  

@@ -1,10 +1,10 @@
-## Conversion Factors
+# Conversion Factors
 
 These tables were copied from the Esri document, 'ArcGIS Pro 2.8 Projected Coordinate Systems Tables'. It is available for download at:
 
 https://pro.arcgis.com/en/pro-app/2.8/help/mapping/properties/pdf/projected_coordinate_systems.pdf
 
-Conversion factors to convert to **square meters**
+### Conversion factors to convert to **square meters**
 
 | **Area Unit of Measure Name** | **Conversion Factor** |
 | --- | --- |  
@@ -65,7 +65,7 @@ Conversion factors to convert to **square meters**
 
 <br>
 
-Conversion factors to convert to **meters**
+### Conversion factors to convert to **meters**
 
 | **Linear Unit of Measure Name** | **Conversion Factor** |
 | --- | --- |  
@@ -123,5 +123,3 @@ Conversion factors to convert to **meters**
 | *Yard\_Sears* | 0.914398414616029 |
 | *Yard\_Sears\_1922\_Truncated* | 0.914398 |
 | *Yard\_US* | 0.914401828803658 |
-***
-_Created with the Personal Edition of HelpNDoc | [Free iPhone documentation generator](<https | //www.helpndoc.com/feature-tour/iphone-website-generation>)_
