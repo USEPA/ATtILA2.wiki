@@ -15,16 +15,15 @@ In addition to the default metrics, the tool optionally calculates population ch
 - When the optional **POPCHG** (population change) is checked, the tool allows the user to select a **Census T2 feature** and a corresponding **Population T2 field**.
   - For best results, the **Census T2 feature** should contain polygons at a similar scale to that of the **Census feature** (e.g. if **Census feature** represents census block groups, then **Census T2 feature** should also represent census block groups rather than census tracts or some other census geography).
   - **Census T2 feature** may be the same feature layer as used for **Census feature**.
-- Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, a dBASE Table, or an INFO Table.
+- Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, or a dBASE Table.
  
   - ***NOTE:** For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.*
   - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase.
   - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.
-  - When saving as an INFO Table, no extension is necessary for the **Output table** name. INFO tables may not be saved in a file geodatabase. A new directory in the output directory called "info" is automatically created in which the INFO tables are stored. INFO tables have limited portability, so it is recommended that output not be saved as an INFO Table if data sharing is important.
 - The user may elect to [Retain Intermediate Layers Generated During Metric Processing](#intermediate-files).
   - Choosing to Retain Intermediate Layers saves the intermediate products to one of the following locations:
     - When output is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
-    - When ouput is saved as a dBASE Table or an INFO Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
+    - When ouput is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
 - Field names in the **Output table** follow this naming scheme:
   - For default tool settings (e.g. no optional settings selected):
     - AREAKM2 - The area of the reporting unit in km².

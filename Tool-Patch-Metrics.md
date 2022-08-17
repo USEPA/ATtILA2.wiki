@@ -25,15 +25,14 @@ Calculates the number of patches (NUM), largest patch size (LRG), average patch 
 - **Minimum patch size** sets the lower threshold of connected grid cells necessary to be considered a distinct patch. An eight-cell neighborhood is used to determine connectivity.
 - The **Maximum separation** is the maximum distance in raster cells for disjunct patches to be considered continuous. The default is zero, requiring all cells in a patch to be continuous.
   - ***NOTE**: Due to the nature of the algorithm, the number entered is half the amount used in processing. For example, entering a 1 will result in patches 2 cells apart to be considered continuous.*
-- Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, a dBASE Table, or an INFO Table.
+- Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, or a dBASE Table.
   - ***NOTE:** For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.*
   - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase.
   - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.
-  - When saving as an INFO Table, no extension is necessary for the **Output table** name. INFO tables may not be saved in a file geodatabase. A new directory in the output directory called "info" is automatically created in which the INFO tables are stored. INFO tables have limited portability, so it is recommended that output not be saved as an INFO Table if data sharing is important.
 - The user may elect to [Add Quality Assurance Fields](#quality-assurance-fields) and/or [Retain Intermediate Layers Generated During Metric Processing](#intermediate-files).
   - Choosing to Retain Intermediate Layers saves the intermediate products to one of the following locations:
     - When output is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
-    - When ouput is saved as a dBASE Table or an INFO Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
+    - When ouput is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
 - Field names in the **Output table** follow this naming scheme:
   - For default tool settings (e.g. no optional settings selected):
     - \[class\]\_PLGP - proportion of largest patch area to total patch area for the selected class within the reporting unit (e.g. "for\_PLGP" is the name of the field for the proportion of largest forest patch area to all forest area within the reporting unit for the NLCD "Forest" class).
