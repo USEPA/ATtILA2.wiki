@@ -11,7 +11,6 @@ In addition to the default metrics, the tool allows for several optional metrics
 - Metrics that involve spatial relationships between the Road feature and a second linear feature (Stream feature). The user may select to calculate the following:
   - Metrics that measure the frequency of intersections between the Road feature lines and the Stream feature lines in each reporting unit. Measurements by Road feature class are also available.
   - Metrics that measure the length of the Road feature lines within a specified buffer distance from Stream feature lines within each reporting unit. Measurements by Road feature class are also available.
-  - Both.
 
 ## Usage
 

@@ -6,9 +6,9 @@ Process the National Hydrography Dataset's (NHD) Flowline, Waterbody, and Area f
 
 The tool allows you to process either a single or multiple geodatabases, as well as a single or multiple folders of shapefiles.
 
-The NHD High Resolution (NHD), NHDPlus High Resolution (NHDPlus HR) datasets are available from https://www.usgs.gov/national-hydrography/access-national-hydrography-products.
+**NOTE**: The NHD High Resolution (NHD), NHDPlus High Resolution (NHDPlus HR) datasets are available from https://www.usgs.gov/national-hydrography/access-national-hydrography-products.
 
-The NHDPlus Version 2 datasets are available at https://nhdplus.com/NHDPlus/NHDPlusV2\_home.php.
+**NOTE**: The NHDPlus Version 2 datasets are available at https://nhdplus.com/NHDPlus/NHDPlusV2\_home.php.
 
 ## Usage  
 
