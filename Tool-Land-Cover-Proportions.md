@@ -50,9 +50,9 @@ Optionally, per capita area of selected land cover types within each reporting u
 
     - ***NOTE**: The **Population field** dropdown is only available when the **Population raster or polygon feature** is a polygon feature.*
 
-    - ***Note**: The **Population field** will default to 'Value' when the **Population raster or polygon feature** is an integer grid.* 
+    - ***NOTE**: The **Population field** will default to 'Value' when the **Population raster or polygon feature** is an integer grid.* 
 
-    - ***Note**: The **Population field** will be empty when the **Population raster or polygon feature** is a non-integer grid.*
+    - ***NOTE**: The **Population field** will be empty when the **Population raster or polygon feature** is a non-integer grid.*
   
 - The user may elect to [Add Quality Assurance Fields](#quality-assurance-fields), [Add Area Fields](#area-fields) and/or [Retain Intermediate Layers Generated During Metric Processing](#intermediate-files).
   
@@ -99,14 +99,23 @@ LCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, La
 | Land\_cover\_classification\_file | The full pathname to the user-defined .xml file for custom or non-standard land cover classification schemes.<br><br> Pathname is automatically filled when a default scheme is selected. | File |  
 | Report\_metrics\_for\_these\_classes | A list of the land cover classes and metric combinations for processing.<br><br> Check the box to calculate metrics for each land cover class and/or combination class desired within the reporting units. | Multiple Value |  
 | Output\_table | The output reporting unit metrics table to be created.<br><br> It is recommended that the Output table be saved within a file geodatabase. | Table |  
-| Processing\_cell\_size (optional) | The Processing cell size for the zonal operation.<br><br> The default Processing cell size is the cell size of the input raster land cover data. Optionally, the user may select a different cell size. | Analysis cell size |  
-| Snap\_raster (optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing.<br><br> The default Snap raster is the Land cover grid. | Raster Layer |  
+| PER\_CAPITA (Optional) | Specifies whether the per capita value for each land cover class and/or combination class desired within the reporting units will be added to the output table.<br><br> <ul> <li>false - The per capita value(s) will not be included. This is the default.</li> <li>true - The per capita value(s) will be included. These values report the area (m²) per person of selected land cover class within the reporting unit.</li> </ul> | Boolean |  
+| Population\_raster\_or\_polygon\_feature | The raster or vector polygon dataset that contains population data. | Feature Layer or Raster Layer |  
+| Population\_field (Optional) |  | Field |  
+| Processing\_cell\_size (Optional) | The Processing cell size for the zonal operation.<br><br> The default Processing cell size is the cell size of the input raster land cover data. Optionally, the user may select a different cell size. | Analysis cell size |  
+| Snap\_raster (Optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing.<br><br> The default Snap raster is the Land cover grid. | Raster Layer |  
 | Select\_options | Three tool options are available to provide additional information:<br><br> <ul> <li>Add Quality Assurance Fields - Adds area fields to the Output table to facilitate quality assurance checking.</li> <li>Add Area Fields for All Land Cover Classes - Adds fields to the Output table that includes the areas of each land cover class and combination class selected.</li> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |  
 
 ## Additional Options
 - **Retain Intermediate Layers Generated During Metric Calculation**
+  
   - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final too output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the order they are generated:
-    - lcpTabArea\* table - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "lcpTabArea" followed by a number (e.g. lcpTabArea0, lcpTabArea1, lcpTabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
+    
+	- lcp\_TabArea\* table - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "lcpTabArea" followed by a number (e.g. lcpTabArea0, lcpTabArea1, lcpTabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
+	
+	- **lcp\_\[Reporting unit feature\]\* vector** - A copy of the 
+	
+	- lcp\_populationCnt\* table - 
 
 - **Add Quality Assurance Fields**
   - LCP_OVER - The percent overlap between the Reporting unit feature layer and the Land cover grid for each reporting unit.
@@ -131,6 +140,51 @@ LCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, La
 - Time: yyyy-mm-dd hh:mm:ss Calculating population within each reporting unit
 - Time: yyyy-mm-dd hh:mm:ss Processing the tabulate area table and computing metric values
 - Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+
+## Code Samples  
+
+Land Cover Proportions example (Python window)
+
+This example returns a table with the proportion of the reporting unit zone comprised of agriculture and all natural land cover classes. The options to calculate the square meters of each land cover class per captia, to retain the intermediate calculation products, and to generate the quality assurance fields have also been selected.
+
+***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below.*
+
+```PYTHON
+
+import arcpy
+from arcpy.sa import *
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+from ATtILA2 import metric
+
+Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+Reporting_unit_ID_field = "HUC_12"
+Land_cover_grid = r"D:\pyexamples\data.gdb\NLCD_2016"
+Land_cover_classification_scheme = "NLCD LAND"
+Land_cover_classification_file = r"D:\ATtILA2\src\ATtILA2\ToolboxSource\LandCoverClassifications\NLCD LAND.xml"
+Report_metrics_for_these_classes = "'agr  -  [pagr]  Agriculture';'NI  -  [NINDEX]  All Natural Land Use'"
+Output_table = r"D:\pyexamples\results.gdb\Watersheds_LCP"
+PER_CAPITA = "true"
+Population_raster_or_polygon_feature = r"D:\pyexamples\data.gdb\Census2010"
+Population_field = "TOTALPOP"
+Processing_cell_size = "30"
+Snap_raster = r"D:\pyexamples\data.gdb\NLCD_2016"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'QAFIELDS  -  Add Quality Assurance Fields)'"
+
+metric.runLandCoverProportions(Reporting_unit_feature,
+                               Reporting_unit_ID_field,
+                               Land_cover_grid,
+                               Land_cover_classification_scheme,
+                               Land_cover_classification_file,
+                               Report_metrics_for_these_classes,
+                               Output_table,
+                               PER_CAPITA,
+                               Population_raster_or_polygon_feature,
+                               Population_field,
+                               Processing_cell_size,
+                               Snap_raster,
+                               Select_options)
+
+```
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#land-cover-proportions)
 

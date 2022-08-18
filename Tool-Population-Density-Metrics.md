@@ -47,10 +47,10 @@ PDM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Census\_feature, Popu
 | Census\_feature | The vector polygon dataset that contains population data. | Feature Layer |
 | Population\_field | The field in the Census feature layer that contains population data. | Field |
 | Output\_table | The output reporting unit metrics table to be created.<br><br> It is recommended that the Output table be saved within a file geodatabase. | Table |
-| POPCHG (optional) | Specifies whether population change over time (POPCHG) metrics will be included in the output table.<br><br> <ul> <li>false - No POPCHG metrics will not be included. This is the default.</li> <li>true - POPCHG metrics will be included.</li> </ul> | Boolean |
+| POPCHG (Optional) | Specifies whether population change over time (POPCHG) metrics will be included in the output table.<br><br> <ul> <li>false - No POPCHG metrics will not be included. This is the default.</li> <li>true - POPCHG metrics will be included.</li> </ul> | Boolean |
 | Census\_T2\_feature | The optional vector polygon dataset (Census time 2) that contains population data for the comparison date.<br><br> It may be the same feature layer as Census feature. | Feature Layer |
 | Population\_T2\_field | The field in the Census feature layer that contains population data for the comparison date. | Field |
-| Select\_options (optional) | One tool option is available to provide additional information:<br><br> <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |
+| Select\_options (Optional) | One tool option is available to provide additional information:<br><br> <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |
 
 ## Intermediate Files
 

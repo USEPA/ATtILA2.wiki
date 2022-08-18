@@ -19,7 +19,7 @@ IOP (Input\_polygon\_features, Output\_workspace, Check\_for\_overlaps\_only)
 | --- | --- | --- |
 | Input\_polygon\_features | The vector polygon dataset upon which the overlapping polygon check will be performed. | Feature Layer |
 | Output\_workspace | The output location in which new polygon layers will be saved if overlapping polygons are present in the Input polygon features.<br><br> If the Output workspace is a file folder, new layers will be saved as shapefiles. If the Output workspace is a geodatabase, new layers will be saved as geodatabase feature classes. | Workspace |
-| Check\_for\_overlaps\_only (optional) | Specifies whether the process will result in new non-overlapping polygon layers.<br><br>  <ul> <li>false - Non-overlapping polygon layers will be produced. This is the default.</li> <li>true - Non-overlapping polygon layers will not be produced. Instead, the tool will simply determine whether overlapping polygons exist in the Input polygon features layer, and, if so, the number of overlaps present. These results are reported in the tool results box.</li> </ul> | Boolean |
+| Check\_for\_overlaps\_only (Optional) | Specifies whether the process will result in new non-overlapping polygon layers.<br><br>  <ul> <li>false - Non-overlapping polygon layers will be produced. This is the default.</li> <li>true - Non-overlapping polygon layers will not be produced. Instead, the tool will simply determine whether overlapping polygons exist in the Input polygon features layer, and, if so, the number of overlaps present. These results are reported in the tool results box.</li> </ul> | Boolean |
 
 ## Credits
 
