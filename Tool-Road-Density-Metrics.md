@@ -16,7 +16,7 @@ In addition to the default metrics, the tool allows for several optional metrics
 
 - This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit land cover calculations to only selected reporting unit polygons is not supported in this release.
 - This tool is designed to use vector line datasets that represent roads and streams, but any vector line dataset may be used. Caution should be exercised when interpreting results, particularly when using line datasets that do not represent roads and/or streams.
-- ***NOTE:** To ensure desired results, the **Reporting unit feature**, **Road feature**, and **Stream feature** must be in projected coordinate systems with linear units of measure. *
+- ***NOTE**: To ensure desired results, the **Reporting unit feature**, **Road feature**, and **Stream feature** must be in projected coordinate systems with linear units of measure. *
 - The **Reporting unit feature** must be a polygon feature class or shapefile.
 - The optional **Road class field** may be used to create metrics for different classes of **Road feature** lines. The **Road class field** may be any field that differentiates category of **Road feature** lines and does not necessarily need to represent road class.
 - Values in the optional **Road class field** have restrictions. They may not contain spaces or special characters such as hyphens, parentheses, brackets, and symbols such as #, $, %, and \&. Essentially, the values in this field are acceptable if they consist only of alphanumeric characters or an underscore. The values in these fields are used to create class-specific metric fields for the three metrics (RDKM, RDDENS, and RDTIA) in the **Output table**. If any of the values in the **Road class field** violate these character restrictions, consider using a different class field or creating a new one that corresponds to the restrictions.
@@ -24,11 +24,11 @@ In addition to the default metrics, the tool allows for several optional metrics
   - Example: Two road classes exist in the **Road feature** and a dBASE output table type is specified (maximum field length = 10 characters). The **Road class field** designates these as "A31" and "B45100". When the tool is run with default settings (e.g. no options are selected), six output fields are created in the **Output table**, which are named as follows (class characters underlined for emphasis):
     - A31: RDKMA31 (7 characters), RDDENSA31 (9 characters), RDTIAA31 (8 characters)
     - B45100: RDKMB45100 (10 characters), RDDEB45100 (10 characters), RDTIB45100 (10 characters)
-  - ***NOTE:** If the **Road class field** characters replace too many of the characters in the metric field names, duplicate field names will be created.*
+  - ***NOTE**: If the **Road class field** characters replace too many of the characters in the metric field names, duplicate field names will be created.*
 - When the optional **STXRD** (stream-road crossing) and/or **RNS** (roads near streams) are checked, the tool allows the user to select a **Stream feature**. When **RNS** is checked, the user is also allowed to enter a **Buffer distance** from the **Stream feature** lines.
 - Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, or a dBASE Table.
 
-  - ***NOTE:** For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.*
+  - ***NOTE**: For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.*
   - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase.
   - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.
 - The user may elect to [Retain Intermediate Layers Generated During Metric Processing](#intermediate-files).

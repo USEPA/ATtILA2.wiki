@@ -4,7 +4,7 @@ When ATtILA encounters a potential problem or an unexpected occurrence during th
 
 Please report any additional undocumented errors to: https://ecomments.epa.gov/enviroatlas/ and include “ATtILA” in the subject line.
 
-***NOTE:** The errors listed below have been encountered over the lifetime of ATtILA's development. While several of them may not still be an issue with the current iteration of ATtILA, they are included here as a precaution.*
+***NOTE**: The errors listed below have been encountered over the lifetime of ATtILA's development. While several of them may not still be an issue with the current iteration of ATtILA, they are included here as a precaution.*
 
 Errors encountered:
 

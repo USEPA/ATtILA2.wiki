@@ -13,7 +13,7 @@ The Values element defines the set of values that can exist in a land cover rast
    1. if the user wants to exclude the area occupied by a given grid value when determining a reporting unit's effective area (e.g., basing metric calculations on the land area in a reporting unit vs. the total area of the reporting unit), or
    1. if the user is planning to calculate any metrics with the [Land Cover Coefficient Calculator][LCCC]. In this case \<value\> elements should be added where coefficient weights are known (e.g., the nitrogen loading coefficient for a particular agriculture type).
 
-***NOTE:** Although values are not necessary in the XML document, if one is using the LCC Editor to construct an LCC XML document, you will be required to have value elements defined in order to assign values to a class element (see [Classes Element](<LCC-XML-Document-Classes-Element>)).*
+***NOTE**: Although values are not necessary in the XML document, if one is using the LCC Editor to construct an LCC XML document, you will be required to have value elements defined in order to assign values to a class element (see [Classes Element](<LCC-XML-Document-Classes-Element>)).*
 
 If any \<value\> element is provided, it must have the **Id** attribute. The attributes, ***Name*** and ***excluded***, are allowed, but are not necessary. Properties for the \<value\> element attributes are:
 

@@ -33,7 +33,7 @@ Roads for Intersection Density:
   * replace MergeClass field value to 0 where DIR_TRAVEL = 'B'
   * convert any multipart roads to singlepart
   * merge divided roads to [prefix]_RdsIntDens using the MergeClass field and a merge distance of '30 Meters'
-* ***NOTE:** Only roads with the same value in the mergeField and within the mergeDistance will be merged. Roads with a MergeClass value equal to zero are locked and will not be merged. All non-merged roads are retained.*
+* ***NOTE**: Only roads with the same value in the mergeField and within the mergeDistance will be merged. Roads with a MergeClass value equal to zero are locked and will not be merged. All non-merged roads are retained.*
 
 Interstates, Arterials, and Connectors
 * Process Navteq.gdb\Streets
@@ -42,7 +42,7 @@ Interstates, Arterials, and Connectors
   * copy remaining selected features to [prefix]_RdsIAC
   * add field, LANES, to [prefix]_RdsIAC. Calculating its value as TO_LANES + FROM_LANES
   * replace LANES field value to 2 for features where LANES field = 0 
-* ***NOTE:**  The user can locate and change these records with the following query:   TO_LANES = 0 And FROM_LANES = 0*
+* ***NOTE**:  The user can locate and change these records with the following query:   TO_LANES = 0 And FROM_LANES = 0*
 
 ## Syntax
 

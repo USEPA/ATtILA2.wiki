@@ -45,7 +45,7 @@ pForest = (200 sq m / 900 sq m) \* 100
 
 pForest = 22.22
 
-***NOTE:** If all values assigned to the class are tagged as excluded, the output metric is calculated as 0%.*
+***NOTE**: If all values assigned to the class are tagged as excluded, the output metric is calculated as 0%.*
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
 

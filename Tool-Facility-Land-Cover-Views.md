@@ -8,7 +8,7 @@ Counts the number of facilities in each reporting unit polygon that have less th
 
 - This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit metric calculations to only selected reporting unit polygons is not supported in this release. 
 
-- ***NOTE:** To ensure desired results, the **Reporting unit feature**, **Land cover grid**, and **Facility feature** must be in projected coordinate systems with linear units of measure.* 
+- ***NOTE**: To ensure desired results, the **Reporting unit feature**, **Land cover grid**, and **Facility feature** must be in projected coordinate systems with linear units of measure.* 
 
 - The **Reporting unit feature** is a zone dataset. 
 
@@ -16,7 +16,7 @@ Counts the number of facilities in each reporting unit polygon that have less th
 
   - When more than one polygon has the same reporting unit ID, the areas for each polygon are combined and metrics are reported as a single record in the **Output table**. 
 
-  - ***NOTE:** Reporting units without overlapping data in the secondary inputs (e.g., land cover grid), may be excluded from the **Output table**.*  
+  - ***NOTE**: Reporting units without overlapping data in the secondary inputs (e.g., land cover grid), may be excluded from the **Output table**.*  
   
 - ***WARNING:** If a feature in the **Reporting unit feature** zone data does not overlap any cell centers of the **Land cover grid** class raster, those zones will not get converted to the internal zone raster. As a result, those zones will not be represented in the output.* 
 
@@ -32,11 +32,11 @@ Counts the number of facilities in each reporting unit polygon that have less th
 
   - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file** (.xml). Refer to [Land Cover Classification](<Land-Cover-Classification>) in the [User Manual](<Home>) for more information. 
 
-  - ***NOTE:** When a classification scheme with excluded land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit.* 
+  - ***NOTE**: When a classification scheme with excluded land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit.* 
 
 - Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, or a dBASE Table. 
 
-  - ***NOTE:** For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.* 
+  - ***NOTE**: For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.* 
 
   - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase. 
 
@@ -74,15 +74,15 @@ Counts the number of facilities in each reporting unit polygon that have less th
 
   - flcv\_ViewStats - Summary Statistics output table where each \[class\]\_Below field in the flcv\_ViewLCP\_RUID table is summed by Reporting unit feature ID.
 
-  ***NOTE:** All filenames, with the exception of flcv\_TabArea, will  end in the string, '###\_X', where ### is the supplied **View radius**, and X is a generated incremental number to provide a unique filename. Flcv\_TabArea will not have the **View radius** in its filename.*
+  ***NOTE**: All filenames, with the exception of flcv\_TabArea, will  end in the string, '###\_X', where ### is the supplied **View radius**, and X is a generated incremental number to provide a unique filename. Flcv\_TabArea will not have the **View radius** in its filename.*
 
 - Field names in the **Output table** follow this naming scheme: 
 
   - [class]\_Low[view threshold] - The number of facilities in the reporting unit with percentages of the selected land cover class below the **View threshold** value in facility's buffer area. For example, values in a field named "for\_25" would represent the number of facilities in the reporting unit that have less than 25 percent of land occupied by the NLCD "Forest" class within their view buffers. 
 
-  - ***NOTE:** The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.* 
+  - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.* 
 
-  - ***NOTE:** Output field names can be altered by editing the **Land cover classification file**.*
+  - ***NOTE**: Output field names can be altered by editing the **Land cover classification file**.*
 
 - FAC\_Count will be included in the **Output table** as an ancillary field. It reports the total number of facilities in the reporting unit.  
 

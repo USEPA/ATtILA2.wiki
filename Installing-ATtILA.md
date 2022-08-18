@@ -30,6 +30,6 @@ ATtILA for ArcGIS Pro requires ArcGIS Pro 2.6 or later and the Spatial Analyst e
     ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaToolsetsPro.png?raw=true> "ATtILA Toolbox with expanded toolsets view")
 
 
-***NOTE:** To make the ATtILA for ArcGIS Pro toolbox available to all new projects, right-click on the toolbox and select 'Add to New Projects'. This will add a link to ATtILA for ArcGIS Pro toolbox in project favorites. For more details on accessing ATtILA this way, see ['Project favorites'](https://pro.arcgis.com/en/pro-app/latest/help/projects/project-favorites.htm), in ArcGIS Pro's Online Help.*
+***NOTE**: To make the ATtILA for ArcGIS Pro toolbox available to all new projects, right-click on the toolbox and select 'Add to New Projects'. This will add a link to ATtILA for ArcGIS Pro toolbox in project favorites. For more details on accessing ATtILA this way, see ['Project favorites'](https://pro.arcgis.com/en/pro-app/latest/help/projects/project-favorites.htm), in ArcGIS Pro's Online Help.*
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)  

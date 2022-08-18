@@ -9,7 +9,7 @@ In addition to the default metrics, the tool optionally calculates population ch
 ## Usage
 
 - This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit land cover calculations to only selected reporting unit polygons is not supported in this release.
-- ***NOTE:** To ensure desired results, the **Reporting unit feature**, **Census feature**, and **Census T2 feature** must be in projected coordinate systems with linear units of measure.*
+- ***NOTE**: To ensure desired results, the **Reporting unit feature**, **Census feature**, and **Census T2 feature** must be in projected coordinate systems with linear units of measure.*
 - The **Reporting unit feature** must be a polygon feature class or shapefile.
 - This tool assumes that population is distributed evenly throughout each **Census feature** polygon. The tool apportions population by area weighting. For example, if 50% of a **Census feature** polygon is within a reporting unit, the tool will assign 50% of the value in the polygon's **Population field** to that reporting unit. Caution should be exercised when **Census feature** polygons do not have even population distributions as this could result in an overweighting or underweighting of population when the tool performs the apportionment. Generally, greater accuracy will be achieved if the **Census feature** polygons are smaller than the smallest **Reporting unit feature** polygons.
 - When the optional **POPCHG** (population change) is checked, the tool allows the user to select a **Census T2 feature** and a corresponding **Population T2 field**.
@@ -17,7 +17,7 @@ In addition to the default metrics, the tool optionally calculates population ch
   - **Census T2 feature** may be the same feature layer as used for **Census feature**.
 - Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, or a dBASE Table.
  
-  - ***NOTE:** For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.*
+  - ***NOTE**: For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.*
   - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase.
   - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.
 - The user may elect to [Retain Intermediate Layers Generated During Metric Processing](#intermediate-files).

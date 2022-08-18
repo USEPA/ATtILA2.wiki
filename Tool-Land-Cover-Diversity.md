@@ -36,7 +36,7 @@ Diversity metrics quantify landscape composition. These metrics are influenced b
   - To better control the vector to raster conversion, the tool defaults the **Snap raster** and the **Processing cell size** to that of the **Land cover grid**. These may be changed from within the tool.
   - If a disparity exists between the extents of the **Reporting unit feature** and the **Land cover grid**, the user may wish to set the Extent in Environment Settings \> Processing Extent to the smaller of the two to avoid unnecessary processing.
 - Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, or a dBASE Table.
-  - ***NOTE:** For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.*
+  - ***NOTE**: For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.*
   - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase.
   - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.
 - The user may elect to [Add Quality Assurance Fields](#quality-assurance-fields) and/or [Retain Intermediate Layers Generated During Metric Processing](#intermediate-files).

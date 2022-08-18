@@ -53,11 +53,11 @@ Example Classes element with one parent \<class\> element and two child classes:
 </classes>
 ```
 
-***NOTE:** When a \<class\> element (parent class) has additional \<class\> elements nested within it (child classes), the \<value\> elements from all child classes are combined to define the parent class. For example, if a class, "nat", contains two classes, "for" and "shrb", and "for" is comprised of values 41, 42, and 43 and "shrb" is defined as values 51 and 52, "nat" would be defined as having values 41, 42, 43, 51, and 52.*
+***NOTE**: When a \<class\> element (parent class) has additional \<class\> elements nested within it (child classes), the \<value\> elements from all child classes are combined to define the parent class. For example, if a class, "nat", contains two classes, "for" and "shrb", and "for" is comprised of values 41, 42, and 43 and "shrb" is defined as values 51 and 52, "nat" would be defined as having values 41, 42, 43, 51, and 52.*
 
-***NOTE:** Empty \<class\> elements are ignored by ATtILA.*
+***NOTE**: Empty \<class\> elements are ignored by ATtILA.*
 
-***NOTE:** if a value is marked as excluded = "true" in the [Values Element](<LCC-XML-Document-Values-Element>) section, but is included in a class definition, ATtILA will ignore the area of that excluded value when summing up the area of the selected class for metric calculations. If all values assigned to the class are tagged as excluded, the output metric is calculated as 0%.*
+***NOTE**: if a value is marked as excluded = "true" in the [Values Element](<LCC-XML-Document-Values-Element>) section, but is included in a class definition, ATtILA will ignore the area of that excluded value when summing up the area of the selected class for metric calculations. If all values assigned to the class are tagged as excluded, the output metric is calculated as 0%.*
 
 Each \<class\> element in the LCC XML document will appear as a selectable metric in the "Report metrics for these classes" or the "Generate output for these classes" input parameter area for tools that utilize the LCC XML document (i.e., [caem](<Tool-Core-and-Edge-Metrics>), [flcp](<Tool-Floodplain-Land-Cover-Proportions>), [flcv](<Tool-Facility-Land-Cover-Views>), [lcosp](<Tool-Land-Cover-On-Slope-Proportions>), [lcp](<Tool-Land-Cover-Proportions>), [np](<Tool-Neighborhood-Proportions>), [plcv](<Tool-Population-Land-Cover-Views>), [pm](<Tool-Population-Land-Cover-Views>), [rlcp](<Tool-Riparian-Land-Cover-Proportions>), and [splcp](<Tool-Sample-Point-Land-Cover-Proportions>)). An example for [lcp](<Tool-Land-Cover-Proportions>) is shown below using the supplied land cover classification schema, [NLCD LAND](<LCC-NLCD-LAND>).
 

@@ -9,7 +9,7 @@ The tool will open with the message "No Parameters." Simply click "Run" to open 
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ModifyLCC2Pro.png?raw=true> "Run Create or Modify Land Cover Classification utility")
 
-***NOTE:** The Land Cover Classification Editor can also be opened directly by launching its executable file, LCCEditor.exe, located in the ToolboxSource \> ATtILA2 \> scripts \> bin folder in the ATtILA toolbox destination folder (see [Installing ATtILA](<Installing-ATtILA>)).*
+***NOTE**: The Land Cover Classification Editor can also be opened directly by launching its executable file, LCCEditor.exe, located in the ToolboxSource \> ATtILA2 \> scripts \> bin folder in the ATtILA toolbox destination folder (see [Installing ATtILA](<Installing-ATtILA>)).*
 
 ## Land Cover Classification Editor Interface
 The LCC Editor consists of four windows ([VALUES](<Editor-Values-Window>), [COEFFICIENTS](<Editor-Coefficients-Window>), [METADATA](<Editor-Metadata-Window>), and [CLASSES](<Editor-Classes-Window>), with buttons to edit information within the windows. In addition, the Editor contains menu dropdowns with commands to manipulate the LCC XML file and the appearance of the LCC Editor, and an icon toolbar below the menu dropdowns that also controls the Editor's appearance.
