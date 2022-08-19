@@ -62,29 +62,21 @@ Optionally, per capita area of selected land cover types within each reporting u
     
 	- When ouput is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
 
-- Field names in the **Output table** follow this naming scheme: 
+- Field names in the **Output table** follow this naming scheme:  
 
-  - For default tool settings (e.g. no optional settings selected):
+  - \[class lcpField\] or 'p'+\[class Id\] - The percent of the non-excluded reporting unit occupied by the land cover class.
   
-    - Output field names are taken from the class element's lcpField attribute in the specified **Land cover classification file**. If the lcpField attribute is not provided, the following naming scheme applies (Refer to ATtILA's [User Manual](<Home>) under [Classes Element](<LCC-XML-Document-Classes-Element>) in the [ATtILA's LCC XML Document](<LCC-XML-Document>) section for general information, or the individual **Land cover classification file** for details):  
+    - \[class lcpField\] is used if lcpField attribute is provided in the class's element in the selected **Land cover classification file**.   
 	
-	  - 'p'+\[class Id\] - The percent of the non-excluded reporting unit occupied by the land cover class.
-
-      - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*  
+    - 'p'+\[class Id\] - is used if lcpField attribute is not provided.  
 	  
-	  - ***NOTE**: Output field names can be altered by editing the **Land cover classification file**.*
-	  
-	- When the **PER CAPITA** option is selected:  
+  - When the **PER CAPITA** option is selected:  
 	
-	  - \[output field name\]+'\_PC' - The area (m²) per person of the land cover class by reporting unit. 
+	  - \[output field name\]+'\_PC' - The area (m²) per person of the land cover class by reporting unit.  
 
-- Output field names are taken from the class element's lcpField attribute in the specified **Land cover classification file**. If the lcpField attribute is not provided, the following naming scheme applies (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details):
-  
-  - 'p'+\[class Id\] - The percent of the non-excluded reporting unit occupied by the land cover class
-  
-  - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes.***
-  
-  - ***NOTE**: Output field names can be altered by [editing](<Utility-Create-or-Modify-Land-Cover-Classification>) the **Land cover classification file**.*
+  - ***NOTE**: Output field names can be altered by editing the **Land cover classification file**.*
+
+  - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*
 
 ## Syntax
 
