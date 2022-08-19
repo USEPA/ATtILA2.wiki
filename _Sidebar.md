@@ -8,6 +8,7 @@
     - [Land Cover Diversity](<tool-land-cover-diversity>)  
     - [Land Cover on Slope Proportions](<tool-land-cover-on-slope-proportions>)  
     - [Land Cover Proportions](<tool-Land-Cover-Proportions>)  
+    - [Neighborhood Proportions](<Tool-Neighborhood-Proportions>)
     - [Patch Metrics](<tool-Patch-Metrics>)  
   - [People in the Landscape](<People-in-the-Landscape>)  
     - [Facility Land Cover Views](<Tool-Facility-Land-Cover-Views>)  
