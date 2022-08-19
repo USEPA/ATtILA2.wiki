@@ -101,7 +101,7 @@ LCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, La
 | Output\_table | The output reporting unit metrics table to be created.<br><br> It is recommended that the Output table be saved within a file geodatabase. | Table |  
 | PER\_CAPITA (Optional) | Specifies whether the per capita value for each land cover class and/or combination class desired within the reporting units will be added to the output table.<br><br> <ul> <li>false - The per capita value(s) will not be included. This is the default.</li> <li>true - The per capita value(s) will be included. These values report the area (m²) per person of selected land cover class within the reporting unit.</li> </ul> | Boolean |  
 | Population\_raster\_or\_polygon\_feature | The raster or vector polygon dataset that contains population data. | Feature Layer or Raster Layer |  
-| Population\_field (Optional) |  | Field |  
+| Population\_field (Optional) | The field in the Population raster or polygon feature that contains population data.<br><br> The behavior of this parameter is dependent on the input for the Population or polygon feature:<br><br> <ul> <li>The field selection dropdown is available when the input is a polygon feature.</li> <li>The field selection will default to 'Value' when the input is an integer grid.</li> <li>The field selection will be empty when the input is a non-integer grid.</li> </ul> | Field |  
 | Processing\_cell\_size (Optional) | The Processing cell size for the zonal operation.<br><br> The default Processing cell size is the cell size of the input raster land cover data. Optionally, the user may select a different cell size. | Analysis cell size |  
 | Snap\_raster (Optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing.<br><br> The default Snap raster is the Land cover grid. | Raster Layer |  
 | Select\_options | Three tool options are available to provide additional information:<br><br> <ul> <li>Add Quality Assurance Fields - Adds area fields to the Output table to facilitate quality assurance checking.</li> <li>Add Area Fields for All Land Cover Classes - Adds fields to the Output table that includes the areas of each land cover class and combination class selected.</li> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |  
@@ -111,11 +111,11 @@ LCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, La
   
   - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final too output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the order they are generated:
     
-	- lcp\_TabArea\* table - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "lcpTabArea" followed by a number (e.g. lcpTabArea0, lcpTabArea1, lcpTabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
+	- **lcp\_TabArea\* table** - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "lcpTabArea" followed by a number (e.g. lcpTabArea0, lcpTabArea1, lcpTabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
 	
 	- **lcp\_\[Reporting unit feature\]\* vector** - A copy of the 
 	
-	- lcp\_populationCnt\* table - 
+	- **lcp\_populationCnt\* table** - 
 
 - **Add Quality Assurance Fields**
   - LCP_OVER - The percent overlap between the Reporting unit feature layer and the Land cover grid for each reporting unit.
