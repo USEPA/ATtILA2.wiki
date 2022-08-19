@@ -66,9 +66,9 @@ Optionally, per capita area of selected land cover types within each reporting u
 
   - \[class lcpField\] or 'p'+\[class Id\] - The percent of the non-excluded reporting unit occupied by the land cover class.
   
-    - \[class lcpField\] is used if lcpField attribute is provided in the class's element in the selected **Land cover classification file**.   
+    - \[class lcpField\] is used if an lcpField attribute is provided in the class's element in the selected **Land cover classification file**.   
 	
-    - 'p'+\[class Id\] - is used if lcpField attribute is not provided.  
+    - 'p'+\[class Id\] - is used if an lcpField attribute is not provided.  
 	  
   - When the **PER CAPITA** option is selected:  
 	
