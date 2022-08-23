@@ -1,6 +1,6 @@
 Caraco, D., Claytor, R., Hinkel, P., Kwon, H.Y., Schueler, T., Swann, C., Vysotsky, S. and Zielinske, J. 1998. *Rapid Watershed Planning Handbook*. Center for Watershed Protection. Ellicott City, Maryland.  
 
-Jones, K. B., K. H. Riitters, J. D. Wickham, R. D. Tankersley, Jr., R. V. O’Neill, D. J. Chaloud, E. R. Smith, and A. C. Neale. 1997. An Ecological Assessment of the United States Mid-Atlantic Region: A Landscape Atlas.   EPA/600/R-97/130.
+[Jones, K. B., K. H. Riitters, J. D. Wickham, R. D. Tankersley, Jr., R. V. O’Neill, D. J. Chaloud, E. R. Smith, and A. C. Neale. 1997. An Ecological Assessment of the United States Mid-Atlantic Region: A Landscape Atlas.   EPA/600/R-97/130.](<https://archive.epa.gov/emap/archive-emap/web/html/atlas.html>)
 
 May, C.W., Horner, R.R., Karr, J.R., Mar B.W., Welch, E.B. 1997. Effects of urbanization on small streams in the Puget Sound Lowland Ecoregion. Watershed Protection Techniques. 2:4. pp. 483−493.
 
