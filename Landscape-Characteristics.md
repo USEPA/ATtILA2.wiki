@@ -2,7 +2,7 @@
 
 Natural land cover and anthropogenic land use have a profound effect on landscapes and environmental stressors. For example, cutting down forests reduces uptakes of nitrogen and other nutrients, disrupts habitats for various fauna, and exposes soils to increased runoff. Erosion may be further accelerated if the exposed area is on a slope. The proportions of various land cover/use types within a watershed can provide information about the expected condition of surface waters and aquatic habitats within that watershed.
 
-The Landscape Characteristics toolset consists of four metric tools:
+The Landscape Characteristics toolset consists of the following metric tools:
 
   * [**Core and Edge Metrics**](<tool-core-and-edge-metrics>) Calculates the edge-to-area ratio within each reporting unit for selected land cover classes and creates an output table. Edge width is provided by the user.
   * [**Land Cover Diversity**](<tool-land-cover-diversity>) Calculates land cover diversity within each reporting unit and creates an output table. Metrics include Shannon-Weiner index, standardized Shannon-Weiner index, Simpson's index, and simple diversity.
