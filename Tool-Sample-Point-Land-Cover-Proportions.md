@@ -2,13 +2,16 @@
 
 ## Summary
 
-Calculates the percentages of selected land cover types within the area adjacent to input point features in each reporting unit and creates an output table. Adjacency is determined by a buffer distance specified by the user.
+Calculates the percentages of selected land cover types within the area adjacent to input point features in each reporting unit and creates an output table. 
+
+Adjacency is determined by a buffer distance specified by the user. 
+
+Additionally, reporting unit boundaries can be selected to act as an absolute barrier when creating buffer areas or ignored. If boundaries are enforced, buffer areas for features outside of the reporting unit will stop at the reporting unit boundary, elsewise buffer areas for features outside of the reporting unit are allowed inside the reporting unit.
+
 
 ## Usage
 
 - This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit land cover calculations to only selected reporting unit polygons is not supported in this release.  
-
-- ***NOTE**: To ensure desired results, the **Reporting unit feature** and **Sample point features** must be in projected coordinate systems with linear units of measure.*  
 
 - The **Reporting unit feature** is a zone dataset.  
 
@@ -18,13 +21,13 @@ Calculates the percentages of selected land cover types within the area adjacent
 
 - The tool extracts the **Reporting unit feature** polygons that overlay the **Sample point features** buffers using an Intersect and Query. This results in an intermediate polygon feature class containing multipart features of all buffer areas in each reporting unit. The tool then performs a vector to raster conversion of the multipart features to create zones for each reporting unit.  
 
-  - The **Reporting unit feature** must not contain overlapping polygons. When overlapping polygons exist, the vector to raster conversion assigns the value of the top-most polygon to any overlapping area, thereby erasing the areas of underlying zones and resulting in flawed metric calculations.  
-
-  - Use the [Identify Overlapping Polygons](<Utility-Identify-Overlapping-Polygons>) utility to determine if overlapping polygons exist and parse the reporting unit feature layer into two or more feature classes or shapefiles in which no features overlap.  
-
   - To better control the vector to raster conversion, the tool defaults the **Snap raster** and the **Processing cell size** to that of the **Land cover grid**. These may be changed from within the tool.  
 
-  - If a disparity exists between the extents of the **Reporting unit feature** and the **Land cover grid**, the user may wish to set the Extent in Environment Settings \> Processing Extent to the smaller of the two to avoid unnecessary processing.  
+  - If a large size disparity exists between the extents of the **Reporting unit feature** and the **Land cover grid**, the user may wish to set the Extent in Environment Settings \> Processing Extent to the smaller of the two to avoid unnecessary processing.  
+
+- If the **Reporting unit feature** has overlapping features, the zonal analysis will be performed for each individual feature.
+
+- If a feature in the **Reporting unit feature** zone data does not overlap any cell centers in the secondary class rasters (e.g.,**Land cover grid**), those zones will not get converted to the internal zone raster. As a result, those zones will not be represented in the **Output table**. 
 
 - The **Land cover classification scheme** must correspond to the **Land cover grid**.  
 
@@ -56,9 +59,10 @@ Calculates the percentages of selected land cover types within the area adjacent
 
   - s\[class\]\[buffer distance\] - The percent of the total buffered area in the reporting unit occupied by the land cover class. For example, values in a field named "sfor100" would represent the percent of land occupied by the NLCD "Forest" class within all 100-meter buffers in the reporting unit.  
 
-  - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes.***  
+  - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*  
 
   - ***NOTE**: Output field names can be altered by [editing](<Utility-Create-or-Modify-Land-Cover-Classification>) the **Land cover classification file**.*  
+
 
 ## Syntax
 
@@ -81,20 +85,58 @@ SPLCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, 
 | Snap\_raster (Optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing.<br><br> The default Snap raster is the Land cover grid. | Raster Layer |
 | Select\_options | Three tool options are available to provide additional information:<br><br> <ul> <li>Add Quality Assurance Fields - Adds area fields to the Output table to facilitate quality assurance checking.</li> <li>Add Area Fields for All Land Cover Classes - Adds fields to the Output table that includes the areas of each land cover class and combination class selected.</li> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |
 
-## Credits
 
 ## Fields Added
 
-* **SPLCP\_OVER** - The percent overlap between the Sample point features buffer areas in each reporting unit and the Land cover grid.
-* **SPLCP\_TOTA** - The total raster zonal area for all Sample point features buffers in each reporting unit (zone) after the buffer areas have been rasterized.&nbsp;
-* **SPLCP\_EFFA** - The effective raster area of all Sample point features buffers in each reporting unit (zone) after excluded classes have been removed.&nbsp;
-* **SPLCP\_EXCA** - The raster area of the excluded classes within the Sample point features buffers in each reporting unit (zone) based on exclusions in the Land cover classification scheme.
-* **s\[class\]\[buffer distance\]\_A** - The area of the rasterized Sample point features buffer, by reporting unit, occupied by the land cover class (e.g. "sfor100\_A" is the name of the field for the metric representing the area of NLCD "Forest" class within the rasterized buffer area in each reporting unit).
+- **SPLCP\_OVER** - The percent overlap between the Sample point features buffer areas in each reporting unit and the Land cover grid.
+
+- **SPLCP\_TOTA** - The total raster zonal area for all Sample point features buffers in each reporting unit (zone) after the buffer areas have been rasterized.
+
+- **SPLCP\_EFFA** - The effective raster area of all Sample point features buffers in each reporting unit (zone) after excluded classes have been removed.
+
+- **SPLCP\_EXCA** - The raster area of the excluded classes within the Sample point features buffers in each reporting unit (zone) based on exclusions in the Land cover classification scheme.
+
+- **s\[class\]\[buffer distance\]\_A** - The area of the rasterized Sample point features buffer, by reporting unit, occupied by the land cover class (e.g. "sfor100\_A" is the name of the field for the metric representing the area of NLCD "Forest" class within the rasterized buffer area in each reporting unit).
+
 
 ## Intermediate Files Retained
 
-* **splcp\_Buffer\[buffer distance\]\* vector** - A polygon feature class containing all Sample point features buffered by the selected buffer distance within each reporting unit. The name of the intermediate feature class has the prefix "splcp\_Buffer" followed by the buffer distance, then a number (e.g. splcp\_Buffer1000, splcp\_Buffer1001, splcp\_Buffer500, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and results saved to the same output location.
-* **splcpTabArea\* table** - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "splcpTabArea" followed by a number (e.g. splcpTabArea0, splcpTabArea1, splcpTabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
+- **splcp\_Buffer\[buffer distance\]\* vector** - A polygon feature class containing all Sample point features buffered by the selected buffer distance within each reporting unit. The name of the intermediate feature class has the prefix "splcp\_Buffer" followed by the buffer distance, then a number (e.g. splcp\_Buffer1000, splcp\_Buffer1001, splcp\_Buffer500, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and results saved to the same output location.
+
+- **splcpTabArea\* table** - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "splcpTabArea" followed by a number (e.g. splcpTabArea0, splcpTabArea1, splcpTabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
+
+
+## Tool Messages (Example)  
+
+
+## Code Samples  
+
+Sample Point Land Cover Proportions example (Python window)
+
+
+
+
+
+```PYTHON
+
+
+
+```
+
+
+## Tags
+
+There are no tags for this item.
+
+
+## Credits  
+
+There are no credits for this item.
+
+
+## Use Limitations
+
+There are no access and use limitations for this item.
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top] 
 

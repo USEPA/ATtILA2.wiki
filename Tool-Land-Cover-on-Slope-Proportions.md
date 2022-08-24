@@ -1,35 +1,63 @@
 # Land Cover on Slope Proportions
+
 ## Summary
+
 Calculates percentages of land cover types on slopes greater than a specified threshold value within reporting unit polygons and creates an output table.
 
+
 ## Usage
-- This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit land cover calculations to only selected reporting unit polygons is not supported in this release.
-- ***NOTE**: To ensure desired results, the **Land cover grid** must be in a projected coordinate systems with linear units of measure. *
-- The **Reporting unit feature** is a zone dataset.
-  - A zone is defined as all areas in the input that have the same value. The areas do not have to be contiguous. The term "value" in this definition refers to the unique values in the **Reporting unit ID field**. Therefore, all polygons with the same reporting unit ID are treated as a single zone.
-  - When more than one polygon has the same reporting unit ID, the areas for each polygon are combined and metrics are reported as a single record in the **Output table**.
-- As the **Reporting unit feature** is a vector dataset, ArcGIS will perform a vector to raster conversion during processing.
-  - The **Reporting unit feature** must not contain overlapping polygons. When overlapping polygons exist, the vector to raster conversion assigns the value of the top-most polygon to any overlapping area, thereby erasing the areas of underlying zones and resulting in flawed metric calculations.
-  - Use the [Identify Overlapping Polygons](<Utility-Identify-Overlapping-Polygons>) utility to determine if overlapping polygons exist and parse the reporting unit feature layer into two or more feature classes or shapefiles in which no features overlap.
-  - To better control the vector to raster conversion, the tool defaults the **Snap raster** and the **Processing cell size** to that of the **Land cover grid**. These may be changed from within the tool.
-  - If the extent of the **Reporting unit feature** is smaller than that of the **Land cover grid**, the user may wish to check the **Reduce land cover grid to smallest recommended size** option. This creates a temporary land cover raster with the processing extent equal to that of the **Reporting unit feature** to avoid unnecessary processing.
-- The **Land cover classification scheme** must correspond to the **Land cover grid**.
-  - Schemes for common land cover datasets are included with ATtILA. Supplied schemes may be designated as either "ALL" or "LAND" (e.g. NLCD 2001 ALL vs. NLCD 2001 LAND). Schemes designated as "ALL" include all land cover classes in reporting unit area calculations, while those designated as "LAND" include only terrestrial land cover classes, with non-terrestrial land cover classes such as water and snow/ice excluded. More information about each of the classification schemes supplied with ATtILA may be found in [Supplied Land Cover Classification Schemas](<Supplied-Land-Cover-Classification-Schemas>).
-  - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file** (.xml). Refer to [Land Cover Classification](<Land-Cover-Classification>) for more information.
-  - ***NOTE**: When a classification scheme with excluded land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit. *
-- The **Slope grid** may contain slope values measured in either percent or degrees. Enter the **Slope threshold** value in the same units of measure as the **Slope grid** to analyze land cover proportions on slopes equal to or greater than the threshold value.
-- Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, or a dBASE Table.
-  - ***NOTE**: For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.*
-  - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase.
-  - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.
-- The user may elect to [Add Quality Assurance Fields](#quality-assurance-fields), [Add Area Fields](#area-fields) and/or [Retain Intermediate Layers Generated During Metric Processing](#intermediate-files).
-  - Choosing to Retain Intermediate Layers saves the intermediate products to one of the following locations:
-    - When output is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
-    - When ouput is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
-- Output field names are taken from the class element's lcspField attribute in the specified **Land cover classification file**. If the lcspField attribute is not provided, the following naming scheme applies (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details):
-  - \[class\]SL\[slope threshold\] - The percent of the reporting unit occupied by the land cover class on slopes that are equal to or exceed the Slope threshold (e.g. "forSL9" is the name of the field for the metric representing the percent of NLCD "Forest" class on land at or above a threshold slope value of 9 within the reporting unit).
-  - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes.***
-  - ***NOTE**: Output field names can be altered by [editing](<Utility-Create-or-Modify-Land-Cover-Classification>) the **Land cover classification file**.*
+- This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit land cover calculations to only selected reporting unit polygons is not supported in this release.  
+
+- The **Reporting unit feature** is a zone dataset.  
+
+  - A zone is defined as all areas in the input that have the same value. The areas do not have to be contiguous. The term "value" in this definition refers to the unique values in the **Reporting unit ID field**. Therefore, all polygons with the same reporting unit ID are treated as a single zone.  
+  
+  - When more than one polygon has the same reporting unit ID, the areas for each polygon are combined and metrics are reported as a single record in the **Output table**.  
+  
+- As the **Reporting unit feature** is a vector dataset, ArcGIS will perform a vector to raster conversion during processing.  
+  
+  - To better control the vector to raster conversion, the tool defaults the **Snap raster** and the **Processing cell size** to that of the **Land cover grid**. These may be changed from within the tool.  
+  
+  - If the extent of the **Reporting unit feature** is smaller than that of the **Land cover grid**, the user may wish to check the **Reduce land cover grid to smallest recommended size** option. This creates a temporary land cover raster with the processing extent equal to that of the **Reporting unit feature** to avoid unnecessary processing.  
+  
+- If the **Reporting unit feature** has overlapping features, the zonal analysis will be performed for each individual feature.
+
+- If a feature in the **Reporting unit feature** zone data does not overlap any cell centers in the secondary class rasters (e.g.,**Land cover grid**), those zones will not get converted to the internal zone raster. As a result, those zones will not be represented in the **Output table**. 
+
+- The **Land cover classification scheme** must correspond to the **Land cover grid**.  
+
+  - Schemes for common land cover datasets are included with ATtILA. Supplied schemes may be designated as either "ALL" or "LAND" (e.g. NLCD 2001 ALL vs. NLCD 2001 LAND). Schemes designated as "ALL" include all land cover classes in reporting unit area calculations, while those designated as "LAND" include only terrestrial land cover classes, with non-terrestrial land cover classes such as water and snow/ice excluded. More information about each of the classification schemes supplied with ATtILA may be found in [Supplied Land Cover Classification Schemas](<Supplied-Land-Cover-Classification-Schemas>).  
+  
+  - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file** (.xml). Refer to [Land Cover Classification](<Land-Cover-Classification>) for more information.  
+  
+  - ***NOTE**: When a classification scheme with excluded land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit.*  
+  
+- The **Slope grid** may contain slope values measured in either percent or degrees. Enter the **Slope threshold** value in the same units of measure as the **Slope grid** to analyze land cover proportions on slopes equal to or greater than the threshold value.  
+
+- Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, or a dBASE Table.  
+
+  - ***NOTE**: For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.*  
+  
+  - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase.  
+  
+  - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.  
+  
+- The user may elect to [Add Quality Assurance Fields](#quality-assurance-fields), [Add Area Fields](#area-fields) and/or [Retain Intermediate Layers Generated During Metric Processing](#intermediate-files).  
+
+  - Choosing to Retain Intermediate Layers saves the intermediate products to one of the following locations:  
+  
+    - When output is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.  
+	
+    - When ouput is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.  
+	
+- Output field names are taken from the class element's lcspField attribute in the specified **Land cover classification file**. If the lcspField attribute is not provided, the following naming scheme applies (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details):  
+
+  - \[class\]SL\[slope threshold\] - The percent of the reporting unit occupied by the land cover class on slopes that are equal to or exceed the Slope threshold (e.g. "forSL9" is the name of the field for the metric representing the percent of NLCD "Forest" class on land at or above a threshold slope value of 9 within the reporting unit).  
+  
+  - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*  
+  
+  - ***NOTE**: Output field names can be altered by [editing](<Utility-Create-or-Modify-Land-Cover-Classification>) the **Land cover classification file**.*  
+
 
 ## Syntax
 LCOSP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classification\_file, Report\_metrics\_for\_these\_classes, Slope\_grid, Slope\_threshold, Output\_table, {Processing\_cell\_size}, {Snap\_raster}, Select\_options, {Reduce\_land\_cover\_grid\_to\_smallest\_recommended\_size})
@@ -50,11 +78,11 @@ LCOSP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, 
 | Select\_options | Three tool options are available to provide additional information:<br><br> <ul> <li>Add Quality Assurance Fields - Adds area fields to the Output table to facilitate quality assurance checking.</li> <li>Add Area Fields for All Land Cover Classes - Adds fields to the Output table that includes the areas of each land cover class and combination class selected.</li> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |  
 | Reduce\_land\_cover\_grid\_to\_smallest\_recommended\_size (Optional) | Specifies whether the Land cover grid extent will be clipped to that of the Reporting unit feature layer during processing.<br><br> <ul> <li>false - The Land cover grid will not be clipped. This is the default.</li> <li>true - The Land cover grid will be clipped. This option may save processing time if the Land cover grid extent is larger than the extent of the Reporting unit feature layer.</li> </ul> | Boolean |  
 
-## Credits
-There are no credits for this item.
 
 ## Intermediate Files
+
 - **lcosp\_\[Land cover grid name\]\* raster** - A land cover raster that is the result of checking the "Reduce land cover grid to smallest recommended size" optional checkbox in the tool dialog. This raster is created by limiting the Land cover grid to the extent of the Reporting unit feature layer. The name of the intermediate raster has the prefix "lcosp\_" followed by the name of the Land cover grid, then appended with a number (e.g. lcosp\_NLCD060, lcosp\_FLAGAP0, lcosp\_CCAP1, etc.). The number at the end of the intermediate raster name is added when the raster is saved in order to give each successive raster a unique name when the tool is executed more than once and the results are saved to the same output location.
+
 - **lcosp\_RasterSL\[slope threshold\]\* raster** - A land cover raster resulting from the overlay between all Land cover grid cells and Slope grid cells that do not meet the Slope threshold. Land cover cells in overlay areas are reclassed with a new value that is outside of the range of valid class values as recognized by the Land cover classification file. The processes involved in creating this raster are as follows:
  
    1) Examine the values in both the Land cover grid and the Land cover classification file to determine which has the highest high value.
@@ -66,16 +94,55 @@ The purpose of this intermediate raster product in the Land Cover on Slope Propo
 
 - **lcospTabArea\* table** - A table of areas corresponding to the values in the intermediate raster within each reporting unit. Areas with reclassed values that do not meet the Slope threshold are included. The name of the intermediate table has the prefix "lcospTabArea" followed by a number (e.g. lcospTabArea0, lcospTabArea1, lcospTabArea2, etc.). As with the intermediate raster, the number at the end of the intermediate table name is added when saving to create a unique name.
 
+
 ## Quality Assurance Fields
 
-- **LCOSP\_OVER** - The percent overlap between the Reporting unit feature layer and the Land cover grid for each reporting unit.
-- **LCOSP\_TOTA** - The total raster zonal area for each reporting unit (zone) after the Reporting unit feature layer has been rasterized.
-- **LCOSP\_EFFA** - The effective raster area of each reporting unit (zone) after excluded classes have been removed.
+- **LCOSP\_OVER** - The percent overlap between the Reporting unit feature layer and the Land cover grid for each reporting unit.  
+
+- **LCOSP\_TOTA** - The total raster zonal area for each reporting unit (zone) after the Reporting unit feature layer has been rasterized.  
+
+- **LCOSP\_EFFA** - The effective raster area of each reporting unit (zone) after excluded classes have been removed.  
+
 - **LCOSP\_EXCA** - The raster area of the excluded classes within each reporting unit (zone) based on exclusions in the Land cover classification scheme.
+
 
 ## Area Fields
 
 - **\[class\]SL\[slope threshold\]\_A** - The area of the rasterized reporting unit occupied by the land cover class on slopes that are equal to or exceed the Slope threshold (e.g. "forSL9\_A" is the name of the field for the metric representing the area of NLCD "Forest" class on land at or above a threshold slope value of 9 within the reporting unit).
+
+
+## Tool Messages (Example)  
+
+
+## Code Samples  
+
+Land Cover on Slope Proportions example (Python window)
+
+
+
+
+***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below.*
+
+```PYTHON
+
+
+
+```
+
+
+## Tags
+
+There are no tags for this item.
+
+
+## Credits  
+
+There are no credits for this item.
+
+
+## Use Limitations
+
+There are no access and use limitations for this item.
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#land-cover-on-slope-proportions)
 

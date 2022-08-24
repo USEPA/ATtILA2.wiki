@@ -6,9 +6,11 @@ Estimates the intersection density of roads within a given search radius for any
 
 The kernel density operation uses the Planar option for calculations. For accurate results, the analysis should to be performed at a local scale with a projection that accurately maintains the correct distance and area.  
 
+
 ## Usage  
 
 To be edited.
+
 
 ## Syntax  
 
@@ -27,11 +29,41 @@ ID (Road\_feature, \{Merge\_divided\_roads\}, \{Merge\_field\}, Merge\_distance,
 | Output\_raster | The output intersection density raster.<br><br> It is always a floating point raster. | Raster Dataset |  
 | Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li> </ul> | Multiple Value |  
 
-## Credits
 
-## Use limitations
+## Tool Messages (Example)  
 
-There are no access and use limitations for this item.  
+
+## Code Samples  
+
+Intersection Density example (Python window)
+
+
+
+
+***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below.*
+
+```PYTHON
+
+
+
+```
+
+
+## Tags
+
+There are no tags for this item.
+
+
+## Credits  
+
+There are no credits for this item.
+
+
+## Use Limitations
+
+There are no access and use limitations for this item.
+
+
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
 

@@ -2,15 +2,20 @@
 
 ## Summary
 
-Calculates the percentages of selected land cover types within the area adjacent to input features in each reporting unit and creates an output table. Input features may be lines or polygons. Adjacency is determined by a buffer distance specified by the user.
+Calculates the percentages of selected land cover types within the area adjacent to input features in each reporting unit and creates an output table.
+
+Input features may be lines or polygons or both.
+
+Adjacency is determined by a buffer distance specified by the user.
+
+Additionally, reporting unit boundaries can be selected to act as an absolute barrier when creating buffer areas or ignored. If boundaries are enforced, buffer areas for features outside of the reporting unit will stop at the reporting unit boundary, elsewise buffer areas for features outside of the reporting unit are allowed inside the reporting unit.
+
 
 ## Usage
 
 - This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit land cover calculations to only selected reporting unit polygons is not supported in this release.
 
 - This tool is designed to use a vector line or polygon dataset that represents streams, but any vector line or polygon dataset may be used. Caution should be exercised when interpreting results, particularly when using datasets that do not represent streams.  
-
-- ***NOTE**: To ensure desired results, the **Reporting unit feature** and **Stream features** must be in projected coordinate systems with linear units of measure.*  
 
 - The **Reporting unit feature** is a zone dataset.  
 
@@ -20,15 +25,15 @@ Calculates the percentages of selected land cover types within the area adjacent
 
   - ***NOTE**: ArcGIS software has been improved over the years to analyze larger and larger datasets. However, limits do exist and large datasets can still cause problems. The Riparian Land Cover Proportions calculator can fail if an input **Reporting unit feature** contains a large number of reporting units and/or the reporting units cover a significantly large geographical area. Often this type of failure will manifest itself in a [Failed to execute (Intersect)](<Troubleshooting-Failed-To-Execute-Intersect>) error. See [Failed to execute (Intersect)](<Troubleshooting-Failed-To-Execute-Intersect>) for possible workarounds.*
 
-- The tool extracts the **Reporting unit feature** polygons that overlay the **Stream features** buffers using an Intersect and Query. This results in an intermediate polygon feature class containing multipart features of all buffer areas in each reporting unit. The tool then performs a vector to raster conversion of the multipart features to create zones for each reporting unit.  
-
-  - The **Reporting unit feature** must not contain overlapping polygons. When overlapping polygons exist, the vector to raster conversion assigns the value of the top-most polygon to any overlapping area, thereby erasing the areas of underlying zones and resulting in flawed metric calculations.  
-
-  - Use the [Identify Overlapping Polygons](<Utility-Identify-Overlapping-Polygons>) utility to determine if overlapping polygons exist and parse the reporting unit feature layer into two or more feature classes or shapefiles in which no features overlap.  
+- The tool extracts the **Reporting unit feature** polygons that overlay the **Stream features** buffers using an Intersect and Query. This results in an intermediate polygon feature class containing multipart features of all buffer areas in each reporting unit. The tool then performs a vector to raster conversion of the multipart features to create zones for each reporting unit.    
 
   - To better control the vector to raster conversion, the tool defaults the **Snap raster** and the **Processing cell size** to that of the **Land cover grid**. These may be changed from within the tool.  
 
-  - If a disparity exists between the extents of the **Reporting unit feature** and the **Land cover grid**, the user may wish to set the Extent in Environment Settings \> Processing Extent to the smaller of the two to avoid unnecessary processing.  
+  - If a large size disparity exists between the extents of the **Reporting unit feature** and the **Land cover grid**, the user may wish to set the Extent in Environment Settings \> Processing Extent to the smaller of the two to avoid unnecessary processing.  
+
+- If the **Reporting unit feature** has overlapping features, the zonal analysis will be performed for each individual feature.
+
+- If a feature in the **Reporting unit feature** zone data does not overlap any cell centers in the secondary class rasters (e.g.,**Land cover grid**), those zones will not get converted to the internal zone raster. As a result, those zones will not be represented in the **Output table**. 
 
 - The **Land cover classification scheme** must correspond to the **Land cover grid**.  
 
@@ -64,13 +69,14 @@ Calculates the percentages of selected land cover types within the area adjacent
 
   - r\[class\]\[buffer distance\] - The percent of the total buffered area in the reporting unit occupied by the land cover class. For example, values in a field named "rfor100" would represent the percent of land occupied by the NLCD "Forest" class within all 100-meter buffers in the reporting unit.  
 
-  - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes.***  
+  - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*  
 
   - ***NOTE**: Output field names can be altered by [editing](<Utility-Create-or-Modify-Land-Cover-Classification>) the **Land cover classification file**.*
 
+
 ## Syntax
 
-RLCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classification\_file, Report\_metrics\_for\_these\_classes, Stream\_features, Buffer\_distance, Output\_table, {Processing\_cell\_size}, {Snap\_raster}, Select\_options) &nbsp;
+RLCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classification\_file, Report\_metrics\_for\_these\_classes, Stream\_features, Buffer\_distance, Output\_table, {Processing\_cell\_size}, {Snap\_raster}, Select\_options) 
 
 | Parameter | Explanation | Data Type |
 | --- | --- | --- |
@@ -88,20 +94,61 @@ RLCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 | Snap\_raster (Optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing.<br><br> The default Snap raster is the Land cover grid. | Raster Layer |
 | Select\_options | Three tool options are available to provide additional information:<br><br> <ul> <li>Add Quality Assurance Fields - Adds area fields to the Output table to facilitate quality assurance checking.</li> <li>Add Area Fields for All Land Cover Classes - Adds fields to the Output table that includes the areas of each land cover class and combination class selected.</li> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |
 
-## Credits
 
 ## Fields Added
 
-* **RLCP\_OVER** - The percent overlap between the Stream features buffer areas in each reporting unit and the Land cover grid.
-* **RLCP\_TOTA** - The total raster zonal area for all Stream features buffers in each reporting unit (zone) after the buffer areas have been rasterized.&nbsp;
-* **RLCP\_EFFA** - The effective raster area of all Stream features buffers in each reporting unit (zone) after excluded classes have been removed.&nbsp;
-* **RLCP\_EXCA** - The raster area of the excluded classes within the Stream features buffers in each reporting unit (zone) based on exclusions in the Land cover classification scheme.
-* **r\[class\]\[buffer distance\]\_A** - The area of the rasterized Stream features buffer, by reporting unit, occupied by the land cover class (e.g. "rfor100\_A" is the name of the field for the metric representing the area of NLCD "Forest" class within the rasterized buffer area in each reporting unit).
+- **RLCP\_OVER** - The percent overlap between the Stream features buffer areas in each reporting unit and the Land cover grid.
+
+- **RLCP\_TOTA** - The total raster zonal area for all Stream features buffers in each reporting unit (zone) after the buffer areas have been rasterized.
+
+- **RLCP\_EFFA** - The effective raster area of all Stream features buffers in each reporting unit (zone) after excluded classes have been removed.
+
+- **RLCP\_EXCA** - The raster area of the excluded classes within the Stream features buffers in each reporting unit (zone) based on exclusions in the Land cover classification scheme.
+
+- **r\[class\]\[buffer distance\]\_A** - The area of the rasterized Stream features buffer, by reporting unit, occupied by the land cover class (e.g. "rfor100\_A" is the name of the field for the metric representing the area of NLCD "Forest" class within the rasterized buffer area in each reporting unit).
+
 
 ## Intermediate Files Retained
 
-* **rlcp\_Buffer\[buffer distance\]\* vector** - A polygon feature class containing all Stream features buffered by the selected buffer distance within each reporting unit. The name of the intermediate feature class has the prefix "rlcp\_Buffer" followed by the buffer distance, then a number (e.g. rlcp\_Buffer1000, rlcp\_Buffer1001, rlcp\_Buffer500, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and results saved to the same output location.
-* **rlcpTabArea\* table** - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "rlcpTabArea" followed by a number (e.g. rlcpTabArea0, rlcpTabArea1, rlcpTabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
+- **rlcp\_Buffer\[buffer distance\]\* vector** - A polygon feature class containing all Stream features buffered by the selected buffer distance within each reporting unit. The name of the intermediate feature class has the prefix "rlcp\_Buffer" followed by the buffer distance, then a number (e.g. rlcp\_Buffer1000, rlcp\_Buffer1001, rlcp\_Buffer500, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and results saved to the same output location.
+
+- **rlcpTabArea\* table** - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "rlcpTabArea" followed by a number (e.g. rlcpTabArea0, rlcpTabArea1, rlcpTabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
+
+
+## Tool Messages (Example)  
+
+
+## Code Samples  
+
+Riparian Land Cover Proportions example (Python window)
+
+
+
+
+***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below.*
+
+```PYTHON
+
+
+
+```
+
+
+## Tags
+
+There are no tags for this item.
+
+
+## Credits  
+
+There are no credits for this item.
+
+
+## Use Limitations
+
+There are no access and use limitations for this item.
+
+
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top] 
 

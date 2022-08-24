@@ -1,8 +1,11 @@
 # Land Cover Proportions
+
 ## Summary
+
 Calculates percentages of selected land cover types within reporting unit polygons and creates an output table.
 
 Optionally, per capita area of selected land cover types within each reporting unit may also be reported (square meters of land cover class per person).
+
 
 ## Usage
 
@@ -78,6 +81,7 @@ Optionally, per capita area of selected land cover types within each reporting u
 
   - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*
 
+
 ## Syntax
 
 LCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classification\_file, Report\_metrics\_for\_these\_classes, Output\_table, {Processing\_cell\_size}, {Snap\_raster}, Select\_options)
@@ -98,7 +102,9 @@ LCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, La
 | Snap\_raster (Optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing.<br><br> The default Snap raster is the Land cover grid. | Raster Layer |  
 | Select\_options | Three tool options are available to provide additional information:<br><br> <ul> <li>Add Quality Assurance Fields - Adds area fields to the Output table to facilitate quality assurance checking.</li> <li>Add Area Fields for All Land Cover Classes - Adds fields to the Output table that includes the areas of each land cover class and combination class selected.</li> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |  
 
+
 ## Additional Options
+
 - **Retain Intermediate Layers Generated During Metric Calculation**
   
   - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final too output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the order they are generated:
@@ -110,17 +116,22 @@ LCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, La
 	- **lcp\_populationCnt\* table** - 
 
 - **Add Quality Assurance Fields**
-  - LCP_OVER - The percent overlap between the Reporting unit feature layer and the Land cover grid for each reporting unit.
-  - LCP_TOTA - The total raster zonal area for each reporting unit (zone) after the Reporting unit feature layer has been rasterized. 
-  - LCP_EFFA - The effective raster area of each reporting unit (zone) after excluded classes have been removed. 
-  - LCP_EXCA - The raster area of the excluded classes within each reporting unit (zone) based on exclusions in the Land cover classification scheme.  
+
+  - **LCP_OVER** - The percent overlap between the Reporting unit feature layer and the Land cover grid for each reporting unit.
+  
+  - **LCP_TOTA** - The total raster zonal area for each reporting unit (zone) after the Reporting unit feature layer has been rasterized.
+  
+  - **LCP_EFFA** - The effective raster area of each reporting unit (zone) after excluded classes have been removed. 
+  
+  - **LCP_EXCA** - The raster area of the excluded classes within each reporting unit (zone) based on exclusions in the Land cover classification scheme.  
 
 - **Add Area Fields**
   - Choosing **AREAFIELDS** adds area fields for all selected land cover classes. The field naming conventions is dependent on whether an lcpField is provided in the :
 
-    - \[lcpField\]\_A - The area of the rasterized reporting unit occupied by the land use class.
+    - **\[lcpField\]\_A** - The area of the rasterized reporting unit occupied by the land use class.
 
-    - p\[class\]\_A - The area of the rasterized reporting unit occupied by the land cover class (e.g. "pfor_A" is the name of the field for the metric representing the area of NLCD "Forest" class within the reporting unit).
+    - **p\[class\]\_A** - The area of the rasterized reporting unit occupied by the land cover class (e.g. "pfor_A" is the name of the field for the metric representing the area of NLCD "Forest" class within the reporting unit).
+
 
 ## Tool Messages (Example)
 
@@ -132,6 +143,7 @@ LCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, La
 - Time: yyyy-mm-dd hh:mm:ss Calculating population within each reporting unit
 - Time: yyyy-mm-dd hh:mm:ss Processing the tabulate area table and computing metric values
 - Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+
 
 ## Code Samples  
 
@@ -177,6 +189,23 @@ metric.runLandCoverProportions(Reporting_unit_feature,
                                Select_options)
 
 ```
+
+
+## Tags
+
+There are no tags for this item.
+
+
+## Credits  
+
+There are no credits for this item.
+
+
+## Use Limitations
+
+There are no access and use limitations for this item.
+
+
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#land-cover-proportions)
 

@@ -8,52 +8,85 @@ Within the reporting unit polygons, the area of each land cover class present is
 
 In this version of ATtILA, this tool produces three metrics: percent impervious area, nitrogen loading (kg/ha/yr), and phosphorus loading (kg/ha/yr).
 
+
 ## Usage
 
-- This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit land cover calculations to only selected reporting unit polygons is not supported in this release.
-- ***NOTE**: To ensure desired results, the **Land cover grid** must be in a projected coordinate system with linear units of measure. *
+- This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit land cover calculations to only selected reporting unit polygons is not supported in this release.  
+
 - Three coefficients for which metrics are calculated are included in this tool: IMPERVIOUS, NITROGEN, and PHOSPHORUS. Coefficient values are stored in the **Land cover classification file**. For more information on how coefficients are coded into the **Land cover classification file**, please refer to the [Coefficients Element](<LCC-XML-Document-Coefficients-Element>) and [Values Element](<LCC-XML-Document-Values-Element>) sections of [ATtILA's LCC XML Document](<LCC-XML-Document>). To view specific coefficient values associated with supplied land cover schemes, refer to the particular scheme in [Supplied Land Cover Classification Schemas](<Supplied-Land-Cover-Classification-Schemas>). To view and optionally edit coefficient values in a **Land cover classification file**, use either the [Create or Modify Land Cover Classification](<Utility-Create-or-Modify-Land-Cover-Classification>) tool or a text editor.
-  - IMPERVIOUS coefficient - Represents an estimate of the percent impervious area for each land cover class. For example, many land cover classification schemes contain multiple "developed" land cover classes based on the intensity of development. Generally, high-intensity developed areas (e.g. city centers) contain a greater proportion of impervious surfaces per unit area than low-intensity developed areas (e.g. rural residential). Hence, a high-intensity developed land cover class should be assigned a higher coefficient value (perhaps 0.9 for 90% impervious) than that of a medium- or low-intensity developed land cover class (the coefficient values of which perhaps range from 0.7 to 0.25 for 70% to 25% impervious). Generally, percent impervious area in land cover classes other than developed is very low or zero.
-  - NITROGEN coefficient - Represents an estimate of the amount of nitrogen output (stream loading) in kilograms per hectare per year for each land cover class. Nitrogen loading is generally found to be highest in land cover classes that are primarily human-use oriented (agricultural and developed land); hence ATtILA assigns a higher nitrogen loading coefficient value to these classes as compared to natural land cover classes. Considering only the various natural land cover classes, nitrogen loading is generally found to be highest in classes with high vegetative biomass per unit area (forest) and ATtILA assigns a higher nitrogen loading coefficient value than those of other natural land cover classes with lower biomass per unit area.
-  - PHOSPHORUS coefficient - Represents an estimate of the amount of phosphorus output (stream loading) in kilograms per hectare per year for each land cover class. Phosphorus loading follows a similar pattern as nitrogen loading--it is found to be highest in human-use oriented land cover classes to which ATtILA assigns higher phosphorus loading coefficient values versus natural land cover classes. Again, as with nitrogen loading, within the various natural land cover classes ATtILA assigns the highest phosphorus loading coefficient values to classes with high vegetative biomass per unit area (forest), with coefficient values decreasing with diminishing biomass per unit area.
-- Reporting unit metrics are based on the coefficient values as coded into the **Land cover classification file** for each land cover class. These metrics are calculated in the following manner:
-  - IMPERVIOUS - The percent impervious metric uses a percent area method to calculate values. For each land cover class, the area within each reporting unit is multiplied by the impervious coefficient associated with that class, resulting in a product for each class. Products for all land cover classes are summed to produce the percent impervious area metric for each reporting unit.
-    - ***NOTE**: The percent area method expects coefficient values to be expressed as decimal values between 1 and 0 (e.g., 0.9 for 90%).*
-    - ***NOTE**: The output calculated value is supplied as a percentage.*
-  - NITROGEN - The nitrogen loading metric uses a per-unit-area method to calculate values. For each land cover class, the area within each reporting unit is converted to hectares then multiplied by the nitrogen coefficient associated with that class, resulting in a product for each class. Products for all land cover classes are summed, then divided by the total number of hectares within the reporting unit to provide an average nitrogen loading value across each reporting unit in kilograms per hectare per year.
-  - PHOSPHORUS - The phosphorus loading metric uses a per-unit-area method to calculate values. For each land cover class, the area within each reporting unit is converted to hectares then multiplied by the phosphorus coefficient associated with that class, resulting in a product for each class. Products for all land cover classes are summed, then divided by the total number of hectares within the reporting unit to provide an average phosphorus loading value across each reporting unit in kilograms per hectare per year.
-- The **Reporting unit feature** is a zone dataset.
-  - A zone is defined as all areas in the input that have the same value. The areas do not have to be contiguous. The term "value" in this definition refers to the unique values in the **Reporting unit ID field**. Therefore, all polygons with the same reporting unit ID are treated as a single zone.
+
+  - IMPERVIOUS coefficient - Represents an estimate of the percent impervious area for each land cover class. For example, many land cover classification schemes contain multiple "developed" land cover classes based on the intensity of development. Generally, high-intensity developed areas (e.g. city centers) contain a greater proportion of impervious surfaces per unit area than low-intensity developed areas (e.g. rural residential). Hence, a high-intensity developed land cover class should be assigned a higher coefficient value (perhaps 0.9 for 90% impervious) than that of a medium- or low-intensity developed land cover class (the coefficient values of which perhaps range from 0.7 to 0.25 for 70% to 25% impervious). Generally, percent impervious area in land cover classes other than developed is very low or zero.  
+  
+  - NITROGEN coefficient - Represents an estimate of the amount of nitrogen output (stream loading) in kilograms per hectare per year for each land cover class. Nitrogen loading is generally found to be highest in land cover classes that are primarily human-use oriented (agricultural and developed land); hence ATtILA assigns a higher nitrogen loading coefficient value to these classes as compared to natural land cover classes. Considering only the various natural land cover classes, nitrogen loading is generally found to be highest in classes with high vegetative biomass per unit area (forest) and ATtILA assigns a higher nitrogen loading coefficient value than those of other natural land cover classes with lower biomass per unit area.  
+  
+  - PHOSPHORUS coefficient - Represents an estimate of the amount of phosphorus output (stream loading) in kilograms per hectare per year for each land cover class. Phosphorus loading follows a similar pattern as nitrogen loading--it is found to be highest in human-use oriented land cover classes to which ATtILA assigns higher phosphorus loading coefficient values versus natural land cover classes. Again, as with nitrogen loading, within the various natural land cover classes ATtILA assigns the highest phosphorus loading coefficient values to classes with high vegetative biomass per unit area (forest), with coefficient values decreasing with diminishing biomass per unit area.  
+  
+- Reporting unit metrics are based on the coefficient values as coded into the **Land cover classification file** for each land cover class. These metrics are calculated in the following manner:  
+
+  - IMPERVIOUS - The percent impervious metric uses a percent area method to calculate values. For each land cover class, the area within each reporting unit is multiplied by the impervious coefficient associated with that class, resulting in a product for each class. Products for all land cover classes are summed to produce the percent impervious area metric for each reporting unit.  
+  
+    - ***NOTE**: The percent area method expects coefficient values to be expressed as decimal values between 1 and 0 (e.g., 0.9 for 90%).*  
+	
+    - ***NOTE**: The output calculated value is supplied as a percentage.*  
+	
+  - NITROGEN - The nitrogen loading metric uses a per-unit-area method to calculate values. For each land cover class, the area within each reporting unit is converted to hectares then multiplied by the nitrogen coefficient associated with that class, resulting in a product for each class. Products for all land cover classes are summed, then divided by the total number of hectares within the reporting unit to provide an average nitrogen loading value across each reporting unit in kilograms per hectare per year.  
+  
+  - PHOSPHORUS - The phosphorus loading metric uses a per-unit-area method to calculate values. For each land cover class, the area within each reporting unit is converted to hectares then multiplied by the phosphorus coefficient associated with that class, resulting in a product for each class. Products for all land cover classes are summed, then divided by the total number of hectares within the reporting unit to provide an average phosphorus loading value across each reporting unit in kilograms per hectare per year.  
+  
+- The **Reporting unit feature** is a zone dataset.  
+
+  - A zone is defined as all areas in the input that have the same value. The areas do not have to be contiguous. The term "value" in this definition refers to the unique values in the **Reporting unit ID field**. Therefore, all polygons with the same reporting unit ID are treated as a single zone.  
+  
   - When more than one polygon has the same reporting unit ID, the areas for each polygon are combined and metrics are reported as a single record in the **Output table**.
-- As the **Reporting unit feature** is a vector dataset, ArcGIS will perform a vector to raster conversion during processing.
+  
+- As the **Reporting unit feature** is a vector dataset, ArcGIS will perform a vector to raster conversion during processing.  
+  
+  - To better control the vector to raster conversion, the tool defaults the **Snap raster** and the **Processing cell size** to that of the **Land cover grid**. These may be changed from within the tool.  
+  
+  - If a large size disparity exists between the extents of the **Reporting unit feature** and the **Land cover grid**, the user may wish to set the Extent in Environment Settings \> Processing Extent to the smaller of the two to avoid unnecessary processing.  
+  
+- If the **Reporting unit feature** has overlapping features, the zonal analysis will be performed for each individual feature.
 
-  - The **Reporting unit feature** must not contain overlapping polygons. When overlapping polygons exist, the vector to raster conversion assigns the value of the top-most polygon to any overlapping area, thereby erasing the areas of underlying zones and resulting in flawed metric calculations.
-  - Use the [Identify Overlapping Polygons](<Utility-Identify-Overlapping-Polygons>) utility to determine if overlapping polygons exist and parse the reporting unit feature layer into two or more feature classes or shapefiles in which no features overlap.
-  - To better control the vector to raster conversion, the tool defaults the **Snap raster** and the **Processing cell size** to that of the **Land cover grid**. These may be changed from within the tool.
-  - If a disparity exists between the extents of the **Reporting unit feature** and the **Land cover grid**, the user may wish to set the Extent in Environment Settings \> Processing Extent to the smaller of the two to avoid unnecessary processing.
-- The **Land cover classification scheme** must correspond to the **Land cover grid**.
-  - Schemes for common land cover datasets are included with ATtILA. Supplied schemes may be designated as either "ALL" or "LAND" (e.g. NLCD 2001 ALL vs. NLCD 2001 LAND). Schemes designated as "ALL" include all land cover classes in reporting unit area calculations, while those designated as "LAND" include only terrestrial land cover classes, with non-terrestrial land cover classes such as water and snow/ice excluded. More information about each of the classification schemes supplied with ATtILA may be found in [Supplied Land Cover Classification Schemas](<Supplied-Land-Cover-Classification-Schemas>).
+- If a feature in the **Reporting unit feature** zone data does not overlap any cell centers in the secondary class rasters (e.g.,**Land cover grid**), those zones will not get converted to the internal zone raster. As a result, those zones will not be represented in the **Output table**. 
+  
+- The **Land cover classification scheme** must correspond to the **Land cover grid**.  
 
-  - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file** (.xml). Refer to [Land Cover Classification](<Land-Cover-Classification>) for more information.
-  - ***NOTE**: When a classification scheme with excluded land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit. *
-- Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, or a dBASE Table.
-  - ***NOTE**: For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.*
-  - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase.
-  - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.
-- The user may elect to [Add Quality Assurance Fields](#quality-assurance-fields), and/or [Retain Intermediate Layers Generated During Metric Processing](#intermediate-files).
-  - Choosing to Retain Intermediate Layers saves the intermediate products to one of the following locations:
+  - Schemes for common land cover datasets are included with ATtILA. Supplied schemes may be designated as either "ALL" or "LAND" (e.g. NLCD 2001 ALL vs. NLCD 2001 LAND). Schemes designated as "ALL" include all land cover classes in reporting unit area calculations, while those designated as "LAND" include only terrestrial land cover classes, with non-terrestrial land cover classes such as water and snow/ice excluded. More information about each of the classification schemes supplied with ATtILA may be found in [Supplied Land Cover Classification Schemas](<Supplied-Land-Cover-Classification-Schemas>).  
+
+  - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file** (.xml). Refer to [Land Cover Classification](<Land-Cover-Classification>) for more information.  
+  
+  - ***NOTE**: When a classification scheme with excluded land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit.*  
+  
+- Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, or a dBASE Table.  
+
+  - ***NOTE**: For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.*  
+  
+  - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase.  
+  
+  - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.  
+  
+- The user may elect to [Add Quality Assurance Fields](#quality-assurance-fields), and/or [Retain Intermediate Layers Generated During Metric Processing](#intermediate-files).  
+
+  - Choosing to Retain Intermediate Layers saves the intermediate products to one of the following locations:  
  
-    - When output is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
-    - When ouput is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
-- Field names in the **Output table** are as follows:
-  - PCTIA - The percent impervious area metric for the reporting unit.
-  - N\_Load - The average annual nitrogen load per hectare for the reporting unit (kg/ha/yr).
+    - When output is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.  
+	
+    - When ouput is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.  
+	
+- Field names in the **Output table** are as follows:  
+
+  - PCTIA - The percent impervious area metric for the reporting unit.  
+  
+  - N\_Load - The average annual nitrogen load per hectare for the reporting unit (kg/ha/yr).  
+  
   - P\_Load - The average annual phosphorus load per hectare for the reporting unit (kg/ha/yr).
-  - ***NOTE**: Field names are obtained from the fieldName attribute in each coefficient element in the specified **Land cover classification file** (See the [Coefficients Element](<LCC-XML-Document-Coefficients-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>)). Output field names can be changed by [editing](<Utility-Create-or-Modify-Land-Cover-Classification>) the **Land cover classification file**.*
+  
+  - ***NOTE**: Field names are obtained from the fieldName attribute in each coefficient element in the specified **Land cover classification file** (See the [Coefficients Element](<LCC-XML-Document-Coefficients-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>)). Output field names can be changed by [editing](<Utility-Create-or-Modify-Land-Cover-Classification>) the **Land cover classification file**.*  
+
 
 ## Syntax
 
-LCCC (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classification\_file, Report\_metrics\_for\_these\_coefficients, Output\_table, {Processing\_cell\_size}, {Snap\_raster}, Select\_options)
+LCCC (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classification\_file, Report\_metrics\_for\_these\_coefficients, Output\_table, {Processing\_cell\_size}, {Snap\_raster}, Select\_options)  
 
 | Parameter | Explanation | Data Type |
 | --- | --- | --- |
@@ -68,12 +101,50 @@ LCCC (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 | Snap\_raster (Optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing.<br><br> The default Snap raster is the Land cover grid. | Raster Layer |  
 | Select\_options | Two tool options are available to provide additional information:<br><br> <ul> <li>Add Quality Assurance Fields - Adds area fields to the Output table to facilitate quality assurance checking.</li> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |  
 
+
 ## Intermediate Files
 
 - **lccc\_TabArea\* table** - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "lccc\_TabArea" followed by a number (e.g. lccc\_TabArea0, lccc\_TabArea1, lccc\_TabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
 
+
 ## Quality Assurance Fields
 
-- **LCCC\_OVER** - The percent overlap between the Reporting unit feature layer and the Land cover grid for each reporting unit.
+- **LCCC\_OVER** - The percent overlap between the Reporting unit feature layer and the Land cover grid for each reporting unit.  
+
+
+## Tool Messages (Example)  
+
+
+## Code Samples  
+
+Land Cover Coefficient Calculator example (Python window)
+
+
+
+
+***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below.*
+
+```PYTHON
+
+
+
+```
+
+
+## Tags
+
+There are no tags for this item.
+
+
+## Credits  
+
+There are no credits for this item.
+
+
+## Use Limitations
+
+There are no access and use limitations for this item.
+
+
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#land-cover-coefficient-calculator)

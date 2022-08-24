@@ -12,49 +12,86 @@ In addition to the default metrics, the tool allows for several optional metrics
   - Metrics that measure the frequency of intersections between the Road feature lines and the Stream feature lines in each reporting unit. Measurements by Road feature class are also available.
   - Metrics that measure the length of the Road feature lines within a specified buffer distance from Stream feature lines within each reporting unit. Measurements by Road feature class are also available.
 
+
 ## Usage
 
 - This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit land cover calculations to only selected reporting unit polygons is not supported in this release.
+
 - This tool is designed to use vector line datasets that represent roads and streams, but any vector line dataset may be used. Caution should be exercised when interpreting results, particularly when using line datasets that do not represent roads and/or streams.
-- ***NOTE**: To ensure desired results, the **Reporting unit feature**, **Road feature**, and **Stream feature** must be in projected coordinate systems with linear units of measure. *
+
 - The **Reporting unit feature** must be a polygon feature class or shapefile.
+
 - The optional **Road class field** may be used to create metrics for different classes of **Road feature** lines. The **Road class field** may be any field that differentiates category of **Road feature** lines and does not necessarily need to represent road class.
+
 - Values in the optional **Road class field** have restrictions. They may not contain spaces or special characters such as hyphens, parentheses, brackets, and symbols such as #, $, %, and \&. Essentially, the values in this field are acceptable if they consist only of alphanumeric characters or an underscore. The values in these fields are used to create class-specific metric fields for the three metrics (RDKM, RDDENS, and RDTIA) in the **Output table**. If any of the values in the **Road class field** violate these character restrictions, consider using a different class field or creating a new one that corresponds to the restrictions.
+
 - If a **Road class field** is specified, the tool creates the new field names by appending the **Road class field** characters to the metric field names. Since field name length is dependent on the output table type (i.e., dBase, or geodatabase) care should be used so that the length of the final output field name does not exceed the maximum allowable field name limit for the desired output table. When the limit is exceeded, the **Road class field** characters may replace the characters at the end of these field names.
+
   - Example: Two road classes exist in the **Road feature** and a dBASE output table type is specified (maximum field length = 10 characters). The **Road class field** designates these as "A31" and "B45100". When the tool is run with default settings (e.g. no options are selected), six output fields are created in the **Output table**, which are named as follows (class characters underlined for emphasis):
+  
     - A31: RDKMA31 (7 characters), RDDENSA31 (9 characters), RDTIAA31 (8 characters)
+	
     - B45100: RDKMB45100 (10 characters), RDDEB45100 (10 characters), RDTIB45100 (10 characters)
+	
   - ***NOTE**: If the **Road class field** characters replace too many of the characters in the metric field names, duplicate field names will be created.*
 - When the optional **STXRD** (stream-road crossing) and/or **RNS** (roads near streams) are checked, the tool allows the user to select a **Stream feature**. When **RNS** is checked, the user is also allowed to enter a **Buffer distance** from the **Stream feature** lines.
+
 - Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, or a dBASE Table.
 
   - ***NOTE**: For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.*
+  
   - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase.
+  
   - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.
+  
 - The user may elect to [Retain Intermediate Layers Generated During Metric Processing](#intermediate-files).
+
   - Choosing to Retain Intermediate Layers saves the intermediate products to one of the following locations:
+  
     - When output is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
+	
     - When ouput is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
+	
 - Field names in the **Output table** follow this naming scheme:
+
   - For default tool settings (e.g. no optional settings selected):
+  
     - AREAKM2 - The area of the reporting unit in km².
+	
     - RDKM - The total length of **Road feature** lines in km within the reporting unit.
+	
     - RDDENS - The density of **Road feature** lines in km/km² within the reporting unit.
+	
     - RDTIA - An estimate of percent impervious area within the reporting unit. This metric uses road density as the independent variable in a linear regression model to estimate percent impervious surface (see May, et al., 1997). Due to the nature of the regression equation used, values below 1.8 km/km² are assigned a value of 0 for the percent impervious metric, while values above 11 km/km² are considered invalid and are reported as −1.
+	
   - When the **STXRD** option is selected:
+  
     - STRMKM - The total length of **Stream feature** lines in km within the reporting unit.
+	
     - STRMDENS - The density of **Stream feature** lines in km/km² within the reporting unit.
+	
     - XCNT (Alias FREQUENCY) - The count of intersections (crossings) between the **Road feature** lines and the **Stream feature** lines within the reporting unit.
+	
     - STXRD - The density of stream-road crossings per stream km within the reporting unit.
+	
   - When the **RNS** option is selected:
+  
     - RNS\[buffer distance\] - The proportion of the total length of **Road feature** lines within the **Buffer distance** to the total length of **Stream feature** lines by reporting unit.
+	
   - When the option to report metrics by **Road class field** is selected, separate fields are generated for each metric/class combination. For example, if the **Road class field** contains five classes of roads, then five RDDENS metrics will appear in the **Output table**--one for each road class. Each of these fields appears in the **Output table** by the field aliases listed below. To view the field names with the appended classes rather than the aliases, open the table, select the Table Options dropdown, and uncheck Show Field Aliases:
+  
     - RDKM - The total length of **Road feature** lines for each class in the **Road class field** within the reporting unit.
+	
     - RDDENS - The density of **Road feature** lines for each class in the **Road class field** within the reporting unit.
+	
     - RDTIA - An estimate of the percent impervious area within the reporting unit contributed by each class.
+	
     - FREQUENCY - The count of intersections (crossings) between the **Road feature** lines and the **Stream feature** lines for each class within the reporting unit.
+	
     - STXRD - The density of stream-road crossings for each class per stream km within the reporting unit.
+	
     - RNS\[buffer distance\] - The proportion of the total length of **Road feature** lines within the **Buffer distance** to the total length of **Stream feature** lines in the reporting unit for each class.
+
 
 ## Syntax
 
@@ -73,21 +110,61 @@ RDM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Road\_feature, Output
 | Buffer\_distance | The distance around the Stream features in which buffer zones are created.<br><br> The value must be an integer.<br><br> If the distance linear units are not specified or are entered as Unknown, the linear unit of the input features' spatial reference is used.<br><br> This parameter is required when the RNS option is checked. | Linear unit |
 | Select\_options | One tool option is available to provide additional information:<br><br> <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |
 
+
 ## Intermediate Files
 
 - **rdm\_\[Reporting unit feature\]\* vector** - A polygon feature class containing reporting units with a new area field in km². The name of the intermediate feature class has the prefix "rdm\_" followed by a the name of the Reporting unit feature, then followed by a number (e.g. rdm\_WI\_Counties0, rdm\_HUC120, rdm\_HUC121, etc.). The number is appended when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.
+
 - **rdm\_\[Road feature\]\* vector** - A line feature class containing road features. The name of the intermediate feature class has the prefix "rdm\_" followed by a the name of the Road feature, then followed by a number (e.g. rdm\_WI\_Roads0, rdm\_Interstates0, rdm\_Interstates1, etc.). The number is appended when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location. This intermediate vector is only generated if the geometry coordinates for the input Road feature include M or Z values. These values are stripped off in the intermediate file.
+
 - **rdm\_RdsByRU\* vector** - A line feature class with Road features intersected with reporting units. The name of the intermediate feature class has the prefix "rdm\_RdsByRU" followed by a number (e.g. rdm\_RdsByRU0, rdm\_RdsByRU1, rdm\_RdsByRU2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.
+
 - **rdm\_\[Stream feature\]\* vector** - A line feature class containing stream features. The name of the intermediate feature class has the prefix "rdm\_" followed by a the name of the Stream feature, then followed by a number (e.g. rdm\_WI\_Streams0, rdm\_HUC12streams0, rdm\_HUC12streams1, etc.). The number is appended when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location. This intermediate vector is only generated if the geometry coordinates for the input Stream feature include M or Z values. These values are stripped off in the intermediate file.
+
 - **rdm\_StrByRU\* vector** - A line feature class with Stream features intersected with reporting units. The name of the intermediate feature class has the prefix "rdm\_StrByRU" followed by a number (e.g. rdm\_StrByRU0, rdm\_StrByRU1, rdm\_StrByRU2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.
+
 - **rdm\_PtsOfXing\* vector** - A point feature class depicting locations where Road feature lines intersect Stream feature lines. The name of the intermediate feature class has the prefix "rdm\_PtsOfXing" followed by a number (e.g. rdm\_PtsOfXing0, rdm\_PtsOfXing1, rdm\_PtsOfXing2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.
+
 - **rdm\_RdsXStrMP\* vector** - A multipoint feature class in which all stream-road crossing points from the PtsOfXing feature class are assembled by reporting unit. The name of the intermediate feature class has the prefix "rdm\_RdsXStrMP" followed by a number (e.g. rdm\_RdsXStrMP0, rdm\_RdsXStrMP1, rdm\_RdsXStrMP2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.
+
 - **rdm\_RdsXStrTbl\* table** - A table of stream lengths and stream-road crossing density within each reporting unit. The name of the intermediate table has the prefix "rdm\_RdsXStrTbl" followed by a number (e.g. rdm\_RdsXStrTbl0, rdm\_RdsXStrTbl1, rdm\_RdsXStrTbl2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
+
 - **rdm\_StrBuffers\* vector** - A polygon feature class containing Stream features from the StrByRU intermediate feature class buffered by the selected buffer distance. The name of the intermediate feature class has the prefix "rdm\_StrBuffers" followed by a number (e.g. rdm\_StrBuffers0, rdm\_StrBuffers1, rdm\_StrBuffers2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and results saved to the same output location.
+
 - **rdm\_RdsNrStrms\* vector** - A line feature class containing Road features contained within the StrBuffers intermediate feature class. The name of the intermediate feature class has the prefix "rdm\_RdsNrStrms" followed by a number (e.g. RdsNrStrms0, rdm\_RdsNrStrms1, rdm\_RdsNrStrms2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and results saved to the same output location.
+
+
+## Tool Messages (Example)  
+
+
+## Code Samples  
+
+Road Density Metrics example (Python window)
+
+
+
+
+```PYTHON
+
+
+
+```
+
+
+## Tags
+
+There are no tags for this item.
+
 
 ## Credits
 
 May, C.W., Horner, R.R., Karr, J.R., Mar B.W., Welch, E.B. 1997. *Effects of urbanization on small streams in the Puget Sound Lowland Ecoregion*. Watershed Protection Techniques. 2:4. pp. 483−493.
+
+
+## Use Limitations
+
+There are no access and use limitations for this item.
+
+
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#road-density-metrics)

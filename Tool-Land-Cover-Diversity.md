@@ -1,5 +1,7 @@
 # Land Cover Diversity
+
 ## Summary
+
 Calculates land cover diversity within each reporting unit and creates an output table. Metrics include Shannon-Weiner index, standardized Shannon-Weiner index, Simpson's index, and simple diversity.
 
 Diversity metrics quantify landscape composition. These metrics are influenced by two components - richness, the number of different patch types present, and evenness, the distribution of area among the patch types. The four diversity metrics calculated in this tool are:
@@ -20,34 +22,59 @@ Diversity metrics quantify landscape composition. These metrics are influenced b
 
     ![LCD_Formula_S](https://user-images.githubusercontent.com/35736294/172378655-82bd5c12-940d-42cc-b7c0-d8d591322b24.png)
 
-  - For all of the above,
+  - For all of the above,  
+  
     - *m* = the number of different land cover types in the reporting unit
+	
     - P*i* = the proportion of the reporting unit comprised of land cover type *i*
+
 
 ## Usage
 
-- This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit land cover calculations to only selected reporting unit polygons is not supported in this release.
-- The **Reporting unit feature** is a zone dataset.
-  - A zone is defined as all areas in the input that have the same value. The areas do not have to be contiguous. The term "value" in this definition refers to the unique values in the **Reporting unit ID field**. Therefore, all polygons with the same reporting unit ID are treated as a single zone.
-  - When more than one polygon has the same reporting unit ID, the areas for each polygon are combined and metrics are reported as a single record in the **Output table**.
-- As the **Reporting unit feature** is a vector dataset, ArcGIS will perform a vector to raster conversion during processing.
-  - The **Reporting unit feature** must not contain overlapping polygons. When overlapping polygons exist, the vector to raster conversion assigns the value of the top-most polygon to any overlapping area, thereby erasing the areas of underlying zones and resulting in flawed metric calculations.
-  - Use the [Identify Overlapping Polygons](<Utility-Identify-Overlapping-Polygons>) utility to determine if overlapping polygons exist and parse the reporting unit feature layer into two or more feature classes or shapefiles in which no features overlap.
-  - To better control the vector to raster conversion, the tool defaults the **Snap raster** and the **Processing cell size** to that of the **Land cover grid**. These may be changed from within the tool.
-  - If a disparity exists between the extents of the **Reporting unit feature** and the **Land cover grid**, the user may wish to set the Extent in Environment Settings \> Processing Extent to the smaller of the two to avoid unnecessary processing.
-- Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, or a dBASE Table.
-  - ***NOTE**: For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.*
-  - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase.
-  - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.
-- The user may elect to [Add Quality Assurance Fields](#quality-assurance-fields) and/or [Retain Intermediate Layers Generated During Metric Processing](#intermediate-files).
-  - Choosing to Retain Intermediate Layers saves the intermediate products to one of the following locations:
-    - When output is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
-    - When ouput is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
-- Field names in the **Output table** are as follows:
-  - H - The Shannon-Weiner index metric for the reporting unit.
-  - H\_Prime - The Standardized Shannon-Weiner index metric for the reporting unit.
-  - C - The Simpson's index metric for the reporting unit.
-  - S - The simple diversity metric for the reporting unit.
+- This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit land cover calculations to only selected reporting unit polygons is not supported in this release.  
+
+- The **Reporting unit feature** is a zone dataset.  
+
+  - A zone is defined as all areas in the input that have the same value. The areas do not have to be contiguous. The term "value" in this definition refers to the unique values in the **Reporting unit ID field**. Therefore, all polygons with the same reporting unit ID are treated as a single zone.  
+  
+  - When more than one polygon has the same reporting unit ID, the areas for each polygon are combined and metrics are reported as a single record in the **Output table**.  
+  
+- As the **Reporting unit feature** is a vector dataset, ArcGIS will perform a vector to raster conversion during processing.   
+  
+  - To better control the vector to raster conversion, the tool defaults the **Snap raster** and the **Processing cell size** to that of the **Land cover grid**. These may be changed from within the tool.  
+  
+  - If a large size disparity exists between the extents of the **Reporting unit feature** and the **Land cover grid**, the user may wish to set the Extent in Environment Settings \> Processing Extent to the smaller of the two to avoid unnecessary processing.  
+  
+- If the **Reporting unit feature** has overlapping features, the zonal analysis will be performed for each individual feature.
+
+- If a feature in the **Reporting unit feature** zone data does not overlap any cell centers in the secondary class rasters (e.g.,**Land cover grid**), those zones will not get converted to the internal zone raster. As a result, those zones will not be represented in the **Output table**. 
+  
+- Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, or a dBASE Table.  
+
+  - ***NOTE**: For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.*  
+  
+  - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase.  
+  
+  - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.  
+  
+- The user may elect to [Add Quality Assurance Fields](#quality-assurance-fields) and/or [Retain Intermediate Layers Generated During Metric Processing](#intermediate-files).  
+
+  - Choosing to Retain Intermediate Layers saves the intermediate products to one of the following locations:  
+  
+    - When output is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.  
+	
+    - When ouput is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.  
+	
+- Field names in the **Output table** are as follows:  
+
+  - H - The Shannon-Weiner index metric for the reporting unit.  
+  
+  - H\_Prime - The Standardized Shannon-Weiner index metric for the reporting unit.  
+  
+  - C - The Simpson's index metric for the reporting unit.  
+  
+  - S - The simple diversity metric for the reporting unit.  
+
 
 ## Syntax
 LCD (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Output\_table, {Processing\_cell\_size}, {Snap\_raster}, Select\_options)
@@ -62,15 +89,51 @@ LCD (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Ou
 | Snap\_raster (Optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing.<br><br> The default Snap raster is the Land cover grid. | Raster Layer |  
 | Select\_options | Two tool options are available to provide additional information:<br><br> <ul> <li>Add Quality Assurance Fields - Adds area fields to the Output table to facilitate quality assurance checking.</li> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |  
 
+
+## Intermediate Files
+
+- **lcd\_TabArea\* table** - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "lcd\_TabArea" followed by a number (e.g. lcd\_TabArea0, lcd\_TabArea1, lcd\_TabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
+
+
+## Quality Assurance Fields
+
+- **LCD\_OVER** - The percent overlap between the Reporting unit feature layer and the Land cover grid for each reporting unit.
+
+
+## Tool Messages (Example)  
+
+
+## Code Samples  
+
+Land Cover Diversity example (Python window)
+
+
+
+
+***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below.*
+
+```PYTHON
+
+
+
+```
+
+
+## Tags
+
+There are no tags for this item.  
+
+
 ## Credits
+
 Shannon, C. E. (1948). A mathematical theory of communication. *The Bell System Technical Journal, 27*, 379-423.
 Simpson, E. H. (1949). Measurement of diversity. *Nature,* 163, 4148, 688-688.
 
-## Intermediate Files
-- **lcd\_TabArea\* table** - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "lcd\_TabArea" followed by a number (e.g. lcd\_TabArea0, lcd\_TabArea1, lcd\_TabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
 
-## Quality Assurance Fields
-- **LCD\_OVER** - The percent overlap between the Reporting unit feature layer and the Land cover grid for each reporting unit.
+## Use Limitations
+
+There are no access and use limitations for this item.
+
 
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#land-cover-diversity)

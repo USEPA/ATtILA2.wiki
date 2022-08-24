@@ -6,13 +6,12 @@ Calculates density metrics based on input vector line dataset(s) for each report
 
 In addition to the default metrics, length and density metrics can be calculated by stream order. Stream order is designated based on values in a specified field in the Stream feature layer.
 
+
 ## Usage
 
 - This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit land cover calculations to only selected reporting unit polygons is not supported in this release.  
 
 - This tool is designed to use a vector line dataset that represent streams, but any vector line dataset may be used. Caution should be exercised when interpreting results, particularly when using line datasets that do not represent streams.  
-
-- ***NOTE:** To ensure desired results, the **Reporting unit feature** and **Stream feature** *must be in projected coordinate systems with linear units of measure.*  
 
 - The **Reporting unit feature** must be a polygon feature class or shapefile.  
 
@@ -70,6 +69,7 @@ In addition to the default metrics, length and density metrics can be calculated
 
     - STRMDENS - The density of **Stream feature** lines for each class in the **Stream order field** within the reporting unit.
 
+
 ## Syntax
 
 SDM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Stream\_feature, Output\_table, {Stream\_order\_field}, {Select\_options})
@@ -83,16 +83,47 @@ SDM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Stream\_feature, Outp
 | Stream\_order\_field (Optional) | The field in the Stream feature layer that contains the stream order for each feature.<br><br> It may be an integer or a string data type.<br><br> The values in this field must not contain spaces or special characters.<br><br> As order code values are appended to output field names, care should be taken not to exceed the limit for field name size set by output table type. | Field |
 | Select\_options (Optional) | One tool option is available to provide additional information:<br><br> <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |
 
-## Credits
-
-## Environments
-
-Current Workspace, Scratch Workspace, Output Coordinates same as input, Processing extent min of inputs.
 
 ## Intermediate Files Retained
 
 * **tempReportingUnitFeature\* vector** - A polygon feature class containing reporting units with a new area field in km². The name of the intermediate feature class has the prefix "tempReportingUnitFeature" followed by a number (e.g. tempReportingUnitFeature0, tempReportingUnitFeature1, tempReportingUnitFeature2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.
 * **StrByRU\* vector** - A line feature class with Stream features intersected with reporting units. The name of the intermediate feature class has the prefix "StrByRU" followed by a number (e.g. StrByRU0, StrByRU1, StrByRU2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.  
+
+
+## Tool Messages (Example)  
+
+
+## Code Samples  
+
+Riparian Land Cover Proportions example (Python window)
+
+
+
+
+***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below.*
+
+```PYTHON
+
+
+
+```
+
+
+## Tags
+
+There are no tags for this item.
+
+
+## Credits  
+
+There are no credits for this item.
+
+
+## Use Limitations
+
+There are no access and use limitations for this item.
+
+
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top] 
 

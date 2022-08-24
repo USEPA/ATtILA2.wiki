@@ -1,15 +1,19 @@
 # Neighborhood Proportions
 
 ## Summary
+
 Calculates the area percentage of selected land cover classes within a given neighborhood. The neighborhood is square in shape. Its size is provided by the user.  
 
 An optional secondary raster can be created which reclassifies those values into percentage zones.  
+
 
 ## Usage
 
 To be edited.
 
+
 ## Syntax
+
 NP (Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classification\_file, Generate\_output\_for\_these\_classes, Neighborhood\_width, {Burn\_in\_areas\_of\_excluded\_values}, Burn\_in\_value, Minimum\_patch\_size\_for\_burn\_in, {Create\_zone\_raster}, Zone\_proportion\_bins, {Overwrite\_existing\_outputs}, Output\_workspace, {Select\_options})
 
 | Parameter | Explanation | Data Type |
@@ -28,11 +32,43 @@ NP (Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classif
 | Output\_workspace | The path to the geodatabase. | Workspace |  
 | Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li> </ul> | Multiple Value |  
 
+
 ## Intermediate Files
 
-## Credits
 
-## Use limitations
+## Tool Messages (Example)  
+
+
+## Code Samples  
+
+Neighborhood Proportions example (Python window)
+
+
+
+
+***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below.*
+
+```PYTHON
+
+
+
+```
+
+
+## Tags
+
+There are no tags for this item.
+
+
+## Credits  
+
+There are no credits for this item.
+
+
+## Use
+There are no access and use limitations for this item.
+
+ Limitations
 
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#neighborhood-proportions)

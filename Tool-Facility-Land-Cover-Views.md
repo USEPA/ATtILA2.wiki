@@ -4,11 +4,10 @@
 
 Counts the number of facilities in each reporting unit polygon that have less than a certain percentage of selected land cover classes within a given distance and creates an output table. The percentage threshold value and buffer distance are provided by the user.  
 
+
 ## Usage  
 
 - This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit metric calculations to only selected reporting unit polygons is not supported in this release. 
-
-- ***NOTE**: To ensure desired results, the **Reporting unit feature**, **Land cover grid**, and **Facility feature** must be in projected coordinate systems with linear units of measure.* 
 
 - The **Reporting unit feature** is a zone dataset. 
 
@@ -86,6 +85,7 @@ Counts the number of facilities in each reporting unit polygon that have less th
 
 - FAC\_Count will be included in the **Output table** as an ancillary field. It reports the total number of facilities in the reporting unit.  
 
+
 ## Syntax  
 
 FLCV (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classification\_file, Report\_metrics\_for\_these\_classes, Facility\_feature, View\_radius, View\_threshold, Output\_table, \{Processing\_cell\_size\}, \{Snap\_raster\}, \{Select\_options\})
@@ -106,11 +106,41 @@ FLCV (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 | Snap\_raster (Optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing.<br><br> The default Snap raster is the Land cover grid. | Raster Layer |  
 | Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li> </ul> | Multiple Value |  
 
-## Credits
 
-## Use limitations
+## Tool Messages (Example)  
 
-There are no access and use limitations for this item.  
+
+## Code Samples  
+
+Facility Land Cover Views example (Python window)
+
+
+
+
+***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below.*
+
+```PYTHON
+
+
+
+```
+
+
+## Tags
+
+There are no tags for this item.
+
+
+## Credits  
+
+There are no credits for this item.
+
+
+## Use Limitations
+
+There are no access and use limitations for this item.
+
+
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
 
