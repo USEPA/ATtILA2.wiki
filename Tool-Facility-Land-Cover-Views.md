@@ -107,21 +107,88 @@ FLCV (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 | Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li> </ul> | Multiple Value |  
 
 
-## Tool Messages (Example)  
+## Intermediate Files
+
+- **flcv\_Facility\[view radius\]\_\#** vector -
+
+- **flcv\_FacilityRUID\[view radius\]\_\#** vector -
+
+- **flcv\_ViewBuffer\[view radius\]\_\#** vector -
+
+- **flcv\_TabArea\#** table -
+
+- **flcv\_ViewLCP\[view radius\]\_\#** table -
+
+- **flcv\_ViewLCP\_RUID\[view radius\]\_\#** table -
+
+- **flcv\_ViewStats\[view radius\]\_\#** table -
 
 
 ## Code Samples  
 
-Facility Land Cover Views example (Python window)
+Facility Land Cover Views example 1 (Python window)
 
-
-
+This example returns a table with number of daycares in the reporting unit and the number of daycares in the reporting unit with less than 10 percent coverage of natural land cover within 250 meters of the facility. No **Additional options** were selected.
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below.*
 
 ```PYTHON
 
+import arcpy
+from arcpy.sa import *
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+from ATtILA2 import metric
 
+Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+Reporting_unit_ID_field = "HUC_12"
+Land_cover_grid = r"D:\pyexamples\data.gdb\NLCD_2016"
+Land_cover_classification_scheme = "NLCD LAND"
+Land_cover_classification_file = r"D:\Destination Folder\ToolboxSource\LandCoverClassifications\NLCD LAND.xml"
+Report_metrics_for_these_classes = "'NI  -  [NI_Low]  All Natural Land Use'"
+Facility_feature = r"D:\pyexamples\data.gdb\Daycares"
+View_radius = "250 Meters"
+View_threshold = "10"
+Output_table = r"D:\pyexamples\results.gdb\Watersheds_FLCV"
+Processing_cell_size = "30"
+Snap_raster = r"D:\pyexamples\data.gdb\NLCD_2016"
+Select_options = ""
+
+metric.runFacilityLandCoverViews(Reporting_unit_feature,
+                                 Reporting_unit_ID_field,
+                                 Land_cover_grid,
+                                 Land_cover_classification_scheme,
+                                 Land_cover_classification_file,
+                                 Report_metrics_for_these_classes,
+                                 Facility_feature,
+                                 View_radius,
+                                 View_threshold,
+                                 Output_table,
+                                 Processing_cell_size,
+                                 Snap_raster,
+                                 Select_options)
+
+```
+
+Facility Land Cover Views example 2 (Tool Details Messages)
+
+This is a sample capture of the geoprocessing messages generated during a typical tool run. It is provided here to assist in the understanding of the tool's processing steps.
+
+```
+
+Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
+Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Time: yyyy-mm-dd hh:mm:ss Creating a copy of the Facility feature...
+Time: yyyy-mm-dd hh:mm:ss Deleting unnecessary fields from copied Facility feature...
+Time: yyyy-mm-dd hh:mm:ss Assigning reporting unit ID to copied Facility feature...
+Time: yyyy-mm-dd hh:mm:ss Generating buffer zones around copied Facility features...
+Time: yyyy-mm-dd hh:mm:ss Constructing facility buffer land cover proportions table
+Time: yyyy-mm-dd hh:mm:ss Constructing the ATtILA metric output table
+Time: yyyy-mm-dd hh:mm:ss Generating a zonal tabulate area table for view buffer areas
+Time: yyyy-mm-dd hh:mm:ss Processing the tabulate area table and computing metric values
+Finding facilities with views below threshold limit for selected class(es)...
+Summarizing facilities with low views by Reporting Unit...
+Cleaning up intermediate datasets
+Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

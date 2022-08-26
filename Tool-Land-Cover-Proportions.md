@@ -67,17 +67,21 @@ Optionally, per capita area of selected land cover types within each reporting u
 
 - Field names in the **Output table** follow this naming scheme:  
 
-  - \[class lcpField\] or 'p'+\[class Id\] - The percent of the non-excluded reporting unit occupied by the land cover class.
+  - **\[class lcpField\]** or **'p'+\[class Id\]** - The percent of the non-excluded reporting unit occupied by the land cover class.
   
-    - \[class lcpField\] is used if an lcpField attribute is provided in the class's element in the selected **Land cover classification file**.   
+    - **\[class lcpField\]** is used if an lcpField attribute is provided in the class's element in the selected **Land cover classification file** 
 	
-    - 'p'+\[class Id\] - is used if an lcpField attribute is not provided.  
+	  - (e.g., NINDEX for \<class Id="NI" Name="All Natural Land Use" filter="" lcpField="NINDEX"\>).   
+	
+    - **'p'+\[class Id\]** - is used if an lcpField attribute is not provided 
+	
+	  - (e.g., pNI for \<class Id="NI" Name="All Natural Land Use" filter=""\>).  
 	  
   - When the **PER CAPITA** option is selected:  
 	
-	  - \[output field name\]+'\_PC' - The area (m²) per person of the land cover class by reporting unit.  
+	  - \[output field name\]'\_PC' - The area (m²) per person of the land cover class by reporting unit.  
 
-  - ***NOTE**: Output field names can be altered by editing the **Land cover classification file**.*
+  - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
 
   - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*
 
@@ -133,21 +137,9 @@ LCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, La
     - **p\[class\]\_A** - The area of the rasterized reporting unit occupied by the land cover class (e.g. "pfor_A" is the name of the field for the metric representing the area of NLCD "Forest" class within the reporting unit).
 
 
-## Tool Messages (Example)
-
-- Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
-- Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
-- Intermediates are stored in this directory: workspace path
-- Time: yyyy-mm-dd hh:mm:ss Constructing the ATtILA metric output table
-- Time: yyyy-mm-dd hh:mm:ss Generating a zonal tabulate area table
-- Time: yyyy-mm-dd hh:mm:ss Calculating population within each reporting unit
-- Time: yyyy-mm-dd hh:mm:ss Processing the tabulate area table and computing metric values
-- Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
-
-
 ## Code Samples  
 
-Land Cover Proportions example (Python window)
+Land Cover Proportions example 1 (Python window)
 
 This example returns a table with the proportion of the reporting unit zone comprised of agriculture and all natural land cover classes. The options to calculate the square meters of each land cover class per captia, to retain the intermediate calculation products, and to generate the quality assurance fields have also been selected.
 
@@ -187,6 +179,23 @@ metric.runLandCoverProportions(Reporting_unit_feature,
                                Processing_cell_size,
                                Snap_raster,
                                Select_options)
+
+```
+
+Land Cover Proportions example 2 (Tool Details Messages)
+
+This is a sample capture of the geoprocessing messages generated during a typical tool run. It is provided here to assist in the understanding of the tool's processing steps.
+
+```
+
+Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
+Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Intermediates are stored in this directory: workspace path
+Time: yyyy-mm-dd hh:mm:ss Constructing the ATtILA metric output table
+Time: yyyy-mm-dd hh:mm:ss Generating a zonal tabulate area table
+Time: yyyy-mm-dd hh:mm:ss Calculating population within each reporting unit
+Time: yyyy-mm-dd hh:mm:ss Processing the tabulate area table and computing metric values
+Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

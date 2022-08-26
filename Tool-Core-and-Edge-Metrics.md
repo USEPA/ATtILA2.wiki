@@ -62,9 +62,9 @@ Calculates the edge-to-area ratio within each reporting unit for selected land c
   
 - To describe the amounts of core and edge within each reporting unit for each selected land cover class, two ancillary fields are provided in the **Output table**. These field names follow a naming scheme which involves class abbreviations. Refer to the Classes section of [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details. The ancillary field names in this **Output table** are as follows:  
 
-  - \[class\]\_COR\[edge width\] - The percent of the reporting unit comprised of core cells for the land cover class (e.g. "nat\_COR7" is the name of the field for the percent core metric for the NLCD "All natural land use" class when a seven-cell edge width is used).  
-  
-  - \[class\]\_EDG\[edge width\] - The percent of the reporting unit comprised of edge cells for the land cover class (e.g. "hrbt\_EDG3" is the name of the field for the percent edge metric for the NLCD "All Herbaceous" class when a three-cell edge width is used).
+  - \[output field name\]\_COR\[edge width\] - The percent of the reporting unit comprised of core cells for the land cover class (e.g. "nat\_COR7" is the name of the field for the percent core metric for the NLCD "All natural land use" class when a seven-cell edge width is used).    
+
+  - \[output field name\]\_COR\[edge width\] - The percent of the reporting unit comprised of edge cells for the land cover class (e.g. "hrbt\_EDG3" is the name of the field for the percent edge metric for the NLCD "All Herbaceous" class when a three-cell edge width is used).  
 
 
 ## Syntax
@@ -88,9 +88,9 @@ CAEM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 
 ## Intermediate Files
 
-- **caem\_Raster\[class name\]\[edge width\]\* raster** - Rasters created for each class selected in the "Report metrics for these classes" parameter of the tool, with reclassed values corresponding to the following scheme: 1 - Excluded, 2 - Other, 3 - Edge, 4 - Core. The names of the intermediate rasters have the prefix "caem\_Raster" followed by the land cover class abbreviation, the edge width, and another number (e.g. caem\_Rasterfor30, caem\_Rasterwtlt30, caem\_Rasterfor31, etc.). The final number in the file name is added when the raster is saved in order to give each raster a unique name when the tool is executed more than once with results saved to the same output location.
+- **caem\_Raster\[class name\]\[edge width\]\_\# raster** - Rasters created for each class selected in the "Report metrics for these classes" parameter of the tool, with reclassed values corresponding to the following scheme: 1 - Excluded, 2 - Other, 3 - Edge, 4 - Core. The names of the intermediate rasters have the prefix "caem\_Raster" followed by the land cover class abbreviation, the edge width, an underscore, and another number (e.g. caem\_Rasterfor3\_0, caem\_Rasterwtlt3_\0, caem\_Rasterfor3\_1, etc.). The final number in the file name is added when the raster is saved in order to give each raster a unique name when the tool is executed more than once with results saved to the same output location.
 
-- **caem\_TabArea\[class name\]\[edge width\]\* table** - A table of areas corresponding to the values in the caem\_Raster\* within each reporting unit. The name of the intermediate table has the prefix "caem\_TabArea" followed by the land cover class abbreviation, the edge width, and another number (e.g. caem\_TabAreafor30, caem\_TabAreawtlt30, caem\_TabAreafor31, etc.). The suffix corresponds to the suffix in the caem\_Raster\*, and, like the raster suffix, is added to give each table a unique name when multiple classes are selected in the tool and when the tool is executed more than once with results saved to the same output location.
+- **caem\_TabArea\[class name\]\[edge width\]\_\# table** - A table of areas corresponding to the values in the caem\_Raster\* within each reporting unit. The name of the intermediate table has the prefix "caem\_TabArea" followed by the land cover class abbreviation, the edge width, an underscore, and another number (e.g. caem\_TabAreafor3\_0, caem\_TabAreawtlt3\_0, caem\_TabAreafor3\_1, etc.). The suffix corresponds to the suffix in the caem\_Raster\*, and, like the raster suffix, is added to give each table a unique name when multiple classes are selected in the tool and when the tool is executed more than once with results saved to the same output location.
 
 ## Quality Assurance Fields
 
@@ -103,15 +103,11 @@ CAEM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 - **CAEM\_EXCA** - The raster area of the excluded classes within each reporting unit (zone) based on exclusions in the Land cover classification scheme.
 
 
-## Tool Messages (Example)
-
-
 ## Code Samples  
 
-Core and Edge Metrics example (Python window)
+Core and Edge Metrics example 1 (Python window)
 
-This example returns a table with the following fields: the proportion of the reporting unit zone comprised of forest edge, the proportion of the reporting unit zone comprised of forest core, and the ratio of forest edge to total forest area in the reporting unit zone. Calculations are then repeated for the All Natural Land Cover class and written to the output table. The options to retain the intermediate calculation products and to generate the quality assurance fields have also been selected.
-
+This example returns a table with the following fields: the proportion of the reporting unit zone comprised of forest edge, the proportion of the reporting unit zone comprised of forest core, and the ratio of forest edge to total forest area in the reporting unit zone. Edge width was defined as three grid cells. Calculations are then repeated for the All Natural Land Cover class and written to the output table. The options to retain the intermediate calculation products and to generate the quality assurance fields have also been selected.
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below.*
 
@@ -150,6 +146,39 @@ metric.runCoreAndEdgeMetrics(Reporting_unit_feature,
 
 ```
 
+Land Cover Proportions example 2 (Tool Details Messages)
+
+This is a sample capture of the geoprocessing messages generated during a typical tool run. It is provided here to assist in the understanding of the tool's processing steps.
+
+```
+
+Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
+Intermediates are stored in this directory: workspace path
+Time: yyyy-mm-dd hh:mm:ss Reducing input Land cover grid to smallest recommended size...
+Time: yyyy-mm-dd hh:mm:ss Reduction complete
+Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Intermediates are stored in this directory: workspace path
+Time: yyyy-mm-dd hh:mm:ss Generating core and edge grid for Class: FOR
+Time: yyyy-mm-dd hh:mm:ss Step 1 of 4: Reclassing land cover grid to Class = 3, Other = 2, and Excluded = 1...
+Time: yyyy-mm-dd hh:mm:ss Step 2 of 4: Setting Class areas to Null...
+Time: yyyy-mm-dd hh:mm:ss Step 3 of 4: Finding distance from Other...
+Time: yyyy-mm-dd hh:mm:ss Step 4 of 4: Delimiting Class areas to Edge = 3 and Core = 4...
+Time: yyyy-mm-dd hh:mm:ss Core and edge grid complete for Class: FOR
+Time: yyyy-mm-dd hh:mm:ss Generating a zonal tabulate area table
+Time: yyyy-mm-dd hh:mm:ss Core/Edge Ratio calculations are complete for class: FOR
+Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Intermediates are stored in this directory: workspace path
+Time: yyyy-mm-dd hh:mm:ss Generating core and edge grid for Class: NI
+Time: yyyy-mm-dd hh:mm:ss Step 1 of 4: Reclassing land cover grid to Class = 3, Other = 2, and Excluded = 1...
+Time: yyyy-mm-dd hh:mm:ss Step 2 of 4: Setting Class areas to Null...
+Time: yyyy-mm-dd hh:mm:ss Step 3 of 4: Finding distance from Other...
+Time: yyyy-mm-dd hh:mm:ss Step 4 of 4: Delimiting Class areas to Edge = 3 and Core = 4...
+Time: yyyy-mm-dd hh:mm:ss Core and edge grid complete for Class: NI
+Time: yyyy-mm-dd hh:mm:ss Generating a zonal tabulate area table
+Time: yyyy-mm-dd hh:mm:ss Core/Edge Ratio calculations are complete for class: NI
+Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+
+```
 
 ## Tags
 
