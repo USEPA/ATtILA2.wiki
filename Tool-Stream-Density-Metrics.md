@@ -86,11 +86,8 @@ SDM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Stream\_feature, Outp
 
 ## Intermediate Files Retained
 
-* **tempReportingUnitFeature\* vector** - A polygon feature class containing reporting units with a new area field in km². The name of the intermediate feature class has the prefix "tempReportingUnitFeature" followed by a number (e.g. tempReportingUnitFeature0, tempReportingUnitFeature1, tempReportingUnitFeature2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.
-* **StrByRU\* vector** - A line feature class with Stream features intersected with reporting units. The name of the intermediate feature class has the prefix "StrByRU" followed by a number (e.g. StrByRU0, StrByRU1, StrByRU2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.  
-
-
-## Tool Messages (Example)  
+* **tempReportingUnitFeature\#** (vector) - A polygon feature class containing reporting units with a new area field in km². The name of the intermediate feature class has the prefix "tempReportingUnitFeature" followed by a number (e.g. tempReportingUnitFeature0, tempReportingUnitFeature1, tempReportingUnitFeature2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.
+* **StrByRU\#** (vector) - A line feature class with Stream features intersected with reporting units. The name of the intermediate feature class has the prefix "StrByRU" followed by a number (e.g. StrByRU0, StrByRU1, StrByRU2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.
 
 
 ## Code Samples  
@@ -100,7 +97,7 @@ Riparian Land Cover Proportions example (Python window)
 
 
 
-***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below.*
+***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
 
 ```PYTHON
 

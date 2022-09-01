@@ -35,22 +35,85 @@ NP (Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classif
 
 ## Intermediate Files
 
+- **np\_BurnIn\#** (raster) - 
 
-## Tool Messages (Example)  
+- **\[class name\]\_\[neighborhood width\]x\[neighborhood width\]_Prox\#** (raster) -
+
+- **\[class name\]\_\[neighborhood width\]x\[neighborhood width\]_ProxCnt\#** (raster) -
+
+- **\[class name\]\_\[neighborhood width\]x\[neighborhood width\]_ProxZone\#** (raster) - Only saved if the 'Create zone raster' option is selected. 
+
+***NOTE**: The ending number for the output filenames is assigned only when the geoprocessing option 'Allow geoprocessing tools to overwrite existing datasets' setting is not selected and the tool option, 'Overwrite existing outputs' is also unselected.*
 
 
 ## Code Samples  
 
-Neighborhood Proportions example (Python window)
+Neighborhood Proportions example 1 (Python window)
 
+This example returns a raster with the area percentage of the 'All Natural Land Use' land cover class within a nine cell x nine cell neighborhood around each grid cell. Patches of excluded values designated in the 'NLCD LAND' land cover classification file which were larger than or equal to ten cells in size were given a value of -99999 in the output raster. The option to retain the intermediate calculation products was selected.
 
-
-
-***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below.*
+***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
 
 ```PYTHON
 
+import arcpy
+from arcpy.sa import *
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+from ATtILA2 import metric
 
+Land_cover_grid = r"D:\pyexamples\data.gdb\NLCD_2016"
+Land_cover_classification_scheme = "NLCD LAND"
+Land_cover_classification_file = r"D:\Destination Folder\ToolboxSource\LandCoverClassifications\NLCD LAND.xml"
+Generate_output_for_these_classes = "'NI  -  [NI_Prox]  All Natural Land Use'"
+Neighborhood_width = "9"
+Burn_in_areas_of_excluded_values = "true"
+Burn_in_value = "-99999"
+Minimum_patch_size_for_burn_in = "10"
+Create_zone_raster = "false"
+Zone_proportion_bins = ""
+Overwrite_existing_outputs = "false"
+Output_workspace = r"D:\pyexamples\results.gdb"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation'"
+
+metric.runNeighborhoodProportions(Land_cover_grid,
+                                  Land_cover_classification_scheme,
+                                  Land_cover_classification_file,
+                                  Generate_output_for_these_classes,
+                                  Neighborhood_width,
+                                  Burn_in_areas_of_excluded_values,
+                                  Burn_in_value,
+                                  Minimum_patch_size_for_burn_in,
+                                  Create_zone_raster,
+                                  Zone_proportion_bins,
+                                  Overwrite_existing_outputs,
+                                  Output_workspace,
+                                  Select_options)
+
+```
+
+Neighborhood Proportions example 2 (Tool Details Messages)
+
+This is a sample capture of the geoprocessing messages generated during a typical tool run. It is provided here to assist in the understanding of the tool's processing steps.
+
+```
+
+Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
+Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Intermediates are stored in this directory: workspace path
+Processing BURN IN areas...
+Time: yyyy-mm-dd hh:mm:ss Reclassing excluded values in land cover to 1. All other values = 0...
+Time: yyyy-mm-dd hh:mm:ss Calculating size of excluded area patches...
+Time: yyyy-mm-dd hh:mm:ss Assigning -99999 to excluded area patches >= 10 cells in size...
+Time: yyyy-mm-dd hh:mm:ss Save intermediate grid complete: np_BurnIn0
+Processing NI neighborhood proportions grid...
+Time: yyyy-mm-dd hh:mm:ss Reclassifying selected land cover class to 1. All other values = 0...
+Time: yyyy-mm-dd hh:mm:ss Performing focal SUM on reclassified raster using 9 x 9 cell neighborhood...
+Time: yyyy-mm-dd hh:mm:ss Calculating the proportion of land cover class within 9 x 9 cell neighborhood...
+Time: yyyy-mm-dd hh:mm:ss Burning excluded areas into proportions grid...
+Time: yyyy-mm-dd hh:mm:ss Save proportions grid complete: NI_9x9_Prox0
+Time: yyyy-mm-dd hh:mm:ss Save intermediate grid complete: NI_9x9_ProxCnt0
+Time: yyyy-mm-dd hh:mm:ss Reclassifying proportions grid into 20% breaks...
+Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

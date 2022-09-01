@@ -27,24 +27,77 @@ ID (Road\_feature, \{Merge\_divided\_roads\}, \{Merge\_field\}, Merge\_distance,
 | Density\_raster\_search\_radius | The search radius within which to calculate density. Units are based on the linear unit of the projection of the output spatial reference.<br><br> For example, if the units are meters—to include all features within a one-mile neighborhood—set the search radius equal to 1609.344 (1 mile = 1609.344 meters).<br><br> The default search radius is computed specifically for the input dataset using a spatial variant of Silverman's Rule of Thumb (Silverman, 1986) that is robust enough for spatial outliers (points that are far away from the rest of the points). See the usage tips for a description of the algorithm. | Double |  
 | Density\_raster\_area\_units | The area units of the output density values. | String |  
 | Output\_raster | The output intersection density raster.<br><br> It is always a floating point raster. | Raster Dataset |  
-| Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li> </ul> | Multiple Value |  
+| Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li> </ul> | Multiple Value |    
 
 
-## Tool Messages (Example)  
+## Intermediate Files
+
+- **id\_\[Road\_feature\]\_Prj\_#** -
+
+- **id\_\[Road\_feature\]\_SglPrt\_#** -
+
+- **id\_\[Road\_feature\]\_Merged\_#** -
+
+- **id\_\[Road\_feature\]\_UnSplit\_#** -
+
+- **id\_\[Road\_feature\]\_Intersections\_#** -
+
 
 
 ## Code Samples  
 
-Intersection Density example (Python window)
+Intersection Density example 1 (Python window)
 
-
-
-
-***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below.*
+This example returns a raster with an estimate of the number of road intersections per square kilometer for every cell in the output raster. The option to merge roads of the same class in close proximity to each other was not selected. The option to retain the intermediate calculation products was selected.
 
 ```PYTHON
 
+import arcpy
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
 
+Road_feature = r"D:\pyexamples\data.gdb\Roads"
+Merge_divided_roads = False
+Merge_field = None
+Merge_distance = None
+Output_Coordinate_System =  'PROJCS["Albers_Conical_Equal_Area",GEOGCS["GCS_North_American_1983",DATUM["D_North_American_1983",SPHEROID["GRS_1980",6378137.0,298.257222101]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]],PROJECTION["Albers"],PARAMETER["false_easting",0.0],PARAMETER["false_northing",0.0],PARAMETER["central_meridian",-96.0],PARAMETER["standard_parallel_1",29.5],PARAMETER["standard_parallel_2",45.5],PARAMETER["latitude_of_origin",23.0],UNIT["Meter",1.0]]'
+Density_raster_cell_size = 10
+Density_raster_search_radius = 750
+Density_raster_area_units = "SQUARE KILOMETERS"
+Output_raster = r"D:\pyexamples\results.gdb\Road_Intersection_Hotspots2"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation'"
+
+arcpy.ATtILA.ID(Road_feature,
+                Merge_divided_roads,
+                Merge_field,
+                Merge_distance,
+                Output_Coordinate_System,
+                Density_raster_cell_size,
+                Density_raster_search_radius,
+                Density_raster_area_units,
+                Output_raster,
+                Select_options)
+
+```
+
+Intersection Density example 2 (Tool Details Messages)
+
+This is a sample capture of the geoprocessing messages generated during a typical tool run. It is provided here to assist in the understanding of the tool's processing steps.
+
+```
+
+Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
+Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Using Roads's extent for geoprocessing steps.
+Time: yyyy-mm-dd hh:mm:ss Projecting Roads to Albers_Conical_Equal_Area. Intermediate: id_Roads_Prj_0
+Time: yyyy-mm-dd hh:mm:ss Converting Multipart features to Singlepart. Intermediary output: id_Roads_SglPrt_0
+Time: yyyy-mm-dd hh:mm:ss Merging divided road features. Intermediary output: id_Roads_Merged_0
+Time: yyyy-mm-dd hh:mm:ss Unsplitting id_Roads_Merged_0. Intermediate: id_Roads_UnSplit_0
+Time: yyyy-mm-dd hh:mm:ss Finding intersections. Intermediate: id_Roads_Intersections_0.
+Time: yyyy-mm-dd hh:mm:ss Deleting identical intersections...
+Time: yyyy-mm-dd hh:mm:ss Performing kernel density: Result saved as Road_Intersection_Hotspots2.
+Adding output raster to Map view
+Cleaning up intermediate datasets
+Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

@@ -57,6 +57,26 @@ Optionally, per capita area of selected land cover types within each reporting u
 
     - ***NOTE**: The **Population field** will be empty when the **Population raster or polygon feature** is a non-integer grid.*
   
+- Field names in the **Output table** follow this naming scheme:  
+
+  - **\[class lcpField\]** or **'p'+\[class Id\]** - The percent of the non-excluded reporting unit occupied by the land cover class.
+  
+    - **\[class lcpField\]** is used if an lcpField attribute is provided in the class's element in the selected **Land cover classification file** 
+	
+	  - (e.g., **NINDEX** for \<class Id="NI" Name="All Natural Land Use" filter="" lcpField="NINDEX"\>).   
+	
+    - **'p'+\[class Id\]** - is used if an lcpField attribute is not provided 
+	
+	  - (e.g., **pNI** for \<class Id="NI" Name="All Natural Land Use" filter=""\>).  
+	  
+  - When the **PER CAPITA** option is selected:  
+	
+	  - \[output field name\]'\_PC' - The area (m²) per person of the land cover class by reporting unit.  
+
+  - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** with the [Land Cover Classification Editor](<Land-Cover-Classification-Editor>) (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
+
+  - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*
+
 - The user may elect to [Add Quality Assurance Fields](#quality-assurance-fields), [Add Area Fields](#area-fields) and/or [Retain Intermediate Layers Generated During Metric Processing](#intermediate-files).
   
   - Choosing to Retain Intermediate Layers saves the intermediate products to one of the following locations:
@@ -64,26 +84,6 @@ Optionally, per capita area of selected land cover types within each reporting u
 	- When output is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
     
 	- When ouput is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
-
-- Field names in the **Output table** follow this naming scheme:  
-
-  - **\[class lcpField\]** or **'p'+\[class Id\]** - The percent of the non-excluded reporting unit occupied by the land cover class.
-  
-    - **\[class lcpField\]** is used if an lcpField attribute is provided in the class's element in the selected **Land cover classification file** 
-	
-	  - (e.g., NINDEX for \<class Id="NI" Name="All Natural Land Use" filter="" lcpField="NINDEX"\>).   
-	
-    - **'p'+\[class Id\]** - is used if an lcpField attribute is not provided 
-	
-	  - (e.g., pNI for \<class Id="NI" Name="All Natural Land Use" filter=""\>).  
-	  
-  - When the **PER CAPITA** option is selected:  
-	
-	  - \[output field name\]'\_PC' - The area (m²) per person of the land cover class by reporting unit.  
-
-  - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
-
-  - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*
 
 
 ## Syntax
@@ -113,11 +113,11 @@ LCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, La
   
   - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final too output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the order they are generated:
     
-	- **lcp\_TabArea\* table** - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "lcpTabArea" followed by a number (e.g. lcpTabArea0, lcpTabArea1, lcpTabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
+	- **lcp\_TabArea\#** (table) - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "lcpTabArea" followed by a number (e.g. lcpTabArea0, lcpTabArea1, lcpTabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
 	
-	- **lcp\_\[Reporting unit feature\]\* vector** - A copy of the 
+	- **lcp\_\[Reporting unit feature\]\#** (vector) - A copy of the 
 	
-	- **lcp\_populationCnt\* table** - 
+	- **lcp\_populationCnt\#** (table) - 
 
 - **Add Quality Assurance Fields**
 
@@ -130,6 +130,7 @@ LCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, La
   - **LCP_EXCA** - The raster area of the excluded classes within each reporting unit (zone) based on exclusions in the Land cover classification scheme.  
 
 - **Add Area Fields**
+
   - Choosing **AREAFIELDS** adds area fields for all selected land cover classes. The field naming conventions is dependent on whether an lcpField is provided in the :
 
     - **\[lcpField\]\_A** - The area of the rasterized reporting unit occupied by the land use class.
@@ -143,7 +144,7 @@ Land Cover Proportions example 1 (Python window)
 
 This example returns a table with the proportion of the reporting unit zone comprised of agriculture and all natural land cover classes. The options to calculate the square meters of each land cover class per captia, to retain the intermediate calculation products, and to generate the quality assurance fields have also been selected.
 
-***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below.*
+***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
 
 ```PYTHON
 
@@ -156,7 +157,7 @@ Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
 Reporting_unit_ID_field = "HUC_12"
 Land_cover_grid = r"D:\pyexamples\data.gdb\NLCD_2016"
 Land_cover_classification_scheme = "NLCD LAND"
-Land_cover_classification_file = r"D:\ATtILA2\src\ATtILA2\ToolboxSource\LandCoverClassifications\NLCD LAND.xml"
+Land_cover_classification_file = r"D:\Destination Folder\ToolboxSource\LandCoverClassifications\NLCD LAND.xml"
 Report_metrics_for_these_classes = "'agr  -  [pagr]  Agriculture';'NI  -  [NINDEX]  All Natural Land Use'"
 Output_table = r"D:\pyexamples\results.gdb\Watersheds_LCP"
 PER_CAPITA = "true"

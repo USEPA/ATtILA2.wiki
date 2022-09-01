@@ -79,16 +79,13 @@ PDM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Census\_feature, Popu
 
 ## Intermediate Files
 
-- **pdm\_\[Reporting unit feature\]\* vector** - A polygon feature class containing reporting units with a new area field in km². The name of the intermediate feature class has the prefix "pdm\_" followed by a the name of the Reporting unit feature, then followed by a number (e.g. pdm\_WI\_Counties0, pdm\_HUC120, pdm\_HUC121, etc.). The number is appended when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.  
+- **pdm\_\[Reporting unit feature\]\#** (vector) - A polygon feature class containing reporting units with a new area field in km². The name of the intermediate feature class has the prefix "pdm\_" followed by a the name of the Reporting unit feature, then followed by a number (e.g. pdm\_WI\_Counties0, pdm\_HUC120, pdm\_HUC121, etc.). The number is appended when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.  
 
-- **pdm\_\[Census feature\]\* vector** - A polygon feature class of all census polygons with fields containing population, polygon area, and population density within the census polygons. The name of the intermediate feature class has the prefix "pdm\_" followed by the name of the Census feature, then followed by a number (e.g. pdm\_AK\_2000\_tracts0, pdm\_census20100, pdm\_census 2010\_10, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.  
+- **pdm\_\[Census feature\]\#** (vector) - A polygon feature class of all census polygons with fields containing population, polygon area, and population density within the census polygons. The name of the intermediate feature class has the prefix "pdm\_" followed by the name of the Census feature, then followed by a number (e.g. pdm\_AK\_2000\_tracts0, pdm\_census20100, pdm\_census 2010\_10, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.  
 
-- **pdm\_intersectOutput\* vector** - A polygon feature class with Census features intersected with reporting units. The name of the intermediate feature class has the prefix "pdm\_intersectOutput" followed by a number (e.g. pdm\_intersectOutput0, pdm\_intersectOutput\_10, pdm\_intersectOutput\_20, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.  
+- **pdm\_intersectOutput\#** (vector) - A polygon feature class with Census features intersected with reporting units. The name of the intermediate feature class has the prefix "pdm\_intersectOutput" followed by a number (e.g. pdm\_intersectOutput0, pdm\_intersectOutput\_10, pdm\_intersectOutput\_20, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.  
 
-- **pdm\_summaryTable\* table** - A table of the number of intersected Census feature polygons and the sums of the area-weighted population counts within each reporting unit. The name of the intermediate table has the prefix "pdm\_summaryTable" followed by a number (e.g. pdm\_summaryTable0, pdm\_summaryTable\_10, pdm\_summaryTable\_20, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.  
-
-
-## Tool Messages (Example)  
+- **pdm\_summaryTable\#** (table) - A table of the number of intersected Census feature polygons and the sums of the area-weighted population counts within each reporting unit. The name of the intermediate table has the prefix "pdm\_summaryTable" followed by a number (e.g. pdm\_summaryTable0, pdm\_summaryTable\_10, pdm\_summaryTable\_20, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
 
 
 ## Code Samples  
@@ -98,7 +95,7 @@ Population Density Metrics example (Python window)
 
 
 
-***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below.*
+***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
 
 ```PYTHON
 

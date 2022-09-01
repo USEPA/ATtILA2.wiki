@@ -110,12 +110,9 @@ RLCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 
 ## Intermediate Files Retained
 
-- **rlcp\_Buffer\[buffer distance\]\* vector** - A polygon feature class containing all Stream features buffered by the selected buffer distance within each reporting unit. The name of the intermediate feature class has the prefix "rlcp\_Buffer" followed by the buffer distance, then a number (e.g. rlcp\_Buffer1000, rlcp\_Buffer1001, rlcp\_Buffer500, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and results saved to the same output location.
+- **rlcp\_Buffer\[buffer distance\]\#** (vector) - A polygon feature class containing all Stream features buffered by the selected buffer distance within each reporting unit. The name of the intermediate feature class has the prefix "rlcp\_Buffer" followed by the buffer distance, then a number (e.g. rlcp\_Buffer1000, rlcp\_Buffer1001, rlcp\_Buffer500, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and results saved to the same output location.
 
-- **rlcpTabArea\* table** - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "rlcpTabArea" followed by a number (e.g. rlcpTabArea0, rlcpTabArea1, rlcpTabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
-
-
-## Tool Messages (Example)  
+- **rlcpTabArea\#** (table) - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "rlcpTabArea" followed by a number (e.g. rlcpTabArea0, rlcpTabArea1, rlcpTabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
 
 
 ## Code Samples  
@@ -125,7 +122,7 @@ Riparian Land Cover Proportions example (Python window)
 
 
 
-***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below.*
+***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
 
 ```PYTHON
 

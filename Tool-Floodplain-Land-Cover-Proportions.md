@@ -32,11 +32,11 @@ FLCP (Reporting_unit_feature, Reporting_unit_ID_field, Land_cover_grid, Land_cov
 
 ## Intermediate Files
 
-- **flcp\_Landcover\#** raster - ... The final number in the file name is added when the raster is saved in order to give each raster a unique name when the tool is executed more than once with results saved to the same output location.
+- **flcp\_Landcover\#** (raster) - ... The final number in the file name is added when the raster is saved in order to give each raster a unique name when the tool is executed more than once with results saved to the same output location.
 
-- **flcp\_TabArea\#** table - ... The final number in the file name is added when the table is saved in order to give each table a unique name when the tool is executed more than once with results saved to the same output location.
+- **flcp\_TabArea\#** (table) - ... The final number in the file name is added when the table is saved in order to give each table a unique name when the tool is executed more than once with results saved to the same output location.
 
-- **flcp\_TabAreaFP\#** table - ... The final number in the file name is added when the table is saved in order to give each table a unique name when the tool is executed more than once with results saved to the same output location.
+- **flcp\_TabAreaFP\#** (table) - ... The final number in the file name is added when the table is saved in order to give each table a unique name when the tool is executed more than once with results saved to the same output location.
 
 
 ## Quality Assurance Fields
@@ -50,6 +50,15 @@ FLCP (Reporting_unit_feature, Reporting_unit_ID_field, Land_cover_grid, Land_cov
 - **FLCP\_EXCA** - The raster area of the excluded classes within each reporting unit (zone) based on exclusions in the Land cover classification scheme.
 
 
+## Area Fields
+
+- Choosing **AREAFIELDS** adds area fields for all selected land cover classes. The field naming conventions is dependent on whether an flcpField is provided in the **Land_cover_classification_file**:
+
+- **\[flcpField\]\_A** - The area of the rasterized floodplain within the reporting unit occupied by the land use class.
+
+- **f\[class\]\_A** - The area of the rasterized floodplain within the reporting unit occupied by the land cover class (e.g. "ffor_A" is the name of the field for the metric representing the area of NLCD "Forest" class within the floodplain in the reporting unit).
+
+
 ## Code Samples  
 
 Floodplain Land Cover Proportions example 1 (Python window)
@@ -57,7 +66,7 @@ Floodplain Land Cover Proportions example 1 (Python window)
 This example returns a table with the following fields: the proportion of the floodplain in the reporting unit zone comprised of agriculture land cover, and the proportion of the floodplain in the reporting unit zone comprised of developed land cover. The options to retain the intermediate calculation products, to add the square area values for the selected land cover classes in the floodplain, and to generate the quality assurance fields have also been selected.
 
 
-***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below.*
+***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
 
 ```PYTHON
 

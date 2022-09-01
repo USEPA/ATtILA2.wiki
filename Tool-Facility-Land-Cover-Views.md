@@ -109,19 +109,19 @@ FLCV (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 
 ## Intermediate Files
 
-- **flcv\_Facility\[view radius\]\_\#** vector -
+- **flcv\_Facility\[view radius\]\_\#** (vector) -
 
-- **flcv\_FacilityRUID\[view radius\]\_\#** vector -
+- **flcv\_FacilityRUID\[view radius\]\_\#** (vector) -
 
-- **flcv\_ViewBuffer\[view radius\]\_\#** vector -
+- **flcv\_ViewBuffer\[view radius\]\_\#** (vector) -
 
-- **flcv\_TabArea\#** table -
+- **flcv\_TabArea\#** (table) -
 
-- **flcv\_ViewLCP\[view radius\]\_\#** table -
+- **flcv\_ViewLCP\[view radius\]\_\#** (table) -
 
-- **flcv\_ViewLCP\_RUID\[view radius\]\_\#** table -
+- **flcv\_ViewLCP\_RUID\[view radius\]\_\#** (table) -
 
-- **flcv\_ViewStats\[view radius\]\_\#** table -
+- **flcv\_ViewStats\[view radius\]\_\#** (table) -
 
 
 ## Code Samples  
@@ -130,7 +130,7 @@ Facility Land Cover Views example 1 (Python window)
 
 This example returns a table with number of daycares in the reporting unit and the number of daycares in the reporting unit with less than 10 percent coverage of natural land cover within 250 meters of the facility. No **Additional options** were selected.
 
-***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below.*
+***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
 
 ```PYTHON
 

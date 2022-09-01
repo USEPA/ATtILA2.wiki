@@ -88,8 +88,7 @@ Optionally, Mean Distance to Closest Patch (MDCP) within each reporting unit for
 
 ## Syntax
 
-PM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classification\_file, Report\_metrics\_for\_these\_classes, Minimum\_Patch\_Size, Maximum\_Separation, Output\_table, {MDCP}, {Processing\_cell\_size}, {Snap\_raster}, Select\_options, {Reduce\_land\_cover\_grid\_to\_smallest\_recommended\_size}) \
-
+PM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classification\_file, Report\_metrics\_for\_these\_classes, Minimum\_Patch\_Size, Maximum\_Separation, Output\_table, {MDCP}, {Processing\_cell\_size}, {Snap\_raster}, Select\_options, {Reduce\_land\_cover\_grid\_to\_smallest\_recommended\_size})
 
 | Parameter | Explanation | Data Type |
 | --- | --- | --- |
@@ -111,7 +110,7 @@ PM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Lan
 
 ## Intermediate Files
 
-- **pm\_\[class name\]\_PatchRast\* raster** - Rasters created for each class selected in the **Report metrics for these classes** parameter of the tool, with values corresponding to the following scheme:  
+- **pm\_\[class name\]\_PatchRast\#** (raster) - Rasters created for each class selected in the **Report metrics for these classes** parameter of the tool, with values corresponding to the following scheme:  
 
   - \-9999 - Excluded  
   
@@ -137,13 +136,14 @@ The processes involved in creating this raster are as follows:
 
 The purpose of this intermediate raster product is to identify individual patches, non-patch areas, and excluded land cover cells for metric calculations.
 
-- **pm\_\[class name\]\_PatchPoly\* vector** - A polygon feature class of all patches of \[class name\] derived from the pm\_\[class name\_PatchRast using the Raster to Polygon conversion operation. The Simplify polygons option was unchecked to force the polygon edges to conform to the cell boundaries of the input raster. The gridcode field contains the unique identifier for each distinct patch. The name of the intermediate feature class has the prefix "pm\_" followed by the land cover class abbreviation, the suffix "\_PatchPoly", and another number (e.g. pm\_wtl\_PatchPoly0, pm\_wtl\_PatchPoly1, pm\_wtl\_PatchPoly2, etc.). The final number in the file name is added when the feature class is saved in order to give each feature class a unique name when the tool is executed more than once with results saved to the same output location.  
+- **pm\_\[class name\]\_PatchPoly\#** (vector) - A polygon feature class of all patches of \[class name\] derived from the pm\_\[class name\_PatchRast using the Raster to Polygon conversion operation. The Simplify polygons option was unchecked to force the polygon edges to conform to the cell boundaries of the input raster. The gridcode field contains the unique identifier for each distinct patch. The name of the intermediate feature class has the prefix "pm\_" followed by the land cover class abbreviation, the suffix "\_PatchPoly", and another number (e.g. pm\_wtl\_PatchPoly0, pm\_wtl\_PatchPoly1, pm\_wtl\_PatchPoly2, etc.). The final number in the file name is added when the feature class is saved in order to give each feature class a unique name when the tool is executed more than once with results saved to the same output location.  
 
-- **pm\_\[class name\]\_PatchPoly\_Diss\* vector** - A polygon feature class of all patches of \[class name\] after performing a Dissolve on the pm\_\[class name\_PatchPoly feature class using gridcode as the dissolve field. Gridcode is the unique identifier for each distinct patch. The name of the intermediate feature class has the prefix "pm\_" followed by the land cover class abbreviation, the suffix "\_PatchPoly\_Diss", and another number (e.g. pm\_wtl\_PatchPoly\_Diss0, pm\_wtl\_PatchPoly\_Diss1, pm\_wtl\_PatchPoly\_Diss2, etc.). The final number in the file name is added when the feature class is saved in order to give each feature class a unique name when the tool is executed more than once with results saved to the same output location.
+- **pm\_\[class name\]\_PatchPoly\_Diss\#** (vector) - A polygon feature class of all patches of \[class name\] after performing a Dissolve on the pm\_\[class name\_PatchPoly feature class using gridcode as the dissolve field. Gridcode is the unique identifier for each distinct patch. The name of the intermediate feature class has the prefix "pm\_" followed by the land cover class abbreviation, the suffix "\_PatchPoly\_Diss", and another number (e.g. pm\_wtl\_PatchPoly\_Diss0, pm\_wtl\_PatchPoly\_Diss1, pm\_wtl\_PatchPoly\_Diss2, etc.). The final number in the file name is added when the feature class is saved in order to give each feature class a unique name when the tool is executed more than once with results saved to the same output location.
 
   - ***NOTE**: Due to the complex pattern of some patches, the dissolve function may not create a single multipart polygon for each distinct patch. A quick check to see if duplicate values are found in the gridcode field by using either the Frequency tool or by the field Summarize... option.*  
   
-- **pm\_\[class name\]\_PatchCentroids\* vector** - A point feature class depicting the cell centroids of cells delimiting patches in the pm\_\[class name\]\_PatchRast\* raster with the unique patch identifier found in the grid\_code field. The name of the intermediate feature class has the prefix "pm\_" followed by the land cover class abbreviation, the suffix "\_PatchCentroids", and another number (e.g. pm\_wtl\_PatchCentroids0, pm\_wtl\_PatchCentroids1, pm\_wtl\_PatchCentroids2, etc.). The final number in the file name is added when the feature class is saved in order to give each feature class a unique name when the tool is executed more than once with results saved to the same output location.
+- **pm\_\[class name\]\_PatchCentroids\#** (vector) - A point feature class depicting the cell centroids of cells delimiting patches in the pm\_\[class name\]\_PatchRast\* raster with the unique patch identifier found in the grid\_code field. The name of the intermediate feature class has the prefix "pm\_" followed by the land cover class abbreviation, the suffix "\_PatchCentroids", and another number (e.g. pm\_wtl\_PatchCentroids0, pm\_wtl\_PatchCentroids1, pm\_wtl\_PatchCentroids2, etc.). The final number in the file name is added when the feature class is saved in order to give each feature class a unique name when the tool is executed more than once with results saved to the same output location.
+
 
 ## Quality Assurance Fields
 
@@ -161,24 +161,91 @@ The purpose of this intermediate raster product is to identify individual patche
   
 - **\[class\]\_PWON** - The number of patches of the selected class **without** a neighboring patch within the reporting unit (e.g. "for\_PWON" is the number of patches of the "Forest" class in the NLCD **without** a neighboring patch).  
 
-  - ***NOTE**: This value should be 0 for all reporting units with two or more patches recorded in the \[class\]\_NUM field,1 where only a single patch is reported, and -9999 for reporting units with no patches.*
-
-
-## Tool Messages (Example)  
+  - ***NOTE**: This value should be 0 for all reporting units with two or more patches recorded in the \[class\]\_NUM field,1 where only a single patch is reported, and -9999 for reporting units with no patches.* 
 
 
 ## Code Samples  
 
 Patch Metrics Views example (Python window)
 
+This example creates a table with the number of patches (NUM), largest patch size (LRG), average patch size (AVG), the number of patches per square kilometer (DENS), and proportion of largest patch area to total patch area (PLGP) within each reporting unit for the forest land cover class as defined in the 'NLCD LAND' land cover classification file. Patches needed to be clumps of four or more connected cells, but adjacent patches would be considered connected if they were within the maximum patch separation distance. The option to include the quality assurance fields and to retain the intermediate calculation files was selected.
 
-
-
-***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below.*
+***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
 
 ```PYTHON
 
+import arcpy
+from arcpy.sa import *
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+from ATtILA2 import metric
 
+Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+Reporting_unit_ID_field = "HUC_12"
+Land_cover_grid = r"D:\pyexamples\data.gdb\NLCD_2016"
+Land_cover_classification_scheme = "NLCD LAND"
+Land_cover_classification_file = r"D:\Destination Folder\ToolboxSource\LandCoverClassifications\NLCD LAND.xml"
+Report_metrics_for_these_classes = "'for  -  [for_PLGP]  Forest'"
+Minimum_Patch_Size = "4"
+Maximum_Separation = "2"
+Output_table = r"D:\pyexamples\results.gdb\Watersheds_PM"
+MDCP = "true"
+Processing_cell_size = "30"
+Snap_raster = r"D:\pyexamples\data.gdb\NLCD_2016"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'QAFIELDS  -  Add Quality Assurance Fields'"
+Reduce_land_cover_grid_to_smallest_recommended_size = "false"
+
+metric.runPatchMetrics(Reporting_unit_feature,
+                       Reporting_unit_ID_field,
+                       Land_cover_grid,
+                       Land_cover_classification_scheme,
+                       Land_cover_classification_file,
+                       Report_metrics_for_these_classes,
+                       Minimum_Patch_Size,
+                       Maximum_Separation,
+                       Output_table,
+                       MDCP,
+                       Processing_cell_size,
+                       Snap_raster,
+                       Select_options,
+                       Reduce_land_cover_grid_to_smallest_recommended_size)
+
+```
+
+Patch Metrics example 2 (Tool Details Messages)
+
+This is a sample capture of the geoprocessing messages generated during a typical tool run. It is provided here to assist in the understanding of the tool's processing steps.
+
+```
+
+Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
+Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Intermediates are stored in this directory: workspace path
+Time: yyyy-mm-dd hh:mm:ss Creating output table
+Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Intermediates are stored in this directory: D:\pyexamples\results.gdb
+Time: yyyy-mm-dd hh:mm:ss Creating Patch Grid for Class:for
+Time: yyyy-mm-dd hh:mm:ss Reclassing land cover to Class:for = 3, Other = 0, and Excluded = -9999...
+Time: yyyy-mm-dd hh:mm:ss Connecting clusters of Class:for within maximum separation distance...
+Time: yyyy-mm-dd hh:mm:ss Assigning unique numbers to each unconnected cluster of Class:for...
+Time: yyyy-mm-dd hh:mm:ss Eliminating clusters below minimum patch size...
+Time: yyyy-mm-dd hh:mm:ss Patch Grid Completed for Class:for
+Time: yyyy-mm-dd hh:mm:ss Calculating Patch Numbers by Reporting Unit for Class:for
+1 out of 4 loops, 25.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+2 out of 4 loops, 50.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+3 out of 4 loops, 75.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+4 out of 4 loops, 100.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+Time: yyyy-mm-dd hh:mm:ss Patch analysis has been run for Class:for
+Time: yyyy-mm-dd hh:mm:ss Calculating MDCP for Class:for
+Time: yyyy-mm-dd hh:mm:ss Converting raster patches to polygons...
+Time: yyyy-mm-dd hh:mm:ss Dissolving patch polygons by value field...
+Time: yyyy-mm-dd hh:mm:ss Converting raster patch cells to centroid points...
+Time: yyyy-mm-dd hh:mm:ss Analyzing MDCP by reporting unit...
+1 out of 4 loops, 25.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+2 out of 4 loops, 50.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+3 out of 4 loops, 75.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+4 out of 4 loops, 100.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+Time: yyyy-mm-dd hh:mm:ss MDCP analysis has been run for Class:for
+Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 
