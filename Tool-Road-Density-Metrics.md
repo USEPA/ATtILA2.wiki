@@ -123,9 +123,9 @@ RDM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Road\_feature, Output
 
 - **rdm\_StrByRU\#** (vector) - A line feature class with Stream features intersected with reporting units. The name of the intermediate feature class has the prefix "rdm\_StrByRU" followed by a number (e.g. rdm\_StrByRU0, rdm\_StrByRU1, rdm\_StrByRU2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.
 
-- **rdm\_PtsOfXing\#** (vector) - A point feature class depicting locations where Road feature lines intersect Stream feature lines. The name of the intermediate feature class has the prefix "rdm\_PtsOfXing" followed by a number (e.g. rdm\_PtsOfXing0, rdm\_PtsOfXing1, rdm\_PtsOfXing2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.
-
 - **rdm\_RdsXStrMP\#** (vector) - A multipoint feature class in which all stream-road crossing points from the PtsOfXing feature class are assembled by reporting unit. The name of the intermediate feature class has the prefix "rdm\_RdsXStrMP" followed by a number (e.g. rdm\_RdsXStrMP0, rdm\_RdsXStrMP1, rdm\_RdsXStrMP2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.
+
+- **rdm\_PtsOfXing\#** (vector) - A point feature class depicting locations where Road feature lines intersect Stream feature lines. The name of the intermediate feature class has the prefix "rdm\_PtsOfXing" followed by a number (e.g. rdm\_PtsOfXing0, rdm\_PtsOfXing1, rdm\_PtsOfXing2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.
 
 - **rdm\_RdsXStrTbl\#** (table) - A table of stream lengths and stream-road crossing density within each reporting unit. The name of the intermediate table has the prefix "rdm\_RdsXStrTbl" followed by a number (e.g. rdm\_RdsXStrTbl0, rdm\_RdsXStrTbl1, rdm\_RdsXStrTbl2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
 
@@ -136,14 +136,61 @@ RDM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Road\_feature, Output
 
 ## Code Samples  
 
-Road Density Metrics example (Python window)
+Road Density Metrics example 1 (Python window)
 
-
-
+This example returns a table with the following fields: the area of the reporting unit in square kilometers, the length of roads within the reporting unit in kilometers, the density of roads within the reporting unit in km/km², the length of streams within the reporting unit in kilometers, the density of streams within the reporting unit in km/km², the count of road and stream crossings, the average number of road and stream crossings per kilometer of stream, and the amount of roads in kilometers within 50 meters of a stream.
 
 ```PYTHON
 
+import arcpy
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
 
+Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+Reporting_unit_ID_field = "HUC_12"
+Road_feature = r"D:\pyexamples\data.gdb\Roads"
+Output_table = r"D:\pyexamples\results.gdb\Watersheds_RDM"
+Road_class_field = ""
+STXRD = "true"
+RNS = "true"
+Stream_feature = r"D:\pyexamples\data.gdb\Stream_Lines"
+Buffer_distance = "50 Meters"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation'"
+
+arcpy.ATtILA.RDM(Reporting_unit_feature,
+                 Reporting_unit_ID_field,
+                 Road_feature,
+                 Output_table,
+                 Road_class_field,
+                 STXRD,
+                 RNS,
+                 Stream_feature,
+                 Buffer_distance,
+                 Select_options)
+
+```
+
+Road Density Metrics example 2 (Tool Details Messages)
+
+This is a sample capture of the geoprocessing messages generated during a typical tool run. It is provided here to assist in the understanding of the tool's processing steps.
+
+```
+
+Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
+Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Intermediates are stored in this directory: workspace path
+Time: yyyy-mm-dd hh:mm:ss Creating temporary copy of reporting unit layer
+Time: yyyy-mm-dd hh:mm:ss Calculating reporting unit area
+Time: yyyy-mm-dd hh:mm:ss Calculating road density
+Time: yyyy-mm-dd hh:mm:ss Compiling calculated values into output table
+Time: yyyy-mm-dd hh:mm:ss Calculating Stream and Road Crossings (STXRD)
+Time: yyyy-mm-dd hh:mm:ss Compiling calculated values into output table
+Time: yyyy-mm-dd hh:mm:ss Calculating Roads Near Streams (RNS)
+Buffering stream features...
+Intersecting road features with stream buffers...
+Assigning reporting unit feature ID values to road segments...
+Dissolving intersection result and calculating values...
+Time: yyyy-mm-dd hh:mm:ss Compiling calculated values into output table
+Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

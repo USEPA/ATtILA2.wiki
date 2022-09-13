@@ -11,6 +11,14 @@ Counts for the total population in the reporting unit and within the floodplain 
 
 To be edited.
 
+- Field names in the **Output table** are as follows:  
+
+  - **RU\_POP** - The population for the reporting unit.  
+  
+  - **FP\_POP\_C** - The population in a floodplain for the reporting unit.  
+  
+  - **FP\_POP\_P** - The percentage of the reporting unit population in a floodplain.   
+
 
 ## Syntax  
 
@@ -27,21 +35,70 @@ PIFM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Population\_raster\_
 | Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li> </ul> | Multiple Value |   
 
 
+## Intermediate Files
+
+- **pifm\_\[Population polygon feature\]\_Work\#** (vector) - Poly_Raster, Poly_Poly  Produced when a polygon population feature is selected.
+
+- **pifm\_populationCnt\_RU\#** (table) - All
+
+- **pifm\_\[Floodplain raster feature\]\_Poly\#** (vector) - Poly_Raster   Produced when a raster floodplain feature is selected.
+
+- **pifm\_\[Floodplain polygon feature\]\_Work\#** (vector) - Poly_Poly   Produced when both the population feature and the floodplain features are polygons.
+
+- **pifm\_\[Floodplain raster or polygon feature\]\_Identity\#** (vector) - Poly_Raster, Poly_Poly, Raster_Poly   Produced when at least one input is a polygon feature.
+
+- **pifm\_populationCnt\_FP\#** (table) - All
+
+
 ## Code Samples  
 
-Population in Floodplain Metrics example (Python window)
+Population in Floodplain Metrics example 1 (Python window)
 
+This example returns a table with the population count within the reporting unit, the population count in any floodplain area within the reporting unit, and the percentage of the reporting unit's population that is in a floodplain.
 
-
-
-***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
 
 ```PYTHON
 
+import arcpy
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
 
+Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+Reporting_unit_ID_field = "HUC_12"
+Population_raster_or_polygon_feature = r"D:\pyexamples\data.gdb\Census2010"
+Population_field = "TOTALPOP"
+Floodplain_raster_or_polygon_feature = r"D:\pyexamples\data.gdb\Floodplain_Raster"
+Output_table = r"D:\pyexamples\results.gdb\Watersheds_PIFM"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation'"
+
+
+arcpy.ATtILA.PIFM(Reporting_unit_feature,
+                  Reporting_unit_ID_field,
+                  Population_raster_or_polygon_feature,
+                  Population_field,
+                  Floodplain_raster_or_polygon_feature,
+                  Output_table,
+                  Select_options)
 
 ```
 
+Population in Floodplain Metrics example 2 (Tool Details Messages)
+
+This is a sample capture of the geoprocessing messages generated during a typical tool run. It is provided here to assist in the understanding of the tool's processing steps.
+
+```
+
+Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
+Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Intermediates are stored in this directory: workspace path
+Time: yyyy-mm-dd hh:mm:ss Calculating population within each reporting unit
+Time: yyyy-mm-dd hh:mm:ss Converting floodplain raster to a polygon feature
+Time: yyyy-mm-dd hh:mm:ss Assigning reporting unit IDs to flood plain features
+Time: yyyy-mm-dd hh:mm:ss Calculating population within floodplain areas for each reporting unit
+Time: yyyy-mm-dd hh:mm:ss Calculating the percent of the population that is within a flood plain
+Time: yyyy-mm-dd hh:mm:ss Calculation complete
+Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+
+```
 
 ## Tags
 

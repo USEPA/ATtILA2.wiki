@@ -108,15 +108,73 @@ SPLCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, 
 
 ## Code Samples  
 
-Sample Point Land Cover Proportions example (Python window)
+Sample Point Land Cover Proportions example 1 (Python window)
 
+This example returns a table with the proportion of the area within 500 meters of a sample point within the reporting unit zone comprised of the agriculture and the developed land cover classes. The option to retain the intermediate calculation products has also been selected.
 
-
-
+***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
 
 ```PYTHON
 
+import arcpy
+from arcpy.sa import *
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+from ATtILA2 import metric
 
+Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+Reporting_unit_ID_field = "HUC_12"
+Land_cover_grid = r"D:\pyexamples\data.gdb\NLCD_2016"
+Land_cover_classification_scheme = "NLCD LAND"
+Land_cover_classification_file = r"D:\Destination Folder\ToolboxSource\LandCoverClassifications\NLCD LAND.xml"
+Report_metrics_for_these_classes = "'agr  -  [sagr]  Agriculture';'dev  -  [sdev]  Developed'"
+Sample_point_features = r"D:\pyexamples\data.gdb\SampleSites"
+Reporting_unit_link_field = "HUC_12"
+Buffer_distance = "500 Meters"
+Enforce_reporting_unit_boundaries = "true"
+Output_table = r"D:\pyexamples\results.gdb\Watersheds_SPLCP"
+Processing_cell_size = "30"
+Snap_Raster = r"D:\pyexamples\data.gdb\NLCD_2016"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation'"
+
+
+
+
+metric.runSamplePointLandCoverProportions(Reporting_unit_feature,
+                                          Reporting_unit_ID_field,
+                                          Land_cover_grid,
+                                          Land_cover_classification_scheme,
+                                          Land_cover_classification_file,
+                                          Report_metrics_for_these_classes,
+                                          Sample_point_features,
+                                          Reporting_unit_link_field,
+                                          Buffer_distance,
+                                          Enforce_reporting_unit_boundaries,
+                                          Output_table,
+                                          Processing_cell_size,
+                                          Snap_Raster,
+                                          Select_options)
+
+```
+
+Sample Point Land Cover Proportions example 2 (Tool Details Messages)
+
+This is a sample capture of the geoprocessing messages generated during a typical tool run. It is provided here to assist in the understanding of the tool's processing steps.
+
+```
+
+Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
+Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Intermediates are stored in this directory: workspace path
+Buffering input features...
+Clipping buffered features to each reporting unit...
+1 out of 4 loops, 25.0% complete, 0:00:01 elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+2 out of 4 loops, 50.0% complete, 0:00:03 elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+3 out of 4 loops, 75.0% complete, 0:00:05 elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+4 out of 4 loops, 100.0% complete, 0:00:07 elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+Time: yyyy-mm-dd hh:mm:ss Constructing the ATtILA metric output table
+Time: yyyy-mm-dd hh:mm:ss Generating a zonal tabulate area table
+Time: yyyy-mm-dd hh:mm:ss Processing the tabulate area table and computing metric values
+Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

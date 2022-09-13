@@ -90,16 +90,53 @@ PDM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Census\_feature, Popu
 
 ## Code Samples  
 
-Population Density Metrics example (Python window)
+Population Density Metrics example 1 (Python window)
 
-
-
-
-***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
+This example returns a table with the population density of the reporting unit zone in capita per square kilometer along with the reporting unit's total population count and square kilometer area calculation. The option to retain the intermediate calculation products is also selected.
 
 ```PYTHON
 
+import arcpy
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
 
+Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+Reporting_unit_ID_field = "HUC_12"
+Census_feature = r"D:\pyexamples\data.gdb\Census2010"
+Population_field = "TOTALPOP"
+Output_table = r"D:\pyexamples\results.gdb\Watersheds_PDM"
+POPCHG = "false"
+Census_T2_feature = ""
+Population_T2_field = ""
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation'"
+
+arcpy.ATtILA.PDM(Reporting_unit_feature,
+                 Reporting_unit_ID_field,
+                 Census_feature,
+                 Population_field,
+                 Output_table,
+                 POPCHG,
+                 Census_T2_feature,
+                 Population_T2_field,
+                 Select_options)
+
+```
+
+Population Density Metrics example 2 (Tool Details Messages)
+
+This is a sample capture of the geoprocessing messages generated during a typical tool run. It is provided here to assist in the understanding of the tool's processing steps.
+
+```
+
+Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
+Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Intermediates are stored in this directory: workspace path
+Time: yyyy-mm-dd hh:mm:ss Creating temporary copy of Watersheds
+Time: yyyy-mm-dd hh:mm:ss Creating output table
+Time: yyyy-mm-dd hh:mm:ss Calculating population density
+Time: yyyy-mm-dd hh:mm:ss Calculating population density for second feature class
+Time: yyyy-mm-dd hh:mm:ss Calculating population change
+Time: yyyy-mm-dd hh:mm:ss Calculation complete
+Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

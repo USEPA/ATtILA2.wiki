@@ -63,15 +63,15 @@ Optionally, Mean Distance to Closest Patch (MDCP) within each reporting unit for
 
   - For default tool settings (e.g. no optional settings selected):  
   
-    - \[class\]\_PLGP - proportion of largest patch area to total patch area for the selected class within the reporting unit (e.g. "for\_PLGP" is the name of the field for the proportion of largest forest patch area to all forest area within the reporting unit for the NLCD "Forest" class).  
+    - **\[class\]\_PLGP** - proportion of largest patch area to total patch area for the selected class within the reporting unit (e.g. "for\_PLGP" is the name of the field for the proportion of largest forest patch area to all forest area within the reporting unit for the NLCD "Forest" class).  
 	
-    - \[class\]\_NUM - The number of distinct patches for the selected class within the reporting unit (e.g. "nat\_NUM" is the name of the field for the patch number metric for the NLCD "All natural land use" class).  
+    - **\[class\]\_NUM** - The number of distinct patches for the selected class within the reporting unit (e.g. "nat\_NUM" is the name of the field for the patch number metric for the NLCD "All natural land use" class).  
 	
-    - \[class\]\_LRG - The size in squared map units of the largest class patch within the reporting unit (e.g. "agr\_LRG" is the name of the field for the largest patch metric for the NLCD "All agriculture" class).  
+    - **\[class\]\_LRG** - The size in squared map units of the largest class patch within the reporting unit (e.g. "agr\_LRG" is the name of the field for the largest patch metric for the NLCD "All agriculture" class).  
 	
-    - \[class\]\_AVG - The average size in squared map units of all of the selected class patches within the reporting unit (e.g. "shb\_AVG" is the name of the field for the average patch metric for the NLCD "Shrubland" class).  
+    - **\[class\]\_AVG** - The average size in squared map units of all of the selected class patches within the reporting unit (e.g. "shb\_AVG" is the name of the field for the average patch metric for the NLCD "Shrubland" class).  
 	
-    - \[class\]\_DENS - The density of the selected class patches within the reporting unit given as the number of patches per square kilometer (e.g. "wtl\_DENS" is the name of the field for the patch density metric for the NLCD "All wetland" class).  
+    - **\[class\]\_DENS** - The density of the selected class patches within the reporting unit given as the number of patches per square kilometer (e.g. "wtl\_DENS" is the name of the field for the patch density metric for the NLCD "All wetland" class).  
 	
     - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*  
 	
@@ -81,7 +81,7 @@ Optionally, Mean Distance to Closest Patch (MDCP) within each reporting unit for
 	
   - When the **MDCP** option is selected:  
   
-    - \[class\]\_MDCP - measures the shortest edge-to-edge distance between distinct patches and calculates the mean value in the reporting unit.  
+    - **\[class\]\_MDCP** - measures the shortest edge-to-edge distance between distinct patches and calculates the mean value in the reporting unit.  
 	
     - ***NOTE**: The \[class\]\_MDCP field will populated with a value of -9999 when no patches of \[class\] are located in the reporting unit.*  
 
@@ -166,7 +166,7 @@ The purpose of this intermediate raster product is to identify individual patche
 
 ## Code Samples  
 
-Patch Metrics Views example (Python window)
+Patch Metrics Views example 1 (Python window)
 
 This example creates a table with the number of patches (NUM), largest patch size (LRG), average patch size (AVG), the number of patches per square kilometer (DENS), and proportion of largest patch area to total patch area (PLGP) within each reporting unit for the forest land cover class as defined in the 'NLCD LAND' land cover classification file. Patches needed to be clumps of four or more connected cells, but adjacent patches would be considered connected if they were within the maximum patch separation distance. The option to include the quality assurance fields and to retain the intermediate calculation files was selected.
 

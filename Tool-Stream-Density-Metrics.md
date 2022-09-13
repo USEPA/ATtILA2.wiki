@@ -86,22 +86,53 @@ SDM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Stream\_feature, Outp
 
 ## Intermediate Files Retained
 
-* **tempReportingUnitFeature\#** (vector) - A polygon feature class containing reporting units with a new area field in km². The name of the intermediate feature class has the prefix "tempReportingUnitFeature" followed by a number (e.g. tempReportingUnitFeature0, tempReportingUnitFeature1, tempReportingUnitFeature2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.
-* **StrByRU\#** (vector) - A line feature class with Stream features intersected with reporting units. The name of the intermediate feature class has the prefix "StrByRU" followed by a number (e.g. StrByRU0, StrByRU1, StrByRU2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.
+- **sdm\_\[Reporting unit feature\]\#** (vector) - A polygon feature class containing reporting units with a new area field in km². The name of the intermediate feature class has the prefix "sdm\_\[Reporting unit feature\]" followed by a number (e.g. sdm\_Watersheds0, sdm\_Watersheds1, sdm\_Watersheds2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.
+
+- **sdm\_StrByRU\#** (vector) - A line feature class with Stream features intersected with reporting units. The name of the intermediate feature class has the prefix "sdm\_StrByRU" followed by a number (e.g. sdm\_StrByRU0, sdm\_StrByRU1, sdm\_StrByRU2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.
 
 
 ## Code Samples  
 
-Riparian Land Cover Proportions example (Python window)
+Stream Density Metrics example 1 (Python window)
 
-
-
-
-***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
+This example returns a table with the following fields: the area of the reporting unit in square kilometers, the length of streams by stream order within the reporting unit in kilometers, and the density of streams by stream order within the reporting unit in km/km².
 
 ```PYTHON
 
+import arcpy
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
 
+Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+Reporting_unit_ID_Field = "HUC_12"
+Stream_feature = r"D:\pyexamples\data.gdb\Stream_Lines"
+Output_table = r"D:\pyexamples\results.gdb\Watersheds_SDM"
+Stream_order_field = "StreamOrde"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation'"
+
+
+arcpy.ATtILA.SDM(Reporting_unit_feature,
+                 Reporting_unit_ID_Field,
+                 Stream_feature,
+                 Output_table,
+                 Stream_order_field,
+                 Select_options)
+
+```
+
+Stream Density Metrics example 2 (Tool Details Messages)
+
+This is a sample capture of the geoprocessing messages generated during a typical tool run. It is provided here to assist in the understanding of the tool's processing steps.
+
+```
+
+Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
+Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Intermediates are stored in this directory: workspace path
+Time: yyyy-mm-dd hh:mm:ss Creating temporary copy of Watersheds
+Time: yyyy-mm-dd hh:mm:ss Calculating reporting unit area
+Time: yyyy-mm-dd hh:mm:ss Calculating feature density
+Time: yyyy-mm-dd hh:mm:ss Compiling calculated values into output table
+Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

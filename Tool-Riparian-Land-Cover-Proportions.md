@@ -110,6 +110,28 @@ RLCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 
 ## Intermediate Files Retained
 
+- **rlcp\_Stream\_Lines\_intersect\#** (vector) - if a line theme is supplied.
+
+- **rlcp\_Stream\_Lines\_buffer\#** (vector) - if a line theme is supplied.
+
+- **rlcp\_Stream\_Lines\_2ndintersect\#** (vector) - if a line theme is supplied.
+
+- **rlcp\_Stream\_Lines\_finalOutput\#** (vector) - if a line theme is supplied.
+
+- **rlcp\_Stream\_Polygons\_intersect\#** (vector) - if a polygon theme is supplied.
+
+- **rlcp\_Stream\_Polygons\_buffer\#** (vector) - if a polygon theme is supplied.
+
+- **rlcp\_Stream\_Polygons\_2ndintersect\#** (vector) - if a polygon theme is supplied.
+
+- **rlcp\_Stream\_Polygons\_finalOutput\#** (vector) - if a polygon theme is supplied.
+
+- **rlcp\_mergeOutput\#** (vector) - 
+
+- **rlcp\_Buffer45Meters0\_preErase\#** (vector) -
+
+- **rlcp\_erasePolygons\#** (vector) - 
+
 - **rlcp\_Buffer\[buffer distance\]\#** (vector) - A polygon feature class containing all Stream features buffered by the selected buffer distance within each reporting unit. The name of the intermediate feature class has the prefix "rlcp\_Buffer" followed by the buffer distance, then a number (e.g. rlcp\_Buffer1000, rlcp\_Buffer1001, rlcp\_Buffer500, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and results saved to the same output location.
 
 - **rlcpTabArea\#** (table) - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "rlcpTabArea" followed by a number (e.g. rlcpTabArea0, rlcpTabArea1, rlcpTabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
@@ -117,16 +139,74 @@ RLCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 
 ## Code Samples  
 
-Riparian Land Cover Proportions example (Python window)
+Riparian Land Cover Proportions example 1 (Python window)
 
-
-
+This example returns a table with the following fields: the proportion of the buffer area adjacent to streams in the reporting unit zone comprised of agriculture land cover, and the proportion of the buffer area adjacent to streams in the reporting unit zone comprised of forest land cover. The buffer distance was set at 45 meters and the buffer area could not cross the reporting unit boundary. The options to retain the intermediate calculation products, and to generate the quality assurance fields have also been selected.
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
 
 ```PYTHON
 
+import arcpy
+from arcpy.sa import *
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+from ATtILA2 import metric
 
+
+Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+Reporting_unit_ID_field = "HUC_12"
+Land_cover_grid = r"D:\pyexamples\data.gdb\NLCD_2016"
+Land_cover_classification_scheme = "NLCD LAND"
+Land_cover_classification_file = r"D:\Destination Folder\ToolboxSource\LandCoverClassifications\NLCD LAND.xml"
+Report_metrics_for_these_classes = "'agrc  -  [ragrc]  Cultivated Crop';'for  -  [rfor]  Forest'"
+Stream_features = r"D:\pyexamples\data.gdb\Stream_Lines;D:\pyexamples\data.gdb\Stream_Polygons"
+Buffer_distance = "45 Meters"
+Enforce_reporting_unit_boundaries = "true"
+Output_table = r"D:\pyexamples\results.gdb\Watersheds_RLCP"
+Processing_cell_size = "30"
+Snap_raster = r"D:\pyexamples\data.gdb\NLCD_2016"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'QAFIELDS  -  Add Quality Assurance Fields'"
+
+metric.runRiparianLandCoverProportions(Reporting_unit_feature,
+                                         Reporting_unit_ID_field,
+                                         Land_cover_grid,
+                                         Land_cover_classification_scheme,
+                                         Land_cover_classification_file,
+                                         Report_metrics_for_these_classes,
+                                         Stream_features,
+                                         Buffer_distance,
+                                         Enforce_reporting_unit_boundaries,
+                                         Output_table,
+                                         Processing_cell_size,
+                                         Snap_raster,
+                                         Select_options)
+
+```
+
+Riparian Land Cover Proportions example 2 (Tool Details Messages)
+
+This is a sample capture of the geoprocessing messages generated during a typical tool run. It is provided here to assist in the understanding of the tool's processing steps.
+
+```
+
+Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
+Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Intermediates are stored in this directory: workspace path
+Time: yyyy-mm-dd hh:mm:ss Calculating population within each reporting unit
+Time: yyyy-mm-dd hh:mm:ss Reclassifying selected land cover class, FOR, to 1. All other values = 0...
+Time: yyyy-mm-dd hh:mm:ss Save intermediate grid complete: plcv_FOR_ViewPatch_0
+Time: yyyy-mm-dd hh:mm:ss Performing focal SUM on patches of FOR using 50 cell radius neighborhood...
+Time: yyyy-mm-dd hh:mm:ss Reclassifying focal SUM results into a single-value raster where 1 = potential view area...
+Time: yyyy-mm-dd hh:mm:ss Save intermediate grid complete: plcv_FOR_ViewArea_0
+Time: yyyy-mm-dd hh:mm:ss Converting view raster to a polygon feature
+Setting geoprocessing environmental parameters for snap raster and cell size to match population raster
+Time: yyyy-mm-dd hh:mm:ss Extracting population pixels within the potential view area...
+Time: yyyy-mm-dd hh:mm:ss Save intermediate grid complete: plcv_FOR_ViewPopulation_0
+Time: yyyy-mm-dd hh:mm:ss Calculating population within minimal-view areas for each reporting unit
+Restoring snap raster geoprocessing environmental parameter to original setting
+Restoring cell size geoprocessing environmental parameter to original setting
+Time: yyyy-mm-dd hh:mm:ss Calculation complete
+Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 
