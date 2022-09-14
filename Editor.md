@@ -59,12 +59,12 @@ The Help menu provides access to the ATtILA help document and provides informati
 
 The Icon Toolbar provides the same functionality as View.
 
-  - ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconShowHideValues.png?raw=true> "Values window button") **Show/Hide Values** - *Toggles the [VALUES Window][VALUES Window] on or off.*
+  - ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconShowHideValues.png?raw=true> "Values window button") **Show/Hide Values** - *Toggles the [VALUES Window](<Editor-Values-Window>) on or off.*
   - ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconShowHideMetadata.png?raw=true> "Metadata window button") **Show/Hide Metadata** - *Toggles the [METADATA Window](<Editor-Metadata-Window>) on or off.*
   - ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconShowHideCoefficients.png?raw=true> "Coefficients window button") **Show/Hide Coefficients** - *Toggles the [COEFFICIENTS Window](<Editor-Coefficients-Window>) on or off.*
 
 ## Entering and Editing Data
-Information is entered into the [VALUES Window][VALUES Window], the [METADATA Window](<Editor-Metadata-Window>) and the [CLASSES Window](<Editor-Classes-Window>). In this version of ATtILA, the [COEFFICIENTS Window](<Editor-Coefficients-Window>) is uneditable. Future versions will allow for editing within the [COEFFICIENTS Window](<Editor-Coefficients-Window>).
+Information is entered into the [VALUES Window](<Editor-Values-Window>), the [METADATA Window](<Editor-Metadata-Window>) and the [CLASSES Window](<Editor-Classes-Window>). In this version of ATtILA, the [COEFFICIENTS Window](<Editor-Coefficients-Window>) is uneditable. Future versions will allow for editing within the [COEFFICIENTS Window](<Editor-Coefficients-Window>).
 
 The general workflow is as follows with additional detail in the specific table sections:
 
