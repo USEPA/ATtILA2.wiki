@@ -43,7 +43,7 @@ Optionally, per capita area of selected land cover types within each reporting u
   
   - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.
   
-- When the optional **PER CAPITA** (square meters of land cover type per individual) is checked, the tool allows the user to select a **Population raster or polygon feature** and a corresponding **Population field**.  
+- When the optional **PER CAPITA** (square meters of land cover type per individual) selection is checked, the tool allows the user to select a **Population raster or polygon feature** and a corresponding **Population field**.  
 
   - The **Population raster or polygon feature** will allow you to choose either a raster, or a polygon feature.
 
@@ -59,25 +59,25 @@ Optionally, per capita area of selected land cover types within each reporting u
   
 - Field names in the **Output table** follow this naming scheme:  
 
-  - **\[class lcpField\]** or **'p'+\[class Id\]** - The percent of the non-excluded reporting unit occupied by the land cover class.
+  - **\[class lcpField\]** or **p\[class Id\]** - The percent of the non-excluded reporting unit occupied by the land cover class.
   
     - **\[class lcpField\]** is used if an lcpField attribute is provided in the class's element in the selected **Land cover classification file** (.xml).
 	
-	  - (e.g., **NINDEX** for \<class Id="NI" Name="All Natural Land Use" filter="" lcpField="NINDEX"\>).   
+	  - (e.g., **NINDEX** for \<class Id="NI" Name="All Natural Land Use" filter="" lcpField="NINDEX"\>).  
 	
-    - **'p'+\[class Id\]** - is used if an lcpField attribute is not provided 
+    - **p\[class Id\]** - is used if an lcpField attribute is not provided 
 	
 	  - (e.g., **pNI** for \<class Id="NI" Name="All Natural Land Use" filter=""\>).  
 	  
   - When the **PER CAPITA** option is selected:  
 	
-	  - **\[output field name\]+'\_PC'** - The area (m²) per person of the land cover class by reporting unit.  
+	  - **\[output field name\]\_PC** - The area (m²) per person of the land cover class by reporting unit.  
 
   - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** (.xml) with the [Land Cover Classification Editor](<Land-Cover-Classification-Editor>) (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
 
   - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*
 
-- The user may elect to [Add Quality Assurance Fields](#quality-assurance-fields), [Add Area Fields](#area-fields) and/or [Retain Intermediate Layers Generated During Metric Processing](#intermediate-files) under **Additional Options**.
+- The user may elect to **Add Quality Assurance Fields**, **Add Area Fields** and/or **Retain Intermediate Layers Generated During Metric Processing** under **Additional Options**.
 
   - **Add Area Fields**
 
