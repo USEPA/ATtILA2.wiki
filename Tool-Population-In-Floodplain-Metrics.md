@@ -37,15 +37,15 @@ PIFM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Population\_raster\_
 
 ## Intermediate Files
 
-- **pifm\_\[Population polygon feature\]\_Work\#** (vector) - Poly_Raster, Poly_Poly  Produced when a polygon population feature is selected.
+- **pifm\_\[Population polygon feature\]\_Work\#** (vector) - Poly\_Raster, Poly\_Poly  Produced when a polygon population feature is selected.
 
 - **pifm\_populationCnt\_RU\#** (table) - All
 
-- **pifm\_\[Floodplain raster feature\]\_Poly\#** (vector) - Poly_Raster   Produced when a raster floodplain feature is selected.
+- **pifm\_\[Floodplain raster feature\]\_Poly\#** (vector) - Poly\_Raster   Produced when a raster floodplain feature is selected.
 
-- **pifm\_\[Floodplain polygon feature\]\_Work\#** (vector) - Poly_Poly   Produced when both the population feature and the floodplain features are polygons.
+- **pifm\_\[Floodplain polygon feature\]\_Work\#** (vector) - Poly\_Poly   Produced when both the population feature and the floodplain features are polygons.
 
-- **pifm\_\[Floodplain raster or polygon feature\]\_Identity\#** (vector) - Poly_Raster, Poly_Poly, Raster_Poly   Produced when at least one input is a polygon feature.
+- **pifm\_\[Floodplain raster or polygon feature\]\_Identity\#** (vector) - Poly\_Raster, Poly\_Poly, Raster\_Poly   Produced when at least one input is a polygon feature.
 
 - **pifm\_populationCnt\_FP\#** (table) - All
 

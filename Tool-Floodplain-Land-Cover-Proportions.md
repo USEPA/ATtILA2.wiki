@@ -12,7 +12,7 @@ To be edited.
 
 ## Syntax  
 
-FLCP (Reporting_unit_feature, Reporting_unit_ID_field, Land_cover_grid, Land_cover_classification_scheme, Land_cover_classification_file, Report_metrics_for_these_classes, Floodplain_raster_or_polygon_feature, Output_table, \{Processing_cell_size\}, \{Snap_raster\}, Select_options, \{Reduce_land_cover_grid_to_smallest_recommended_size\})  
+FLCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classification\_file, Report\_metrics\_for\_these\_classes, Floodplain\_raster\_or\_polygon\_feature, Output\_table, \{Processing\_cell\_size\}, \{Snap\_raster\}, Select\_options, \{Reduce\_land\_cover\_grid\_to\_smallest\_recommended\_size\})  
 
 | Parameter | Explanation | Data Type |
 | --- | --- | --- |  
@@ -52,11 +52,11 @@ FLCP (Reporting_unit_feature, Reporting_unit_ID_field, Land_cover_grid, Land_cov
 
 ## Area Fields
 
-- Choosing **AREAFIELDS** adds area fields for all selected land cover classes. The field naming conventions is dependent on whether an flcpField is provided in the **Land_cover_classification_file**:
+- Choosing **AREAFIELDS** adds area fields for all selected land cover classes. The field naming conventions is dependent on whether an flcpField is provided in the **Land cover classification file**:
 
 - **\[flcpField\]\_A** - The area of the rasterized floodplain within the reporting unit occupied by the land use class.
 
-- **f\[class\]\_A** - The area of the rasterized floodplain within the reporting unit occupied by the land cover class (e.g. "ffor_A" is the name of the field for the metric representing the area of NLCD "Forest" class within the floodplain in the reporting unit).
+- **f\[class\]\_A** - The area of the rasterized floodplain within the reporting unit occupied by the land cover class (e.g. "ffor\_A" is the name of the field for the metric representing the area of NLCD "Forest" class within the floodplain in the reporting unit).
 
 
 ## Code Samples  
