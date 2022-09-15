@@ -31,7 +31,7 @@ Diversity metrics quantify landscape composition. These metrics are influenced b
 
 ## Usage
 
-- This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit land cover calculations to only selected reporting unit polygons is not supported in this release.  
+- This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit calculations to only selected reporting unit polygons is not supported in this release.  
 
 - The **Reporting unit feature** is a zone dataset.  
 

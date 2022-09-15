@@ -7,23 +7,21 @@ Counts the number of facilities in each reporting unit polygon that have less th
 
 ## Usage  
 
-- This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit metric calculations to only selected reporting unit polygons is not supported in this release. 
+- This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit calculations to only selected reporting unit polygons is not supported in this release. 
 
 - The **Reporting unit feature** is a zone dataset. 
 
    - A zone is defined as all areas in the input that have the same value. The areas do not have to be contiguous. The term "value" in this definition refers to the unique values in the **Reporting unit ID field**. Therefore, all polygons with the same reporting unit ID are treated as a single zone. 
 
   - When more than one polygon has the same reporting unit ID, the areas for each polygon are combined and metrics are reported as a single record in the **Output table**. 
-
-  - ***NOTE**: Reporting units without overlapping data in the secondary inputs (e.g., land cover grid), may be excluded from the **Output table**.*  
   
-- ***WARNING:** If a feature in the **Reporting unit feature** zone data does not overlap any cell centers of the **Land cover grid** class raster, those zones will not get converted to the internal zone raster. As a result, those zones will not be represented in the output.* 
+- If a feature in the **Reporting unit feature** zone data does not overlap any cell centers in the secondary class rasters (e.g.,**Land cover grid**), those zones will not get converted to the internal zone raster. As a result, those zones will not be represented in the **Output table**. 
 
 - The tool buffers a copy of the points in the **Facility feature** and uses Tabulate Area to calculate the percentage of the buffer area that is a selected land cover class. Tabulate Area performs a vector to raster conversion of the buffer area to use as zones for its operation. Results may vary depending on the settings of the Raster Analysis Cell Size and Snap Raster Environment settings
 
   - To better control the vector to raster conversion, the tool defaults the Snap raster and the Processing cell size to that of the **Land cover grid**. These may be changed from within the tool. 
 
-  - If a significant disparity exists between the extents of the **Reporting unit feature** and the **Land cover grid**, the user may wish to set the Extent in Environment Settings \> Processing Extent to the smaller of the two to avoid unnecessary processing. 
+  - If a large size disparity exists between the extents of the **Reporting unit feature** and the **Land cover grid**, the user may wish to set the Extent in Environment Settings \> Processing Extent to the smaller of the two to avoid unnecessary processing. 
 
 - The **Land cover classification scheme** must correspond to the Land cover grid. 
 

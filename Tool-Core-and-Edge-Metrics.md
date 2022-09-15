@@ -7,7 +7,7 @@ Calculates the edge-to-area ratio within each reporting unit for selected land c
 
 ## Usage
 
-- This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit land cover calculations to only selected reporting unit polygons is not supported in this release.  
+- This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit calculations to only selected reporting unit polygons is not supported in this release.  
 
 - ***NOTE**: This tool is resource-intensive in terms of both processing time and disk space. Processing time varies depending on the extent and resolution of the input **Land cover grid**, the number of reporting units, and the number of classes selected for processing. To minimize processing time, consider creating a new **Reporting unit feature** layer that does not include unwanted reporting units. Also select only the land cover classes in the **Report metrics for these classes** parameter that are important for analysis. This tool creates multiple interim rasters during processing which may consume considerable disk space in the Scratch Workspace. If the Scratch Workspace resides on a disk with limited disk space, the tool may fail during processing. To prevent this, consider changing the Scratch Workspace in Environments \> Workspace \> Scratch Workspace to a location with sufficient available disk space, or free up disk space on the disk in which the current Scratch Workspace resides to accommodate the interim rasters.*  
 
@@ -28,9 +28,10 @@ Calculates the edge-to-area ratio within each reporting unit for selected land c
 - If a feature in the **Reporting unit feature** zone data does not overlap any cell centers in the secondary class rasters (e.g.,**Land cover grid**), those zones will not get converted to the internal zone raster. As a result, those zones will not be represented in the **Output table**. 
   
 - The **Land cover classification scheme** must correspond to the **Land cover grid**.
+
   - Schemes for common land cover datasets are included with ATtILA. Supplied schemes may be designated as either "ALL" or "LAND" (e.g. NLCD 2001 ALL vs. NLCD 2001 LAND). Schemes designated as "ALL" include all land cover classes in reporting unit area calculations, while those designated as "LAND" include only terrestrial land cover classes, with non-terrestrial land cover classes such as water and snow/ice excluded. More information about each of the classification schemes supplied with ATtILA may be found in [Supplied Land Cover Classification Schemas](<Supplied-Land-Cover-Classifications>).  
   
-  - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file** (.xml). Refer to [Land Cover Classification](<Land Cover Classification>) for more information.  
+  - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file** (.xml). Refer to [Land Cover Classification](<Land-Cover-Classification>) for more information.  
   
   - ***NOTE**: When a classification scheme with excluded land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit.*  
   
@@ -86,11 +87,13 @@ CAEM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 | Select\_options | Three tool options are available to provide additional information:<br><br> <ul> <li>Add Quality Assurance Fields - Adds area fields to the Output table to facilitate quality assurance checking.</li> <li>Add Area Fields for All Land Cover Classes - Adds fields to the Output table that includes the areas of each land cover class and combination class selected.</li> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |  
 | Reduce\_land\_cover\_grid\_to\_smallest\_recommended\_size (Optional) | Specifies whether the Land cover grid extent will be clipped to that of the Reporting unit feature layer during processing.<br><br> <ul> <li>false - The Land cover grid will not be clipped. This is the default.</li> <li>true - The Land cover grid will be clipped. This option may save processing time if the Land cover grid extent is larger than the extent of the Reporting unit feature layer.</li> </ul> | Boolean |  
 
+
 ## Intermediate Files
 
 - **caem\_Raster\[class name\]\[edge width\]\_\#** (raster) - Rasters created for each class selected in the "Report metrics for these classes" parameter of the tool, with reclassed values corresponding to the following scheme: 1 - Excluded, 2 - Other, 3 - Edge, 4 - Core. The names of the intermediate rasters have the prefix "caem\_Raster" followed by the land cover class abbreviation, the edge width, an underscore, and another number (e.g. caem\_Rasterfor3\_0, caem\_Rasterwtlt3_\0, caem\_Rasterfor3\_1, etc.). The final number in the file name is added when the raster is saved in order to give each raster a unique name when the tool is executed more than once with results saved to the same output location.
 
 - **caem\_TabArea\[class name\]\[edge width\]\_\#** (table) - A table of areas corresponding to the values in the caem\_Raster\* within each reporting unit. The name of the intermediate table has the prefix "caem\_TabArea" followed by the land cover class abbreviation, the edge width, an underscore, and another number (e.g. caem\_TabAreafor3\_0, caem\_TabAreawtlt3\_0, caem\_TabAreafor3\_1, etc.). The suffix corresponds to the suffix in the caem\_Raster\*, and, like the raster suffix, is added to give each table a unique name when multiple classes are selected in the tool and when the tool is executed more than once with results saved to the same output location.
+
 
 ## Quality Assurance Fields
 
@@ -179,6 +182,7 @@ Time: yyyy-mm-dd hh:mm:ss Core/Edge Ratio calculations are complete for class: N
 Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
+
 
 ## Tags
 
