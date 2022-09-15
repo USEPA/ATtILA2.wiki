@@ -77,41 +77,47 @@ Optionally, per capita area of selected land cover types within each reporting u
 
   - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*
 
-- The user may elect to **Add Quality Assurance Fields**, **Add Area Fields** and/or **Retain Intermediate Layers Generated During Metric Processing** under **Additional Options**.
+- In **Additional Options**, the user may elect to 'Add Quality Assurance Fields', 'Add Area Fields', and/or 'Retain Intermediate Layers Generated During Metric Processing'.
 
-  - **Add Area Fields**
+  - Add Area Fields
 
-	- Choosing **AREAFIELDS** adds area fields for all selected land cover classes. The field naming conventions is dependent on whether an lcpField is provided in the **Land cover classification file** (.xml):
+	- Choosing **AREAFIELDS** adds fields to record the raster area measurement of the selected land cover classes within each reporting unit. The field naming conventions is dependent on whether an lcpField is provided in the **Land cover classification file** (.xml):
 
-      - **\[lcpField\]\_A** - The area of the rasterized reporting unit occupied by the land use class.
+      - **\[class lcpField\]\_A** or **p\[class\]\_A** - The area of the rasterized reporting unit occupied by the land use class.
 
-	  - **p\[class\]\_A** - The area of the rasterized reporting unit occupied by the land cover class (e.g. "pfor\_A" is the name of the field for the metric representing the area of NLCD "Forest" class within the reporting unit).
-	  
-  - **Add Quality Assurance Fields**
-
-    - **LCP\_OVER** - The percent overlap between the Reporting unit feature layer and the Land cover grid for each reporting unit.
+  - Add Quality Assurance Fields
   
-    - **LCP\_TOTA** - The total raster zonal area for each reporting unit (zone) after the Reporting unit feature layer has been rasterized.
+    - Choosing **QAFIELDS** adds a number of fields to the Output table to facilitate quality assurance checking.
+
+      - **LCP\_OVER** - The percent overlap between the Reporting unit feature layer and the Land cover grid for each reporting unit.
   
-    - **LCP\_EFFA** - The effective raster area of each reporting unit (zone) after excluded classes have been removed. 
+      - **LCP\_TOTA** - The total raster zonal area for each reporting unit (zone) after the Reporting unit feature layer has been rasterized.
   
-    - **LCP\_EXCA** - The raster area of the excluded classes within each reporting unit (zone) based on exclusions in the Land cover classification scheme.  
+      - **LCP\_EFFA** - The effective raster area of each reporting unit (zone) after excluded classes have been removed. 
+  
+      - **LCP\_EXCA** - The raster area of the excluded classes within each reporting unit (zone) based on exclusions in the Land cover classification scheme.  
 	
-  - **Retain Intermediate Layers Generated During Metric Calculation**
+  - Retain Intermediate Layers Generated During Metric Calculation
   
-    - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final too output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the order they are generated:
+    - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated:
     
 	  - **lcp\_TabArea\#** (table) - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "lcpTabArea" followed by a number (e.g. lcpTabArea0, lcpTabArea1, lcpTabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
+	  
+	  - **lcp\_\[Population polygon feature\]\#** (vector) - A copy of the **Population raster or polygon feature** with all but its the **Population field** removed. A tmpClass field has been added to the attribute table and populated with a value of 1 to enable the reporting unit population calculation. This feature class is only produced when a polygon population layer is used.
 	
-	  - **lcp\_\[Reporting unit feature\]\#** (vector) - A copy of the 
-	
-	  - **lcp\_populationCnt\#** (table) - A table produced when the optional **PER CAPITA** selection is checked.
+	  - **lcp\_populationCnt\#** (table) - A table produced only when the optional **PER CAPITA** selection is checked. It contains the population count within each reporting unit. The name of the intermediate feature class has the prefix "lcp\_populationCnt" followed by a number (e.g. lcp\_populationCnt0, lcp\_populationCnt1, lcp\_populationCnt2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
+	  
+	  - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
+	  
+	  - ***NOTE**: The appended number may not be the same for all intermediate products saved during a tool run. Running a tool with different input options can result in different intermediate products being produced. If a tool is run more than once using the same output workspace, different number suffixes may be generated depending on the files already present in the output workspace.*
   
-    - Choosing to Retain Intermediate Layers saves the intermediate products to one of the following locations:
+    - Intermediate products are saved to one of the following locations:
     
-	  - When output is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
+	  - When the **Output table** is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
     
-	  - When ouput is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
+	  - When the **Output table** is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
+	  
+	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.*
 
 
 ## Syntax
