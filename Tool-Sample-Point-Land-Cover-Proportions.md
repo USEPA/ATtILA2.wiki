@@ -57,7 +57,7 @@ Additionally, reporting unit boundaries can be selected to act as an absolute ba
 
 - Output field names are taken from the class element's splcpField attribute in the specified **Land cover classification file**. If the splcpField attribute is not provided, the following naming scheme applies (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details):  
 
-  - s\[class\]\[buffer distance\] - The percent of the total buffered area in the reporting unit occupied by the land cover class. For example, values in a field named "sfor100" would represent the percent of land occupied by the NLCD "Forest" class within all 100-meter buffers in the reporting unit.  
+  - s\[class Id\]\[buffer distance\] - The percent of the total buffered area in the reporting unit occupied by the land cover class. For example, values in a field named "sfor100" would represent the percent of land occupied by the NLCD "Forest" class within all 100-meter buffers in the reporting unit.  
 
   - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*  
 
@@ -96,7 +96,7 @@ SPLCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, 
 
 - **SPLCP\_EXCA** - The raster area of the excluded classes within the Sample point features buffers in each reporting unit (zone) based on exclusions in the Land cover classification scheme.
 
-- **s\[class\]\[buffer distance\]\_A** - The area of the rasterized Sample point features buffer, by reporting unit, occupied by the land cover class (e.g. "sfor100\_A" is the name of the field for the metric representing the area of NLCD "Forest" class within the rasterized buffer area in each reporting unit).
+- **s\[class Id\]\[buffer distance\]\_A** - The area of the rasterized Sample point features buffer, by reporting unit, occupied by the land cover class (e.g. "sfor100\_A" is the name of the field for the metric representing the area of NLCD "Forest" class within the rasterized buffer area in each reporting unit).
 
 
 ## Intermediate Files Retained

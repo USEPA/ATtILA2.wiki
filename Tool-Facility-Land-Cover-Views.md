@@ -57,7 +57,7 @@ Counts the number of facilities in each reporting unit polygon that have less th
 
   - flcv\_TabArea - Tabulate Area output table using flcv\_ViewBuffer's ORIG\_FID field as the zone identifier and the **Land cover grid** as the raster to be summarized.
 
-  - flcv\_ViewLCP - Table containing the percentage of each facility's view buffer area composed of selected land cover classes. Additional fields in the attribute table include FLCV\_TOTA, FLCV\_EFFA, FLCV\_EXCA, and a separate field for each selected land cover class named, \[class\]\_Below.
+  - flcv\_ViewLCP - Table containing the percentage of each facility's view buffer area composed of selected land cover classes. Additional fields in the attribute table include FLCV\_TOTA, FLCV\_EFFA, FLCV\_EXCA, and a separate field for each selected land cover class named, \[class Id\]\_Below.
 
     - FLCV\_TOTA is the sum of the **Land cover grid** cell areas within the **View radius**.
 
@@ -65,11 +65,11 @@ Counts the number of facilities in each reporting unit polygon that have less th
 
     - FLCV\_EXCA is the sum of the **Land cover grid** cell areas within the **View radius** that are marked as "Excluded' in the **Land cover classification scheme** XML file.
 
-    - \[class\]\_Below is a binary field where land cover class percentage below **View threshold** = 1, and land cover class percentage at or above **View threshold** = 0.
+    - \[class Id\]\_Below is a binary field where land cover class percentage below **View threshold** = 1, and land cover class percentage at or above **View threshold** = 0.
 
   - flcv\_ViewLCP\_RUID - The flcv\_ViewLCP table with the **Reporting unit feature ID field** attached. The ID was obtained by a join with the flcv\_FacilityRUID table and the common 'ORIG\_FID' field.
 
-  - flcv\_ViewStats - Summary Statistics output table where each \[class\]\_Below field in the flcv\_ViewLCP\_RUID table is summed by Reporting unit feature ID.
+  - flcv\_ViewStats - Summary Statistics output table where each \[class Id\]\_Below field in the flcv\_ViewLCP\_RUID table is summed by Reporting unit feature ID.
 
   ***NOTE**: All filenames, with the exception of flcv\_TabArea, will  end in the string, '###\_X', where ### is the supplied **View radius**, and X is a generated incremental number to provide a unique filename. Flcv\_TabArea will not have the **View radius** in its filename.*
 

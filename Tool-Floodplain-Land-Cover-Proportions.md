@@ -56,7 +56,7 @@ FLCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 
 - **\[flcpField\]\_A** - The area of the rasterized floodplain within the reporting unit occupied by the land use class.
 
-- **f\[class\]\_A** - The area of the rasterized floodplain within the reporting unit occupied by the land cover class (e.g. "ffor\_A" is the name of the field for the metric representing the area of NLCD "Forest" class within the floodplain in the reporting unit).
+- **f\[class Id\]\_A** - The area of the rasterized floodplain within the reporting unit occupied by the land cover class (e.g. "ffor\_A" is the name of the field for the metric representing the area of NLCD "Forest" class within the floodplain in the reporting unit).
 
 
 ## Code Samples  

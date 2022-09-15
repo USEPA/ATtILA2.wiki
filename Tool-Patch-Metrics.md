@@ -63,27 +63,27 @@ Optionally, Mean Distance to Closest Patch (MDCP) within each reporting unit for
 
   - For default tool settings (e.g. no optional settings selected):  
   
-    - **\[class\]\_PLGP** - proportion of largest patch area to total patch area for the selected class within the reporting unit (e.g. "for\_PLGP" is the name of the field for the proportion of largest forest patch area to all forest area within the reporting unit for the NLCD "Forest" class).  
+    - **\[class Id\]\_PLGP** - proportion of largest patch area to total patch area for the selected class within the reporting unit (e.g. "for\_PLGP" is the name of the field for the proportion of largest forest patch area to all forest area within the reporting unit for the NLCD "Forest" class).  
 	
-    - **\[class\]\_NUM** - The number of distinct patches for the selected class within the reporting unit (e.g. "nat\_NUM" is the name of the field for the patch number metric for the NLCD "All natural land use" class).  
+    - **\[class Id\]\_NUM** - The number of distinct patches for the selected class within the reporting unit (e.g. "nat\_NUM" is the name of the field for the patch number metric for the NLCD "All natural land use" class).  
 	
-    - **\[class\]\_LRG** - The size in squared map units of the largest class patch within the reporting unit (e.g. "agr\_LRG" is the name of the field for the largest patch metric for the NLCD "All agriculture" class).  
+    - **\[class Id\]\_LRG** - The size in squared map units of the largest class patch within the reporting unit (e.g. "agr\_LRG" is the name of the field for the largest patch metric for the NLCD "All agriculture" class).  
 	
-    - **\[class\]\_AVG** - The average size in squared map units of all of the selected class patches within the reporting unit (e.g. "shb\_AVG" is the name of the field for the average patch metric for the NLCD "Shrubland" class).  
+    - **\[class Id\]\_AVG** - The average size in squared map units of all of the selected class patches within the reporting unit (e.g. "shb\_AVG" is the name of the field for the average patch metric for the NLCD "Shrubland" class).  
 	
-    - **\[class\]\_DENS** - The density of the selected class patches within the reporting unit given as the number of patches per square kilometer (e.g. "wtl\_DENS" is the name of the field for the patch density metric for the NLCD "All wetland" class).  
+    - **\[class Id\]\_DENS** - The density of the selected class patches within the reporting unit given as the number of patches per square kilometer (e.g. "wtl\_DENS" is the name of the field for the patch density metric for the NLCD "All wetland" class).  
 	
     - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*  
 	
-    - ***NOTE**: Only the \[class\]\_PLGP field name is presented in the **Report metrics for these classes**.*  
+    - ***NOTE**: Only the \[class Id\]\_PLGP field name is presented in the **Report metrics for these classes**.*  
 	
     - ***NOTE**: Output field names can be altered by [editing](<Utility-Create-or-Modify-Land-Cover-Classification>) the **Land cover classification file**.*  
 	
   - When the **MDCP** option is selected:  
   
-    - **\[class\]\_MDCP** - measures the shortest edge-to-edge distance between distinct patches and calculates the mean value in the reporting unit.  
+    - **\[class Id\]\_MDCP** - measures the shortest edge-to-edge distance between distinct patches and calculates the mean value in the reporting unit.  
 	
-    - ***NOTE**: The \[class\]\_MDCP field will populated with a value of -9999 when no patches of \[class\] are located in the reporting unit.*  
+    - ***NOTE**: The \[class Id\]\_MDCP field will populated with a value of -9999 when no patches of \[class Id\] are located in the reporting unit.*  
 
 
 ## Syntax
@@ -155,13 +155,13 @@ The purpose of this intermediate raster product is to identify individual patche
 
 - **PM\_EXCA** - The raster area of the excluded classes within each reporting unit (zone) based on exclusions in the Land cover classification scheme.  
 
-- **\[class\]\_PWN** - The number of patches of the selected class **with** a neighboring patch within the reporting unit (e.g. "for\_PWN" is the number of patches of the "Forest" class in the NLCD **with** at least one neighboring patch).  
+- **\[class Id\]\_PWN** - The number of patches of the selected class **with** a neighboring patch within the reporting unit (e.g. "for\_PWN" is the number of patches of the "Forest" class in the NLCD **with** at least one neighboring patch).  
 
-  - ***NOTE**: This value should equal the number of patches recorded in the \[class\]\_NUM field except for reporting units where the number of patches = 1 or 0. Reporting units with only one patch will have a zero value recorded in this field. Those with no patches will have a value of -9999.*  
+  - ***NOTE**: This value should equal the number of patches recorded in the \[class Id\]\_NUM field except for reporting units where the number of patches = 1 or 0. Reporting units with only one patch will have a zero value recorded in this field. Those with no patches will have a value of -9999.*  
   
-- **\[class\]\_PWON** - The number of patches of the selected class **without** a neighboring patch within the reporting unit (e.g. "for\_PWON" is the number of patches of the "Forest" class in the NLCD **without** a neighboring patch).  
+- **\[class Id\]\_PWON** - The number of patches of the selected class **without** a neighboring patch within the reporting unit (e.g. "for\_PWON" is the number of patches of the "Forest" class in the NLCD **without** a neighboring patch).  
 
-  - ***NOTE**: This value should be 0 for all reporting units with two or more patches recorded in the \[class\]\_NUM field,1 where only a single patch is reported, and -9999 for reporting units with no patches.* 
+  - ***NOTE**: This value should be 0 for all reporting units with two or more patches recorded in the \[class Id\]\_NUM field,1 where only a single patch is reported, and -9999 for reporting units with no patches.* 
 
 
 ## Code Samples  

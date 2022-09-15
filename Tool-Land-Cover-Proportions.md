@@ -71,7 +71,7 @@ Optionally, per capita area of selected land cover types within each reporting u
 	  
   - When the **PER CAPITA** option is selected:  
 	
-	  - **\[output field name\]\_PC** - The area (m²) per person of the land cover class by reporting unit.  
+	  - **\[class lcpField\]\_PC** or **p\[class Id\]\_PC** - The area (m²) per person of the land cover class by reporting unit.  
 
   - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** (.xml) with the [Land Cover Classification Editor](<Land-Cover-Classification-Editor>) (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
 
@@ -83,7 +83,7 @@ Optionally, per capita area of selected land cover types within each reporting u
 
 	- Choosing **AREAFIELDS** adds fields to record the raster area measurement of the selected land cover classes within each reporting unit. The field naming conventions is dependent on whether an lcpField is provided in the **Land cover classification file** (.xml):
 
-      - **\[class lcpField\]\_A** or **p\[class\]\_A** - The area of the rasterized reporting unit occupied by the land use class.
+      - **\[class lcpField\]\_A** or **p\[class Id\]\_A** - The area of the rasterized reporting unit occupied by the land use class.
 
   - Add Quality Assurance Fields
   

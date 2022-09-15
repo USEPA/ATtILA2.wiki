@@ -52,7 +52,7 @@ Calculates percentages of land cover types on slopes greater than a specified th
 	
 - Output field names are taken from the class element's lcspField attribute in the specified **Land cover classification file**. If the lcspField attribute is not provided, the following naming scheme applies (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details):  
 
-  - \[class\]SL\[slope threshold\] - The percent of the reporting unit occupied by the land cover class on slopes that are equal to or exceed the Slope threshold (e.g. "forSL9" is the name of the field for the metric representing the percent of NLCD "Forest" class on land at or above a threshold slope value of 9 within the reporting unit).  
+  - \[class Id\]SL\[slope threshold\] - The percent of the reporting unit occupied by the land cover class on slopes that are equal to or exceed the Slope threshold (e.g. "forSL9" is the name of the field for the metric representing the percent of NLCD "Forest" class on land at or above a threshold slope value of 9 within the reporting unit).  
   
   - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*  
   
@@ -106,7 +106,7 @@ The purpose of this intermediate raster product in the Land Cover on Slope Propo
 
 ## Area Fields
 
-- **\[class\]SL\[slope threshold\]\_A** - The area of the rasterized reporting unit occupied by the land cover class on slopes that are equal to or exceed the Slope threshold (e.g. "forSL9\_A" is the name of the field for the metric representing the area of NLCD "Forest" class on land at or above a threshold slope value of 9 within the reporting unit).
+- **\[class Id\]SL\[slope threshold\]\_A** - The area of the rasterized reporting unit occupied by the land cover class on slopes that are equal to or exceed the Slope threshold (e.g. "forSL9\_A" is the name of the field for the metric representing the area of NLCD "Forest" class on land at or above a threshold slope value of 9 within the reporting unit).
 
 
 ## Code Samples  

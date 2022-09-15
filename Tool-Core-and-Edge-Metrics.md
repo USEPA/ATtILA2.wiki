@@ -55,7 +55,7 @@ Calculates the edge-to-area ratio within each reporting unit for selected land c
 	
 - Output field names are taken from the class element's caemField attribute in the specified **Land cover classification file**. If the caemField attribute is not provided, the following naming scheme applies (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details):  
 
-  - \[class\]\_E2A\[edge width\] - The edge-to-area ratio for the land cover class within the reporting unit (e.g. "for\_E2A5" is the name of the field for the edge-to-area ratio metric for the NLCD "Forest" class when a five-cell edge width is used).  
+  - \[class Id\]\_E2A\[edge width\] - The edge-to-area ratio for the land cover class within the reporting unit (e.g. "for\_E2A5" is the name of the field for the edge-to-area ratio metric for the NLCD "Forest" class when a five-cell edge width is used).  
   
   - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*  
   
@@ -63,9 +63,9 @@ Calculates the edge-to-area ratio within each reporting unit for selected land c
   
 - To describe the amounts of core and edge within each reporting unit for each selected land cover class, two ancillary fields are provided in the **Output table**. These field names follow a naming scheme which involves class abbreviations. Refer to the Classes section of [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details. The ancillary field names in this **Output table** are as follows:  
 
-  - \[output field name\]\_COR\[edge width\] - The percent of the reporting unit comprised of core cells for the land cover class (e.g. "nat\_COR7" is the name of the field for the percent core metric for the NLCD "All natural land use" class when a seven-cell edge width is used).    
+  - \[class Id\]\_COR\[edge width\] - The percent of the reporting unit comprised of core cells for the land cover class (e.g. "nat\_COR7" is the name of the field for the percent core metric for the NLCD "All natural land use" class when a seven-cell edge width is used).    
 
-  - \[output field name\]\_COR\[edge width\] - The percent of the reporting unit comprised of edge cells for the land cover class (e.g. "hrbt\_EDG3" is the name of the field for the percent edge metric for the NLCD "All Herbaceous" class when a three-cell edge width is used).  
+  - \[class Id\]\_COR\[edge width\] - The percent of the reporting unit comprised of edge cells for the land cover class (e.g. "hrbt\_EDG3" is the name of the field for the percent edge metric for the NLCD "All Herbaceous" class when a three-cell edge width is used).  
 
 
 ## Syntax

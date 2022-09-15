@@ -14,13 +14,13 @@ To be edited.
 
   - **RU\_POP** - The population for the reporting unit.  
   
-  - **\[class\]\_PV\_C** -  The population count within the reporting unit with potential views of the selected class (e.g. "for\_PV\_C" is the name of the field for the population count within the reporting unit with potential views of forest land cover).   
+  - **\[class Id\]\_PV\_C** -  The population count within the reporting unit with potential views of the selected class (e.g. "for\_PV\_C" is the name of the field for the population count within the reporting unit with potential views of forest land cover).   
   
-  - **\[class\]\_PV\_P** - The proportion of the population within the reporting unit with potential views of the selected class (e.g. "for\_PV\_P" is the name of the field for the proportion of the population with potential views of forest land cover within the reporting unit).  
+  - **\[class Id\]\_PV\_P** - The proportion of the population within the reporting unit with potential views of the selected class (e.g. "for\_PV\_P" is the name of the field for the proportion of the population with potential views of forest land cover within the reporting unit).  
   
-  - **\[class\]\_MV\_C** - The population count within the reporting unit with zero or minimal views of the selected class (e.g. "for\_PV\_C" is the name of the field for the population count within the reporting unit with zero or minimal views of forest land cover). 
+  - **\[class Id\]\_MV\_C** - The population count within the reporting unit with zero or minimal views of the selected class (e.g. "for\_PV\_C" is the name of the field for the population count within the reporting unit with zero or minimal views of forest land cover). 
   
-  - **\[class\]\_MV\_P** - The proportion of the population within the reporting unit with zero or minimal views of the selected class (e.g. "for\_MV\_P" is the name of the field for the proportion of the population with zero or miminal views of forest land cover within the reporting unit). 
+  - **\[class Id\]\_MV\_P** - The proportion of the population within the reporting unit with zero or minimal views of the selected class (e.g. "for\_MV\_P" is the name of the field for the proportion of the population with zero or miminal views of forest land cover within the reporting unit). 
   
 
 ## Syntax  
@@ -44,15 +44,15 @@ PLCV (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 
 ## Intermediate Files
 
-- **plcv\_\[class\]\_ViewPatch\_\#** (raster) -
+- **plcv\_\[class Id\]\_ViewPatch\_\#** (raster) -
 
-- **plcv\_\[class\]\_ViewArea\_\#** (raster) - 
+- **plcv\_\[class Id\]\_ViewArea\_\#** (raster) - 
 
-- **plcv\_\[class\]\_ViewAreaPoly\_#** (vector) -
+- **plcv\_\[class Id\]\_ViewAreaPoly\_#** (vector) -
 
-- **plcv\_\[class\]\_ViewPopulation\_#** (raster) -
+- **plcv\_\[class Id\]\_ViewPopulation\_#** (raster) -
 
-- **plcv\_\[class\]\_ViewPopulationByRU\_#** (vector) -
+- **plcv\_\[class Id\]\_ViewPopulationByRU\_#** (vector) -
 
 
 ## Code Samples  
