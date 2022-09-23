@@ -46,6 +46,8 @@ To be edited.
       - **FLCP\_EFFA** - The effective raster area within a reporting unit's (zone) floodplain area after excluded classes have been removed. 
   
       - **FLCP\_EXCA** - The raster area of the excluded classes within a reporting unit's (zone) floodplain area based on exclusions in the **Land cover classification scheme**.  
+	  
+	  - **FLCP\_PCT** - The percentage of the reporting unit classified as floodplain.
 	
   - Retain Intermediate Layers Generated During Metric Calculation
   

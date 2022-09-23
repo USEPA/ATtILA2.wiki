@@ -57,21 +57,83 @@ Additionally, reporting unit boundaries can be selected to act as an absolute ba
 
   - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.  
 
-- The user may elect to [Add Quality Assurance Fields](#Quality-Assurance-Fields), [Add Area Fields](#Area-Fields) and/or [Retain Intermediate Layers Generated During Metric Processing](#Intermediate-Files-Retained).  
-
-  - Choosing to Retain Intermediate Layers saves the intermediate products to one of the following locations:  
-
-    - When output is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.  
-
-    - When ouput is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.  
-
 - Field names in the **Output table** follow this naming scheme:
 
-  - r\[class Id\]\[buffer distance\] - The percent of the total buffered area in the reporting unit occupied by the land cover class. For example, values in a field named "rfor100" would represent the percent of land occupied by the NLCD "Forest" class within all 100-meter buffers in the reporting unit.  
+  - **\[class rlcpField\]** or **r\[class Id\]\[buffer distance\]** - The percent of the total buffered area in the reporting unit occupied by the land cover class.
+  
+    - **\[class rlcpField\]** is used if an rlcpField attribute is provided in the class's element in the selected **Land cover classification file**.
+	
+	  - (e.g., **RiparianForest** for \<class Id="for" Name="Forest and Woody Wetland" filter="" rlcpField="RiparianForest"\>)
+	  
+	- **r\[class Id\]\[buffer distance\]** - is used if an rlcpField attribute is not provided. 
+	
+	  - (e.g., **rfor45** for \<class Id="for" Name="Forest and Woody Wetland" filter=""\> and a 45 meter buffer distance is used)  
 
   - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** with the [Land Cover Classification Editor](<Land-Cover-Classification-Editor>) (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
 
   - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*
+
+- In **Additional Options**, the user may elect to 'Add Quality Assurance Fields', 'Add Area Fields', and/or 'Retain Intermediate Layers Generated During Metric Processing'.
+
+  - Add Area Fields
+
+	- Choosing **AREAFIELDS** adds fields to record the raster area measurement of the selected land cover classes within each reporting unit. The field naming conventions is dependent on whether an rlcpField is provided in the **Land cover classification file**:
+
+      - **\[class rlcpField\]\_A** or **r\[class Id\]\[buffer distance\]\_A** - The area of the rasterized Stream features buffer, by reporting unit, occupied by the land cover class.
+
+  - Add Quality Assurance Fields
+  
+    - Choosing **QAFIELDS** adds a number of fields to the **Output table** to facilitate quality assurance checking.
+	
+	  - **RLCP\_OVER** - The percent overlap between the Stream features buffer areas in each reporting unit and the Land cover grid.
+
+      - **RLCP\_TOTA** - The total raster zonal area for all Stream features buffers in each reporting unit (zone) after the buffer areas have been rasterized.
+
+      - **RLCP\_EFFA** - The effective raster area of all Stream features buffers in each reporting unit (zone) after excluded classes have been removed.
+
+      - **RLCP\_EXCA** - The raster area of the excluded classes within the Stream features buffers in each reporting unit (zone) based on exclusions in the **Land cover classification scheme**.  
+	
+  - Retain Intermediate Layers Generated During Metric Calculation
+  
+    - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated:
+    
+	  - **rlcp\_Stream\_Lines\_intersect\#** (vector) - if a line theme is supplied.
+
+      - **rlcp\_Stream\_Lines\_buffer\#** (vector) - if a line theme is supplied.
+
+      - **rlcp\_Stream\_Lines\_2ndintersect\#** (vector) - if a line theme is supplied.
+
+      - **rlcp\_Stream\_Lines\_finalOutput\#** (vector) - if a line theme is supplied.
+
+      - **rlcp\_Stream\_Polygons\_intersect\#** (vector) - if a polygon theme is supplied.
+
+      - **rlcp\_Stream\_Polygons\_buffer\#** (vector) - if a polygon theme is supplied.
+
+      - **rlcp\_Stream\_Polygons\_2ndintersect\#** (vector) - if a polygon theme is supplied.
+
+      - **rlcp\_Stream\_Polygons\_finalOutput\#** (vector) - if a polygon theme is supplied.
+
+      - **rlcp\_mergeOutput\#** (vector) - 
+
+      - **rlcp\_Buffer45Meters0\_preErase\#** (vector) -
+
+      - **rlcp\_erasePolygons\#** (vector) - 
+
+      - **rlcp\_Buffer\[buffer distance\]\#** (vector) - A polygon feature class containing all Stream features buffered by the selected buffer distance within each reporting unit. 
+
+      - **rlcpTabArea\#** (table) - A table of areas corresponding to the values in the Land cover raster within each reporting unit. 
+	  
+	  - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
+	  
+	  - ***NOTE**: The appended number may not be the same for all intermediate products saved during a tool run. Running a tool with different input options can result in different intermediate products being produced. If a tool is run more than once using the same output workspace, different number suffixes may be generated depending on the files already present in the output workspace.*
+	
+	- Intermediate products are saved to one of the following locations:
+    
+	  - When the **Output table** is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
+    
+	  - When the **Output table** is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
+	  
+	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.*
 
 
 ## Syntax
@@ -93,48 +155,6 @@ RLCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 | Processing\_cell\_size (Optional) | The Processing cell size for the zonal operation.<br><br> The default Processing cell size is the cell size of the input raster land cover data. Optionally, the user may select a different cell size. | Analysis cell size |
 | Snap\_raster (Optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing.<br><br> The default Snap raster is the Land cover grid. | Raster Layer |
 | Select\_options | Three tool options are available to provide additional information:<br><br> <ul> <li>Add Quality Assurance Fields - Adds area fields to the Output table to facilitate quality assurance checking.</li> <li>Add Area Fields for All Land Cover Classes - Adds fields to the Output table that includes the areas of each land cover class and combination class selected.</li> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |
-
-
-## Fields Added
-
-- **RLCP\_OVER** - The percent overlap between the Stream features buffer areas in each reporting unit and the Land cover grid.
-
-- **RLCP\_TOTA** - The total raster zonal area for all Stream features buffers in each reporting unit (zone) after the buffer areas have been rasterized.
-
-- **RLCP\_EFFA** - The effective raster area of all Stream features buffers in each reporting unit (zone) after excluded classes have been removed.
-
-- **RLCP\_EXCA** - The raster area of the excluded classes within the Stream features buffers in each reporting unit (zone) based on exclusions in the **Land cover classification scheme**.
-
-- **r\[class Id\]\[buffer distance\]\_A** - The area of the rasterized Stream features buffer, by reporting unit, occupied by the land cover class (e.g. "rfor100\_A" is the name of the field for the metric representing the area of NLCD "Forest" class within the rasterized buffer area in each reporting unit).
-
-
-## Intermediate Files Retained
-
-- **rlcp\_Stream\_Lines\_intersect\#** (vector) - if a line theme is supplied.
-
-- **rlcp\_Stream\_Lines\_buffer\#** (vector) - if a line theme is supplied.
-
-- **rlcp\_Stream\_Lines\_2ndintersect\#** (vector) - if a line theme is supplied.
-
-- **rlcp\_Stream\_Lines\_finalOutput\#** (vector) - if a line theme is supplied.
-
-- **rlcp\_Stream\_Polygons\_intersect\#** (vector) - if a polygon theme is supplied.
-
-- **rlcp\_Stream\_Polygons\_buffer\#** (vector) - if a polygon theme is supplied.
-
-- **rlcp\_Stream\_Polygons\_2ndintersect\#** (vector) - if a polygon theme is supplied.
-
-- **rlcp\_Stream\_Polygons\_finalOutput\#** (vector) - if a polygon theme is supplied.
-
-- **rlcp\_mergeOutput\#** (vector) - 
-
-- **rlcp\_Buffer45Meters0\_preErase\#** (vector) -
-
-- **rlcp\_erasePolygons\#** (vector) - 
-
-- **rlcp\_Buffer\[buffer distance\]\#** (vector) - A polygon feature class containing all Stream features buffered by the selected buffer distance within each reporting unit. The name of the intermediate feature class has the prefix "rlcp\_Buffer" followed by the buffer distance, then a number (e.g. rlcp\_Buffer1000, rlcp\_Buffer1001, rlcp\_Buffer500, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and results saved to the same output location.
-
-- **rlcpTabArea\#** (table) - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "rlcpTabArea" followed by a number (e.g. rlcpTabArea0, rlcpTabArea1, rlcpTabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
 
 
 ## Code Samples  

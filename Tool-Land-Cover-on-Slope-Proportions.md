@@ -52,7 +52,7 @@ Calculates percentages of land cover types on slopes greater than a specified th
 	
     - **\[class Id\]\_SL\[slope threshold\]** - is used if an lcospField attribute is not provided. 
 	
-	  - (e.g., **agr_SL3** for \<class Id="agr" Name="Agriculture" filter=""\>) 
+	  - (e.g., **agr_SL3** for \<class Id="agr" Name="Agriculture" filter=""\> and a 3 percent slope threshold is used) 
   
   - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** with the [Land Cover Classification Editor](<Land-Cover-Classification-Editor>) (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
 

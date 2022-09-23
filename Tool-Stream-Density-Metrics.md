@@ -45,29 +45,39 @@ In addition to the default metrics, length and density metrics can be calculated
 
   - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.  
 
-- The user may elect to [Retain Intermediate Layers Generated During Metric Processing](#intermediate-files-retained).  
-
-  - Choosing to Retain Intermediate Layers saves the intermediate products to one of the following locations:  
-
-    - When output is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.  
-
-    - When ouput is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.  
-
 - Field names in the **Output table** follow this naming scheme:  
 
   - For default tool settings (e.g. no optional settings selected):  
 
-    - AREAKM2 - The area of the reporting unit in km².  
+    - **AREAKM2** - The area of the reporting unit in km².  
 
-    - STRMKM - The total length of **Stream feature** lines in km within the reporting unit.  
+    - **STRMKM** - The total length of **Stream feature** lines in km within the reporting unit.  
 
-    - STRMDENS - The density of **Stream feature** lines in km/km² within the reporting unit.  
+    - **STRMDENS** - The density of **Stream feature** lines in km/km² within the reporting unit.  
 
-  - When the option to report metrics by **Stream order field** is selected, separate fields are generated for each metric/class combination. For example, if the **Stream order field** contains five classes of streams, then five STRMDENS metrics will appear in the **Output table**--one for each stream class. Each of these fields appears in the **Output table** by the field aliases listed below. To view the field names with the appended classes rather than the aliases, open the table, select the Table Options dropdown, and uncheck Show Field Aliases:  
+  - When the option to report metrics by **Stream order field** is selected, separate fields are generated for each metric/order combination. The metric/order field naming convention is described above.
+	
+- In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing'.
 
-    - STRMKM - The total length of **Stream feature** lines for each class in the **Stream order field** within the reporting unit.  
+  - Retain Intermediate Layers Generated During Metric Calculation
+  
+    - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated:
+	
+	  - **sdm\_\[Reporting unit feature\]\#** (vector) - A polygon feature class containing reporting units with a new area field in km².
 
-    - STRMDENS - The density of **Stream feature** lines for each class in the **Stream order field** within the reporting unit.
+      - **sdm\_StrByRU\#** (vector) - A line feature class with Stream features intersected with reporting units.
+	
+	  - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
+	  
+	  - ***NOTE**: The appended number may not be the same for all intermediate products saved during a tool run. Running a tool with different input options can result in different intermediate products being produced. If a tool is run more than once using the same output workspace, different number suffixes may be generated depending on the files already present in the output workspace.*
+  
+    - Intermediate products are saved to one of the following locations:
+    
+	  - When the **Output table** is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
+    
+	  - When the **Output table** is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
+	  
+	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.* 
 
 
 ## Syntax
@@ -82,13 +92,6 @@ SDM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Stream\_feature, Outp
 | Output\_table | The output reporting unit metrics table to be created.<br><br> It is recommended that the Output table be saved either within a file geodatabase. | Table |
 | Stream\_order\_field (Optional) | The field in the Stream feature layer that contains the stream order for each feature.<br><br> It may be an integer or a string data type.<br><br> The values in this field must not contain spaces or special characters.<br><br> As order code values are appended to output field names, care should be taken not to exceed the limit for field name size set by output table type. | Field |
 | Select\_options (Optional) | One tool option is available to provide additional information:<br><br> <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |
-
-
-## Intermediate Files Retained
-
-- **sdm\_\[Reporting unit feature\]\#** (vector) - A polygon feature class containing reporting units with a new area field in km². The name of the intermediate feature class has the prefix "sdm\_\[Reporting unit feature\]" followed by a number (e.g. sdm\_Watersheds0, sdm\_Watersheds1, sdm\_Watersheds2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.
-
-- **sdm\_StrByRU\#** (vector) - A line feature class with Stream features intersected with reporting units. The name of the intermediate feature class has the prefix "sdm\_StrByRU" followed by a number (e.g. sdm\_StrByRU0, sdm\_StrByRU1, sdm\_StrByRU2, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.
 
 
 ## Code Samples  
