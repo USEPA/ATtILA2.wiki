@@ -33,7 +33,7 @@ Additionally, reporting unit boundaries can be selected to act as an absolute ba
 
   - Schemes for common land cover datasets are included with ATtILA. Supplied schemes may be designated as either "ALL" or "LAND" (e.g. NLCD 2001 ALL vs. NLCD 2001 LAND). Schemes designated as "ALL" include all land cover classes in the metric calculations, while those designated as "LAND" include only terrestrial land cover classes, with non-terrestrial land cover classes such as water and snow/ice excluded. More information about each of the classification schemes supplied with ATtILA may be found in [Supplied Land Cover Classification Schemas](<Supplied-Land-Cover-Classification-Schemas>).  
 
-  - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file** (.xml). Refer to [Land Cover Classification](<Land-Cover-Classification>) for more information.  
+  - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file**. Refer to [Land Cover Classification](<Land-Cover-Classification>) for more information.  
 
   - ***NOTE**: When a classification scheme with excluded land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit.*   
 
@@ -55,13 +55,13 @@ Additionally, reporting unit boundaries can be selected to act as an absolute ba
 
     - When ouput is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.  
 
-- Output field names are taken from the class element's splcpField attribute in the specified **Land cover classification file**. If the splcpField attribute is not provided, the following naming scheme applies (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details):  
+- Field names in the **Output table** follow this naming scheme: 
 
   - s\[class Id\]\[buffer distance\] - The percent of the total buffered area in the reporting unit occupied by the land cover class. For example, values in a field named "sfor100" would represent the percent of land occupied by the NLCD "Forest" class within all 100-meter buffers in the reporting unit.  
 
-  - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*  
+  - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** with the [Land Cover Classification Editor](<Land-Cover-Classification-Editor>) (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
 
-  - ***NOTE**: Output field names can be altered by [editing](<Utility-Create-or-Modify-Land-Cover-Classification>) the **Land cover classification file**.*  
+  - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.* 
 
 
 ## Syntax
@@ -94,7 +94,7 @@ SPLCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, 
 
 - **SPLCP\_EFFA** - The effective raster area of all Sample point features buffers in each reporting unit (zone) after excluded classes have been removed.
 
-- **SPLCP\_EXCA** - The raster area of the excluded classes within the Sample point features buffers in each reporting unit (zone) based on exclusions in the Land cover classification scheme.
+- **SPLCP\_EXCA** - The raster area of the excluded classes within the Sample point features buffers in each reporting unit (zone) based on exclusions in the **Land cover classification scheme**.
 
 - **s\[class Id\]\[buffer distance\]\_A** - The area of the rasterized Sample point features buffer, by reporting unit, occupied by the land cover class (e.g. "sfor100\_A" is the name of the field for the metric representing the area of NLCD "Forest" class within the rasterized buffer area in each reporting unit).
 

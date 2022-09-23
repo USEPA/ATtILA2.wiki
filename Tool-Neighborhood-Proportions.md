@@ -12,6 +12,36 @@ An optional secondary raster can be created which reclassifies those values into
 To be edited.
 
 
+
+- In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing'.
+
+  - Retain Intermediate Layers Generated During Metric Calculation
+  
+    - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated:
+	
+	  - **np\_BurnIn\#** (raster) - Only saved if the **Burn in areas of excluded values** option is selected.
+
+      - **\[class name\]\_\[neighborhood width\]x\[neighborhood width\]_Prox\#** (raster) -
+
+      - **\[class name\]\_\[neighborhood width\]x\[neighborhood width\]_ProxCnt\#** (raster) -
+
+      - **\[class name\]\_\[neighborhood width\]x\[neighborhood width\]_ProxZone\#** (raster) - Only saved if the **Create zone raster** option is selected. 
+	  
+	  - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
+	  
+	  - ***NOTE**: The appended number may not be the same for all intermediate products saved during a tool run. Running a tool with different input options can result in different intermediate products being produced. If a tool is run more than once using the same output workspace, different number suffixes may be generated depending on the files already present in the output workspace.*
+
+      - ***NOTE**: The ending number for the output filenames is assigned only when the geoprocessing option 'Allow geoprocessing tools to overwrite existing datasets' setting is not selected and the tool option, **Overwrite existing outputs** is also unselected.*
+	  
+	- Intermediate products are saved to one of the following locations:
+    
+	  - When the **Output table** is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
+    
+	  - When the **Output table** is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
+	  
+	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.*
+
+
 ## Syntax
 
 NP (Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classification\_file, Generate\_output\_for\_these\_classes, Neighborhood\_width, {Burn\_in\_areas\_of\_excluded\_values}, Burn\_in\_value, Minimum\_patch\_size\_for\_burn\_in, {Create\_zone\_raster}, Zone\_proportion\_bins, {Overwrite\_existing\_outputs}, Output\_workspace, {Select\_options})
@@ -31,19 +61,6 @@ NP (Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classif
 | Overwrite\_existing\_outputs (Optional) | Controls whether this tool can overwrite existing files when run.<br><br> <ul> <li>false - Existing files will not be overwritten. This is the default.</li> <li>true - Existing files will be overwritten.</li> </ul> <br><br> CAUTION: Selecting to overwrite existing outputs will ignore existing settings in the project's geoprocessing options. If the project currently does not allow overwriting existing files, the 'Geoprocessing > Allow geoprocessing tools to overwrite existing datasets option' will be set to TRUE while the tool is running. Upon completion, the user is urged to confirm that the original setting has been restored in the geoprocessing options.<br><br> Overwrite existing outputs will name output rasters using preset ATtILA defaults.<br><br> If Overwrite existing outputs is not selected, a number will be appended to the preset default filename to make it unique in the workspace. The number starts at 0 and is incremented until it is unique. | Boolean |  
 | Output\_workspace | The path to the geodatabase. | Workspace |  
 | Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li> </ul> | Multiple Value |  
-
-
-## Intermediate Files
-
-- **np\_BurnIn\#** (raster) - 
-
-- **\[class name\]\_\[neighborhood width\]x\[neighborhood width\]_Prox\#** (raster) -
-
-- **\[class name\]\_\[neighborhood width\]x\[neighborhood width\]_ProxCnt\#** (raster) -
-
-- **\[class name\]\_\[neighborhood width\]x\[neighborhood width\]_ProxZone\#** (raster) - Only saved if the 'Create zone raster' option is selected. 
-
-***NOTE**: The ending number for the output filenames is assigned only when the geoprocessing option 'Allow geoprocessing tools to overwrite existing datasets' setting is not selected and the tool option, 'Overwrite existing outputs' is also unselected.*
 
 
 ## Code Samples  

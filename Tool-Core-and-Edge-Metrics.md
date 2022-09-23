@@ -31,7 +31,7 @@ Calculates the edge-to-area ratio within each reporting unit for selected land c
 
   - Schemes for common land cover datasets are included with ATtILA. Supplied schemes may be designated as either "ALL" or "LAND" (e.g. NLCD 2001 ALL vs. NLCD 2001 LAND). Schemes designated as "ALL" include all land cover classes in reporting unit area calculations, while those designated as "LAND" include only terrestrial land cover classes, with non-terrestrial land cover classes such as water and snow/ice excluded. More information about each of the classification schemes supplied with ATtILA may be found in [Supplied Land Cover Classification Schemas](<Supplied-Land-Cover-Classifications>).  
   
-  - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file** (.xml). Refer to [Land Cover Classification](<Land-Cover-Classification>) for more information.  
+  - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file**. Refer to [Land Cover Classification](<Land-Cover-Classification>) for more information.  
   
   - ***NOTE**: When a classification scheme with excluded land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit.*  
   
@@ -43,32 +43,67 @@ Calculates the edge-to-area ratio within each reporting unit for selected land c
   
   - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase.  
   
-  - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.  
-  
-- The user may elect to [Add Quality Assurance Fields](#quality-assurance-fields) and/or [Retain Intermediate Layers Generated During Metric Processing](#intermediate-files).  
-
-  - Choosing to Retain Intermediate Layers saves the intermediate products to one of the following locations:
-  
-    - When output is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.  
+  - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.   
 	
-    - When ouput is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.  
+- Field names in the **Output table** follow this naming scheme:  
+
+  - **\[class caemField\]** or **\[class Id\]\_E2A\[edge width\]** - The edge-to-area ratio for the land cover class within the reporting unit.  
+  
+    - **\[class caemField\]** is used if a caemField attribute is provided in the class's element in the selected **Land cover classification file**.
 	
-- Output field names are taken from the class element's caemField attribute in the specified **Land cover classification file**. If the caemField attribute is not provided, the following naming scheme applies (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details):  
-
-  - \[class Id\]\_E2A\[edge width\] - The edge-to-area ratio for the land cover class within the reporting unit (e.g. "for\_E2A5" is the name of the field for the edge-to-area ratio metric for the NLCD "Forest" class when a five-cell edge width is used).  
+	  - (e.g. **FOREST_EdgeRatio** for \<class Id="for" Name="Forest Land Cover" filter="" caemField="FOREST_EdgeRatio"\>)
+	  
+	- **\[class Id\]\_E2A\[edge width\]** - is used if a caemField attribute is not provided.
+	
+	  - (e.g. **for\_E2A5** for \<class Id="for" Name="Forest Land Cover" filter=""\> and a five-cell edge width is used)
   
-  - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*  
-  
-  - ***NOTE**: Output field names can be altered by [editing](<Utility-Create-or-Modify-Land-Cover-Classification>) the **Land cover classification file**.*  
-  
-- To describe the amounts of core and edge within each reporting unit for each selected land cover class, two ancillary fields are provided in the **Output table**. These field names follow a naming scheme which involves class abbreviations. Refer to the Classes section of [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details. The ancillary field names in this **Output table** are as follows:  
+  - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** with the [Land Cover Classification Editor](<Land-Cover-Classification-Editor>) (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
 
-  - \[class Id\]\_COR\[edge width\] - The percent of the reporting unit comprised of core cells for the land cover class (e.g. "nat\_COR7" is the name of the field for the percent core metric for the NLCD "All natural land use" class when a seven-cell edge width is used).    
+  - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.* 
+  
+- To describe the amounts of core and edge within each reporting unit for each selected land cover class, two ancillary fields are provided in the **Output table**. These field names follow the same naming scheme regarding the caemField class attribute in the **Land cover classification file** as described above. The ancillary field names in this **Output table** are as follows:  
 
-  - \[class Id\]\_COR\[edge width\] - The percent of the reporting unit comprised of edge cells for the land cover class (e.g. "hrbt\_EDG3" is the name of the field for the percent edge metric for the NLCD "All Herbaceous" class when a three-cell edge width is used).  
+  - **\[class caemField\]\_COR\[edge width\]** or **\[class Id\]\_COR\[edge width\]** - The percent of the reporting unit comprised of core cells for the land cover class.    
+
+  - **\[class caemField\]\_COR\[edge width\]** or **\[class Id\]\_COR\[edge width\]** - The percent of the reporting unit comprised of edge cells for the land cover class.  
+
+- In **Additional Options**, the user may elect to 'Add Quality Assurance Fields', and/or 'Retain Intermediate Layers Generated During Metric Processing'.  
+
+  - Add Quality Assurance Fields
+  
+    - Choosing **QAFIELDS** adds a number of fields to the **Output table** to facilitate quality assurance checking.
+
+      - **CAEM\_OVER** - The percent overlap between the **Reporting unit feature** layer and the **Land cover grid** for each reporting unit.
+  
+      - **CAEM\_TOTA** - The total raster zonal area for each reporting unit (zone) after the **Reporting unit feature** layer has been rasterized.
+  
+      - **CAEM\_EFFA** - The effective raster area of each reporting unit (zone) after excluded classes have been removed. 
+  
+      - **CAEM\_EXCA** - The raster area of the excluded classes within each reporting unit (zone) based on exclusions in the **Land cover classification scheme**.  
+	
+  - Retain Intermediate Layers Generated During Metric Calculation
+  
+    - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated:
+	
+	  - **caem\_Raster\[class name\]\[edge width\]\_\#** (raster) - Rasters created for each class selected in the **Report metrics for these classes** parameter of the tool with reclassed values corresponding to the following scheme: 1 = Excluded, 2 = Other, 3 = Edge, 4 = Core.
+
+      - **caem\_TabArea\[class name\]\[edge width\]\_\#** (table) - A table of areas corresponding to the values in the **caem\_Raster\[class name\]\[edge width\]\_\#** within each reporting unit.
+	  
+	  - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
+	  
+	  - ***NOTE**: The appended number may not be the same for all intermediate products saved during a tool run. Running a tool with different input options can result in different intermediate products being produced. If a tool is run more than once using the same output workspace, different number suffixes may be generated depending on the files already present in the output workspace.*
+	
+	- Intermediate products are saved to one of the following locations:
+    
+	  - When the **Output table** is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
+    
+	  - When the **Output table** is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
+	  
+	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.*
 
 
 ## Syntax
+
 CAEM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classification\_file, Report\_metrics\_for\_these\_classes, Edge\_width, Output\_table, {Processing\_cell\_size}, {Snap\_raster}, Select\_options, {Reduce\_land\_cover\_grid\_to\_smallest\_recommended\_size})
 
 | Parameter | Explanation | Data Type |
@@ -79,31 +114,12 @@ CAEM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 | Land\_cover\_classification\_scheme | The land cover classification schemes included in ATtILA and a User Defined option.<br><br> The default schemes correspond to common input land cover datasets. Two schemes are supplied for each dataset included in ATtILA:<br><br>  <ul> <li>\{DATASET NAME\} ALL - includes all land cover types in the grid with no exclusions.</li> <li>\{DATASET NAME\} LAND - excludes non-terrestrial land cover types.</li> </ul> | String |  
 | Land\_cover\_classification\_file | The full pathname to the user-defined .xml file for custom or non-standard land cover classification schemes.<br><br> Pathname is automatically filled when a default scheme is selected. | File |  
 | Report\_metrics\_for\_these\_classes | A list of the land cover classes and metric combinations for processing.<br><br> Check the box to calculate metrics for each land cover class and/or combination class desired within the reporting units. | Multiple Value |  
-| View\_radius | The radius of the view neighborhood, measured in number of grid cells.<br><br> The input must be an integer value. | Long |  
 | Edge\_width | The width of the edge, measured in number of grid cells.<br><br> The input must be an integer value. | Long |
 | Output\_table | The output reporting unit metrics table to be created.<br><br> It is recommended that the Output table be saved within a file geodatabase. | Table |
 | Processing\_cell\_size (Optional) | The Processing cell size for the zonal operation.<br><br> The default Processing cell size is the cell size of the input raster land cover data. Optionally, the user may select a different cell size. | Analysis cell size |
 | Snap\_raster (Optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing.<br><br> The default Snap raster is the Land cover grid. | Raster Layer |  
 | Select\_options | Three tool options are available to provide additional information:<br><br> <ul> <li>Add Quality Assurance Fields - Adds area fields to the Output table to facilitate quality assurance checking.</li> <li>Add Area Fields for All Land Cover Classes - Adds fields to the Output table that includes the areas of each land cover class and combination class selected.</li> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |  
 | Reduce\_land\_cover\_grid\_to\_smallest\_recommended\_size (Optional) | Specifies whether the Land cover grid extent will be clipped to that of the Reporting unit feature layer during processing.<br><br> <ul> <li>false - The Land cover grid will not be clipped. This is the default.</li> <li>true - The Land cover grid will be clipped. This option may save processing time if the Land cover grid extent is larger than the extent of the Reporting unit feature layer.</li> </ul> | Boolean |  
-
-
-## Intermediate Files
-
-- **caem\_Raster\[class name\]\[edge width\]\_\#** (raster) - Rasters created for each class selected in the "Report metrics for these classes" parameter of the tool, with reclassed values corresponding to the following scheme: 1 - Excluded, 2 - Other, 3 - Edge, 4 - Core. The names of the intermediate rasters have the prefix "caem\_Raster" followed by the land cover class abbreviation, the edge width, an underscore, and another number (e.g. caem\_Rasterfor3\_0, caem\_Rasterwtlt3_\0, caem\_Rasterfor3\_1, etc.). The final number in the file name is added when the raster is saved in order to give each raster a unique name when the tool is executed more than once with results saved to the same output location.
-
-- **caem\_TabArea\[class name\]\[edge width\]\_\#** (table) - A table of areas corresponding to the values in the caem\_Raster\* within each reporting unit. The name of the intermediate table has the prefix "caem\_TabArea" followed by the land cover class abbreviation, the edge width, an underscore, and another number (e.g. caem\_TabAreafor3\_0, caem\_TabAreawtlt3\_0, caem\_TabAreafor3\_1, etc.). The suffix corresponds to the suffix in the caem\_Raster\*, and, like the raster suffix, is added to give each table a unique name when multiple classes are selected in the tool and when the tool is executed more than once with results saved to the same output location.
-
-
-## Quality Assurance Fields
-
-- **CAEM\_OVER** - The percent raster overlap between the rasterized Reporting unit feature layer and the Land cover grid for each reporting unit when both are in the same coordinate system.
-
-- **CAEM\_TOTA** - The total raster zonal area for each reporting unit (zone) after the Reporting unit feature layer has been rasterized.
-
-- **CAEM\_EFFA** - The effective raster area of each reporting unit (zone) after excluded classes have been removed.
-
-- **CAEM\_EXCA** - The raster area of the excluded classes within each reporting unit (zone) based on exclusions in the Land cover classification scheme.
 
 
 ## Code Samples  

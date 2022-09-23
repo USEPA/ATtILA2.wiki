@@ -12,6 +12,37 @@ The kernel density operation uses the Planar option for calculations. For accura
 To be edited.
 
 
+
+
+- In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing'.
+
+  - Retain Intermediate Layers Generated During Metric Calculation
+  
+    - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated:
+	
+	  - **id\_\[Road\_feature\]\_Prj\_#** - A copy of the **Road feature** projected into the **Output Coordinate System**. This feature class is only produced if the coordinate system for the **Road feature** is different than the **Output Coordinate System**.
+
+      - **id\_\[Road\_feature\]\_SglPrt\_#** - A copy of the **Road feature** or **id\_\[Road\_feature\]\_Prj\_#** feature class with any multipart features separated into singlepart features. This feature class is only produced when the optional **Merge divided roads** selection is checked.
+
+      - **id\_\[Road\_feature\]\_Merged\_#** - A copy of **id\_\[Road\_feature\]\_SglPrt\_#** where matched pairs of divided road lanes within the **Merge distance** are combined into single-line road features. If a **Merge field** was supplied, only parallel, proximate roads of equal classification were merged. Road features with a value of 0 (zero) in the **Merge field** are locked, and were not merged. If the **Merge field** parameter was left blank, all parallel roads within the specified distance were merged. This feature class is only produced when the optional **Merge divided roads** selection is checked.
+
+      - **id\_\[Road\_feature\]\_UnSplit\_#** - A feature class where input line features with coincident endpoints are aggregated into a single unsplit line. Depending on the tool options selected, the input line source is one of the following: **Road feature**, **id\_\[Road\_feature\]\_Prj\_#**, or **id\_\[Road\_feature\]\_Merged\_#**.
+
+      - **id\_\[Road\_feature\]\_Intersections\_#** - A point feature class showing locations of all road intersections. This feature class is produced by performing an Intersect operation on  **id\_\[Road\_feature\]\_UnSplit\_#** with itself, and then deleting all identical points based on the "Shape" field.
+	
+	  - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
+	  
+	  - ***NOTE**: The appended number may not be the same for all intermediate products saved during a tool run. Running a tool with different input options can result in different intermediate products being produced. If a tool is run more than once using the same output workspace, different number suffixes may be generated depending on the files already present in the output workspace.*
+  
+    - Intermediate products are saved to one of the following locations:
+    
+	  - When the **Output table** is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
+    
+	  - When the **Output table** is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
+	  
+	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.*
+
+
 ## Syntax  
 
 ID (Road\_feature, \{Merge\_divided\_roads\}, \{Merge\_field\}, Merge\_distance, Output\_Coordinate\_System, Density\_raster\_cell\_size, Density\_raster\_search\_radius, Density\_raster\_area\_units, Output\_raster, \{Select\_options\})
@@ -28,20 +59,6 @@ ID (Road\_feature, \{Merge\_divided\_roads\}, \{Merge\_field\}, Merge\_distance,
 | Density\_raster\_area\_units | The area units of the output density values. | String |  
 | Output\_raster | The output intersection density raster.<br><br> It is always a floating point raster. | Raster Dataset |  
 | Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li> </ul> | Multiple Value |    
-
-
-## Intermediate Files
-
-- **id\_\[Road\_feature\]\_Prj\_#** -
-
-- **id\_\[Road\_feature\]\_SglPrt\_#** -
-
-- **id\_\[Road\_feature\]\_Merged\_#** -
-
-- **id\_\[Road\_feature\]\_UnSplit\_#** -
-
-- **id\_\[Road\_feature\]\_Intersections\_#** -
-
 
 
 ## Code Samples  

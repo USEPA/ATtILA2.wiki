@@ -57,14 +57,6 @@ Diversity metrics quantify landscape composition. These metrics are influenced b
   
   - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.  
   
-- The user may elect to [Add Quality Assurance Fields](#quality-assurance-fields) and/or [Retain Intermediate Layers Generated During Metric Processing](#intermediate-files).  
-
-  - Choosing to Retain Intermediate Layers saves the intermediate products to one of the following locations:  
-  
-    - When output is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.  
-	
-    - When ouput is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.  
-	
 - Field names in the **Output table** are as follows:  
 
   - H - The Shannon-Weiner index metric for the reporting unit.  
@@ -74,6 +66,32 @@ Diversity metrics quantify landscape composition. These metrics are influenced b
   - C - The Simpson's index metric for the reporting unit.  
   
   - S - The simple diversity metric for the reporting unit.  
+
+- In **Additional Options**, the user may elect to 'Add Quality Assurance Fields', and/or 'Retain Intermediate Layers Generated During Metric Processing'.  
+
+  - Add Quality Assurance Fields
+  
+    - Choosing **QAFIELDS** adds a number of fields to the **Output table** to facilitate quality assurance checking. 
+	  
+	  - **LCD\_OVER** - The percent overlap between the **Reporting unit feature** layer and the **Land cover grid** for each reporting unit.
+	
+  - Retain Intermediate Layers Generated During Metric Calculation
+  
+    - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated: 
+	
+	  - **lcd\_TabArea\#** (table) - A table of areas corresponding to the values in the Land cover raster within each reporting unit.
+	  
+	  - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
+	  
+	  - ***NOTE**: The appended number may not be the same for all intermediate products saved during a tool run. Running a tool with different input options can result in different intermediate products being produced. If a tool is run more than once using the same output workspace, different number suffixes may be generated depending on the files already present in the output workspace.*
+
+    - Intermediate products are saved to one of the following locations:
+    
+	  - When the **Output table** is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
+    
+	  - When the **Output table** is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
+	  
+	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.*  
 
 
 ## Syntax
@@ -89,16 +107,6 @@ LCD (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Ou
 | Processing\_cell\_size (Optional) | The Processing cell size for the zonal operation.<br><br> The default Processing cell size is the cell size of the input raster land cover data. Optionally, the user may select a different cell size. | Analysis Cell Size |
 | Snap\_raster (Optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing.<br><br> The default Snap raster is the Land cover grid. | Raster Layer |  
 | Select\_options | Two tool options are available to provide additional information:<br><br> <ul> <li>Add Quality Assurance Fields - Adds area fields to the Output table to facilitate quality assurance checking.</li> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |  
-
-
-## Intermediate Files
-
-- **lcd\_TabArea\#** (table) - A table of areas corresponding to the values in the Land cover raster within each reporting unit. The name of the intermediate table has the prefix "lcd\_TabArea" followed by a number (e.g. lcd\_TabArea0, lcd\_TabArea1, lcd\_TabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
-
-
-## Quality Assurance Fields
-
-- **LCD\_OVER** - The percent overlap between the Reporting unit feature layer and the Land cover grid for each reporting unit.
 
 
 ## Code Samples  

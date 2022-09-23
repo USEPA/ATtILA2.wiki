@@ -33,7 +33,7 @@ Optionally, Mean Distance to Closest Patch (MDCP) within each reporting unit for
 
   - Schemes for common land cover datasets are included with ATtILA. Supplied schemes may be designated as either "ALL" or "LAND" (e.g. NLCD 2001 ALL vs. NLCD 2001 LAND). Schemes designated as "ALL" include all land cover classes in reporting unit area calculations, while those designated as "LAND" include only terrestrial land cover classes, with non-terrestrial land cover classes such as water and snow/ice excluded. More information about each of the classification schemes supplied with ATtILA may be found in [Supplied Land Cover Classification Schemas](<Supplied-Land-Cover-Classification-Schemas>).
 
-  - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file** (.xml). Refer to [Land Cover Classification](<Land-Cover-Classification>) for more information.  
+  - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file**. Refer to [Land Cover Classification](<Land-Cover-Classification>) for more information.  
   
   - ***NOTE**: When a classification scheme with excluded land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit.*  
   
@@ -50,18 +50,8 @@ Optionally, Mean Distance to Closest Patch (MDCP) within each reporting unit for
   - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase.  
   
   - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.  
-  
-- The user may elect to [Add Quality Assurance Fields](#quality-assurance-fields) and/or [Retain Intermediate Layers Generated During Metric Processing](#intermediate-files).  
 
-  - Choosing to Retain Intermediate Layers saves the intermediate products to one of the following locations:  
-  
-    - When output is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.  
-	
-    - When ouput is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.  
-	
-- Field names in the **Output table** follow this naming scheme:  
-
-  - For default tool settings (e.g. no optional settings selected):  
+- Field names in the **Output table** follow this naming scheme:   
   
     - **\[class Id\]\_PLGP** - proportion of largest patch area to total patch area for the selected class within the reporting unit (e.g. "for\_PLGP" is the name of the field for the proportion of largest forest patch area to all forest area within the reporting unit for the NLCD "Forest" class).  
 	
@@ -71,19 +61,67 @@ Optionally, Mean Distance to Closest Patch (MDCP) within each reporting unit for
 	
     - **\[class Id\]\_AVG** - The average size in squared map units of all of the selected class patches within the reporting unit (e.g. "shb\_AVG" is the name of the field for the average patch metric for the NLCD "Shrubland" class).  
 	
-    - **\[class Id\]\_DENS** - The density of the selected class patches within the reporting unit given as the number of patches per square kilometer (e.g. "wtl\_DENS" is the name of the field for the patch density metric for the NLCD "All wetland" class).  
+    - **\[class Id\]\_DENS** - The density of the selected class patches within the reporting unit given as the number of patches per square kilometer (e.g. "wtl\_DENS" is the name of the field for the patch density metric for the NLCD "All wetland" class).   
 	
-    - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*  
+    - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** with the [Land Cover Classification Editor](<Land-Cover-Classification-Editor>) (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
+
+    - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.* 
 	
-    - ***NOTE**: Only the \[class Id\]\_PLGP field name is presented in the **Report metrics for these classes**.*  
-	
-    - ***NOTE**: Output field names can be altered by [editing](<Utility-Create-or-Modify-Land-Cover-Classification>) the **Land cover classification file**.*  
+	- ***NOTE**: Only the **\[class Id\]\_PLGP** field name is presented in the **Report metrics for these classes**.* 
 	
   - When the **MDCP** option is selected:  
   
     - **\[class Id\]\_MDCP** - measures the shortest edge-to-edge distance between distinct patches and calculates the mean value in the reporting unit.  
 	
-    - ***NOTE**: The \[class Id\]\_MDCP field will populated with a value of -9999 when no patches of \[class Id\] are located in the reporting unit.*  
+    - ***NOTE**: The **\[class Id\]\_MDCP** field will populated with a value of -9999 when no patches of \[class Id\] are located in the reporting unit.*  
+  
+- In **Additional Options**, the user may elect to 'Add Quality Assurance Fields', and/or 'Retain Intermediate Layers Generated During Metric Processing'.  
+
+  - Add Quality Assurance Fields
+  
+    - Choosing **QAFIELDS** adds a number of fields to the **Output table** to facilitate quality assurance checking. 
+	  
+	  - **PM\_OVER** - The percent overlap between the **Reporting unit feature** layer and the **Land cover grid** for each reporting unit.  
+
+      - **PM\_TOTA** - The total raster zonal area for each reporting unit (zone) after the **Reporting unit feature** layer has been rasterized.  
+
+      - **PM\_EFFA** - The effective raster area of each reporting unit (zone) after excluded classes have been removed.  
+
+      - **PM\_EXCA** - The raster area of the excluded classes within each reporting unit (zone) based on exclusions in the **Land cover classification scheme**.  
+	
+  - Retain Intermediate Layers Generated During Metric Calculation
+  
+    - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated: 
+	
+	  - **pm\_\[class Id\]\_PatchRast\#** (raster) - Rasters created for each class selected in the **Report metrics for these classes** parameter of the tool with values corresponding to the following scheme: \-9999 = Excluded, 0 = Other, and 1 thru n = a numbered patch.
+
+        - The processes involved in creating this raster are as follows:
+ 
+          1. Reclass the input land cover grid so that cells representing the selected class = 3, cells with values marked as excluded = -9999, and all other land cover cells = 0.
+          1. If a **Maximum separation** value is NOT provided: Assign unique values to each distinct clump of class cells by use of the regiongroup command using the eight neighbor rule to determine connectivity.
+          1. If a **Maximum separation** value is provided: Create a single value class raster by setting to NULL cells in the reclassed raster with values less than 3. Use a euclidean distance operation on the class patch/NULL raster to buffer the classes out by the supplied maximum separation distance. Assign unique values to each distinct clump of class cells by use of the regiongroup command using the eight neighbor rule to determine connectivity. Trim the buffered regiongroup patches to the original boundaries of the patch clumps by use of the con statement and the reclass grid (if it's a patch in the reclass grid (i.e., its value = 3) assign it the regiongroup number, else leave the other values (-9999, 0) alone.
+          1. If a **Minimum patch size** value is provided: Eliminate all patches below the **Minimum patch size** (i.e., any regiongroup patch with COUNT field entry less than the **Minimum patch size**, set its VALUE field entry to 0).
+          1. Add the excluded class areas back to the raster if any are indicated.
+
+      - **pm\_\[class Id\]\_PatchPoly\#** (vector) - A polygon feature class of all patches of \[class Id\] derived from the **pm\_\[class Id\]\_PatchRast\#** using the Raster to Polygon conversion operation. The Simplify polygons option was unchecked to force the polygon edges to conform to the cell boundaries of the input raster. The gridcode field contains the unique identifier for each distinct patch.
+
+      - **pm\_\[class Id\]\_PatchPoly\_Diss\#** (vector) - A polygon feature class of all patches of \[class Id\] after performing a Dissolve on the **pm\_\[class Id\]\_PatchPoly\#** feature class using gridcode as the dissolve field. Gridcode is the unique identifier for each distinct patch.
+
+        - ***NOTE**: Due to the complex pattern of some patches, the dissolve function may not create a single multipart polygon for each distinct patch. A quick check to see if duplicate values are found in the gridcode field by using either the Frequency tool or by the field Summarize... option.*  
+  
+      - **pm\_\[class Id\]\_PatchCentroids\#** (vector) - A point feature class depicting the cell centroids of cells delimiting patches in the **pm\_\[class Id\]\_PatchRast\#** raster with the unique patch identifier found in the grid\_code field.
+	  
+	  - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
+	  
+	  - ***NOTE**: The appended number may not be the same for all intermediate products saved during a tool run. Running a tool with different input options can result in different intermediate products being produced. If a tool is run more than once using the same output workspace, different number suffixes may be generated depending on the files already present in the output workspace.*
+
+    - Intermediate products are saved to one of the following locations:
+    
+	  - When the **Output table** is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
+    
+	  - When the **Output table** is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
+	  
+	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.*
 
 
 ## Syntax
@@ -106,62 +144,6 @@ PM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Lan
 | Snap\_raster (Optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing.<br><br> The default Snap raster is the Land cover grid. | Raster Layer |  
 | Select\_options | Two tool options are available to provide additional information:<br><br> <ul> <li>Add Quality Assurance Fields - Adds area fields to the Output table to facilitate quality assurance checking.</li> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |  
 | Reduce\_land\_cover\_grid\_to\_smallest\_recommended\_size (Optional) | Specifies whether the Land cover grid extent will be clipped to that of the Reporting unit feature layer during processing.<br><br> <ul> <li>false - The Land cover grid will not be clipped. This is the default.</li> <li>true - The Land cover grid will be clipped. This option may save processing time if the Land cover grid extent is larger than the extent of the Reporting unit feature layer.</li> </ul> | Boolean |  
-
-
-## Intermediate Files
-
-- **pm\_\[class name\]\_PatchRast\#** (raster) - Rasters created for each class selected in the **Report metrics for these classes** parameter of the tool, with values corresponding to the following scheme:  
-
-  - \-9999 - Excluded  
-  
-  - 0 - Other  
-  
-  - 1 - n, a unique number assigned to each distinct patch of the selected class
-
-The names of the intermediate rasters have the prefix "pm\_" followed by the land cover class abbreviation, the suffix "\_PatchRast", and another number (e.g. pm\_wtl\_PatchRast0, pm\_wtl\_PatchRast1, pm\_wtl\_PatchRast2, etc.). The final number in the file name is added when the raster is saved in order to give each raster a unique name when the tool is executed more than once with results saved to the same output location.
-
-The processes involved in creating this raster are as follows:
- 
-   1. Reclass the input land cover grid so that cells representing the selected class = 3), cells with values marked as excluded = -9999, and all other land cover cells = 0.
-   1. If a **Maximum separation** value is NOT provided:
-      1. Assign unique values to each distinct clump of class cells by use of the regiongroup command. Use the eight neighbor rule to determine connectivity.
-   1. If a **Maximum separation** value is provided:
-      1. Create a single value class raster by setting to NULL cells in the reclassed raster with values less than 3.
-      1. Use a euclidean distance operation on the class patch and NULL raster to buffer the classes out by the supplied maximum separation distance.
-      1. Assign unique values to each distinct clump of class cells by use of the regiongroup command. Use the eight neighbor rule to determine connectivity.
-      1. Trim the buffered regiongroup patches to the original boundaries of the patch clumps by use of the con statement and the reclass grid (if it's a patch in the reclass grid (value = 3) assign it the regiongroup number, else leave the other values (-9999, 0) alone).
-   1. If a **Minimum patch size** value is provided:
-      1. Eliminate all patches below the **Minimum patch size** (any regiongroup value with a value in the COUNT field less than the **Minimum patch size**, set its value to 0.
-   1. Add the excluded class areas back to the raster if any are indicated.
-
-The purpose of this intermediate raster product is to identify individual patches, non-patch areas, and excluded land cover cells for metric calculations.
-
-- **pm\_\[class name\]\_PatchPoly\#** (vector) - A polygon feature class of all patches of \[class name\] derived from the pm\_\[class name\_PatchRast using the Raster to Polygon conversion operation. The Simplify polygons option was unchecked to force the polygon edges to conform to the cell boundaries of the input raster. The gridcode field contains the unique identifier for each distinct patch. The name of the intermediate feature class has the prefix "pm\_" followed by the land cover class abbreviation, the suffix "\_PatchPoly", and another number (e.g. pm\_wtl\_PatchPoly0, pm\_wtl\_PatchPoly1, pm\_wtl\_PatchPoly2, etc.). The final number in the file name is added when the feature class is saved in order to give each feature class a unique name when the tool is executed more than once with results saved to the same output location.  
-
-- **pm\_\[class name\]\_PatchPoly\_Diss\#** (vector) - A polygon feature class of all patches of \[class name\] after performing a Dissolve on the pm\_\[class name\_PatchPoly feature class using gridcode as the dissolve field. Gridcode is the unique identifier for each distinct patch. The name of the intermediate feature class has the prefix "pm\_" followed by the land cover class abbreviation, the suffix "\_PatchPoly\_Diss", and another number (e.g. pm\_wtl\_PatchPoly\_Diss0, pm\_wtl\_PatchPoly\_Diss1, pm\_wtl\_PatchPoly\_Diss2, etc.). The final number in the file name is added when the feature class is saved in order to give each feature class a unique name when the tool is executed more than once with results saved to the same output location.
-
-  - ***NOTE**: Due to the complex pattern of some patches, the dissolve function may not create a single multipart polygon for each distinct patch. A quick check to see if duplicate values are found in the gridcode field by using either the Frequency tool or by the field Summarize... option.*  
-  
-- **pm\_\[class name\]\_PatchCentroids\#** (vector) - A point feature class depicting the cell centroids of cells delimiting patches in the pm\_\[class name\]\_PatchRast\* raster with the unique patch identifier found in the grid\_code field. The name of the intermediate feature class has the prefix "pm\_" followed by the land cover class abbreviation, the suffix "\_PatchCentroids", and another number (e.g. pm\_wtl\_PatchCentroids0, pm\_wtl\_PatchCentroids1, pm\_wtl\_PatchCentroids2, etc.). The final number in the file name is added when the feature class is saved in order to give each feature class a unique name when the tool is executed more than once with results saved to the same output location.
-
-
-## Quality Assurance Fields
-
-- **PM\_OVER** - The percent overlap between the Reporting unit feature layer and the Land cover grid for each reporting unit.  
-
-- **PM\_TOTA** - The total raster zonal area for each reporting unit (zone) after the Reporting unit feature layer has been rasterized.  
-
-- **PM\_EFFA** - The effective raster area of each reporting unit (zone) after excluded classes have been removed.  
-
-- **PM\_EXCA** - The raster area of the excluded classes within each reporting unit (zone) based on exclusions in the Land cover classification scheme.  
-
-- **\[class Id\]\_PWN** - The number of patches of the selected class **with** a neighboring patch within the reporting unit (e.g. "for\_PWN" is the number of patches of the "Forest" class in the NLCD **with** at least one neighboring patch).  
-
-  - ***NOTE**: This value should equal the number of patches recorded in the \[class Id\]\_NUM field except for reporting units where the number of patches = 1 or 0. Reporting units with only one patch will have a zero value recorded in this field. Those with no patches will have a value of -9999.*  
-  
-- **\[class Id\]\_PWON** - The number of patches of the selected class **without** a neighboring patch within the reporting unit (e.g. "for\_PWON" is the number of patches of the "Forest" class in the NLCD **without** a neighboring patch).  
-
-  - ***NOTE**: This value should be 0 for all reporting units with two or more patches recorded in the \[class Id\]\_NUM field,1 where only a single patch is reported, and -9999 for reporting units with no patches.* 
 
 
 ## Code Samples  

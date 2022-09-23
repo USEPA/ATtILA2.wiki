@@ -28,36 +28,56 @@ In addition to the default metrics, the tool optionally calculates population ch
   - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase.  
   
   - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.  
-  
-- The user may elect to [Retain Intermediate Layers Generated During Metric Processing](#intermediate-files).  
 
-  - Choosing to Retain Intermediate Layers saves the intermediate products to one of the following locations:  
-  
-    - When output is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.  
-	
-    - When ouput is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.  
-	
 - Field names in the **Output table** follow this naming scheme:  
 
   - For default tool settings (e.g. no optional settings selected):  
   
-    - AREAKM2 - The area of the reporting unit in km².  
+    - **AREAKM2** - The area of the reporting unit in km².  
 	
-    - popCount (ALIAS: SUM\_intPop) - The estimated total population within the reporting unit derived by area weighting the population values within each **Census feature** polygon that intersects with the reporting unit and summing the area-weighted values.  
+    - **POPCNT** - The estimated total population within the reporting unit derived by area weighting the population values within each **Census feature** polygon that intersects with the reporting unit and summing the area-weighted values.  
 	
-    - POPDENS - The estimated population density in persons per km² within the reporting unit derived by dividing popCount by AREAKM2.  
+    - **POPDENS** - The estimated population density in persons per km² within the reporting unit derived by dividing **POPCNT** by **AREAKM2**.  
 	
   - When the **POPCHG** option is selected:  
   
-    - popCount\_1 (ALIAS: SUM\_intPop) - The estimated total population within the reporting unit derived by area weighting the population values within each **Census feature** polygon (Time 1) that intersects with the reporting unit and summing the area-weighted values.  
+    - **POPCNT\_T1** - The estimated total population within the reporting unit derived by area weighting the population values within each **Census feature** polygon (Time 1) that intersects with the reporting unit and summing the area-weighted values.  
 	
-    - POPDENS\_1 - The estimated population density in persons per km² within the reporting unit derived by dividing popCount\_1 by AREAKM2.  
+    - **POPDENS\_T1** - The estimated population density in persons per km² within the reporting unit derived by dividing **POPCNT\_T1** by **AREAKM2**.  
 	
-    - popCount\_2 (ALIAS: SUM\_intPop) - The estimated total population within the reporting unit derived by area weighting the population values within each **Census T2 feature** polygon (Time 2) that intersects with the reporting unit and summing the area-weighted values.  
+    - **POPCNT\_T2** - The estimated total population within the reporting unit derived by area weighting the population values within each **Census T2 feature** polygon (Time 2) that intersects with the reporting unit and summing the area-weighted values.  
 	
-    - POPDENS\_2 - The estimated population density in persons per km² within the reporting unit derived by dividing popCount\_2 by AREAKM2.  
+    - **POPDENS\_T2** - The estimated population density in persons per km² within the reporting unit derived by dividing **POPCNT\_T2** by **AREAKM2**.  
 	
-    - POPCHG - The estimate percent change in population from Time 1 to Time 2.
+    - **POPCHG** - The estimate percent change in population from Time 1 to Time 2.
+  
+- In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing'.
+
+  - Retain Intermediate Layers Generated During Metric Calculation
+  
+    - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated:
+	
+	  - **pdm\_\[Reporting unit feature\]\_\#** (vector) - A polygon feature class containing reporting units with a new area field in km² (AREAKM2).  
+
+      - **pdm\_\[Census feature\]\_\#** (vector) - A polygon feature class of all census polygons with fields containing population, polygon area, and population density within the census polygons.
+
+      - **pdm\_intersectOutput\_\#** (vector) - A polygon feature class with Census features intersected with reporting units.
+
+      - **pdm\_summaryTable\_\#** (table) - A table of the number of intersected Census feature polygons and the sums of the area-weighted population counts within each reporting unit.
+
+      - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
+	  
+	  - ***NOTE**: The appended number may not be the same for all intermediate products saved during a tool run. Running a tool with different input options can result in different intermediate products being produced. If a tool is run more than once using the same output workspace, different number suffixes may be generated depending on the files already present in the output workspace.*
+	  
+	  - ***NOTE**: If the optional **POPCHG** is selected, some intermediate products will have a "**T1**" or "**T2**" designation added to their filenames to indicate whether the products were generated for the population density calculations at Time 1 or Time 2.*
+  
+    - Intermediate products are saved to one of the following locations:
+    
+	  - When the **Output table** is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
+    
+	  - When the **Output table** is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
+	  
+	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.* 
 
 
 ## Syntax
@@ -75,17 +95,6 @@ PDM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Census\_feature, Popu
 | Census\_T2\_feature | The optional vector polygon dataset (Census time 2) that contains population data for the comparison date.<br><br> It may be the same feature layer as Census feature. | Feature Layer |
 | Population\_T2\_field | The field in the Census feature layer that contains population data for the comparison date. | Field |
 | Select\_options (Optional) | One tool option is available to provide additional information:<br><br> <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |
-
-
-## Intermediate Files
-
-- **pdm\_\[Reporting unit feature\]\#** (vector) - A polygon feature class containing reporting units with a new area field in km². The name of the intermediate feature class has the prefix "pdm\_" followed by a the name of the Reporting unit feature, then followed by a number (e.g. pdm\_WI\_Counties0, pdm\_HUC120, pdm\_HUC121, etc.). The number is appended when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.  
-
-- **pdm\_\[Census feature\]\#** (vector) - A polygon feature class of all census polygons with fields containing population, polygon area, and population density within the census polygons. The name of the intermediate feature class has the prefix "pdm\_" followed by the name of the Census feature, then followed by a number (e.g. pdm\_AK\_2000\_tracts0, pdm\_census20100, pdm\_census 2010\_10, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.  
-
-- **pdm\_intersectOutput\#** (vector) - A polygon feature class with Census features intersected with reporting units. The name of the intermediate feature class has the prefix "pdm\_intersectOutput" followed by a number (e.g. pdm\_intersectOutput0, pdm\_intersectOutput\_10, pdm\_intersectOutput\_20, etc.). The number suffix is added when the feature class is saved in order to give each successive feature class a unique name when the tool is executed more than once and the results saved to the same output location.  
-
-- **pdm\_summaryTable\#** (table) - A table of the number of intersected Census feature polygons and the sums of the area-weighted population counts within each reporting unit. The name of the intermediate table has the prefix "pdm\_summaryTable" followed by a number (e.g. pdm\_summaryTable0, pdm\_summaryTable\_10, pdm\_summaryTable\_20, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
 
 
 ## Code Samples  

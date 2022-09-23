@@ -2,13 +2,16 @@
 
 ## Summary  
 
-Estimates the percentage of the population in each reporting unit that have potential views of selected land cover classes within a given distance from their location and creates an output table. A land cover class is visible if it is found within the neighborhood defined by the View radius and in a group of cells larger than or equal to the Minimum visible patch size. The Minimum visible patch size and View radius are provided by the user.  
+Estimates the percentage of the population in each reporting unit that have potential views of selected land cover classes within a given distance from their location and creates an output table. A land cover class is visible if it is found within the neighborhood defined by the View radius and in a group of cells larger than or equal to the Minimum visible patch size. The Minimum visible patch size and View radius are provided by the user. The neighborhood is circular in shape.  
 
 Additional fields for total population count within the reporting unit, the total population count in the reporting unit with potential views, the total population count in the reporting unit without potential views, and the percentage of the total population in the reporting unit without potential views are also output.  
 
 ## Usage  
 
 To be edited.
+
+
+
 
 - Field names in the **Output table** are as follows:  
 
@@ -21,6 +24,40 @@ To be edited.
   - **\[class Id\]\_MV\_C** - The population count within the reporting unit with zero or minimal views of the selected class (e.g. "for\_PV\_C" is the name of the field for the population count within the reporting unit with zero or minimal views of forest land cover). 
   
   - **\[class Id\]\_MV\_P** - The proportion of the population within the reporting unit with zero or minimal views of the selected class (e.g. "for\_MV\_P" is the name of the field for the proportion of the population with zero or miminal views of forest land cover within the reporting unit). 
+  
+  - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** with the [Land Cover Classification Editor](<Land-Cover-Classification-Editor>) (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
+
+  - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.* 
+	
+  - ***NOTE**: Only the **\[class Id\]\_PV\_C** field name is presented in the **Report metrics for these classes**.* 
+
+- In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing'.
+
+  - Retain Intermediate Layers Generated During Metric Calculation
+  
+    - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated:
+	
+	  - **plcv\_\[class Id\]\_ViewPatch\_\#** (raster) - Rasters created from the **Land cover grid** for each class selected in the **Report metrics for these classes** parameter of the tool with reclassed values corresponding to the following scheme: 1 = \[class Id\], 0 = Other.
+
+      - **plcv\_\[class Id\]\_ViewArea\_\#** (raster) - 
+
+      - **plcv\_\[class Id\]\_ViewAreaPoly\_#** (vector) -
+
+      - **plcv\_\[class Id\]\_ViewPopulation\_#** (raster) -
+
+      - **plcv\_\[class Id\]\_ViewPopulationByRU\_#** (vector) -
+	  
+	  - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
+	  
+	  - ***NOTE**: The appended number may not be the same for all intermediate products saved during a tool run. Running a tool with different input options can result in different intermediate products being produced. If a tool is run more than once using the same output workspace, different number suffixes may be generated depending on the files already present in the output workspace.*
+  
+    - Intermediate products are saved to one of the following locations:
+    
+	  - When the **Output table** is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
+    
+	  - When the **Output table** is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
+	  
+	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.* 
   
 
 ## Syntax  
@@ -35,24 +72,11 @@ PLCV (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 | Land\_cover\_classification\_scheme | The land cover classification schemes included in ATtILA and a User Defined option.<br><br> The default schemes correspond to common input land cover datasets. Two schemes are supplied for each dataset included in ATtILA:<br><br>  <ul> <li>\{DATASET NAME\} ALL - includes all land cover types in the grid with no exclusions.</li> <li>\{DATASET NAME\} LAND - excludes non-terrestrial land cover types.</li> </ul> | String |  
 | Land\_cover\_classification\_file | The full pathname to the user-defined .xml file for custom or non-standard land cover classification schemes.<br><br> Pathname is automatically filled when a default scheme is selected. | File |  
 | Report\_metrics\_for\_these\_classes | A list of the land cover classes and metric combinations for processing.<br><br> Check the box to calculate metrics for each land cover class and/or combination class desired within the reporting units. | Multiple Value |  
-| View\_radius | The radius of the view neighborhood, measured in number of grid cells.<br><br> The input must be an integer value. | Long |  
+| View\_radius | The radius of the view neighborhood, measured in number of grid cells. The neighborhood is circular in shape.<br><br> The input must be an integer value. | Long |  
 | Minimum\_visible\_patch\_size | The minimum patch size, measured in number of grid cells, necessary to be considered a visible patch.<br><br> Connectivity is defined within the immediate eight-cell neighborhood. Cells of the same class to the right, left, above, below, or diagonal to each other are considered as part of the same patch.<br><br> The input must be an integer value. | Long |  
 | Population\_raster | The raster dataset that contains population data.<br><br> The grid input can be either an integer or floating-point raster layer. | Raster Layer |  
 | Output\_table | The output reporting unit metrics table to be created.<br><br> It is recommended that the Output table be saved within a file geodatabase. | Table |  
 | Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li> </ul> | Multiple Value |  
-
-
-## Intermediate Files
-
-- **plcv\_\[class Id\]\_ViewPatch\_\#** (raster) -
-
-- **plcv\_\[class Id\]\_ViewArea\_\#** (raster) - 
-
-- **plcv\_\[class Id\]\_ViewAreaPoly\_#** (vector) -
-
-- **plcv\_\[class Id\]\_ViewPopulation\_#** (raster) -
-
-- **plcv\_\[class Id\]\_ViewPopulationByRU\_#** (vector) -
 
 
 ## Code Samples  
