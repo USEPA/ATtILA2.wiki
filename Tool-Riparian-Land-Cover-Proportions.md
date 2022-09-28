@@ -77,7 +77,7 @@ Additionally, reporting unit boundaries can be selected to act as an absolute ba
 
   - Add Area Fields
 
-	- Choosing **AREAFIELDS** adds fields to record the raster area measurement of the selected land cover classes within each reporting unit. The field naming conventions is dependent on whether an rlcpField is provided in the **Land cover classification file**:
+	- Choosing **AREAFIELDS** adds fields to record the raster area measurement of the selected land cover classes within the buffer area in each reporting unit. The field naming conventions is dependent on whether an rlcpField is provided in the **Land cover classification file**:
 
       - **\[class rlcpField\]\_A** or **r\[class Id\]\[buffer distance\]\_A** - The area of the rasterized Stream features buffer, by reporting unit, occupied by the land cover class.
 
@@ -91,37 +91,49 @@ Additionally, reporting unit boundaries can be selected to act as an absolute ba
 
       - **RLCP\_EFFA** - The effective raster area of all Stream features buffers in each reporting unit (zone) after excluded classes have been removed.
 
-      - **RLCP\_EXCA** - The raster area of the excluded classes within the Stream features buffers in each reporting unit (zone) based on exclusions in the **Land cover classification scheme**.  
+      - **RLCP\_EXCA** - The raster area of the excluded classes within the Stream features buffers in each reporting unit (zone) based on exclusions in the **Land cover classification scheme**.
+
+      - **rBUFF\[buffer distance]** - The percentage of the reporting unit comprised of the Stream features buffer area.	  
 	
   - Retain Intermediate Layers Generated During Metric Calculation
   
     - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated:
+	
+	  - **rlcp\_Dissolve\_[Buffer distance\]\_\#** (vector) - Copy of the **Reporting unit feature** dissolved on the **Reporting unit ID field**. This feature class is only produced if duplicate values are found in the **Reporting unit ID field**.
+	
+	  - Intermediates when **Enforce reporting unit boundaries** = TRUE
+	  
+	    - **rlcp\_\[Input stream feature name\]** (vector) - A copy of the input stream feature with any Z-Values and M-Values removed from its vertices. This feature class is only produced if the input stream feature has Z or M values. 
     
-	  - **rlcp\_Stream\_Lines\_intersect\#** (vector) - if a line theme is supplied.
+	    - **rlcp\_\[Input stream feature name\]\_intersect\#** (vector) -  Copy of an input stream feature intersected with **Reporting unit feature**. This step assigns the Reporting Unit's ID value to the input features and eliminates segments outside of the reporting unit boundaries. The **Reporting unit ID field** is also renamed to **new\[Reporting unit ID field\]**.
 
-      - **rlcp\_Stream\_Lines\_buffer\#** (vector) - if a line theme is supplied.
+        - **rlcp\_\[Input stream feature name\]\_buffer\#** (vector) - Copy of **rlcp\_\[Input stream feature name\]\_intersect\#** buffered to the **Buffer distance**. The attribute table will retain the **new\[Reporting unit ID field\]** field.
 
-      - **rlcp\_Stream\_Lines\_2ndintersect\#** (vector) - if a line theme is supplied.
+        - **rlcp\_\[Input stream feature name\]\_2ndintersect\#** (vector) - Copy of **rlcp\_\[Input stream feature name\]\_buffer\#** intersected with **Reporting unit feature**. This step assigns the Reporting Unit's ID value to the buffer areas and eliminates segments outside of the reporting unit boundaries. The attribute table will now contain both the original **Reporting unit ID field** and the **new\[Reporting unit ID field\]**. If only one input in **Stream features** is provided, the features with matching values in **Reporting unit ID field** and the **new\[Reporting unit ID field\]** are dissolved by reporting unit. Features without matching values are eliminated. This dissolved feature class is the final output, **rlcp\_Buffer\[buffer distance\]\#**, if only one input in **Stream features** is provided.
 
-      - **rlcp\_Stream\_Lines\_finalOutput\#** (vector) - if a line theme is supplied.
+        - **rlcp\_\[Input stream feature name\]\_finalOutput\#** (vector) - Dissolved features of **rlcp\_\[Input stream feature name\]\_2ndintersect\#** where the values in the **Reporting unit ID field** equaled those in the **new\[Reporting unit ID field\]**. This results in buffer areas that fall outside of the input feature's reporting unit being eliminated. This feature class is only produced if more than one **Stream features** themes are supplied.
 
-      - **rlcp\_Stream\_Polygons\_intersect\#** (vector) - if a polygon theme is supplied.
+        - **rlcp\_mergeOutput\#** (vector) - This feature class is produced by merging all **rlcp\_\[Input stream feature name\]\_finalOutput\#** layers together. This feature class is only produced if more than one **Stream features** themes are supplied. If no polygon features are provided in the **Stream features**, this layer is then dissolved by the **Reporting unit ID field** to produce the final output, **rlcp\_Buffer\[buffer distance\]\#**.
 
-      - **rlcp\_Stream\_Polygons\_buffer\#** (vector) - if a polygon theme is supplied.
+        - **rlcp\_Buffer45Meters0\_preErase\#** (vector) -  This feature class is produced by dissolving the **rlcp\_mergeOutput\#** by reporting unit ID. It is only produced if more than one **Stream features** themes are supplied and at least one is a polygon layer.
 
-      - **rlcp\_Stream\_Polygons\_2ndintersect\#** (vector) - if a polygon theme is supplied.
+        - **rlcp\_erasePolygons\#** (vector) - This feature class is produced by merging all polygon input stream features into one layer. When present, the final output, **rlcp\_Buffer\[buffer distance\]\#**, is produced by eraseing areas in **rlcp\_Buffer45Meters0\_preErase\#** with it. This feature class is only produced if more than one **Stream features** themes are supplied and at least one is a polygon layer. 
+		
+	  - Intermediates when **Enforce reporting unit boundaries** = FALSE:
+	  
+	    - **rlcp\_\[Input stream feature name\]\_Buffer\#** (vector) - Copy of features in the **\[Input stream feature name\]** buffered to the **Buffer distance**. The attribute table will contain fields from the **Sample point features**, the buffer distance (**BUFF_DIST**), and a field named, 'ORIG_FID'. To eliminate unnecessary features before buffering, only features in the **\[Input stream feature name\]** that are within the **Buffer distance** of features in **Reporting unit feature** are retained.
+		
+		- **rlcp\_Merge\#** (vector) - This feature class is produced by merging all **rlcp\_\[Input stream feature name\]\_Buffer\#** layers together. The merge operation wil also be performed even if there is only one input. In that instance, the merge will create a copy of the buffer theme without any unnecessary fields. It is essentially a FeatureClassToFeatureClass operation with fieldMappings.
+		
+		- **rlcp\_Intersect\#** (vector) -  A polygon feature class with **rlcp\_Merge\#** intersected with **Reporting unit feature**. This step assigns the Reporting Unit's ID value to the buffer zones and eliminates buffer areas outside of the reporting unit boundaries.
+		
+		- **rlcp\_ErasePolygons\#** (vector) - This feature class is produced by merging all polygon **Stream features**. It is only produced if more than one **Stream features** themes are polygon layers.
+		
+		- **rlcp\_Erase\#** (vector) - This feature class is produced by erasing the sections of **rlcp\_Intersect\#** that occur within the interior of any polygon input stream feature. It is only produced if **Stream features** contains at least one polygon layer.
+	    
+      - **rlcp\_Buffer\[buffer distance\]\#** (vector) - A polygon feature class containing all Stream features buffered by the selected buffer distance within each reporting unit merged by **Reporting unit ID field**.
 
-      - **rlcp\_Stream\_Polygons\_finalOutput\#** (vector) - if a polygon theme is supplied.
-
-      - **rlcp\_mergeOutput\#** (vector) - 
-
-      - **rlcp\_Buffer45Meters0\_preErase\#** (vector) -
-
-      - **rlcp\_erasePolygons\#** (vector) - 
-
-      - **rlcp\_Buffer\[buffer distance\]\#** (vector) - A polygon feature class containing all Stream features buffered by the selected buffer distance within each reporting unit. 
-
-      - **rlcpTabArea\#** (table) - A table of areas corresponding to the values in the Land cover raster within each reporting unit. 
+      - **rlcpTabArea\#** (table) - A table of areas corresponding to the values in the **Land cover grid** occuring in the buffer area within each reporting unit.
 	  
 	  - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
 	  

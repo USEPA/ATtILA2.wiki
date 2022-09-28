@@ -89,15 +89,15 @@ Additionally, reporting unit boundaries can be selected to act as an absolute ba
   
     - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated:
 	
-	  - **splcp\_\[Sample point features\]\_Buffer\#** (vector) - This feature class is only produced when the optional **Enforce reporting unit boundaries** selection is NOT checked. 
+	  - **splcp\_\[Sample point features\]\_Buffer\#** (vector) - **Sample point features** buffered to the **Buffer distance**. The attribute table will contain fields from the **Sample point features**, the buffer distance (**BUFF_DIST**), and a field named, 'ORIG_FID'. This feature class is only produced when the optional **Enforce reporting unit boundaries** selection is NOT checked. 
 	  
-	  - **splcp\_Merge\#** (vector) - This feature class is only produced when the optional **Enforce reporting unit boundaries** selection is NOT checked. 
+	  - **splcp\_Merge\#** (vector) - Output from a Merge operation with a single input: **splcp\_\[Sample point features\]\_Buffer\#**. The merge will create a copy of the buffer theme without any unnecessary fields. It is essentially a FeatureClassToFeatureClass operation with fieldMappings.  This feature class is only produced when the optional **Enforce reporting unit boundaries** selection is NOT checked. 
 	  
-	  - **splcp\_Intersect\#** (vector) - This feature class is only produced when the optional **Enforce reporting unit boundaries** selection is NOT checked. 
+	  - **splcp\_Intersect\#** (vector) - A polygon feature class with **splcp\_Merge\#** intersected with **Reporting unit feature**. This step assigns the Reporting Unit's ID value to the buffer zones and eliminates buffer areas outside of the reporting unit boundaries. This feature class is only produced when the optional **Enforce reporting unit boundaries** selection is NOT checked. 
 	  
-	  - **splcp\_Buffer\[buffer distance\]\#** (vector) - A polygon feature class containing all Sample point features buffered by the selected buffer distance within each reporting unit.
+	  - **splcp\_Buffer\[buffer distance\]\#** (vector) - A polygon feature class containing the buffer area for all Sample point features within a reporting unit merged by **Reporting unit ID field**.
 
-      - **splcpTabArea\#** (table) - A table of areas corresponding to the values in the Land cover raster occuring in the buffer area within each reporting unit.
+      - **splcpTabArea\#** (table) - A table of areas corresponding to the values in the **Land cover grid** occuring in the buffer area within each reporting unit.
 	
 	  - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
 	  
