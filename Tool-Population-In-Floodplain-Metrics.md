@@ -9,10 +9,49 @@ Counts for the total population in the reporting unit and within the floodplain 
 
 ## Usage  
 
-To be edited.
+- This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit calculations to only selected reporting unit polygons is not supported in this release.
 
+- The **Reporting unit feature** is a zone dataset.
 
+  - A zone is defined as all areas in the input that have the same value. The areas do not have to be contiguous. The term "value" in this definition refers to the unique values in the **Reporting unit ID field**. Therefore, all polygons with the same reporting unit ID are treated as a single zone.
+  
+  - When more than one polygon has the same reporting unit ID, the areas for each polygon are combined and metrics are reported as a single record in the **Output table**.
 
+- As the **Reporting unit feature** is a vector dataset, ArcGIS will perform a vector to raster conversion during processing.
+  
+  - To better control the vector to raster conversion, the tool defaults the **Snap raster** and the **Processing cell size** to that of the **Land cover grid**. These may be changed from within the tool.
+  
+  - If the extent of the **Reporting unit feature** is smaller than that of the **Land cover grid**, the user may wish to check the **Reduce land cover grid to smallest recommended size** option. This creates a temporary land cover raster with the processing extent equal to that of the **Reporting unit feature** to avoid unnecessary processing.  
+
+- If the **Reporting unit feature** has overlapping features, the zonal analysis will be performed for each individual feature.
+
+- If a feature in the **Reporting unit feature** zone data does not overlap any cell centers in the secondary class rasters (e.g.,**Land cover grid**), those zones will not get converted to the internal zone raster. As a result, those zones will not be represented in the **Output table**. 
+
+- The **Population raster or polygon feature** will allow you to choose either a raster, or a polygon feature.
+
+  - When choosing a raster, this tool assumes the grid cell value to be the population count for the grid cell.
+
+  - When choosing a polygon feature, this tool assumes that population is distributed evenly throughout each feature polygon. The tool apportions population by area weighting. For example, if 50% of a population polygon is within a reporting unit, the tool will assign 50% of the value in the polygon's **Population field** to that reporting unit. Caution should be exercised when population polygons do not have even population distributions as this could result in an overweighting or underweighting of population when the tool performs the apportionment. Generally, greater accuracy will be achieved if the population polygons are smaller than the smallest **Reporting unit feature** polygons.
+
+  - ***NOTE**: The **Population field** dropdown is only available when the **Population raster or polygon feature** is a polygon feature.*
+
+  - ***NOTE**: The **Population field** will default to 'Value' when the **Population raster or polygon feature** is an integer grid.* 
+
+  - ***NOTE**: The **Population field** will be empty when the **Population raster or polygon feature** is a non-integer grid.*
+  
+- The **Floodplain raster or polygon feature** will allow you to choose either a raster, or a polygon feature.
+
+  - When choosing a raster, floodplains are defined as any non-zero grid cell. The simplest example of this is a binary raster where floodplains are coded as 1 and everything else is coded as 0, but any value or comination of values can be used to designate floodplain areas as long as non-floodplain areas are coded as 0.
+  
+  - When choosing a polygon feature, floodplains are defined as any polygon feature. This tool does not make use of any attribute or combination of attributes to select floodplain polygons. All polygons in the floodplain input layer are considered floodplain areas. If polygons exits within the layer that do not represent floodplains, they need to be edited out before using the layer as input for this tool.
+
+- Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, or a dBASE Table.
+  
+  - ***NOTE**: For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.*
+  
+  - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase.
+  
+  - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.
 
 - Field names in the **Output table** are as follows:  
 
