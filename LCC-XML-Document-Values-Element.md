@@ -11,7 +11,7 @@
 The Values element defines the set of values that can exist in a land cover raster. This element is required by ATtILA to parse the XML document, but it can be empty (i.e., it does not have to contain any \<value\> elements). Value elements are only necessary in two cases:
 
    1. if the user wants to exclude the area occupied by a given grid value when determining a reporting unit's effective area (e.g., basing metric calculations on the land area in a reporting unit vs. the total area of the reporting unit), or
-   1. if the user is planning to calculate any metrics with the [Land Cover Coefficient Calculator][LCCC]. In this case \<value\> elements should be added where coefficient weights are known (e.g., the nitrogen loading coefficient for a particular agriculture type).
+   1. if the user is planning to calculate any metrics with the [Land Cover Coefficient Calculator](<Tool-Land-Cover-Coefficient-Calculator>). In this case \<value\> elements should be added where coefficient weights are known (e.g., the nitrogen loading coefficient for a particular agriculture type).
 
 ***NOTE**: Although values are not necessary in the XML document, if one is using the LCC Editor to construct an LCC XML document, you will be required to have value elements defined in order to assign values to a class element (see [Classes Element](<LCC-XML-Document-Classes-Element>)).*
 
@@ -47,7 +47,7 @@ The default setting for the **excluded** attribute is excluded="false" (i.e., if
 ***
 
 # Value Elements with Coefficient Elements  
-A Value element can also contain one or more Coefficient elements. These Coefficient elements are optional unless the user is planning on generating metrics using the [Land Cover Coefficient Calculator][LCCC] tool. See the caution note below for more specifics on when \<coefficient\> elements must be supplied. If any \<coefficient\> element is provided, it needs to contain the following attributes:
+A Value element can also contain one or more Coefficient elements. These Coefficient elements are optional unless the user is planning on generating metrics using the [Land Cover Coefficient Calculator](<Tool-Land-Cover-Coefficient-Calculator>) tool. See the caution note below for more specifics on when \<coefficient\> elements must be supplied. If any \<coefficient\> element is provided, it needs to contain the following attributes:
 
   - **Id** - text (Either 'NITROGEN', 'PHOSPHORUS', or 'IMPERVIOUS').
   - **value** - decimal
@@ -73,7 +73,7 @@ Example Values element with one \<value\> element with two \<coefficient\> eleme
 ## Coefficient Element: value Attribute  
 The attribute **value** is a decimal number representing the coefficient weighting factor assigned to a land cover/land use type. Values for NITROGEN and PHOSPHOROUS should be given in kg per hectare per year. Values for IMPERVIOUS should represent percentages.
 
-***CAUTION:** For any coefficient-based metric the user selects to calculate when running the [Land Cover Coefficient Calculator][LCCC] tool, that coefficient \<element\> must be present in all of the \<value\> elements provided in the \<values\> element. Not all values in the input land cover raster need to be accounted for in the LCC XML document when using the [Land Cover Coefficient Calculator][LCCC] tool, but if a value is included, its \<value\> element must contain the corresponding \<coefficient\> element for the desired metric.*
+***CAUTION:** For any coefficient-based metric the user selects to calculate when running the [Land Cover Coefficient Calculator](<Tool-Land-Cover-Coefficient-Calculator>) tool, that coefficient \<element\> must be present in all of the \<value\> elements provided in the \<values\> element. Not all values in the input land cover raster need to be accounted for in the LCC XML document when using the [Land Cover Coefficient Calculator](<Tool-Land-Cover-Coefficient-Calculator>) tool, but if a value is included, its \<value\> element must contain the corresponding \<coefficient\> element for the desired metric.*
 
 >***XML Note***>
 > - *XML is case-sensitive and care should be used when editing the LCC XML documents using a text editor. Wherever possible, element and attribute names for the document have been defined using lowercase characters. The only current exceptions are the attributes "**Id**" and "**Name**" in the Coefficients, Values, and Classes elements. If editing an LCC XML document outside of the [Land Cover Classification Editor](<Editor>), these attributes should be capitalized wherever they appear.*

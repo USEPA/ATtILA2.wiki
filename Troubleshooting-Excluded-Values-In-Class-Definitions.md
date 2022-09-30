@@ -1,13 +1,13 @@
 # Excluded Values in Class Definitions  
 
-This warning message is triggered when a value is marked as excluded = "true" in the [Values Element][Values Element] section of the LCC XML document, but is also included in one or more class definitions in the [Classes Element][Classes Element] section. The warning message will also provide the class name that contains the value tagged as excluded.
+This warning message is triggered when a value is marked as excluded = "true" in the [Values Element](<LCC-XML-Document-Values-Element>) section of the LCC XML document, but is also included in one or more class definitions in the [Classes Element](<LCC-XML-Document-Classes-Element>) section. The warning message will also provide the class name that contains the value tagged as excluded.
 
 Example: 
 > LCC XML file: excluded value(s) [23] in class DEV definition - Please refer to the ATtILA documentation regarding excluded values.
 
-The value attribute, ***excluded,*** (see [Values Element][Values Element] in [ATtILA's LCC XML Document][LccXmlDocument]) is used to identify grid codes whose area is to be excluded from the reporting unit's effective area calculation. Effective area can be thought of as the area of interest within a reporting unit that the user wishes to use for percentage based metric calculations. For example, the user may be interested in basing their metric calculations on just the land area in a reporting unit versus the overall total area of the reporting unit. To make the effective area equal to that of the land area, the user would set the ***excluded*** attribute of any water related grid value to "true".
+The value attribute, ***excluded,*** (see [Values Element](<LCC-XML-Document-Values-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>)) is used to identify grid codes whose area is to be excluded from the reporting unit's effective area calculation. Effective area can be thought of as the area of interest within a reporting unit that the user wishes to use for percentage based metric calculations. For example, the user may be interested in basing their metric calculations on just the land area in a reporting unit versus the overall total area of the reporting unit. To make the effective area equal to that of the land area, the user would set the ***excluded*** attribute of any water related grid value to "true".
 
-Values attributed as excluded = "true" included in any class definition in the [Classes Element][Classes Element] section of the LCC XML document create an ambiguous situation for ATtILA. When this occurs, ATtILA will ignore the area of that excluded value when summing up the area of the selected class for metric calculations, as well as ignoring its area in the calculation of the effective area.
+Values attributed as excluded = "true" included in any class definition in the [Classes Element](<LCC-XML-Document-Classes-Element>) section of the LCC XML document create an ambiguous situation for ATtILA. When this occurs, ATtILA will ignore the area of that excluded value when summing up the area of the selected class for metric calculations, as well as ignoring its area in the calculation of the effective area.
 
 The following example illustrates the point.
 
@@ -21,7 +21,7 @@ value 3 = 300 square meters
 
 value 4 = 400 square meters
 
-If the [Land Cover Proportions][LCP] tool is run, the output for pForest will be calculated as follows:
+If the [Land Cover Proportions](<Tool-Land-Cover-Proportions>) tool is run, the output for pForest will be calculated as follows:
 
 pForest = (Area of Forest / Effective Area of Reporting Unit) \* 100
 

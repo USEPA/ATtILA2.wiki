@@ -1,6 +1,6 @@
 # Failed to execute (TabulateArea)  
 
-When running a tool that uses a Land cover grid ([Core and Edge Metrics][CAEM], [Floodplain Land Cover Proportions][FLCP], [Facility Land Cover Views][FLCV], [Land Cover Coefficient Calculator][LCCC], [Land Cover Diversity][LCD] [Land Cover on Slope Proportions][LCOSP], [Land Cover Proportions][LCP], [Population Land Cover Views][PLCV], [Patch Metrics][PM], [Riparian Land Cover Proportions][RLCP], and [Sample Point Land Cover Proportions][SPLCP]), an error may occur indicating that TabulateArea failed to execute:
+When running a tool that uses a Land cover grid ([Core and Edge Metrics](<Tool-Core-and-Edge-Metrics>), [Floodplain Land Cover Proportions](<Tool-Floodplain-Land-Cover-Proportions>), [Facility Land Cover Views](<Tool-Facility-Land-Cover-Views>), [Land Cover Coefficient Calculator](<Tool-Land-Cover-Coefficient-Calculator>), [Land Cover Diversity](<Tool-Land-Cover-Diversity>), [Land Cover on Slope Proportions](<Tool-Land-Cover-on-Slope-Proportions>), [Land Cover Proportions](<Tool-Land-Cover-Proportions>), [Population Land Cover Views](<Tool-Population-Land-Cover-Views>), [Patch Metrics](<Tool-Patch-Metrics>), [Riparian Land Cover Proportions](<Tool-Riparian-Land-Cover-Proportions>), and [Sample Point Land Cover Proportions](<Tool-Sample-Point-Land-Cover-Proportions>)), an error may occur indicating that TabulateArea failed to execute:
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ErrorFailedToExecuteTabulateArea.png?raw=true> "Example TabulateArea failure screenshot")
 
@@ -9,30 +9,3 @@ The issue is that raster geoprocessing tools convert other formats to GRID forma
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
 
 [Page Top]: #failed-to-execute-tabulatearea  
-[CAEM]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#core-and-edge-metrics  
-
-[FLCP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#floodplain-land-cover-proportions  
-
-[FLCV]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#facility-land-cover-views  
-
-[LCCC]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#land-cover-coefficients-calculator  
-
-[LCD]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#land-cover-diversity  
-
-[LCOSP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#land-cover-on-slope-proportions  
-
-[LCP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#land-cover-proportions  
-
-[NP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#neighborhood-proportions  
-
-[PLCV]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#population-land-cover-views  
-
-[PM]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#patch-metrics  
-
-[RDM]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#road-density-metrics  
-
-[RLCP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#riparian-land-cover-proportions  
-
-[SDM]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#stream-density-metrics  
-
-[SPLCP]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#sample-point-land-cover-proportions  

@@ -1,7 +1,7 @@
 # Comments (optional)
 XML documents can contain commented characters for notes and brief descriptions of sections. Comments are delimited by \<\!-- and end with the first occurrence of --\>.
 
-The [Supplied Land Cover Classification schemas][LCC Schemas] that come with ATtILA come with a standardized set of comments (see below). They provide information to the user regarding the contents of the following elements: \<coefficients\>, \<values\>, and \<classes\>. These standardized comments are also inserted when LCC XML documents are created with the [Land Cover Classification Editor](<Editor>). Although comments are supplied by the program, they are unnecessary for the functioning of the XML document, and can be deleted. Any LCC XML document created by the user outside of the [Land Cover Classification Editor](<Editor>) can omit comments.
+The [Supplied Land Cover Classification schemas](<Supplied-Land-Cover-Classification-Schemas>) that come with ATtILA come with a standardized set of comments (see below). They provide information to the user regarding the contents of the following elements: \<coefficients\>, \<values\>, and \<classes\>. These standardized comments are also inserted when LCC XML documents are created with the [Land Cover Classification Editor](<Editor>). Although comments are supplied by the program, they are unnecessary for the functioning of the XML document, and can be deleted. Any LCC XML document created by the user outside of the [Land Cover Classification Editor](<Editor>) can omit comments.
 
 ```xml
 <\!--

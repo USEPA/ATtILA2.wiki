@@ -1,6 +1,6 @@
 # \{FIELD\} does not exist within table error  
 
-When running the [Road Density Metrics][RDM] or the [Stream Density Metrics][SDM] tool, an error may occur indicating that a field does not exists:
+When running the [Road Density Metrics](<Tool-Road-Density-Metrics>) or the [Stream Density Metrics](<Tool-Stream-Density-Metrics>) tool, an error may occur indicating that a field does not exists:
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ErrorOrderFieldNotFound.png?raw=true> "Example field does not exist error screenshot")
 
@@ -11,7 +11,3 @@ If an input feature layer contains a reserved keyword such as ORDER as a field n
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
 
 [Page Top]: #field-does-not-exist-within-table-error
-
-[RDM]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#road-density-metrics  
-
-[SDM]:https://github.com/USEPA/ATtILA2/wiki/ATtILA-Metrics#stream-density-metrics  

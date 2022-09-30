@@ -8,10 +8,8 @@ This error is triggered when ATtILA is unable to determine the conversion factor
 
 2. Output Coordinates unit name is not found in the look up tables used by ATtILA for metric conversions  
 
-    It is also possible for this error to occur if the linear units name defined in the Output Coordinates, if one is set, or the linear units property of the 'Input reporting unit feature', if an Output Coordinates is not set, is not found in ATtILA's look up table for metric conversion factors. Please compare your linear units with those found in the list of [Conversion Factors][ConversionFactors] located in the appendix. If the linear units name is not found, it will be necessary to change the Output Coordinates in the Environment Settings to one found in the look table or to project the 'Input reporting unit feature' to a projection with a linear units property known to ATtILA.
+    It is also possible for this error to occur if the linear units name defined in the Output Coordinates, if one is set, or the linear units property of the 'Input reporting unit feature', if an Output Coordinates is not set, is not found in ATtILA's look up table for metric conversion factors. Please compare your linear units with those found in the list of [Conversion Factors](<Appendix-Conversion-Factors>) located in the appendix. If the linear units name is not found, it will be necessary to change the Output Coordinates in the Environment Settings to one found in the look table or to project the 'Input reporting unit feature' to a projection with a linear units property known to ATtILA.
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
 
-[Page Top]: #unable-to-determine-conversion-factor  
-
-[ConversionFactors]:https://github.com/USEPA/ATtILA2/wiki/Appendix#conversion-factors  
+[Page Top]: #unable-to-determine-conversion-factor
