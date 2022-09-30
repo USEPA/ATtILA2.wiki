@@ -64,6 +64,7 @@
   - [Failed to execute (TabulateArea)](<Troubleshooting-Failed-To-Execute-TabulateArea>)  
   - [{FIELD} already exists error](<Troubleshooting-Field-Already-Exists-Error>)  
   - [{FIELD} does not exist within table error](<Troubleshooting-Field-Does-Not-Exist-Within-Table-Error>)  
+  - [Invalid extent error](<Troubleshooting-Invalid-Extent-Error>)
   - [Tool appears to run but does not finish](<Troubleshooting-Tool-Appears-To-Run-But-Does-Not-Finish>)  
   - [Unable to Determine Conversion Factor](<Troubleshooting-Unable-To-Determine-Conversion-Factor>)  
   - [Undefined Values in LCC XML Document](<Troubleshooting-Undefined-Values-In-Lcc-Xml-Document>)  

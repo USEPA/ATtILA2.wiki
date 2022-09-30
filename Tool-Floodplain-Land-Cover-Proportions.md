@@ -35,13 +35,9 @@ Calculates the percentage of floodplain area within a reporting unit classified 
   
 - The **Floodplain raster or polygon feature** will allow you to choose either a raster, or a polygon feature.
 
-  - When choosing a raster, floodplains are defined as any non-zero grid cell. 
+  - When choosing a raster, floodplains are defined as any non-zero grid cell. The simplest example of this is a binary raster where floodplains are coded as 1 and everything else is coded as 0, but any value or comination of values can be used to designate floodplain areas as long as non-floodplain areas are coded as 0.
   
-    - The simplest example of this is a binary raster where floodplains are coded as 1 and everything else is coded as 0, but any value or comination of values can be used to designate floodplain areas as long as non-floodplain areas are coded as 0.
-  
-  - When choosing a polygon feature, floodplains are defined as any polygon feature.
-  
-    - This tool does not make use of any attribute or combination of attributes to select floodplain polygons. All polygons in the floodplain input layer are considered floodplain areas. If polygons exits that do not represent floodplains within the layer, they need to be edited out before using the layer as input for this tool.
+  - When choosing a polygon feature, floodplains are defined as any polygon feature. This tool does not make use of any attribute or combination of attributes to select floodplain polygons. All polygons in the floodplain input layer are considered floodplain areas. If polygons exits within the layer that do not represent floodplains, they need to be edited out before using the layer as input for this tool.
 
 - Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, or a dBASE Table.
   
