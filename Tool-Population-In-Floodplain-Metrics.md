@@ -67,17 +67,37 @@ Counts for the total population in the reporting unit and within the floodplain 
   
     - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated:
 	
-	  - **pifm\_\[Population polygon feature\]\_Work\#** (vector) - Poly\_Raster, Poly\_Poly  Produced when a polygon population feature is selected.
+	  - **pifm\_\[Population polygon feature\]\_Work\#** (vector) - A copy of the **Population polygon feature** with the **Population field** retained and a **tmpClass** field added to assist in the population calculations via a Tabulate Intersection operation. This feature class is only produced when a polygon population feature is selected.
 
-      - **pifm\_populationCnt\_RU\#** (table) - All
+      - **pifm\_populationCnt\_RU\#** (table) - A table of the population count within each reporting unit.
+	  
+		- if the **Populaton raster or polygon features** is a raster, this table is produced using a Zonal Statistics as Table operation with the **Reporting unit feature** as the in_zone_data, the **Reporting unit ID field** as the zone_field, the **Population raster** as the in_value_raster, and 'Sum' as the statistics_type.
+		
+		- if the **Populaton raster or polygon features** is a polygon feature, this table is produced using a Tabulate Intersection operation using **Reporting unit feature** as the in_zone_features, **Reporting unit ID field** as the zone_field, **pifm\_\[Population polygon feature\]\_Work\#** as the in_class_features, **tmpClass** as the class-fields, and **Population field** as the sum_fields.
+		
+	  - **pifm\_populationFP** (raster) - A raster produced by using SetNull to set non-floodplain areas (VALUE = 0) in the **Floodplain raster** to NoData and replacing the floodplain areas with values from the **Population raster**. This raster is only produced when both the inputs for **Population raster or polygon feature** and **Floodplain raster or polygon feature** are rasters.
 
-      - **pifm\_\[Floodplain raster feature\]\_Poly\#** (vector) - Poly\_Raster   Produced when a raster floodplain feature is selected.
+      - **pifm\_\[Floodplain raster feature\]\_Poly\#** (vector) - A polygon feature class produced by setting 0-value areas in the input floodplain raster to NULL and then performing a raster to polygon conversion. A **tmpClass** field is added to assist in the population calculations via a Tabulate Intersection operation This feature class is only produced when a raster floodplain feature is selected.
 
-      - **pifm\_\[Floodplain polygon feature\]\_Work\#** (vector) - Poly\_Poly   Produced when both the population feature and the floodplain features are polygons.
+      - **pifm\_\[Floodplain polygon feature\]\_Work\#** (vector) - A copy of the **Floodplain polygon feature** with a **tmpClass** field added to assist in the population calculations via a Tabulate Intersection operation. This feature class is only produced when both population and floodplain input features are polygons.
 
-      - **pifm\_\[Floodplain raster or polygon feature\]\_Identity\#** (vector) - Poly\_Raster, Poly\_Poly, Raster\_Poly   Produced when at least one input is a polygon feature.
+      - **pifm\_\[Floodplain raster or polygon feature\]\_Identity\#** (vector) - A feature class of the floodplain areas by reporting unit. This feature class is produced when at least one input is a polygon feature.
+	  
+		- if the Population input is a raster and the Floodplain input is a polygon feature: This feature class is a copy of the **Floodplain polygon feature** with the overlying **Reporting unit feature**'s ID attached via Identity.
+	  
+		- if the Population input is a polygon feature and the Floodplain input is a raster: This feature class is a copy of the intermediate **pifm\_\[Floodplain raster feature\]\_Poly\#** with the overlying **Reporting unit feature**'s ID attached via Identity.
 
-      - **pifm\_populationCnt\_FP\#** (table) - All
+        - if the Population input is a polygon feature and the Floodplain input is a polygon feature: This feature is a copy of the intermediate **pifm\_\[Floodplain polygon feature\]\_Work\#** with the overlying **Reporting unit feature**'s ID attached via Identity.  
+
+      - **pifm\_populationCnt\_FP\#** (table) - A table of the population count in floodplain areas within each reporting unit. Depending on the inputs used for the Population and Floodplain parameters, the table is produced in one of four ways:
+	  
+	    1. Raster Population and Raster Floodplain: this table is produced using a Zonal Statistics as Table operation with the **Reporting unit feature** as the in_zone_data, the **Reporting unit ID field** as the zone_field, the intermediate **pifm\_populationFP** as the in_value_raster, and 'Sum' as the statistics_type.
+		
+		1. Raster Population and Polygon Floodplain: this table is produced using a Zonal Statistics as Table operation with the intermediate **pifm\_\[Floodplain polygon feature\]\_Identity\#** as the in_zone_data, the **Reporting unit ID field** as the zone_field, the **Population raster** as the in_value_raster, and 'Sum' as the statistics_type.
+		
+		1. Polygon Population and Raster Floodplain: this table is produced using a Tabulate Intersection operation using **pifm\_\[Floodplain raster\]\_Identity\#** as the in_zone_features, **Reporting unit ID field** as the zone_field, **pifm\_\[Population polygon feature\]\_Work\#** as the in_class_features, **tmpClass** as the class-fields, and **Population field** as the sum_fields.
+		
+		1. Polygon Population and Polygon Floodplain: this table is produced using a Tabulate Intersection operation using **pifm\_\[Floodplain polygon feature\]\_Identity\#** as the in_zone_features, **Reporting unit ID field** as the zone_field, **pifm\_\[Population polygon feature\]\_Work\#** as the in_class_features, **tmpClass** as the class-fields, and **Population field** as the sum_fields.
 	
 	  - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
 	  
@@ -102,7 +122,7 @@ PIFM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Population\_raster\_
 | Reporting\_unit\_ID\_field | The field in the Reporting unit feature layer that contains the unique ID for each reporting unit.<br><br> It may be an integer or a string data type. | Field |  
 | Population\_raster\_or\_polygon\_feature | The raster or vector polygon dataset that contains population data. | Feature Layer or Raster Layer |  
 | Population\_field (Optional) | The field in the Population raster or polygon feature layer that contains population data.<br><br> The behavior of this parameter is dependent on the input for the Population or polygon feature:<br><br>  <ul> <li>The field selection dropdown is available when the input is a polygon feature.</li> <li>The field selection will default to 'Value' when the input is an integer grid.</li> <li>The field selection will be empty when the input is a non-integer grid.</li> </ul> | Field |  
-| Floodplain\_raster\_or\_polygon\_feature | The raster or vector polygon dataset that delineates floodplain areas.<br><br> Floodplains are defined as:<br><br> <ul> <li>Grid cells with value = 1 for raster datasets.</li> <li>Any polygon feature for polygon datasets.</li> </ul> | Feature Layer or Raster Layer |  
+| Floodplain\_raster\_or\_polygon\_feature | The integer raster or vector polygon dataset that defines the floodplains.<br><br> <ul> <li>Integer Raster - raster where non-zero values define floodplain areas. Values of 0 represent non-floodplains.</li> <li>Polygon Feature - all polygon features are considered floodplain areas regardless of attributes.</li> </ul> | Feature Layer or Raster Layer |  
 | Output\_table | The output reporting unit metrics table to be created.<br><br> It is recommended that the Output table be saved within a file geodatabase. | Table |  
 | Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li> </ul> | Multiple Value |   
 
