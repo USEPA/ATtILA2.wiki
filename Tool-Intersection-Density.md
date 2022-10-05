@@ -6,7 +6,7 @@ Estimates the intersection density of roads within a given search radius for any
 
 The kernel density operation uses the Planar option for calculations. For accurate results, the analysis should to be performed at a local scale with a projection that accurately maintains the correct distance and area.  
 
-Optionally, divided roads (i.e., roads that run parallel for a significant distance) in the input feature class can be merged into single center lines before determining the number and location of intersections.
+Optionally, divided roads (i.e., roads of the same classification that run parallel for a significant distance) in the input feature class can be merged into single center lines before determining the number and location of intersections.
 
 
 ## Usage  
@@ -17,7 +17,7 @@ Optionally, divided roads (i.e., roads that run parallel for a significant dista
 
 -  If no specific geoprocessing environment extent is set, ATtILA will temporarily set it to match the **Road feature**. It will be reset when the tool finishes.
 
-- When the optional **Merge divided roads** selection is checked, the tool allows the user to select a **Merge field** and a **Merge distance** to merge road segments that are close to and run parallel to each other into one center line. Merging close, parallel road segments may be desirable if the user wishes to count instances of a road crossing a feature such as a divided highway or boulevard as a single intersection instead of multiple ones. For more information about how merge divided roads works, search on "How Merge Divided Roads works" in the ArcGIS help documentation.
+- When the optional **Merge divided roads** selection is checked, the tool allows the user to select a **Merge field** and a **Merge distance** to merge road segments that are close to and run parallel to each other into one center line. Merging close, parallel road segments may be desirable if the user wishes to count instances of a road crossing a feature such as a divided highway or boulevard as a single intersection instead of multiple ones. For more information about Merge Divided Roads, search on "How Merge Divided Roads works" in the ArcGIS help documentation.
 
   - ***NOTE**: If no **Merge field** is supplied, all parallel roads within the specified **Merge distance** will be merged.*
 
