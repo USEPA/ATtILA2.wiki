@@ -8,10 +8,37 @@ Additional fields for total population count within the reporting unit, the tota
 
 ## Usage  
 
-To be edited.
+- This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit calculations to only selected reporting unit polygons is not supported in this release.
 
+- The **Reporting unit feature** is a zone dataset.
 
+  - A zone is defined as all areas in the input that have the same value. The areas do not have to be contiguous. The term "value" in this definition refers to the unique values in the **Reporting unit ID field**. Therefore, all polygons with the same reporting unit ID are treated as a single zone.
+  
+  - When more than one polygon has the same reporting unit ID, the areas for each polygon are combined and metrics are reported as a single record in the **Output table**.
 
+- As the **Reporting unit feature** is a vector dataset, ArcGIS will perform a vector to raster conversion during processing.
+  
+  - To better control the vector to raster conversion, the tool defaults the **Snap raster** and the **Processing cell size** to that of the **Land cover grid**. These may be changed from within the tool.
+  
+  - If the extent of the **Reporting unit feature** is smaller than that of the **Land cover grid**, the user may wish to check the **Reduce land cover grid to smallest recommended size** option. This creates a temporary land cover raster with the processing extent equal to that of the **Reporting unit feature** to avoid unnecessary processing.  
+
+- If the **Reporting unit feature** has overlapping features, the zonal analysis will be performed for each individual feature.
+
+- If a feature in the **Reporting unit feature** zone data does not overlap any cell centers in the secondary class rasters (e.g.,**Land cover grid**), those zones will not get converted to the internal zone raster. As a result, those zones will not be represented in the **Output table**.
+
+- The **Land cover classification scheme** must correspond to the **Land cover grid**.
+  
+  - Schemes for common land cover datasets are included with ATtILA. Supplied schemes may be designated as either "ALL" or "LAND" (e.g. NLCD 2001 ALL vs. NLCD 2001 LAND). Schemes designated as "ALL" include all land cover classes in reporting unit area calculations, while those designated as "LAND" include only terrestrial land cover classes, with non-terrestrial land cover classes such as water and snow/ice excluded. More information about each of the classification schemes supplied with ATtILA may be found in [Supplied Land Cover Classification Schemas](<Supplied-Land-Cover-Classifications>).
+  
+  - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file**. Refer to [Land Cover Classification](<Land-Cover-Classification>) for more information.
+  
+  - ***NOTE**: When a classification scheme with excluded land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit.*
+
+- The **Population raster** assumes the grid cell value to be the population count for the grid cell.
+
+- The **View radius** defines the circular neighborhood to determine visiblity of a land cover class. It is a straight-line distance only and is not a viewshed analysis parameter.
+
+  - ***NOTE**: Only a single cell of the land cover class needs to be in the **View radius** of the focal cell for the focal cell to be categorized as 'Potential View Area'.*
 
 - Field names in the **Output table** are as follows:  
 
@@ -37,15 +64,17 @@ To be edited.
   
     - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated:
 	
-	  - **plcv\_\[class Id\]\_ViewPatch\_\#** (raster) - Rasters created from the **Land cover grid** for each class selected in the **Report metrics for these classes** parameter of the tool with reclassed values corresponding to the following scheme: 1 = \[class Id\], 0 = Other.
+	  - **plcv\_\[class Id\]\_ViewPatch\_\#** (raster) - Rasters created from the **Land cover grid** for each class selected in the **Report metrics for these classes** parameter of the tool with reclassed values corresponding to the following scheme: 1 = \[class Id\], 0 = Other. Patches of \[class Id\] below the **Minimum visible patch size** have been eliminated (i.e., set to 0).
 
-      - **plcv\_\[class Id\]\_ViewArea\_\#** (raster) - 
+      - **plcv\_\[class Id\]\_ViewArea\_\#** (raster) - Rasters created by performing a focal statistics sum on the **plcv\_\[class Id\]\_ViewPatch\_\#** raster using a circular neighborhood of **View radius**. The resulting rasters where then reclassified into a single-value raster where 1 = Potential View Area of \[class Id\]. All other areas were set to NoData. 
+		
+		- ***NOTE**: Only a single cell of \[class Id\] needs to be in the **View radius** of the focal cell for the focal cell to be categorized as 'Potential View Area'.*
 
-      - **plcv\_\[class Id\]\_ViewAreaPoly\_#** (vector) -
+      - **plcv\_\[class Id\]\_ViewAreaPoly\_#** (vector) - A polygon feature class produced by performing a raster to polygon conversion of **plcv\_\[class Id\]\_ViewArea\_\#**.
 
-      - **plcv\_\[class Id\]\_ViewPopulation\_#** (raster) -
+      - **plcv\_\[class Id\]\_ViewPopulation\_#** (raster) - A copy of **Population raster** extracted for the **plcv\_\[class Id\]\_ViewAreaPoly\_#** area.
 
-      - **plcv\_\[class Id\]\_ViewPopulationByRU\_#** (vector) -
+      - **plcv\_\[class Id\]\_ViewPopulationByRU\_#** (table) - A table of the population count in potential view areas within each reporting unit. The table is produced by performing a Zonal Statistics as Table operation with the **Reporting unit feature** as the in_zone_data, the **Reporting unit ID field** as the zone_field, the intermediate **plcv\_\[class Id\]\_ViewPopulation\_#** as the in_value_raster, and 'Sum' as the statistics_type.
 	  
 	  - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
 	  
