@@ -19,7 +19,11 @@ Optionally, divided roads (i.e., roads of the same classification that run paral
 
 - When the optional **Merge divided roads** selection is checked, the tool allows the user to select a **Merge field** and a **Merge distance** to merge road segments that are close to and run parallel to each other into one center line. Merging close, parallel road segments may be desirable if the user wishes to count instances of a road crossing a feature such as a divided highway or boulevard as a single intersection instead of multiple ones. For more information about Merge Divided Roads, search on "How Merge Divided Roads works" in the ArcGIS help documentation.
 
-  - ***NOTE**: If no **Merge field** is supplied, all parallel roads within the specified **Merge distance** will be merged.*
+  - **Merge field** is the field in the **Road feature** attribute table that contains road classification values. Only roads with the same classification value are available to be merged. A road segment with a classification of 0 in the **Merge field** is locked and will not be merged regardless of the presence of any neighboring, parallel segments.
+
+  - If no **Merge field** is supplied, all parallel roads within the specified **Merge distance** will be merged.
+  
+  - **Merge distance** is the maximum separation distance for two parallel road segments of the same classification to be merged.
 
   - ***NOTE**: If the input feature class for **Road feature** is the [prefix]_RdsIntDens feature class produced by ATtILA's [Process NAVTEQ for EnviroAtlas Analyses](<Utility-Process-NAVTEQ-for-EnviroAtlas-Analyses>) utility, the road features have already been merged.* 
 
