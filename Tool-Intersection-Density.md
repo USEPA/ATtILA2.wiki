@@ -6,13 +6,40 @@ Estimates the intersection density of roads within a given search radius for any
 
 The kernel density operation uses the Planar option for calculations. For accurate results, the analysis should to be performed at a local scale with a projection that accurately maintains the correct distance and area.  
 
+Optionally, divided roads (i.e., roads that run parallel for a significant distance) in the input feature class can be merged into single center lines before determining the number and location of intersections.
+
 
 ## Usage  
 
-To be edited.
+- This tool is designed to use a vector line dataset that represent roads, but any vector line dataset may be used. Caution should be exercised when interpreting results, particularly when using line datasets that do not represent roads.  
 
+- ***NOTE:** To ensure desired results, the **Road feature** must be in a projected coordinate system with linear units of measure.*
 
+-  If no specific geoprocessing environment extent is set, ATtILA will temporarily set it to match the **Road feature**. It will be reset when the tool finishes.
 
+- When the optional **Merge divided roads** selection is checked, the tool allows the user to select a **Merge field** and a **Merge distance** to merge road segments that are close to and run parallel to each other into one center line. Merging close, parallel road segments may be desirable if the user wishes to count instances of a road crossing a feature such as a divided highway or boulevard as a single intersection instead of multiple ones. For more information about how merge divided roads works, search on "How Merge Divided Roads works" in the ArcGIS help documentation.
+
+  - ***NOTE**: If no **Merge field** is supplied, all parallel roads within the specified **Merge distance** will be merged.*
+
+  - ***NOTE**: If the input feature class for **Road feature** is the [prefix]_RdsIntDens feature class produced by ATtILA's [Process NAVTEQ for EnviroAtlas Analyses](<Utility-Process-NAVTEQ-for-EnviroAtlas-Analyses>) utility, the road features have already been merged.* 
+
+- The parameters **Output Coordinate System**, **Density raster cell size**, **Density raster search radius**, and **Density raster area units** are used to control the Spatial Analyst Kernel Density function for generating the final **Output raster**. For more information about the Kernel Density operation, search on "How Kernel Density works" in the ArcGIS help documentation.
+
+  - ***NOTE**: The default values for **Density raster cell size** (10) and **Density raster search radius** (750) are the values used in EnviroAtlas's community-level 'Estimated Intersection Density of Walkable Roads' ([Fact Sheet](https://enviroatlas.epa.gov/enviroatlas/DataFactSheets/pdf/Supplemental/Estimatedintersectiondensityofwalkableroads.pdf)).*
+
+- Final output is written to the location specified in the **Output raster** parameter. The **Output raster** may be saved in a file folder or a geodatabase.  
+
+  - ***NOTE**: For most consistent results, It is highly recommended that tool output be saved to a file geodatabase.*
+
+  - When saving in a File Geodatabase, no extension is permitted for the **Output raster** name.
+
+  - When saving in a file folder, the following extensions are allowed for the **Output raster** name:
+  
+    - .img for ERDAS IMAGINE
+
+    - .tif for TIFF
+  
+    - No extension for Esri Grid
 
 - In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing'.
 
@@ -36,9 +63,9 @@ To be edited.
   
     - Intermediate products are saved to one of the following locations:
     
-	  - When the **Output table** is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
+	  - When the **Output raster** is saved in a File Geodatabase, intermediate products are placed in the same file geodatabase.
     
-	  - When the **Output table** is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
+	  - When the **Output raster** is saved in a file folder, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output raster**. Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
 	  
 	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.*
 
