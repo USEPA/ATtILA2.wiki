@@ -1,5 +1,5 @@
 # Coefficients Element
-*Basic structure of ATtILA's Land Cover Classification schema XML document: **Coefficients element**.*
+*Basic structure of [ATtILA's Land Cover Classification schema XML document](<LCC-XML-Document>): **Coefficients element**.*
 ```xml
 <coefficients>
 	<coefficient Id="" Name="" fieldName="" method="" />

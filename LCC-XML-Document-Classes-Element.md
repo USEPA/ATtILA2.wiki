@@ -1,5 +1,5 @@
 # Classes Element
-*Basic structure of ATtILA's Land Cover Classification schema XML document: **Classes element**.*
+*Basic structure of [ATtILA's Land Cover Classification schema XML document](<LCC-XML-Document>): **Classes element**.*
 ```xml
 <classes>
 	<class Id="" Name="" filter="">

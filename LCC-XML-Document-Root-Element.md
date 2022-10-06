@@ -1,5 +1,5 @@
 # Root Element: lccSchema
-*Basic structure of ATtILA's Land Cover Classification schema XML document: **Root element (lccSchema)**.*
+*Basic structure of [ATtILA's Land Cover Classification schema XML document](<LCC-XML-Document>): **Root element (lccSchema)**.*
 ```xml
 <lccSchema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="lcc" xsi:schemaLocation="lcc XSD_FILE_PATH">
     .  

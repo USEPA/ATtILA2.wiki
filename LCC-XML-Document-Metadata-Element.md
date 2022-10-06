@@ -1,5 +1,5 @@
 # Metadata Element
-*Basic structure of ATtILA's Land Cover Classification schema XML document: **Metadata element**.*
+*Basic structure of [ATtILA's Land Cover Classification schema XML document](<LCC-XML-Document>): **Metadata element**.*
 ```xml
 <metadata>
 	<name></name>
