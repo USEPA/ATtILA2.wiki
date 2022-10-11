@@ -9,15 +9,23 @@ An optional secondary raster can be created which reclassifies those values into
 
 ## Usage
 
-To be edited.
-
 - The **Land cover classification scheme** must correspond to the **Land cover grid**.
   
   - Schemes for common land cover datasets are included with ATtILA. Supplied schemes may be designated as either "ALL" or "LAND" (e.g. NLCD 2001 ALL vs. NLCD 2001 LAND). Schemes designated as "ALL" include all land cover classes in reporting unit area calculations, while those designated as "LAND" include only terrestrial land cover classes, with non-terrestrial land cover classes such as water and snow/ice excluded. More information about each of the classification schemes supplied with ATtILA may be found in [Supplied Land Cover Classification Schemas](<Supplied-Land-Cover-Classifications>).
   
   - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file**. Refer to [Land Cover Classification](<Land-Cover-Classification>) for more information on how ATtILA may be customized for user-specific needs.
   
-  - ***NOTE**: When a classification scheme with [excluded](<LCC-XML-Document-Values-Element#excluded-Attribute-optional>) land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit. See [Values Element](<LCC-XML-Document-Values-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) and the [Values Window](<Editor-Values-Window>) in the [Land Cover Classification Editor](<Editor>) for more information on excluded values.*
+  - ***NOTE**: When a classification scheme with [excluded](<LCC-XML-Document-Values-Element#excluded-Attribute-optional>) land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit. See [Values Element](<LCC-XML-Document-Values-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) and [Values Window](<Editor-Values-Window>) in the [Land Cover Classification Editor](<Editor>) for more information on excluded values.*
+  
+- When the optional **Burn in areas of excluded values** selection is checked, the tool allows the user to select a **Burn in value** and a **Minimum patch size for burn in** to identify areas of excluded values in the output raster. Grid values are marked as excluded in the **Land cover classification scheme**.
+
+  - ***NOTE**: If no excluded values are indicated in the **Land cover classification scheme**, the burn in operation will not be performed and ATtILA will alert the user with a warning message in the tool's View Details box and the Geoprocessing \> History window.*
+  
+  - **Burn in value** is restricted to a value not possible in the output raster. It can be any integer value outside the range of 0 - 100.
+
+- When the optional **Create zone raster** selection is checked, the tool allows the user to select **Zone proportion bins**. This will produce a second output raster which is a reclassification of the output neighborhood proportions grid categorized into the **Zone proportion bins**. For example, if a **Zone proportion bins** of 20 is selected, the neighborhood proximity raster would be reclassed into bins of 0 - 20, 21 - 40, 41 - 60, 61 - 80, and 81 - 100. The respective attribute values for the optional zone raster would be 20, 40, 60, 80, and 100 and any **Burn in value** if provided. Possible zone bins to select are 5, 10, 20, 25, and 50.
+  
+- When the optional **Overwrite existing outputs** selection is checked, ATtILA will set the geoprocessing option to 'Allow geoprocessing tools to overwrite existing datasets' to TRUE and output rasters will be named using preset ATtILA defaults (i.e., output rasters will terminate with '\_Prox' and '\_ProxZone'). ATtILA will not use the CreateScratchName ArcPy function to generate unique output filename by appending a number to the end of the filename. The geoprocessing option to 'Allow geoprocessing tools to overwrite existing datasets' will be reset to its original setting upon tool completion.
 
 - In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing'.
 
@@ -25,25 +33,35 @@ To be edited.
   
     - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated:
 	
-	  - **np\_BurnIn\#** (raster) - Only saved if the **Burn in areas of excluded values** option is selected.
+	  - **np\_BurnIn\#** (raster) - A reclassified version of the **Land cover grid** where patches of excluded areas (e.g., water bodies) equal to or greater than the **Minimum patch size for burn in** are coded with the **Burn in value**. All other areas are coded as 0. This raster is only saved if the **Burn in areas of excluded values** option is selected.
+	  
+	    - The processes involved in creating this raster are as follows:
+ 
+          1. Reclass the **Land cover grid** so that cells representing excluded values = 1, and all other land cover cells = 0.
+		  
+          1. Perform a RegionGroup operation to calculate the size of excluded area patches with the reclassed raster as the in_raster, eight as the number_neighbors, WITHIN as the zone_connectivity, and add_link set to TRUE.
+		  
+		  1. Use a Con statement on the RegionGroup output to set any patches with a count greater than or equal to the **Minimum patch size for burn in** and a LINK value equal to one to the **Burn in value** and everywhere else set to zero.
+	  
+	  - **\[class Id\]\_\[neighborhood width\]x\[neighborhood width\]_ProxCnt\#** (raster) - Rasters created for each class selected in the **Report metrics for these classes** parameter of the tool with values representing the count of \[class ID\] cells within a **Neighborhood width** x **Neighborhood width** rectangle around each grid cell. The values can range from 0 to the square of the **Neighborhood width**. 
+	  
+	    - The processes involved in creating this raster are as follows:
+ 
+          1. Reclass the **Land cover grid** so that cells representing the selected class = 1, and all other land cover cells = 0.
+		  
+          1. Perform a focal statistics sum on the reclassified raster using a rectangular neighborhood of **Neighborhood width** x **Neighborhood width**.
 
-      - **\[class name\]\_\[neighborhood width\]x\[neighborhood width\]_Prox\#** (raster) -
+      - **\[class Id\]\_\[neighborhood width\]x\[neighborhood width\]_Prox\#** (raster) - Rasters created for each class selected in the **Report metrics for these classes** parameter of the tool with values representing the proportion of the **Neighborhood width** x **Neighborhood width** rectangle around each grid cell that is \[class ID\]. The values can range from 0 percent to 100 percent plus the **Burn in value** if the **Burn in areas of excluded values** option was selected.
 
-      - **\[class name\]\_\[neighborhood width\]x\[neighborhood width\]_ProxCnt\#** (raster) -
-
-      - **\[class name\]\_\[neighborhood width\]x\[neighborhood width\]_ProxZone\#** (raster) - Only saved if the **Create zone raster** option is selected. 
+      - **\[class Id\]\_\[neighborhood width\]x\[neighborhood width\]_ProxZone\#** (raster) - A copy of the **\[class Id\]\_\[neighborhood width\]x\[neighborhood width\]_Prox\#** raster reclassified into the specified **Zone proportion bins**. If the **Burn in areas of excluded values** option was selected, the **Burn in value** is also included. This raster is only saved if the **Create zone raster** option is selected. 
 	  
 	  - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
 	  
 	  - ***NOTE**: The appended number may not be the same for all intermediate products saved during a tool run. Running a tool with different input options can result in different intermediate products being produced. If a tool is run more than once using the same output workspace, different number suffixes may be generated depending on the files already present in the output workspace.*
 
-      - ***NOTE**: The ending number for the output filenames is assigned only when the geoprocessing option 'Allow geoprocessing tools to overwrite existing datasets' setting is not selected and the tool option, **Overwrite existing outputs** is also unselected.*
+      - ***NOTE**: The ending number for the output filenames is assigned only when the geoprocessing option 'Allow geoprocessing tools to overwrite existing datasets' setting is not selected and the tool option, **Overwrite existing outputs**, is also unselected.*
 	  
-	- Intermediate products are saved to one of the following locations:
-    
-	  - When the **Output table** is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
-    
-	  - When the **Output table** is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
+	- Intermediate products are saved in the **Output workspace**.
 	  
 	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.*
 
