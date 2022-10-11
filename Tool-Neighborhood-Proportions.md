@@ -172,7 +172,6 @@ There are no credits for this item.
 ## Use
 There are no access and use limitations for this item.
 
- Limitations
 
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#neighborhood-proportions)
