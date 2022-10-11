@@ -6,7 +6,7 @@ The Utilities toolset consists of the following tools:
   
   - [**Identify Overlapping Polygons**](<utility-identify-overlapping-polygons>) Determines whether an input polygon feature layer contains overlapping polygons, and creates new non-overlapping feature layers.  
   
-  - [**Process EnviroAtlas High Resolution Metrics**](<utility-process-enviroatlas-high-resolution-metrics>) To be edited.  
+  - [**Process EnviroAtlas High Resolution Metrics**](<utility-process-enviroatlas-high-resolution-metrics>) In development.  
   
   - [**Process NAVTEQ for EnviroAtlas Analyses**](<utility-process-navteq-for-enviroatlas-analyses>) Processes NAVTEQ Streets data from NAVTEQ geodatabases to optionally produced the three road feature classes used in the EnviroAtlas community-based metrics: *Walkable Roads*, *Roads for Intersection Density Analysis*, and *Busy Roads - Interstates, Arterials, and Connectors*.  
   
