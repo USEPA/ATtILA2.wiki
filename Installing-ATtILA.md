@@ -1,6 +1,6 @@
 # Introduction
 
-This section provides basic information on installing ATtILA. For more detailed instructions on installing and using custom toolboxes in ArcGIS Pro, please see, ['Connect to a toolbox'](https://pro.arcgis.com/en/pro-app/latest/help/projects/connect-to-a-toolbox.htm), in ArcGIS Pro's Online Help.  New users should read through this wiki at least once to familiarize themselves with potential pitfalls associated with spatial data, ArcGIS limitations, and ATtILA processes.
+This section provides basic information on installing ATtILA using the downloadable zip file available at https://www.epa.gov/enviroatlas/attila-toolbox. For more detailed instructions on installing and using custom toolboxes in ArcGIS Pro, please see, ['Connect to a toolbox'](https://pro.arcgis.com/en/pro-app/latest/help/projects/connect-to-a-toolbox.htm), in ArcGIS Pro's Online Help.  New users should read through this wiki at least once to familiarize themselves with potential pitfalls associated with spatial data, ArcGIS limitations, and ATtILA processes.
 
 **Requirements**
 

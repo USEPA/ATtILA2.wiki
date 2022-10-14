@@ -1,5 +1,5 @@
-# Analytical Tools for Landscape Assessments Toolbox
-[![US EPA EnviroAtlas Logo](https://enviroatlas.epa.gov/enviroatlas/interactivemap/images/logo.png "US EPA EnviroAtlas Logo")](<https://www.epa.gov/enviroatlas> "target=\"\_blank\"")
+# Analytical Tools Interface for Landscape Assessments
+[![US EPA EnviroAtlas Logo](https://enviroatlas.epa.gov/enviroatlas/interactivemap/images/logo.png "https://www.epa.gov/enviroatlas")](<https://www.epa.gov/enviroatlas> "target=\"\_blank\"")
 
 ## Beta  
 The Analytical Tools Interface for Landscape Assessments for ArcGIS Pro (ATtILA for ArcGIS Pro) is currently in development. The most recent release for ESRI ArcMap 10.0 is available at https://www.epa.gov/enviroatlas/attila-toolbox.  
@@ -43,7 +43,9 @@ The following programmers were not directly involved with the project, but gave 
 
 Tim Wade (EPA), Deborah Chaloud (EPA), Megan Culler (EPA Student Services Contractor), Steven Jett (Innovate!, Inc.), Barbara Rosenbaum (EPA), Caroline Erickson (EPA) and Bob Ohman (EPA Senior Environmental Employment Program) wrote the help files for the  many versions of ATtILA.  
 
-Rose Marie Moore (EPA), Anne Neale (EPA), Jeremy Baynes (EPA), and Barbara Rosenbaum (EPA) gave assistance with overall planning and budgeting.  
+Rose Marie Moore (EPA), Anne Neale (EPA), Jeremy Baynes (EPA), and Barbara Rosenbaum (EPA) gave assistance with overall planning and budgeting. 
+
+Molly Jenkins (ORISE Participant) provided invaluable assistance with ATtILA's webpage and graphic design. 
 
 Jeremy Baynes (EPA), Barbara Rosenbaum (EPA), Anne Neale (EPA), Laura Jackson (EPA), Megan Culler (Student Services Contractor), Jessica Daniel (EPA), Wei-Lun Tsai (EPA), Allison Killea (Student Services Contractor), Taylor Minich (EPA), and Torrin Hultgren (EPA) provided insightful and useful feedback regarding the myriad decisions that arose during ATtILA's development.   
 
@@ -69,4 +71,4 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top] 
 
-[Page Top]: #analytical-tools-for-landscape-assessments-toolbox
+[Page Top]: #analytical-tools-interface-for-landscape-assessments
