@@ -18,6 +18,7 @@ The tool allows you to process either a single or multiple geodatabases, as well
 
   - Single geodatabase
     - The NHD workspace list will consist of the name of the selected geodatabase file in the **Single geodatabase file** parameter.
+	- The geodatabase must have a Hydrography feature dataset containing the feature classes, NHDFlowline, NHDWaterbody, and NHDArea.
   - Multiple geodatases
     - The NHD workspace list will consist of each name of the geodatabases in the **Geodatabase folder** where a Hydrography feature dataset with the feature classes, NHDFlowline, NHDWaterbody, and NHDArea are found. The search is limited to geodatabases in the **Geodatabase folder** that match the expression in the **Geodatabase file filter**.
   - Single shapefile
@@ -80,7 +81,7 @@ PNHD (Single\_or\_multiple\_files, Geodatabase\_file, Geodatabase\_folder, Geoda
 | Parameter | Explanation | Data Type |  
 | --- | --- | --- |  
 | Single\_or\_multiple\_files | Type and quantity of input NHD feature datasets to process: single or multiple, shapefiles or geodatabases. | String |  
-| Geodatabase\_file | The path to the NHD geodatabase. | Workspace |  
+| Geodatabase\_file | The path to the NHD geodatabase.<br><br> The geodatabase must have a Hydrography feature dataset containing the feature classes, NHDFlowline, NHDWaterbody, and NHDArea. | Workspace |  
 | Geodatabase\_folder | The path to the folder containing multiple NHD geodatabases.<br><br> Geodatabases within this folder that contain a Hydrography feature dataset with the feature classes: NHDFlowline, NHDWaterbody, and NHDArea, will be identified as NHD workspaces and their names will be used as output filename bases.<br><br> The optional wildcard expression in the Geodatabase file filter parameter can be used to limit the geodatabases searched in the Geodatabase folder. | Workspace |  
 | Geodatabase\_file\_filter | Wildcard expression used to limit searched geodatabases within the Geodatabase folder for NHD workspaces.<br><br> Use a single asterisk character (*) to search all geodatabases. | String |  
 | Single\_shapefile\_folder | The path to the NHD shapefile folder.<br><br> The folder name will be used as the output filename base. The files, NHDFlowline.shp, NHDWaterbody.shp, and NHDArea.shp, can exist in this folder or one of its subfolders. | Workspace |  
