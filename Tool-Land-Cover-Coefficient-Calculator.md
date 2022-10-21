@@ -75,7 +75,7 @@ In this version of ATtILA, this tool produces three metrics: percent impervious 
   
   - P\_Load - The average annual phosphorus load per hectare for the reporting unit (kg/ha/yr).
   
-  - ***NOTE**: Field names are obtained from the fieldName attribute in each coefficient element in the specified **Land cover classification file** (See the [Coefficients Element](<LCC-XML-Document-Coefficients-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>)). Output field names can be changed by editing the **Land cover classification file** with the [Land Cover Classification Editor](<Land-Cover-Classification-Editor>).*  
+  - ***NOTE**: Field names are obtained from the fieldName attribute in each coefficient element in the specified **Land cover classification file** (See the [Coefficients Element](<LCC-XML-Document-Coefficients-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>)). Output field names can be changed by editing the **Land cover classification file** with the [Land Cover Classification Editor](<Editor>).*  
 
   - ***NOTE**: The output field name for each coefficient is shown as the second item next to the coefficient's check box in **Report metrics for these coefficients**.*
 

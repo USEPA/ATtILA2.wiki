@@ -52,7 +52,7 @@ Additional fields for total population count within the reporting unit, the tota
   
   - **\[class Id\]\_MV\_P** - The proportion of the population within the reporting unit with zero or minimal views of the selected class (e.g. "for\_MV\_P" is the name of the field for the proportion of the population with zero or miminal views of forest land cover within the reporting unit). 
   
-  - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** with the [Land Cover Classification Editor](<Land-Cover-Classification-Editor>) (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
+  - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** with the [Land Cover Classification Editor](<Editor>) (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
 
   - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.* 
 	
