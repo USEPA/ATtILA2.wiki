@@ -22,6 +22,8 @@ Errors encountered:
 
 - [**\{FIELD\} does not exist within table error**](/USEPA/ATtILA2/wiki/Troubleshooting-Field-Does-Not-Exist-Within-Table-Error)  
 
+- [**Invalid extent error**](/USEPA/ATtILA2/wiki/Troubleshooting-Invalid-Extent-Error)
+
 - [**Tool appears to run but does not finish**](/USEPA/ATtILA2/wiki/Troubleshooting-Tool-Appears-To-Run-But-Does-Not-Finish)  
 
 - [**Unable to Determine Conversion Factor**](/USEPA/ATtILA2/wiki/Troubleshooting-Unable-To-Determine-Conversion-Factor)  
