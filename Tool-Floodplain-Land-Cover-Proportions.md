@@ -83,7 +83,9 @@ Calculates the percentage of floodplain area within a reporting unit classified 
   
       - **FLCP\_EXCA** - The raster area of the excluded classes within a reporting unit's (zone) floodplain area based on exclusions in the **Land cover classification scheme**.  
 	  
-	  - **FLCP\_PCT** - The percentage of the reporting unit classified as floodplain.
+	  - **fTOTA** - The percentage of the reporting unit classified as floodplain.
+	  
+	  - **fEFFA** - The percentage of the effective area in the reporting unit found in the floodplain area.
 	
   - Retain Intermediate Layers Generated During Metric Calculation
   

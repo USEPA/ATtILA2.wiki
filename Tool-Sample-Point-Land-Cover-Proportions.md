@@ -83,11 +83,15 @@ Additionally, reporting unit boundaries can be selected to act as an absolute ba
 
       - **SPLCP\_EXCA** - The raster area of the excluded classes within the Sample point features buffers in each reporting unit (zone) based on exclusions in the **Land cover classification scheme**.
 	  
-	  - **sBUFF\[buffer distance]** - The percentage of the reporting unit comprised of the Sample point features buffer area.
+	  - **sTOTA\[buffer distance]** - The percentage of the reporting unit comprised of the Sample point features buffer area.
+	  
+	  - **sEFFA\[buffer distance]** - The percentage of the effective area in the reporting unit found in the Sample point features buffer area.
 	
   - Retain Intermediate Layers Generated During Metric Calculation
   
     - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated:
+	
+	  - **splcp\_TabAreaRU\#** (table) - A table of areas corresponding to the values in the **Land cover grid** occurring in each reporting unit. This table is only produced when **Add Quality Assurance Fields** is selected in **Additional Options**.
 	
 	  - **splcp\_\[Sample point features\]\_Buffer\#** (vector) - **Sample point features** buffered to the **Buffer distance**. The attribute table will contain fields from the **Sample point features**, the buffer distance (**BUFF_DIST**), and a field named, 'ORIG_FID'. This feature class is only produced when the optional **Enforce reporting unit boundaries** selection is NOT checked. 
 	  
@@ -97,7 +101,7 @@ Additionally, reporting unit boundaries can be selected to act as an absolute ba
 	  
 	  - **splcp\_Buffer\[buffer distance\]\#** (vector) - A polygon feature class containing the buffer area for all Sample point features within a reporting unit merged by **Reporting unit ID field**.
 
-      - **splcpTabArea\#** (table) - A table of areas corresponding to the values in the **Land cover grid** occuring in the buffer area within each reporting unit.
+      - **splcp\_TabArea\#** (table) - A table of areas corresponding to the values in the **Land cover grid** occurring in the buffer area within each reporting unit.
 	
 	  - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
 	  
