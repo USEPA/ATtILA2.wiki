@@ -4,7 +4,7 @@ This section provides basic information on installing ATtILA using the downloada
 
 **Requirements**
 
-ATtILA requires ArcGIS Pro 2.6 or later and the Spatial Analyst extension. It has not been tested on ArcGIS Pro 3.0.
+ATtILA requires ArcGIS Pro 2.9 or later and the Spatial Analyst extension. It has not been tested on ArcGIS Pro 3.0.
 
 **Installation**
 
