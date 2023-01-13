@@ -27,6 +27,16 @@ An optional secondary raster can be created which reclassifies those values into
   
 - When the optional **Overwrite existing outputs** selection is checked, ATtILA will set the geoprocessing option to 'Allow geoprocessing tools to overwrite existing datasets' to TRUE and output rasters will be named using preset ATtILA defaults (i.e., output rasters will terminate with '\_Prox' and '\_ProxZone'). ATtILA will not use the CreateScratchName ArcPy function to generate unique output filename by appending a number to the end of the filename. The geoprocessing option to 'Allow geoprocessing tools to overwrite existing datasets' will be reset to its original setting upon tool completion.
 
+- In **Output workspace**, select the geodatabase where the standard and optional tool outputs are to be stored.
+
+  - Standard outputs:
+	
+    - **\[class Id\]\_\[neighborhood width\]x\[neighborhood width\]_Prox\#** (raster) - Rasters created for each class selected in the **Report metrics for these classes** parameter of the tool with values representing the proportion of the **Neighborhood width** x **Neighborhood width** rectangle around each grid cell that is \[class ID\]. The values can range from 0 percent to 100 percent plus the **Burn in value** if the **Burn in areas of excluded values** option was selected.
+	
+	- **\[class Id\]\_\[neighborhood width\]x\[neighborhood width\]_ProxZone\#** (raster) - A copy of the **\[class Id\]\_\[neighborhood width\]x\[neighborhood width\]_Prox\#** raster reclassified into the specified **Zone proportion bins**. If the **Burn in areas of excluded values** option was selected, the **Burn in value** is also included. This raster is only saved if the **Create zone raster** option is selected. 
+	
+	- ***NOTE**: To ensure unique filenames, output filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the tool product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
+
 - In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing'.
 
   - Retain Intermediate Layers Generated During Metric Calculation
@@ -50,10 +60,6 @@ An optional secondary raster can be created which reclassifies those values into
           1. Reclass the **Land cover grid** so that cells representing the selected class = 1, and all other land cover cells = 0.
 		  
           1. Perform a focal statistics sum on the reclassified raster using a rectangular neighborhood of **Neighborhood width** x **Neighborhood width**.
-
-      - **\[class Id\]\_\[neighborhood width\]x\[neighborhood width\]_Prox\#** (raster) - Rasters created for each class selected in the **Report metrics for these classes** parameter of the tool with values representing the proportion of the **Neighborhood width** x **Neighborhood width** rectangle around each grid cell that is \[class ID\]. The values can range from 0 percent to 100 percent plus the **Burn in value** if the **Burn in areas of excluded values** option was selected.
-
-      - **\[class Id\]\_\[neighborhood width\]x\[neighborhood width\]_ProxZone\#** (raster) - A copy of the **\[class Id\]\_\[neighborhood width\]x\[neighborhood width\]_Prox\#** raster reclassified into the specified **Zone proportion bins**. If the **Burn in areas of excluded values** option was selected, the **Burn in value** is also included. This raster is only saved if the **Create zone raster** option is selected. 
 	  
 	  - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
 	  
