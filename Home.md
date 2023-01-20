@@ -1,5 +1,6 @@
 # Analytical Tools Interface for Landscape Assessments
-[![US EPA EnviroAtlas Logo](https://enviroatlas.epa.gov/enviroatlas/interactivemap/images/logo.png "https://www.epa.gov/enviroatlas")](<https://www.epa.gov/enviroatlas> "target=\"\_blank\"")
+
+![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ATtILA_EnviroAtlasGraphic.png?raw=true> "ATtILA EnviroAtlas Graphic")
 
 
 ## Beta  
