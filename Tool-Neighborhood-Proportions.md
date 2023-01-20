@@ -43,7 +43,7 @@ An optional secondary raster can be created which reclassifies those values into
   
     - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated:
 	
-	  - **np\_BurnIn\#** (raster) - A reclassified version of the **Land cover grid** where patches of excluded areas (e.g., water bodies) equal to or greater than the **Minimum patch size for burn in** are coded with the **Burn in value**. All other areas are coded as 0. This raster is only saved if the **Burn in areas of excluded values** option is selected.
+	  - **np\_\[minimum patch size\]_BurnIn\#** (raster) - A reclassified version of the **Land cover grid** where patches of excluded areas (e.g., water bodies) equal to or greater than the **Minimum patch size for burn in** are coded with the **Burn in value**. All other areas are coded as 0. This raster is only saved if the **Burn in areas of excluded values** option is selected.
 	  
 	    - The processes involved in creating this raster are as follows:
  
