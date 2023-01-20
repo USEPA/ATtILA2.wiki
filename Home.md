@@ -1,7 +1,10 @@
 # Analytical Tools Interface for Landscape Assessments
 
-![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ATtILA_EnviroAtlasGraphic.png?raw=true> "ATtILA EnviroAtlas Graphic")
-
+<p>
+  <a href="https://www.epa.gov/enviroatlas" target="_blank">
+    <img width="800" src="/USEPA/ATtILA2/wiki/ATtILA2help/lib/ATtILA_EnviroAtlasGraphic.png" title="https://www.epa.gov/enviroatlas" url="https://www.epa.gov/enviroatlas">
+  </a>
+</p>
 
 ## Beta  
 The Analytical Tools Interface for Landscape Assessments for ArcGIS Pro (ATtILA for ArcGIS Pro) is currently in development. The most recent release for ESRI ArcMap 10.0 is available at https://www.epa.gov/enviroatlas/attila-toolbox.  
