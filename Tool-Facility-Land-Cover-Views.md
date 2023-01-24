@@ -2,7 +2,7 @@
 
 ## Summary  
 
-Counts the number of facilities in each reporting unit polygon that have less than a certain percentage of selected land cover classes within a given distance and creates an output table. The percentage threshold value and buffer distance are provided by the user.  
+Counts the number of facilities in each reporting unit polygon that have less than or equal to a threshold percentage of selected land cover classes within a given distance and creates an output table. The percentage threshold value and buffer distance are provided by the user.  
 
 
 ## Usage  
@@ -124,7 +124,7 @@ FLCV (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 | Report\_metrics\_for\_these\_classes | A list of the land cover classes and metric combinations for processing.<br><br> Check the box to calculate metrics for each land cover class and/or combination class desired within the reporting units. | Multiple Value |  
 | Facility\_feature | The vector point dataset that provides the basis for the buffer zones.<br><br> Land cover proportions are calculated for the area within the buffer zones. | Feature Layer |  
 | View\_radius | The distance around the Facility point features which comprises the buffer zones.<br><br> The value must be an integer.<br><br> If the distance linear units are not specified or are entered as Unknown, the linear unit of the input features' spatial reference is used. | Linear Unit |  
-| View\_threshold | The percentage value below which a land cover class's presence in the buffer zone is identified as low. | Double |  
+| View\_threshold | Threshold number used to determine if the percentage of a selected land cover class within the View radius is identified as low.<br><br> Low percentage values include the View threshold. | Double |  
 | Output\_table | The output reporting unit metrics table to be created.<br><br> It is recommended that the Output table be saved within a file geodatabase. | Table |  
 | Processing\_cell\_size (Optional) | The Processing cell size for the zonal operation.<br><br> The default Processing cell size is the cell size of the input raster land cover data. Optionally, the user may select a different cell size. | Analysis Cell Size |  
 | Snap\_raster (Optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing.<br><br> The default Snap raster is the Land cover grid. | Raster Layer |  
