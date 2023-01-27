@@ -2,7 +2,7 @@
 
 The Utilities toolset consists of the following tools:
 
-  - [**Create or Modify Land Cover Classification (.xml)**](<utility-create-or-modify-land-cover-classification>) Create custom Land Cover Classification (LCC) files or modify existing files.  
+  - [**Create or Modify Land Cover Classification (.xml)**](<utility-create-or-modify-land-cover-classification>) Launches a user-friendly interface to create or edit a Land Cover Classification XML file for use in ATtILA.  
   
   - [**Identify Overlapping Polygons**](<utility-identify-overlapping-polygons>) Determines whether an input polygon feature layer contains overlapping polygons, and creates new non-overlapping feature layers.  
   
@@ -10,4 +10,4 @@ The Utilities toolset consists of the following tools:
   
   - [**Process NAVTEQ for EnviroAtlas Analyses**](<utility-process-navteq-for-enviroatlas-analyses>) Processes NAVTEQ Streets data from NAVTEQ geodatabases to optionally produced the three road feature classes used in the EnviroAtlas community-based metrics: *Walkable Roads*, *Roads for Intersection Density Analysis*, and *Busy Roads - Interstates, Arterials, and Connectors*.  
   
-  - [**Process NHD for EnviroAtlas Analyses**](<utility-process-nhd-for-enviroatlas-analyses>) Process the National Hydrography Dataset's (NHD) Flowline, Waterbody, and Area features to produced the linear and areal stream features used in producing EnviroAtlas metrics such as the *Percent Forest and Woody Wetlands in Stream Buffer metric* ([Fact Sheet](https://enviroatlas.epa.gov/enviroatlas/DataFactSheets/pdf/ESN/Percentforestandwoodywetlandsinstreambuffer.pdf)). This tool allows you to process either a single or multiple geodatabases, as well as a single or multiple folders of shapefiles.  
+  - [**Process NHD for EnviroAtlas Analyses**](<utility-process-nhd-for-enviroatlas-analyses>) Processes the National Hydrography Dataset's (NHD) Flowline, Waterbody, and Area features to produced the linear and areal stream features used in producing EnviroAtlas metrics such as the *Percent Forest and Woody Wetlands in Stream Buffer metric* ([Fact Sheet](https://enviroatlas.epa.gov/enviroatlas/DataFactSheets/pdf/ESN/Percentforestandwoodywetlandsinstreambuffer.pdf)). This tool allows you to process either a single or multiple geodatabases, as well as a single or multiple folders of shapefiles.  
