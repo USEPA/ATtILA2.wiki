@@ -121,7 +121,7 @@ Additionally, reporting unit boundaries can be selected to act as an absolute ba
 
         - **rlcp\_Buffer45Meters0\_preErase\#** (vector) -  This feature class is produced by dissolving the **rlcp\_mergeOutput\#** by reporting unit ID. It is only produced if more than one **Stream features** themes are supplied and at least one is a polygon layer.
 
-        - **rlcp\_erasePolygons\#** (vector) - This feature class is produced by merging all polygon input stream features into one layer. When present, the final output, **rlcp\_Buffer\[buffer distance\]\#**, is produced by eraseing areas in **rlcp\_Buffer45Meters0\_preErase\#** with it. This feature class is only produced if more than one **Stream features** themes are supplied and at least one is a polygon layer. 
+        - **rlcp\_erasePolygons\#** (vector) - This feature class is produced by merging all polygon input stream features into one layer. When present, the final output, **rlcp\_Buffer\[buffer distance\]\#**, is produced by erasing areas in **rlcp\_Buffer45Meters0\_preErase\#** with it. This feature class is only produced if more than one **Stream features** themes are supplied and at least one is a polygon layer. 
 		
 	  - Intermediates when **Enforce reporting unit boundaries** = FALSE:
 	  
