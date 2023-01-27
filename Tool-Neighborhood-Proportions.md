@@ -31,9 +31,9 @@ An optional secondary raster can be created which reclassifies those values into
 
   - Standard outputs:
 	
-    - **\[class Id\]\_\[neighborhood width\]x\[neighborhood width\]_Prox\#** (raster) - Rasters created for each class selected in the **Report metrics for these classes** parameter of the tool with values representing the proportion of the **Neighborhood width** x **Neighborhood width** rectangle around each grid cell that is \[class ID\]. The values can range from 0 percent to 100 percent plus the **Burn in value** if the **Burn in areas of excluded values** option was selected.
+    - **\[class Id\]\_\[neighborhood width\]\_Prox\#** (raster) - Rasters created for each class selected in the **Report metrics for these classes** parameter of the tool with values representing the proportion of the **Neighborhood width** x **Neighborhood width** rectangle around each grid cell that is \[class ID\]. The values can range from 0 percent to 100 percent plus the **Burn in value** if the **Burn in areas of excluded values** option was selected.
 	
-	- **\[class Id\]\_\[neighborhood width\]x\[neighborhood width\]_ProxZone\#** (raster) - A copy of the **\[class Id\]\_\[neighborhood width\]x\[neighborhood width\]_Prox\#** raster reclassified into the specified **Zone proportion bins**. If the **Burn in areas of excluded values** option was selected, the **Burn in value** is also included. This raster is only saved if the **Create zone raster** option is selected. 
+	- **\[class Id\]\_\[neighborhood width\]\_Zone\#** (raster) - A copy of the **\[class Id\]\_\[neighborhood width\]\_Prox\#** raster reclassified into the specified **Zone proportion bins**. If the **Burn in areas of excluded values** option was selected, the **Burn in value** is also included. This raster is only saved if the **Create zone raster** option is selected. 
 	
 	- ***NOTE**: To ensure unique filenames, output filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the tool product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
 
@@ -53,7 +53,7 @@ An optional secondary raster can be created which reclassifies those values into
 		  
 		  1. Use a Con statement on the RegionGroup output to set any patches with a count greater than or equal to the **Minimum patch size for burn in** and a LINK value equal to one to the **Burn in value** and everywhere else set to zero.
 	  
-	  - **\[class Id\]\_\[neighborhood width\]x\[neighborhood width\]_ProxCnt\#** (raster) - Rasters created for each class selected in the **Report metrics for these classes** parameter of the tool with values representing the count of \[class ID\] cells within a **Neighborhood width** x **Neighborhood width** rectangle around each grid cell. The values can range from 0 to the square of the **Neighborhood width**. 
+	  - **\[class Id\]\_\[neighborhood width\]\_Cnt\#** (raster) - Rasters created for each class selected in the **Report metrics for these classes** parameter of the tool with values representing the count of \[class ID\] cells within a **Neighborhood width** x **Neighborhood width** rectangle around each grid cell. The values can range from 0 to the square of the **Neighborhood width**. 
 	  
 	    - The processes involved in creating this raster are as follows:
  
