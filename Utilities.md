@@ -4,7 +4,7 @@ The Utilities toolset consists of the following tools:
 
   - [**Create or Modify Land Cover Classification (.xml)**](<utility-create-or-modify-land-cover-classification>) Launches a user-friendly interface to create or edit a Land Cover Classification XML file for use in ATtILA.  
   
-  - [**Identify Overlapping Polygons**](<utility-identify-overlapping-polygons>) Determines whether an input polygon feature layer contains overlapping polygons, and creates new non-overlapping feature layers.  
+  - [**Identify Overlapping Polygons**](<utility-identify-overlapping-polygons>) Determines whether an input polygon feature layer contains overlapping polygons, and optionally creates new non-overlapping feature layers.  
   
   - [**Process EnviroAtlas High Resolution Metrics**](<utility-process-enviroatlas-high-resolution-metrics>) In development.  
   
