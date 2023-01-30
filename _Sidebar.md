@@ -62,7 +62,7 @@
   - [Failed to execute (AddField)](<Troubleshooting-Failed-To-Execute-AddField>)  
   - [Failed to execute (Intersect)](<Troubleshooting-Failed-To-Execute-Intersect>)  
   - [Failed to execute (TabulateArea)](<Troubleshooting-Failed-To-Execute-TabulateArea>) 
-  - [Failed to save raster dataset](<Troubleshooting-Failed-To-Raster-Dataset>) 
+  - [Failed to save raster dataset](<Troubleshooting-Failed-To-Save-Raster-Dataset>) 
   - [{FIELD} already exists error](<Troubleshooting-Field-Already-Exists-Error>)  
   - [{FIELD} does not exist within table error](<Troubleshooting-Field-Does-Not-Exist-Within-Table-Error>)  
   - [Invalid extent error](<Troubleshooting-Invalid-Extent-Error>)
