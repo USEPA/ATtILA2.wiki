@@ -18,6 +18,8 @@ Errors encountered:
 
 - [**Failed to execute (Intersect)**](/USEPA/ATtILA2/wiki/Troubleshooting-Failed-To-Execute-Intersect)  
 
+- [**Failed to save raster dataset**](/USEPA/ATtILA2/wiki/Troubleshooting-Failed-To-Save-Raster-Dataset)
+
 - [**\{FIELD\} already exists error**](/USEPA/ATtILA2/wiki/Troubleshooting-Field-Already-Exists-Error)  
 
 - [**\{FIELD\} does not exist within table error**](/USEPA/ATtILA2/wiki/Troubleshooting-Field-Does-Not-Exist-Within-Table-Error)  
