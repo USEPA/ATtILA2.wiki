@@ -1,5 +1,5 @@
 <p align="center">
   <a href="https://www.epa.gov/enviroatlas" target="_blank">
-    <img width="400" src="https://enviroatlas.epa.gov/enviroatlas/interactivemap/images/logo.png" title="https://www.epa.gov/enviroatlas" url="https://www.epa.gov/enviroatlas">
+    <img width="400" src="/USEPA/ATtILA2/wiki/ATtILA2help/lib/ATtILA_EnviroAtlasGraphic.png" title="ATtILA and EnviroAtlas Applications Graphic">
   </a>
 </p>
