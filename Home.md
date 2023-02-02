@@ -76,4 +76,4 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top] 
 
-[Page Top]: #analytical-tools-interface-for-landscape-assessments-\(attila\)
+[Page Top]: #analytical-tools-interface-for-landscape-assessments-attila
