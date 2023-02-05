@@ -15,3 +15,5 @@ The Landscape Characteristics toolset consists of the following metric tools:
   - [**Neighborhood Proportions**](<Tool-Neighborhood-Proportions>) Calculates the area percentage of selected land cover classes within a given neighborhood. The neighborhood is square in shape. Its size is provided by the user. An optional secondary raster can be created which reclassifies those values into percentage zones.  
   
   - [**Patch Metrics**](<tool-patch-metrics>) Calculates the number of patches (NUM), largest patch size (LRG), average patch size (AVG), the number of patches per square kilometer (DENS), and proportion of largest patch area to total patch area (PLGP) within each reporting unit for selected land cover classes and creates an output table. Minimum patch size and maximum patch separation are provided by the user. Optionally, Mean Distance to Closest Patch (MDCP) within each reporting unit for selected land cover classes may also be calculated.
+
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
