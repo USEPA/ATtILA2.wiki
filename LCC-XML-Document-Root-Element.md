@@ -31,4 +31,4 @@ You can include the following line as your root element if you place your custom
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
 
-[Page Top]: ##root-element-lccschema 
+[Page Top]: #root-element-lccschema 
