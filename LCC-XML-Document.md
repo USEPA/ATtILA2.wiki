@@ -55,5 +55,5 @@ When editing an LCC XML document with a text editor, it is important to check th
 
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]
 
-[Page Top]: #introduction    
+[Page Top]: #attilas-lcc-xml-document    
 
