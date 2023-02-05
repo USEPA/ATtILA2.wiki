@@ -4,5 +4,5 @@ The Appendix consists of the following files:
 
   - [**Conversion Factors**](<appendix-conversion-factors>) Launches a user-friendly interface to create or edit a Land Cover Classification XML file for use in ATtILA.  
   
-  - [**LCCSchema.xsd**](<appendix-lccshema.xsd>) Determines whether an input polygon feature layer contains overlapping polygons, and optionally creates new non-overlapping feature layers.  
+  - [**LCCSchema.xsd**](<appendix-lccshema-xsd>) Determines whether an input polygon feature layer contains overlapping polygons, and optionally creates new non-overlapping feature layers.  
    
