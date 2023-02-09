@@ -235,6 +235,10 @@ There are no access and use limitations for this item.
 
 [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Next][Next]
 
+[![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Landscape Characteristics](<landscape-characteristics>)
+
+[![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Land Cover Diversity](<tool-land-cover-diversity>)
+
 [Page Top]: #core-and-edge-metrics
-[Previous]: <LCC-XML-Document-Values-Element#excluded-Attribute-optional>
-[Next]: <LCC-XML-Document-Values-Element>
+[Previous]: <landscape-characteristics>
+[Next]: <tool-land-cover-diversity>
