@@ -229,5 +229,12 @@ There are no access and use limitations for this item.
 
 
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#core-and-edge-metrics)
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]
 
+[![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Previous][Previous]
+
+[![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Next][Next]
+
+[Page Top]: #analytical-tools-interface-for-landscape-assessments-attila
+[Previous]: <LCC-XML-Document-Values-Element#excluded-Attribute-optional>
+[Next]: <LCC-XML-Document-Values-Element>
