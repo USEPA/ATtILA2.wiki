@@ -65,7 +65,7 @@ Calculates the edge-to-area ratio within each reporting unit for selected land c
 
   - **\[class caemField\]\_COR\[edge width\]** or **\[class Id\]\_COR\[edge width\]** - The percent of the reporting unit comprised of core cells for the land cover class.    
 
-  - **\[class caemField\]\_COR\[edge width\]** or **\[class Id\]\_COR\[edge width\]** - The percent of the reporting unit comprised of edge cells for the land cover class.  
+  - **\[class caemField\]\_EDG\[edge width\]** or **\[class Id\]\_EDG\[edge width\]** - The percent of the reporting unit comprised of edge cells for the land cover class.  
 
 - In **Additional Options**, the user may elect to 'Add Quality Assurance Fields', and/or 'Retain Intermediate Layers Generated During Metric Processing'.  
 
