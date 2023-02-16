@@ -19,11 +19,10 @@ ATtILA tools are extremely flexible and accept a wide range of data as input. Us
 ATtILA tools are not restricted to use of particular datasets, but can be run with any input dataset that matches the required dataset type as defined in the tool-specific sections of this manual. Again, ***it is the responsibility of the user to select datasets of the appropriate type, format, and resolution for the metric analysis being performed***.
 
 ***
-
-| ![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page | ![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Previous Page | Next Page ![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") |
-| :---: | :---: | :---: |
-| [Metrics][Page Top] | [Installing ATtILA](<Installing-ATtILA>) | [Landscape Characteristics](<Landscape-Characteristics>) |
-
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Intalling ATtILA][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Landscape Characteristics][Next]
 ***
 
-[Page Top]: #introduction  
+[Page Top]: #introduction
+[Previous]: <installing-attila>
+[Next]: <landscape-characteristics>
+
