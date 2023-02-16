@@ -243,8 +243,9 @@ There are no access and use limitations for this item.
 | --- | --- | --- |
 | [Core and Edge Metrics](#core-and-edge-metrics) | [Landscape Characteristics](<landscape-characteristics>) | [Land Cover Diversity](<tool-land-cover-diversity>) |
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top] &nbsp; &nbsp; &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Previous][Previous] &nbsp; &nbsp; &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Next][Next]
-
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Landscape Characteristics][Previous] &nbsp; &nbsp; &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Land Cover Diversity][Next]
+***
 [Page Top]: #core-and-edge-metrics
 [Previous]: <landscape-characteristics>
 [Next]: <tool-land-cover-diversity>
