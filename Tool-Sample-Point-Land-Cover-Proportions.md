@@ -225,6 +225,11 @@ There are no credits for this item.
 
 There are no access and use limitations for this item.
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top] 
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Riparian Land Cover Proportions][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Stream Density Metrics][Next]
+***
 
-[Page Top]: #sample-point-land-cover-proportions   
+[Page Top]: #sample-point-land-cover-proportions
+[Previous]: <Tool-Riparian-Land-Cover-Proportions>
+[Next]: <Tool-Stream-Density-Metrics>
+ 
