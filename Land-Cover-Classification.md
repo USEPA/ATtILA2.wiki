@@ -25,6 +25,11 @@ Customized LCC XML documents can exist anywhere on a local or network computer. 
 
 ***NOTE**: It is recommended that the LCC file contain entries for all values in the input Land cover grid. However, if the LCC file does not define properties for a Land cover grid value, ATtILA will alert the user by providing a warning message indicating that a value occurring in the Land cover grid was not defined in the LCC file.*
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Process NHD for EnviroAtlas Analyses][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") ATtILA's LCC XML Document][Next]
+***
 
-[Page Top]: #introduction  
+[Page Top]: #introduction
+[Previous]: <Utility-Process-NHD-For-EnviroAtlas-Analyses>
+[Next]: <LCC-XML-Document>
+  
