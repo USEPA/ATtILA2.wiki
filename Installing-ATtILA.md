@@ -35,7 +35,7 @@ ATtILA requires ArcGIS Pro 2.9 or later and the Spatial Analyst extension. It ha
 ***
 
 | ![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page | ![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Previous Page | Next Page ![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") |
-| --- | --- | --- |
+| :---: | :---: | :---: |
 | [Installing ATtILA][Page Top] | [Home](/USEPA/ATtILA2/wiki#analytical-tools-interface-for-landscape-assessments>) | [Metrics](<ATtILA-Metrics>) |
 
 [Page Top]: #introduction    
