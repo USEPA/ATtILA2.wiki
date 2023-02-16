@@ -191,7 +191,12 @@ A copy of LCCSchema.xsd is supplied below:
 </xs:schema>
 ```
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Conversion Factors][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Tool Output Field Names][Next]
+***
 
-[Page Top]: #xml-schema-definition-xsd-file
+[Page Top]: #xml-schema-definition-xsd-file  
+[Previous]: <Appendix-Conversion-Factors>
+[Next]: <Appendix-Tool-Output-Field-Names>
+
   
