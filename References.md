@@ -5,3 +5,11 @@ Caraco, D., Claytor, R., Hinkel, P., Kwon, H.Y., Schueler, T., Swann, C., Vysots
 May, C.W., Horner, R.R., Karr, J.R., Mar B.W., Welch, E.B. 1997. Effects of urbanization on small streams in the Puget Sound Lowland Ecoregion. Watershed Protection Techniques. 2:4. pp. 483−493.
 
 Reckhow, K.H., Beaulac, M.N., and Simpson, J.T. 1980. *Modeling Phosphorus Loading and Lake Response Under Uncertainty: A Manual and Compilation of Export Coefficients*. USEPA 440/5-80-011. Washington, DC: Office of Water Regulations and Standards, U.S. Environmental Protection Agency. Washington, DC, USA.  
+
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") WorldCover 2020 LAND][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Troubleshooting][Next]
+***
+
+[Page Top]: <References>
+[Previous]: <LCC-Worldcover-2020-LAND>
+[Next]: <Troubleshooting>
