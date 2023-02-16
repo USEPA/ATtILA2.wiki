@@ -6,6 +6,10 @@ When running the [Road Density Metrics](<Tool-Road-Density-Metrics>) or the [Str
 
 This error may be caused by problems with the field used to classify the different road or stream features (Road class field or Stream order field, respectively). Specific rules for the length of the fields and the characters contained within the fields are found in each tool's help section.
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Failed to save raster dataset][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") {FIELD} does not exist within table error][Next]
+***
 
-[Page Top]: #field-already-exists-error  
+[Page Top]: #field-already-exists-error 
+[Previous]: <Troubleshooting-Failed-To-Save-Raster-Dataset>
+[Next]: <Troubleshooting-Field-Does-Not-Exist-Within-Table-Error>
