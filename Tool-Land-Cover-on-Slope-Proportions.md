@@ -206,5 +206,12 @@ There are no credits for this item.
 
 There are no access and use limitations for this item.
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#land-cover-on-slope-proportions)
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Land Cover Diversity][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Land Cover Proportions][Next]
+***
+
+[Page Top]: #land-cover-on-slope-proportions
+[Previous]: <tool-land-cover-diversity>
+[Next]: <tool-Land-Cover-Proportions>
+
 
