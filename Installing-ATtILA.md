@@ -33,9 +33,10 @@ ATtILA requires ArcGIS Pro 2.9 or later and the Spatial Analyst extension. It ha
 ***NOTE**: To make the ATtILA toolbox available to all new projects, right-click on the toolbox and select 'Add to New Projects'. This will add a link to ATtILA toolbox in project favorites. For more details on accessing ATtILA this way, see ['Project favorites'](https://pro.arcgis.com/en/pro-app/latest/help/projects/project-favorites.htm), in ArcGIS Pro's Online Help.*
 
 ***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Home][Previous] &nbsp; &nbsp; &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Metrics][Next]
+***
 
-| ![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page | ![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Previous Page | Next Page ![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") |
-| :---: | :---: | :---: |
-| [Installing ATtILA][Page Top] | [Home](/USEPA/ATtILA2/wiki#analytical-tools-interface-for-landscape-assessments>) | [Metrics](<ATtILA-Metrics>) |
-
-[Page Top]: #introduction    
+[Page Top]: #introduction
+[Previous]: <home>
+[Next]: <attila-metrics>
+   
