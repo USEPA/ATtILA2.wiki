@@ -29,6 +29,11 @@ You can include the following line as your root element if you place your custom
 <lccSchema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="lcc" xsi:schemaLocation="lcc LCCSchema.xsd">
 ```
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") XML Declaration][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Metadata Element][Next]
+***
 
-[Page Top]: #root-element-lccschema 
+[Page Top]: #root-element-lccschema
+[Previous]: <LCC-XML-Document-XML-Declaration>
+[Next]: <LCC-XML-Document-Metadata-Element>
+
