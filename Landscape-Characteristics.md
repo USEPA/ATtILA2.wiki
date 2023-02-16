@@ -16,4 +16,10 @@ The Landscape Characteristics toolset consists of the following metric tools:
   
   - [**Patch Metrics**](<tool-patch-metrics>) Calculates the number of patches (NUM), largest patch size (LRG), average patch size (AVG), the number of patches per square kilometer (DENS), and proportion of largest patch area to total patch area (PLGP) within each reporting unit for selected land cover classes and creates an output table. Minimum patch size and maximum patch separation are provided by the user. Optionally, Mean Distance to Closest Patch (MDCP) within each reporting unit for selected land cover classes may also be calculated.
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+***
+
+| ![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page | ![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Previous Page | Next Page ![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") |
+| :---: | :---: | :---: |
+| [Landscape Characteristics][Page Top] | [Metrics](<ATtILA-Metrics>) | [Core and Edge Metrics](<Tool-core-and-edge-metrics>) |
+
+[Page Top]: #introduction 
