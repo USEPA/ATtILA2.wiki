@@ -3,6 +3,11 @@ The Land Cover Classification name and description are entered in these fields. 
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorMetadataWindowPro.png?raw=true> "LCC Editor METADATA window")
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Coefficients Window][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Classes Window][Next]
+***
 
-[Page Top]: #metadata-window  
+[Page Top]: #metadata-window 
+[Previous]: <Editor-Coefficients-Window>
+[Next]: <Editor-Classes-Window>
+ 
