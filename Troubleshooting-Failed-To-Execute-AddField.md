@@ -10,7 +10,12 @@ The error can also be addressed by editing the selected Land Cover Classificatio
 
 If field name size is not the problem, restrict field names to just alphanumeric characters and underscores. Use of spaces and special characters should be avoided, as well as beginning a field name with a number or an underscore. Also, avoid using field names that contain words that are considered reserved keywords, such as date, day, month, order, table, text, user, when, where, year, and zone. For more guidelines on the naming of fields, search on "Fundamentals of adding and deleting fields" in the ArcGIS help documentation.
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Excluded Values in Class Definitions][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Failed to execute (Intersect)][Next]
+***
 
-[Page Top]: #failed-to-execute-addfield  
+[Page Top]: #failed-to-execute-addfield
+[Previous]: <Troubleshooting-Excluded-Values-In-Class-Definitions>
+[Next]: <Troubleshooting-Failed-To-Execute-Intersect>
+ 
 
