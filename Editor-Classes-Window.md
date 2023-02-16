@@ -64,6 +64,10 @@ To expand or collapse the Classes tree, click the Expand/Collapse Tree button. T
    1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconExpandTree.png?raw=true> "Expand classes button") **Expand** - *Expand all classes in the Classes tree*
    1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconCollapseTree.png?raw=true> "Collapse classes button") **Collapse** - *Collapse all classes in the Classes tree*
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Metadata Window][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Shortcut Keys][Next]
+***
 
-[Page Top]: #classes-window
+[Page Top]: #classes-window 
+[Previous]: <Editor-Metadata-Window>
+[Next]: <Editor-Shortcut-Keys>
