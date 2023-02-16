@@ -12,6 +12,11 @@ Continue the reduction process until the metric run runs to completion or until 
 
 If the metric run fails with only one reporting unit feature as the input reporting unit theme, it is likely that there is an error in one of the other input datasets within the confines of the recalcitrant reporting unit. Close inspection of the other input datasets in this area may reveal the problem (e.g. poor digitization of input data as in nodes not being used at line intersections).
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Failed to execute (AddField)][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Failed to execute (TabulateArea)][Next]
+***
 
-[Page Top]: #failed-to-execute-intersect  
+[Page Top]: #failed-to-execute-intersect
+[Previous]: <Troubleshooting-Failed-To-Execute-AddField>
+[Next]: <Troubleshooting-Failed-To-Execute-TabulateArea>
+  
