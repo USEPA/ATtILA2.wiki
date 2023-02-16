@@ -35,5 +35,10 @@ Five sets of land cover classification schemas supplied with ATtILA:
 
 They are stored in the ToolboxSource \> LandCoverClassifications folder in the ATtILA toolbox destination folder (see [Installing ATtILA](<Installing-ATtILA>)).
 
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Shortcut Keys][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") C-CAP ALL][Next]
+***
 
-[Page Top]: #introduction
+[Page Top]: #introduction 
+[Previous]: <Editor-Shortcut-Keys>
+[Next]: <LCC-C-CAP-ALL>
