@@ -24,7 +24,10 @@ For more information about these fields, please visit the individual tool page.
 | [Sample Point Land Cover Proportions](<Tool-Sample-Point-Land-Cover-Proportions>) | s\[class Id\]\[buffer distance\] | sagr500 <br /> *--optional--* <br /> *sagr500_A* <br /> *sTOTA500* <br /> *sEFFA200* |
 | [Stream Density Metrics](<Tool-Stream-Density-Metrics>) | AREAKM2 <br /> STRMKM\[stream order category\] <br /> STRMDENS\[stream order category\] | STRMKM <br /> *--optional--* <br /> *STRMKMorder1* <br /> *STRMKMorder2* |
 
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") LCCSchema.xsd][Previous]
+***
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+[Page Top]: #tool-output-field-names  
+[Previous]: <Appendix-LCCSchema-XSD>
 
-[Page Top]: #tool-output-field-names
