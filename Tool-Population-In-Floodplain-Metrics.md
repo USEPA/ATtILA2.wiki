@@ -191,8 +191,11 @@ There are no credits for this item.
 
 There are no access and use limitations for this item.
 
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Population Density Metrics][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Population Land Cover Views][Next]
+***
+
+[Page Top]: #population-in-floodplain-metrics
+[Previous]: <Tool-Population-Density-Metrics>
+[Next]: <Tool-Population-Land-Cover-Views>  
   
-
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top] 
-
-[Page Top]: #population-in-floodplain-metrics   
