@@ -213,6 +213,11 @@ For US EPA EnviroAtlas community specific MULC, you can access fact sheets from 
 </p>
 </details>
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") MULC Blended Levels ALL][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") NLCD (1992 Beta) ALL][Next]
+***
 
-[Page Top]: #mulc-blended-levels-land  
+[Page Top]: #mulc-blended-levels-land
+[Previous]: <LCC-MULC-Blended-Levels-ALL>
+[Next]: <LCC-NLCD-1992-Beta-ALL>
+
