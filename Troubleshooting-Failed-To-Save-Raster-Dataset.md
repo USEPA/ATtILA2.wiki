@@ -10,6 +10,11 @@ This is an inconsistent error. Sometimes when the metric run is reattempted, usi
 
 Finally, another option is to compact the geodatabase. For more information about compacting geodatabases, please see, ['Compact file geodatabases'](https://pro.arcgis.com/en/pro-app/2.9/help/data/geodatabases/manage-file-gdb/compact-file-and-personal-geodatabases.htm), in ArcGIS Pro's Online Help.
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Failed to execute (TabulateArea)][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") {FIELD} already exists error][Next]
+***
 
-[Page Top]: #failed-to-save-raster-dataset  
+[Page Top]: #failed-to-save-raster-dataset 
+[Previous]: <Troubleshooting-Failed-To-Execute-TabulateArea>
+[Next]: <Troubleshooting-Field-Already-Exists-Error>
+
