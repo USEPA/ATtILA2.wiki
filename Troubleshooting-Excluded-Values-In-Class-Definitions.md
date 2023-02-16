@@ -47,6 +47,11 @@ pForest = 22.22
 
 ***NOTE**: If all values assigned to the class are tagged as excluded, the output metric is calculated as 0%.*
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Background Processing error][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Failed to execute (AddField)][Next]
+***
 
-[Page Top]: #excluded-values-in-class-definitions  
+[Page Top]: #excluded-values-in-class-definitions
+[Previous]: <Troubleshooting-Background-Processing-Error>
+[Next]: <Troubleshooting-Failed-To-Execute-AddField>
+ 
