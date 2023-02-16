@@ -293,7 +293,12 @@ For more information about the National Land Cover Dataset go to: http://www.mrl
 </p>
 </details>
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") NLCD ALL][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") WorldCover 2020 ALL][Next]
+***
 
-[Page Top]: #nlcd-land  
+[Page Top]: #nlcd-land
+[Previous]: <LCC-NLCD-ALL>
+[Next]: <LCC-Worldcover-2020-ALL>
+
 
