@@ -73,7 +73,12 @@ The general workflow is as follows with additional detail in the specific table 
    1. Items from the Values table are added to the appropriate categories(s) in the Classes tree.
    1. Metadata containing the name and description of the Land Cover Classification schema are added to the Metadata section.
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") XML Validation][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Values Window][Next]
+***
 
-[Page Top]: #land-cover-classification-editor  
+[Page Top]: #land-cover-classification-editor
+[Previous]: <LCC-XML-Document-XML-Validation>
+[Next]: <Editor-Values-Window>
+ 
 
