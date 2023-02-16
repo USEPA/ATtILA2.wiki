@@ -65,7 +65,11 @@ The [Supplied Land Cover Classification schemas](<Supplied-Land-Cover-Classifica
 --\>
 ```
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
-
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Classes Element][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") XML Validation][Next]
+***
 
 [Page Top]: #comments-optional
+[Previous]: <LCC-XML-Document-Classes-Element>
+[Next]: <LCC-XML-Document-XML-Validation>
+
