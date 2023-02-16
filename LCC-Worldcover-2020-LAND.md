@@ -228,7 +228,12 @@ For more information about the WorldCover 2020 dataset go to: https://worldcover
 </p>
 </details>
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") WorldCover 2020 ALL][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") References][Next]
+***
 
-[Page Top]: #worldcover-2020-land  
+[Page Top]: #worldcover-2020-land
+[Previous]: <LCC-Worldcover-2020-ALL>
+[Next]: <References>
+ 
 
