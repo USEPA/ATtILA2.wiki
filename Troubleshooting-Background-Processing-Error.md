@@ -10,6 +10,11 @@ To correct this, simply open Windows Explorer, navigate to the disk location whe
 
 ***NOTE**: ArcGIS Pro will report 'ERROR 999999: Something unexpected caused the tool to fail.' when ATtILA attempts to write to a corrupted geodatabase. The solution is the same.*
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Troubleshooting][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Excluded Values in Class Definitions][Next]
+***
 
 [Page Top]: #background-processing-error
+[Previous]: <Troubleshooting>
+[Next]: <Troubleshooting-Excluded-Values-In-Class-Definitions>
+
