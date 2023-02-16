@@ -27,7 +27,11 @@ IOP (Input\_polygon\_features, Output\_workspace, Check\_for\_overlaps\_only)
 
 There are no access and use limitations for this item.  
 
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Create or Modify Land Cover Classification][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Process NAVTEQ for EnviroAtlas Analysis][Next]
+***
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
-
-[Page Top]: #identify-overlapping-polygons  
+[Page Top]: #identify-overlapping-polygons
+[Previous]: <Utility-Create-or-Modify-Land-Cover-Classification>
+[Next]: <Utility-Process-NAVTEQ-for-EnviroAtlas-Analyses>
+ 
