@@ -53,7 +53,12 @@ When using the [Land Cover Classification Editor](<Editor>) in ATtILA to modify 
 
 When editing an LCC XML document with a text editor, it is important to check the document for formatting errors and, more importantly, for any violations to the rules and restrictions ATtILA places on document elements and attributes. The [XML Validation](<LCC-XML-Document-XML-Validation>) section of this document provides instructions for performing these checks.  
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Land Cover Classification][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") XML Declaration][Next]
+***
 
-[Page Top]: #attilas-lcc-xml-document    
+[Page Top]: #attilas-lcc-xml-document
+[Previous]: <Land-Cover-Classification>
+[Next]: <LCC-XML-Document-XML-Declaration>
+   
 
