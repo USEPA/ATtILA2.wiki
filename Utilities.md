@@ -12,4 +12,10 @@ The Utilities toolset consists of the following tools:
   
   - [**Process NHD for EnviroAtlas Analyses**](<utility-process-nhd-for-enviroatlas-analyses>) Processes the National Hydrography Dataset's (NHD) Flowline, Waterbody, and Area features to produced the linear and areal stream features used in producing EnviroAtlas metrics such as the *Percent Forest and Woody Wetlands in Stream Buffer metric* ([Fact Sheet](https://enviroatlas.epa.gov/enviroatlas/DataFactSheets/pdf/ESN/Percentforestandwoodywetlandsinstreambuffer.pdf)). This tool allows you to process either a single or multiple geodatabases, as well as a single or multiple folders of shapefiles.  
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Stream Density Metrics][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Create or Modify Land Cover Classification][Next]
+***
+
+[Page Top]: #introduction
+[Previous]: <Tool-Stream-Density-Metrics>
+[Next]: <Utility-Create-or-Modify-Land-Cover-Classification>
