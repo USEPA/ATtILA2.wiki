@@ -22,4 +22,10 @@ The People in the Landscape toolset includes the following metric tools:
 
   - [**Road Density Metrics**](<tool-Road-Density-Metrics>) includes road density, roads crossing streams, and roads near streams metrics. The road density metrics require only an input reporting unit polygon theme and a line theme of roads, although any other line theme could be substituted. To calculate roads near streams and roads crossing streams in addition to road density, a line theme of streams is also required as an input. Again, any line theme which makes sense for the analysis could be substituted. For example, this metric could be used to assess the density of power lines or to determine the frequency of railroad tracks crossing roads.
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Patch Metrics][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Facility Land Cover Views][Next]
+***
+
+[Page Top]: #introduction
+[Previous]: <tool-Patch-Metrics>
+[Next]: <Tool-Facility-Land-Cover-Views>
