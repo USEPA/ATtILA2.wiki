@@ -328,6 +328,11 @@ For more information about the C-CAP dataset go to: https://coast.noaa.gov/digit
 </p>
 </details>
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") C-CAP ALL][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") MULC Blended Levels ALL][Next]
+***
 
-[Page Top]: #c-cap-land  
+[Page Top]: #c-cap-land
+[Previous]: <LCC-C-CAP-ALL>
+[Next]: <LCC-MULC-Blended-Levels-ALL>
+
