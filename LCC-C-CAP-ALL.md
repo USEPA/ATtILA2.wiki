@@ -337,6 +337,11 @@ For more information about the C-CAP dataset go to: https://coast.noaa.gov/digit
 </p>
 </details>
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Supplied Land Cover Classification Schemas][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") C-CAP LAND][Next]
+***
 
-[Page Top]: #c-cap-all  
+[Page Top]: #c-cap-all
+[Previous]: <Supplied-Land-Cover-Classification-Schemas>
+[Next]: <LCC-C-CAP-LAND>
+ 
