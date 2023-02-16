@@ -98,8 +98,12 @@ The \<value\> element attribute, **Id**, is an integer value representing a grid
 >
 > - *You may notice that in the Metadata element, the \<name\> element is lowercase. The distinction here is that "name" in the Metadata element pertains to an **element**, and that the capitalization rule only applies to an element's *attributes*.*
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Values Element][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Comments (optional)][Next]
+***
 
-
-[Page Top]: #classes-element  
+[Page Top]: #classes-element
+[Previous]: <LCC-XML-Document-Values-Element>
+[Next]: <LCC-XML-Document-Comments>
+  
  
