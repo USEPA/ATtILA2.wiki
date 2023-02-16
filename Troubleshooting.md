@@ -32,4 +32,11 @@ Errors encountered:
 
 - [**Undefined Values in LCC XML Document**](/USEPA/ATtILA2/wiki/Troubleshooting-Undefined-Values-In-Lcc-Xml-Document)  
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page](#introduction)
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") References][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Background Processing error][Next]
+***
+
+[Page Top]: #introduction
+[Previous]: <References>
+[Next]: <Troubleshooting-Background-Processing-Error>
+
