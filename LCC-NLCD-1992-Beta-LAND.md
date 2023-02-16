@@ -291,7 +291,12 @@ Information for the 1992 version of the NLCD has been archived, but for general 
 </p>
 </details>
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") NLCD (1992 Beta) ALL][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") NLCD ALL][Next]
+***
 
-[Page Top]: #nlcd-1992-beta-land  
+[Page Top]: #nlcd-1992-beta-land
+[Previous]: <LCC-NLCD-1992-Beta-ALL>
+[Next]: <LCC-NLCD-ALL>
+ 
 
