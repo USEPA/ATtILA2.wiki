@@ -25,6 +25,11 @@
 |  Remove Value |  |  | Alt+D |
 |  Expend/Collapse Tree |  |  | Alt+T |
 
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Page][Page Top]  
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Classes Window][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Supplied Land Cover Classification Schemas][Next]
+***
 
-[Page Top]: #shortcut-keys
+[Page Top]: #shortcut-keys 
+[Previous]: <Editor-Classes-Window>
+[Next]: <Supplied-Land-Cover-Classification-Schemas>
+
