@@ -15,6 +15,8 @@ Optionally, divided roads (i.e., roads of the same classification that run paral
 
 - ***NOTE:** To ensure desired results, the **Road feature** must be in a projected coordinate system with linear units of measure.*
 
+- ***NOTE**: Enabling the Parallel Processing Factor environment can improve computation time for several ATtILA tools, but we have detected, on rare occasions, doing so can lead to spurious results. As a precaution, ATtILA will disable the Parallel Processing Factor environment for this tool. We hope to return this choice to the user once the impact on operational speed and accuracy of swapping geoprocessing tools with their pairwise counterparts has been assessed.*
+
 -  If no specific geoprocessing environment extent is set, ATtILA will temporarily set it to match the **Road feature**. It will be reset when the tool finishes.
 
 - When the optional **Merge divided roads** selection is checked, the tool allows the user to select a **Merge field** and a **Merge distance** to merge road segments that are close to and run parallel to each other into one center line. Merging close, parallel road segments may be desirable if the user wishes to count instances of a road crossing a feature such as a divided highway or boulevard as a single intersection instead of multiple ones. For more information about Merge Divided Roads, search on "How Merge Divided Roads works" in the ArcGIS help documentation.

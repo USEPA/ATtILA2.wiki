@@ -11,6 +11,10 @@ Calculates the edge-to-area ratio within each reporting unit for selected land c
 
 - ***NOTE**: This tool is resource-intensive in terms of both processing time and disk space. Processing time varies depending on the extent and resolution of the input **Land cover grid**, the number of reporting units, and the number of classes selected for processing. To minimize processing time, consider creating a new **Reporting unit feature** layer that does not include unwanted reporting units. Also select only the land cover classes in the **Report metrics for these classes** parameter that are important for analysis. This tool creates multiple interim rasters during processing which may consume considerable disk space in the Scratch Workspace. If the Scratch Workspace resides on a disk with limited disk space, the tool may fail during processing. To prevent this, consider changing the Scratch Workspace in Environments \> Workspace \> Scratch Workspace to a location with sufficient available disk space, or free up disk space on the disk in which the current Scratch Workspace resides to accommodate the interim rasters.*  
 
+- ***NOTE**: For the most accurate results and shortest processing times, it is highly recommended that all input layers be in the same spatial reference.*
+
+- ***NOTE**: Enabling the Parallel Processing Factor environment can improve computation time for several ATtILA tools, but we have detected, on rare occasions, doing so can lead to spurious results. As a precaution, ATtILA will disable the Parallel Processing Factor environment for this tool. We hope to return this choice to the user once the impact on operational speed and accuracy of swapping geoprocessing tools with their pairwise counterparts has been assessed.*
+
 - The **Reporting unit feature** is a zone dataset.  
 
   - A zone is defined as all areas in the input that have the same value. The areas do not have to be contiguous. The term "value" in this definition refers to the unique values in the **Reporting unit ID field**. Therefore, all polygons with the same reporting unit ID are treated as a single zone.  

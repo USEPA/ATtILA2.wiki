@@ -13,6 +13,10 @@ In this version of ATtILA, this tool produces three metrics: percent impervious 
 
 - This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit calculations to only selected reporting unit polygons is not supported in this release.  
 
+- ***NOTE**: For the most accurate results and shortest processing times, it is highly recommended that all input layers be in the same spatial reference.*
+
+- ***NOTE**: Enabling the Parallel Processing Factor environment can improve computation time for several ATtILA tools, but we have detected, on rare occasions, doing so can lead to spurious results. As a precaution, ATtILA will disable the Parallel Processing Factor environment for this tool. We hope to return this choice to the user once the impact on operational speed and accuracy of swapping geoprocessing tools with their pairwise counterparts has been assessed.* 
+
 - ***NOTE:** To ensure desired results, the **Land cover grid** must be in a projected coordinate system with linear units of measure.*
 
 - Three coefficients for which metrics are calculated are included in this tool: IMPERVIOUS, NITROGEN, and PHOSPHORUS. Coefficient values are stored in the **Land cover classification file**. For more information on how coefficients are coded into the **Land cover classification file**, please refer to the [Coefficients Element](<LCC-XML-Document-Coefficients-Element>) and [Values Element](<LCC-XML-Document-Values-Element>) sections of [ATtILA's LCC XML Document](<LCC-XML-Document>). To view specific coefficient values associated with supplied land cover schemes, refer to the particular scheme in [Supplied Land Cover Classification Schemas](<Supplied-Land-Cover-Classification-Schemas>). To view and optionally edit coefficient values in a **Land cover classification file**, use either the [Create or Modify Land Cover Classification](<Utility-Create-or-Modify-Land-Cover-Classification>) tool or a text editor.

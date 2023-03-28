@@ -11,6 +11,10 @@ In addition to the default metrics, the tool optionally calculates population ch
 
 - This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit calculations to only selected reporting unit polygons is not supported in this release.  
 
+- ***NOTE**: For the most accurate results and shortest processing times, it is highly recommended that all input layers be in the same spatial reference.*
+
+- ***NOTE**: Enabling the Parallel Processing Factor environment can improve computation time for several ATtILA tools, but we have detected, on rare occasions, doing so can lead to spurious results. As a precaution, ATtILA will disable the Parallel Processing Factor environment for this tool. We hope to return this choice to the user once the impact on operational speed and accuracy of swapping geoprocessing tools with their pairwise counterparts has been assessed.*
+
 - The **Reporting unit feature** must be a polygon feature class or shapefile.  
 
 - This tool assumes that population is distributed evenly throughout each **Census feature** polygon. The tool apportions population by area weighting. For example, if 50% of a **Census feature** polygon is within a reporting unit, the tool will assign 50% of the value in the polygon's **Population field** to that reporting unit. Caution should be exercised when **Census feature** polygons do not have even population distributions as this could result in an overweighting or underweighting of population when the tool performs the apportionment. Generally, greater accuracy will be achieved if the **Census feature** polygons are smaller than the smallest **Reporting unit feature** polygons.  

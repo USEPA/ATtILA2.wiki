@@ -13,6 +13,8 @@ The tool allows you to process either a single or multiple geodatabases, as well
 ## Usage  
 
 - ***WARNING:** This tool will ignore the geoprocessing's 'Allow geoprocessing tools to overwrite existing datasets' setting and overwrite generated outputs.*
+
+- ***NOTE**: Enabling the Parallel Processing Factor environment can improve computation time for several ATtILA tools, but we have detected, on rare occasions, doing so can lead to spurious results. As a precaution, ATtILA will disable the Parallel Processing Factor environment for this tool. We hope to return this choice to the user once the impact on operational speed and accuracy of swapping geoprocessing tools with their pairwise counterparts has been assessed.*
 	
 - A list of one or more NHD workspaces to process will be generated depending on the selection in the **Process single or multiple files** and its enabled secondary parameters:
 
