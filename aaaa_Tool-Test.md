@@ -7,7 +7,7 @@ Calculates the edge-to-area ratio within each reporting unit for selected land c
 <details><summary><b>View Usage</b></summary>
 <p>
 
-## Usage
+## USAGE
 
 - This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit calculations to only selected reporting unit polygons is not supported in this release.  
 
