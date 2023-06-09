@@ -4,8 +4,6 @@
 
 Calculates the edge-to-area ratio within each reporting unit for selected land cover classes and creates an output table. Edge width is provided by the user.
 
-[Summary](##Summary) | [Usage](##Usage) | [Syntax](<##Syntax>)
-
 <details><summary><b>View Usage</b></summary>
 <p>
 
