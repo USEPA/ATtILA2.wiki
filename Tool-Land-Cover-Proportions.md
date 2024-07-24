@@ -176,7 +176,7 @@ Population_raster_or_polygon_feature = r"D:\pyexamples\data.gdb\Census2010"
 Population_field = "TOTALPOP"
 Processing_cell_size = "30"
 Snap_raster = r"D:\pyexamples\data.gdb\NLCD_2016"
-Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'QAFIELDS  -  Add Quality Assurance Fields)'"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'QAFIELDS  -  Add Quality Assurance Fields'"
 
 metric.runLandCoverProportions(Reporting_unit_feature,
                                Reporting_unit_ID_field,
