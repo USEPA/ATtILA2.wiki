@@ -65,6 +65,8 @@ Optionally, Mean Distance to Closest Patch (MDCP) within each reporting unit for
 	
     - **\[class Id\]\_AVG** - The average size in squared map units of all of the selected class patches within the reporting unit (e.g. "shb\_AVG" is the name of the field for the average patch metric for the NLCD "Shrubland" class).  
 	
+	- **\[class Id\]\_MDN** - The median size in squared map units of all of the selected class patches within the reporting unit (e.g. "for\_MDN" is the name of the field for the median patch metric for the NLCD "Forest" class).
+	
     - **\[class Id\]\_DENS** - The density of the selected class patches within the reporting unit given as the number of patches per square kilometer (e.g. "wtl\_DENS" is the name of the field for the patch density metric for the NLCD "All wetland" class).   
 	
     - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** with the [Land Cover Classification Editor](<Editor>) (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
