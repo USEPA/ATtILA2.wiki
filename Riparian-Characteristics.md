@@ -1,4 +1,4 @@
-# Introduction
+# Riparian Characteristics Toolset
 
 Riparian zones, i.e., the areas adjacent to streams and associated waterbodies, provide critical habitat areas and play an important role in determining or preserving surface water quality. While all of the land area within a watershed may contribute pollutants via runoff, the effect of more distant (from stream) areas may be mitigated along the transport path. However, there is little or no mitigation of nutrient or soil runoff from stream side areas. Thus these buffer areas along streams may have a greater impact upon water quality. Conversely, conservation of riparian buffers may help to preserve good water quality.
 
@@ -17,6 +17,6 @@ The Riparian Characteristics toolset consists of the follow metric tools:
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Road Density Metrics][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Floodplain Land Cover Proportions][Next]
 ***
 
-[Page Top]: #introduction
+[Page Top]: #riparian-characteristics-toolset
 [Previous]: <Tool-Road-Density-Metrics>
 [Next]: <Tool-Floodplain-Land-Cover-Proportions> 

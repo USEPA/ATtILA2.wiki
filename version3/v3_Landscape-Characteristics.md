@@ -1,4 +1,4 @@
-# Introduction
+# Landscape Characteristics Toolset
 
 Natural land cover and anthropogenic land use have a profound effect on landscapes and environmental stressors. For example, cutting down forests reduces uptakes of nitrogen and other nutrients, disrupts habitats for various fauna, and exposes soils to increased runoff. Erosion may be further accelerated if the exposed area is on a slope. The proportions of various land cover/use types within a watershed can provide information about the expected condition of surface waters and aquatic habitats within that watershed.
 
@@ -20,7 +20,7 @@ The Landscape Characteristics toolset consists of the following metric tools:
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Metrics][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Core and Edge Metrics][Next]
 ***
 
-[Page Top]: #introduction
+[Page Top]: #landscape-characteristics-toolset
 [Previous]: <ATtILA-Metrics>
 [Next]: <Tool-core-and-edge-metrics>
 

@@ -1,4 +1,4 @@
-# Introduction
+# Troubleshooting
 
 When ATtILA encounters a potential problem or an unexpected occurrence during the execution of one of its tools, it will attempt to relay that information to the user via the tool's View Details box and the Geoprocessing \> History window. Depending on the situation, ATtILA may provide potential solutions, possible consequences, or some other piece of information deigned useful to the user. In most cases, the message provided in the tool's View Details box and the Geoprocessing \> History window will be sufficient to inform the user fully of the situation. In other cases, a more detailed explanation than what can be readily expressed is necessary and a referral to this document is provided.  
 
@@ -36,7 +36,7 @@ Errors encountered:
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") References][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Background Processing error][Next]
 ***
 
-[Page Top]: #introduction
+[Page Top]: #troubleshooting
 [Previous]: <References>
 [Next]: <Troubleshooting-Background-Processing-Error>
 

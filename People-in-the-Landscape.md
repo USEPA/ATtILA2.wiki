@@ -1,4 +1,4 @@
-# Introduction
+# People in the Landscape Toolset
 
 Human land uses and associated changes to land cover are one source of environmental stressors. For example, agriculture usually produces higher levels of nutrients like nitrogen and phosphorus than natural land cover. Excess export of nitrogen and phosphorus to streams leads to eutrophication of streams, lakes, bays, and other water bodies. Most of these nutrients come from non−point sources like animal waste from livestock operations and fertilizer applications on agricultural fields, golf courses, and residential lawns. Urban land uses increase the amount of impervious surfaces (roads, rooftops, parking lots, etc.), which increases the volume and force of precipitation runoff. Increased runoff leads to higher risk of flooding and also carries larger amounts of pollutants and sediment into surface waters.
 
@@ -26,6 +26,6 @@ The People in the Landscape toolset includes the following metric tools:
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Patch Metrics][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Facility Land Cover Views][Next]
 ***
 
-[Page Top]: #introduction
+[Page Top]: #people-in-the-landscape-toolset
 [Previous]: <tool-Patch-Metrics>
 [Next]: <Tool-Facility-Land-Cover-Views>

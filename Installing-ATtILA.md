@@ -1,4 +1,4 @@
-# Introduction
+# Installing ATtILA
 
 This section provides basic information on installing ATtILA using the downloadable zip file available at https://www.epa.gov/enviroatlas/attila-toolbox. For more detailed instructions on installing and using custom toolboxes in ArcGIS Pro, please see, ['Connect to a toolbox'](https://pro.arcgis.com/en/pro-app/latest/help/projects/connect-to-a-toolbox.htm), in ArcGIS Pro's Online Help.  New users should read through this wiki at least once to familiarize themselves with potential pitfalls associated with spatial data, ArcGIS limitations, and ATtILA processes.
 
@@ -36,7 +36,7 @@ ATtILA requires ArcGIS Pro 2.9 or later and the Spatial Analyst extension. ATtIL
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Home][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Metrics][Next]
 ***
 
-[Page Top]: #introduction
+[Page Top]: #installing-attila
 [Previous]: <home>
 [Next]: <attila-metrics>
    

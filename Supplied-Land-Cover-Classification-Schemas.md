@@ -1,4 +1,4 @@
-## Introduction
+## Supplied Land Cover Classification Schemas
 
 An attempt has been made to standardize the land cover classification compiled metric fields among the C-CAP, MULC, NLCD (1992 Beta), NLCD, and WorldCover data sets. Slightly different land cover classification schemes were used for each of these, although in some cases the only real difference is in the nomenclature. For example, NLCD (1992 Beta) describes three urban classes as low density residential, high density residential, and commercial/industrial. Later NLCD outputs and C-CAP describe the three urban classes as low intensity developed, medium intensity developed, and high intensity developed. In the standard land cover classifications provided here, the latter terminology was adopted, primarily to aid the user in making comparisons among these data sets. The Developed metric for each consists of these three urban descriptions plus urban grasslands.
 
@@ -39,6 +39,6 @@ They are stored in the ToolboxSource \> LandCoverClassifications folder in the A
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Shortcut Keys][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") C-CAP ALL][Next]
 ***
 
-[Page Top]: #introduction 
+[Page Top]: #supplied-land-cover-classification-schemas
 [Previous]: <Editor-Shortcut-Keys>
 [Next]: <LCC-C-CAP-ALL>
