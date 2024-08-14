@@ -31,11 +31,11 @@ Calculates the edge-to-area ratio within each reporting unit for selected land c
   
 - The **Land cover classification scheme** must correspond to the **Land cover grid**.
 
-  - Schemes for common land cover datasets are included with ATtILA. Supplied schemes may be designated as either "ALL" or "LAND" (e.g. NLCD 2001 ALL vs. NLCD 2001 LAND). Schemes designated as "ALL" include all land cover classes in reporting unit area calculations, while those designated as "LAND" include only terrestrial land cover classes, with non-terrestrial land cover classes such as water and snow/ice excluded. More information about each of the classification schemes supplied with ATtILA may be found in [Supplied Land Cover Classification Schemas](<Supplied-Land-Cover-Classification-Schemas>).  
+  - Schemes for common land cover datasets are included with ATtILA. Supplied schemes may be designated as either "ALL" or "LAND" (e.g. NLCD 2001 ALL vs. NLCD 2001 LAND). Schemes designated as "ALL" include all land cover classes in reporting unit area calculations, while those designated as "LAND" include only terrestrial land cover classes, with non-terrestrial land cover classes such as water and snow/ice excluded. More information about each of the classification schemes supplied with ATtILA may be found in [Supplied Land Cover Classification Schemas][Supplied-Land-Cover-Classification-Schemas].  
   
-  - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file**. Refer to [Land Cover Classification](<Land-Cover-Classification>) for more information on how ATtILA may be customized for user-specific needs.  
+  - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file**. Refer to [Land Cover Classification][Land-Cover-Classification] for more information on how ATtILA may be customized for user-specific needs.  
   
-  - ***NOTE**: When a classification scheme with [excluded](<LCC-XML-Document-Values-Element#excluded-Attribute-optional>) land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit. See [Values Element](<LCC-XML-Document-Values-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) and [Values Window](<Editor-Values-Window>) in the [Land Cover Classification Editor](<Editor>) for more information on excluded values.* 
+  - ***NOTE**: When a classification scheme with [excluded][LCC-XML-Document-Values-Element#excluded-Attribute-optional] land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit. See [Values Element][LCC-XML-Document-Values-Element] in [ATtILA's LCC XML Document][LCC-XML-Document] and [Values Window][Editor-Values-Window] in the [Land Cover Classification Editor][Editor] for more information on excluded values.* 
   
 - **Edge width** must be an integer value measuring the number of grid cells. For example, if the **Land cover grid** is at 30-meter cell resolution, an **Edge width** of five (5) would result in a width of (30 X 5) = 150 meters.  
 
@@ -53,13 +53,13 @@ Calculates the edge-to-area ratio within each reporting unit for selected land c
   
     - **\[class caemField\]** is used if a caemField attribute is provided in the class's element in the selected **Land cover classification file**.
 	
-	  - (e.g. **FOREST_EdgeRatio** for \<class Id="for" Name="Forest Land Cover" filter="" caemField="FOREST_EdgeRatio"\>)
+	  - (e.g. **FOREST_EdgeRatio** for \<class Id="for" Name="Forest Land Cover" filter="" caemField="FOREST_EdgeRatio"\]
 	  
 	- **\[class Id\]\_E2A\[edge width\]** - is used if a caemField attribute is not provided.
 	
 	  - (e.g. **for\_E2A5** for \<class Id="for" Name="Forest Land Cover" filter=""\> and a five-cell edge width is used)
   
-  - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** with the [Land Cover Classification Editor](<Editor>) (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
+  - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** with the [Land Cover Classification Editor][Editor] (Refer to [Classes Element][LCC-XML-Document-Classes-Element] in [ATtILA's LCC XML Document][LCC-XML-Document] for general information, or the individual **Land cover classification file** for details).*
 
   - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.* 
   
@@ -235,15 +235,15 @@ There are no access and use limitations for this item.
 
 [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Next][Next]
 
-[![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Landscape Characteristics](<landscape-characteristics>)
+[![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Landscape Characteristics][landscape-characteristics]
 
-[![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Land Cover Diversity](<tool-land-cover-diversity>)
+[![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Land Cover Diversity][tool-land-cover-diversity]
 
 ***
 
 | ![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page | ![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Previous Page | ![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Next Page |
 | :---: | :---: | :---: |
-| [Core and Edge Metrics](#core-and-edge-metrics) | [Landscape Characteristics](<landscape-characteristics>) | [Land Cover Diversity](<tool-land-cover-diversity>) |
+| [Core and Edge Metrics](#core-and-edge-metrics) | [Landscape Characteristics][landscape-characteristics] | [Land Cover Diversity][tool-land-cover-diversity] |
 
 ***
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Landscape Characteristics][Previous] &nbsp; &nbsp; &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Land Cover Diversity][Next]
@@ -251,3 +251,78 @@ There are no access and use limitations for this item.
 [Page Top]: #core-and-edge-metrics
 [Previous]: <landscape-characteristics>
 [Next]: <tool-land-cover-diversity>
+
+
+[Home]:  https://USEPA/ATtILA2/wiki#analytical-tools-interface-for-landscape-assessments.md
+[Installing-ATtILA]:  https://USEPA/ATtILA2/wiki#Installing-ATtILA.md
+[Metrics]:  https://USEPA/ATtILA2/wiki#ATtILA-Metrics.md
+[Landscape-Characteristics]:  https://USEPA/ATtILA2/wiki#Landscape-Characteristics.md
+[Core-and-Edge-Metrics]:  https://USEPA/ATtILA2/wiki#Tool-core-and-edge-metrics.md
+[Land-Cover-Diversity]:  https://USEPA/ATtILA2/wiki#tool-land-cover-diversity.md
+[Land-Cover-on-Slope-Proportions]:  https://USEPA/ATtILA2/wiki#tool-land-cover-on-slope-proportions.md
+[Land-Cover-Proportions]:  https://USEPA/ATtILA2/wiki#tool-Land-Cover-Proportions.md
+[Neighborhood-Proportions]:  https://USEPA/ATtILA2/wiki#Tool-Neighborhood-Proportions.md
+[Patch-Metrics]:  https://USEPA/ATtILA2/wiki#tool-Patch-Metrics.md
+[People-in-the-Landscape]:  https://USEPA/ATtILA2/wiki#People-in-the-Landscape.md
+[Facility-Land-Cover-Views]:  https://USEPA/ATtILA2/wiki#Tool-Facility-Land-Cover-Views.md
+[Intersection-Density]:  https://USEPA/ATtILA2/wiki#Tool-Intersection-Density.md
+[Land-Cover-Coefficient-Calculator]:  https://USEPA/ATtILA2/wiki#Tool-Land-Cover-Coefficient-Calculator.md
+[Population-Density-Metrics]:  https://USEPA/ATtILA2/wiki#Tool-Population-Density-Metrics.md
+[Population-in-Floodplain-Metrics]:  https://USEPA/ATtILA2/wiki#Tool-Population-In-Floodplain-Metrics.md
+[Population-Land-Cover-Views]:  https://USEPA/ATtILA2/wiki#Tool-Population-Land-Cover-Views.md
+[Road-Density-Metrics]:  https://USEPA/ATtILA2/wiki#Tool-Road-Density-Metrics.md
+[Riparian-Characteristics]:  https://USEPA/ATtILA2/wiki#Riparian-Characteristics.md
+[Floodplain-Land-Cover-Proportions]:  https://USEPA/ATtILA2/wiki#Tool-Floodplain-Land-Cover-Proportions.md
+[Riparian-Land-Cover-Proportions]:  https://USEPA/ATtILA2/wiki#Tool-Riparian-Land-Cover-Proportions.md
+[Sample-Point-Land-Cover-Proportions]:  https://USEPA/ATtILA2/wiki#Tool-Sample-Point-Land-Cover-Proportions.md
+[Stream-Density-Metrics]:  https://USEPA/ATtILA2/wiki#Tool-Stream-Density-Metrics.md
+[Utilities]:  https://USEPA/ATtILA2/wiki#Utilities.md
+[Create-or-Modify-Land-Cover-Classification]:  https://USEPA/ATtILA2/wiki#Utility-Create-or-Modify-Land-Cover-Classification.md
+[Identify-Overlapping-Polygons]:  https://USEPA/ATtILA2/wiki#Utility-Identify-Overlapping-Polygons.md
+[Process-NAVTEQ-for-EnviroAtlas-Analyses]:  https://USEPA/ATtILA2/wiki#Utility-Process-NAVTEQ-for-EnviroAtlas-Analyses.md
+[Process-NHD-for-EnviroAtlas-Analyses]:  https://USEPA/ATtILA2/wiki#Utility-Process-NHD-For-EnviroAtlas-Analyses.md
+[Land-Cover-Classification]:  https://USEPA/ATtILA2/wiki#Land-Cover-Classification.md
+[ATtILA's-LCC-XML-Document]:  https://USEPA/ATtILA2/wiki#LCC-XML-Document.md
+[XML-Declaration]:  https://USEPA/ATtILA2/wiki#LCC-XML-Document-XML-Declaration.md
+[Root-Element:-lccSchema]:  https://USEPA/ATtILA2/wiki#LCC-XML-Document-Root-Element.md
+[Metadata-Element]:  https://USEPA/ATtILA2/wiki#LCC-XML-Document-Metadata-Element.md
+[Coefficients-Element]:  https://USEPA/ATtILA2/wiki#LCC-XML-Document-Coefficients-Element.md
+[Values-Element]:  https://USEPA/ATtILA2/wiki#LCC-XML-Document-Values-Element.md
+[Classes-Element]:  https://USEPA/ATtILA2/wiki#LCC-XML-Document-Classes-Element.md
+[Comments-(optional)]:  https://USEPA/ATtILA2/wiki#LCC-XML-Document-Comments.md
+[XML-Validation]:  https://USEPA/ATtILA2/wiki#LCC-XML-Document-XML-Validation.md
+[Land-Cover-Classification-Editor]:  https://USEPA/ATtILA2/wiki#Editor.md
+[Values-Window]:  https://USEPA/ATtILA2/wiki#Editor-Values-Window.md
+[Coefficients-Window]:  https://USEPA/ATtILA2/wiki#Editor-Coefficients-Window.md
+[Metadata-Window]:  https://USEPA/ATtILA2/wiki#Editor-Metadata-Window.md
+[Classes-Window]:  https://USEPA/ATtILA2/wiki#Editor-Classes-Window.md
+[Shortcut-Keys]:  https://USEPA/ATtILA2/wiki#Editor-Shortcut-Keys.md
+[Supplied-Land-Cover-Classification-Schemas]:  https://USEPA/ATtILA2/wiki#Supplied-Land-Cover-Classification-Schemas.md
+[C-CAP-ALL]:  https://USEPA/ATtILA2/wiki#LCC-C-CAP-ALL.md
+[C-CAP-LAND]:  https://USEPA/ATtILA2/wiki#LCC-C-CAP-LAND.md
+[MULC-Blended-Levels-ALL]:  https://USEPA/ATtILA2/wiki#LCC-MULC-Blended-Levels-ALL.md
+[MULC-Blended-Levels-LAND]:  https://USEPA/ATtILA2/wiki#LCC-MULC-Blended-Levels-LAND.md
+[NLCD-(1992-Beta)-ALL]:  https://USEPA/ATtILA2/wiki#LCC-NLCD-1992-Beta-ALL.md
+[NLCD-(1992-Beta)-LAND]:  https://USEPA/ATtILA2/wiki#LCC-NLCD-1992-Beta-LAND.md
+[NLCD-ALL]:  https://USEPA/ATtILA2/wiki#LCC-NLCD-ALL.md
+[NLCD-LAND]:  https://USEPA/ATtILA2/wiki#LCC-NLCD-LAND.md
+[WorldCover-2020-ALL]:  https://USEPA/ATtILA2/wiki#LCC-Worldcover-2020-ALL.md
+[WorldCover-2020-LAND]:  https://USEPA/ATtILA2/wiki#LCC-Worldcover-2020-LAND.md
+[References]:  https://USEPA/ATtILA2/wiki#References.md
+[Troubleshooting]:  https://USEPA/ATtILA2/wiki#Troubleshooting.md
+[Background-Processing-error]:  https://USEPA/ATtILA2/wiki#Troubleshooting-Background-Processing-Error.md
+[Excluded-Values-in-Class-Definitions]:  https://USEPA/ATtILA2/wiki#Troubleshooting-Excluded-Values-In-Class-Definitions.md
+[Failed-to-execute-(AddField)]:  https://USEPA/ATtILA2/wiki#Troubleshooting-Failed-To-Execute-AddField.md
+[Failed-to-execute-(Intersect)]:  https://USEPA/ATtILA2/wiki#Troubleshooting-Failed-To-Execute-Intersect.md
+[Failed-to-execute-(TabulateArea)]:  https://USEPA/ATtILA2/wiki#Troubleshooting-Failed-To-Execute-TabulateArea.md
+[Failed-to-save-raster-dataset]:  https://USEPA/ATtILA2/wiki#Troubleshooting-Failed-To-Save-Raster-Dataset.md
+[{FIELD}-already-exists-error]:  https://USEPA/ATtILA2/wiki#Troubleshooting-Field-Already-Exists-Error.md
+[{FIELD}-does-not-exist-within-table-error]:  https://USEPA/ATtILA2/wiki#Troubleshooting-Field-Does-Not-Exist-Within-Table-Error.md
+[Invalid-extent-error]:  https://USEPA/ATtILA2/wiki#Troubleshooting-Invalid-Extent-Error.md
+[Tool-appears-to-run-but-does-not-finish]:  https://USEPA/ATtILA2/wiki#Troubleshooting-Tool-Appears-To-Run-But-Does-Not-Finish.md
+[Unable-to-Determine-Conversion-Factor]:  https://USEPA/ATtILA2/wiki#Troubleshooting-Unable-To-Determine-Conversion-Factor.md
+[Undefined-Values-in-LCC-XML-Document]:  https://USEPA/ATtILA2/wiki#Troubleshooting-Undefined-Values-In-Lcc-Xml-Document.md
+[Appendix]:  https://USEPA/ATtILA2/wiki#Appendix.md
+[Conversion-Factors]:  https://USEPA/ATtILA2/wiki#Appendix-Conversion-Factors.md
+[LCCSchema.xsd]:  https://USEPA/ATtILA2/wiki#Appendix-LCCSchema-XSD.md
+[Tool-Output-Field-Names]:  https://USEPA/ATtILA2/wiki#Appendix-Tool-Output-Field-Names.md
