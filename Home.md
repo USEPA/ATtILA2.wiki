@@ -6,14 +6,11 @@
   </a>
 </p>
 
-## Beta  
-The Analytical Tools Interface for Landscape Assessments for ArcGIS Pro (ATtILA for ArcGIS Pro) is currently in development. The most recent release for ESRI ArcMap 10.0 is available at https://www.epa.gov/enviroatlas/attila-toolbox.  
-
-***
-
 ## Overview
 
 ATtILA for ArcGIS Pro is an Esri ArcGIS toolbox that allows users to easily calculate many common landscape metrics. GIS expertise is not required, but some experience with ArcGIS is recommended. Three metric groups (toolsets) are currently included in ATtILA: [Landscape Characteristics](<Landscape-Characteristics>), [People in the Landscape](<People-In-The-Landscape>), and [Riparian Characteristics](<Riparian-Characteristics>), along with a [Utilities](<Utilities>) section. ATtILA for ArcGIS Pro is written using the Python programming language and is designed to accommodate spatial data from a variety of sources.
+
+Download the latest version here: https://github.com/USEPA/ATtILA2/releases or as a zipped file at https://www.epa.gov/enviroatlas/attila-toolbox.  
 
 ***
 
