@@ -172,18 +172,18 @@ This example returns a table with the proportion of the reporting unit zone comp
 ```PYTHON
 
 import arcpy
-arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 
-Park_feature = r"D:\pyexamples\data.gdb\Parks",
-Dissolve_parks = False,
-Cost_surface_raster = r"D:\pyexamples\data.gdb\\SurfaceCostRaster",
-Population_raster_or_polygon_feature = r"D:\pyexamples\data.gdb\CensusBlocks",
-Population_field = "Pop",
-Maximum_travel_distance = 800,
-Expand_area_served = 3,
-Output_raster = r"D:\pyexamples\results.gdb\AccessAndAvailability",
-Processing_cell_size = 10,
-Snap_raster = r"D:\pyexamples\data.gdb\\SurfaceCostRaster",
+Park_feature = r"D:\pyexamples\data.gdb\Parks"
+Dissolve_parks = False
+Cost_surface_raster = r"D:\pyexamples\data.gdb\\SurfaceCostRaster"
+Population_raster_or_polygon_feature = r"D:\pyexamples\data.gdb\CensusBlocks"
+Population_field = "Pop"
+Maximum_travel_distance = 800
+Expand_area_served = 3
+Output_raster = r"D:\pyexamples\results.gdb\AccessAndAvailability"
+Processing_cell_size = 10
+Snap_raster = r"D:\pyexamples\data.gdb\\SurfaceCostRaster"
 Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation','LOGFILE  -  Record Process Steps Taken During Metric Calculation'"
 
 

@@ -119,7 +119,7 @@ This example returns a raster with an estimate of the number of road intersectio
 ```PYTHON
 
 import arcpy
-arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 
 Road_feature = r"D:\pyexamples\data.gdb\Roads"
 Merge_divided_roads = False

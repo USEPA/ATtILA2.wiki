@@ -140,7 +140,7 @@ This example returns a table with the percentage of the population in each repor
 
 import arcpy
 from arcpy.sa import *
-arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 from ATtILA2 import metric
 
 Reporting_unit_feature = r"D:\pyexamples\data.gdb\Blockgroups"

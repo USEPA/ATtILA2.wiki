@@ -205,7 +205,7 @@ This example returns a table with the following fields: the proportion of the bu
 
 import arcpy
 from arcpy.sa import *
-arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 from ATtILA2 import metric
 
 

@@ -126,7 +126,7 @@ This example returns a table with the population density of the reporting unit z
 ```PYTHON
 
 import arcpy
-arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 
 Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
 Reporting_unit_ID_field = "HUC_12"

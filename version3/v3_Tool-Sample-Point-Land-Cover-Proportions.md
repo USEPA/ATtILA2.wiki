@@ -170,7 +170,7 @@ This example returns a table with the proportion of the area within 500 meters o
 
 import arcpy
 from arcpy.sa import *
-arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 from ATtILA2 import metric
 
 Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"

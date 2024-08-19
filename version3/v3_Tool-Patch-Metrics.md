@@ -180,7 +180,7 @@ This example creates a table with the number of patches (NUM), largest patch siz
 
 import arcpy
 from arcpy.sa import *
-arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 from ATtILA2 import metric
 
 Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"

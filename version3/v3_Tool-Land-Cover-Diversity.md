@@ -138,7 +138,7 @@ This example returns a table with the Shannon-Weiner index, standardized Shannon
 ```PYTHON
 
 import arcpy
-arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 
 Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
 Reporting_unit_ID_field = "HUC_12"

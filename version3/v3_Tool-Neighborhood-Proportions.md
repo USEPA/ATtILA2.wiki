@@ -123,7 +123,7 @@ This example returns a raster with the area percentage of the 'All Natural Land 
 
 import arcpy
 from arcpy.sa import *
-arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 from ATtILA2 import metric
 
 Land_cover_grid = r"D:\pyexamples\data.gdb\NLCD_2016"

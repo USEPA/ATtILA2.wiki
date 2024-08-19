@@ -154,7 +154,7 @@ This example returns a table with the following fields: the proportion of the re
 
 import arcpy
 from arcpy.sa import *
-arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 from ATtILA2 import metric
 
 Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
