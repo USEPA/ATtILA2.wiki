@@ -1,6 +1,6 @@
 ## Table of contents
 
-- [**Home**](/USEPA/ATtILA2/wiki#analytical-tools-interface-for-landscape-assessments>)  
+- [**Home**](<Home>)  
 - [**Installing ATtILA**](<Installing-ATtILA>)  
 - [**Metrics**](<ATtILA-Metrics>)  
   - [Landscape Characteristics](<Landscape-Characteristics>)  
