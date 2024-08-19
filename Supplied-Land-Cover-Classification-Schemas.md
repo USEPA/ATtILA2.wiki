@@ -10,28 +10,28 @@ When a classification scheme with excluded land cover classes is selected, the a
 
 Five sets of land cover classification schemas supplied with ATtILA:
 
-  * [**C-CAP ALL**](/USEPA/ATtILA2/wiki/LCC-C-CAP-ALL)
-  * [**C-CAP LAND**](/USEPA/ATtILA2/wiki/LCC-C-CAP-LAND)
+  * [**C-CAP ALL**](<LCC-C-CAP-ALL>)
+  * [**C-CAP LAND**](<LCC-C-CAP-LAND>)
 
 <br>
 
-  * [**MULC Blended Levels ALL**](/USEPA/ATtILA2/wiki/LCC-MULC-Blended-Levels-ALL)
-  * [**MULC Blended Levels LAND**](/USEPA/ATtILA2/wiki/LCC-MULC-Blended-Levels-LAND)
+  * [**MULC Blended Levels ALL**](<LCC-MULC-Blended-Levels-ALL>)
+  * [**MULC Blended Levels LAND**](<LCC-MULC-Blended-Levels-LAND>)
 
 <br>
 
-  * [**NLCD (1992 Beta) ALL**](/USEPA/ATtILA2/wiki/LCC-NLCD-1992-Beta-ALL)
-  * [**NLCD (1992 Beta) LAND**](/USEPA/ATtILA2/wiki/LCC-NLCD-1992-Beta-LAND)
+  * [**NLCD (1992 Beta) ALL**](<LCC-NLCD-1992-Beta-ALL>)
+  * [**NLCD (1992 Beta) LAND**](<LCC-NLCD-1992-Beta-LAND>)
 
 <br>
 
-  * [**NLCD ALL**](/USEPA/ATtILA2/wiki/LCC-NLCD-ALL)
-  * [**NLCD LAND**](/USEPA/ATtILA2/wiki/LCC-NLCD-LAND)
+  * [**NLCD ALL**](<LCC-NLCD-ALL>)
+  * [**NLCD LAND**](<LCC-NLCD-LAND>)
 
 <br>
 
-  * [**WorldCover 2020 ALL**](/USEPA/ATtILA2/wiki/LCC-Worldcover-2020-ALL)
-  * [**WorldCover 2020 LAND**](/USEPA/ATtILA2/wiki/LCC-Worldcover-2020-LAND)
+  * [**WorldCover 2020 ALL**](<LCC-Worldcover-2020-ALL>)
+  * [**WorldCover 2020 LAND**](<LCC-Worldcover-2020-LAND>)
 
 They are stored in the ToolboxSource \> LandCoverClassifications folder in the ATtILA toolbox destination folder (see [Installing ATtILA](<Installing-ATtILA>)).
 
