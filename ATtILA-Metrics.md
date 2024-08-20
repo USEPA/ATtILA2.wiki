@@ -4,13 +4,13 @@ ATtILA metrics are measurements of a component or components within the landscap
 
 The following toolsets are included in the ATtILA toolbox:  
 
-- ### [**Landscape Characteristics**](<Landscape-Characteristics>)  
+- [**Landscape Characteristics**](<Landscape-Characteristics>)  
 
-- ### [**People in the Landscape**](<People-in-the-Landscape>)  
+- [**People in the Landscape**](<People-in-the-Landscape>)  
 
-- ### [**Riparian Characteristics**](<Riparian-Characteristics>)  
+- [**Riparian Characteristics**](<Riparian-Characteristics>)  
 
-- ### [**Utilities**](<Utilities>)  
+- [**Utilities**](<Utilities>)  
 
 Each toolset is comprised of several tools for calculating metrics. Input data varies depending on the tool being used, and the dialog box for each tool guides the user, step by step, through the acceptable input data types and formats. Help is available from within each tool's dialog box by clicking the **ATtILA's wiki** hyperlink in the tool's Description. Additionally, each required dataset is described in detail in the tool-specific sections of this [manual](<Home>).
 
