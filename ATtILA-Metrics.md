@@ -23,6 +23,6 @@ ATtILA tools are not restricted to use of particular datasets, but can be run wi
 ***
 
 [Page Top]: #attila-metrics
-[Previous]: <installing-attila>
-[Next]: <landscape-characteristics>
+[Previous]: <Installing-ATtILA>
+[Next]: <Landscape-Characteristics>
 

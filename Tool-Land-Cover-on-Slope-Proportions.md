@@ -215,7 +215,7 @@ There are no access and use limitations for this item.
 ***
 
 [Page Top]: #land-cover-on-slope-proportions
-[Previous]: <tool-land-cover-diversity>
-[Next]: <tool-Land-Cover-Proportions>
+[Previous]: <Tool-Land-Cover-Diversity>
+[Next]: <Tool-Land-Cover-Proportions>
 
 

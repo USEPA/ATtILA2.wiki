@@ -231,7 +231,7 @@ There are no access and use limitations for this item.
 ***
 
 [Page Top]: #land-cover-proportions
-[Previous]: <tool-land-cover-on-slope-proportions>
+[Previous]: <Tool-Land-Cover-on-Slope-Proportions>
 [Next]: <Tool-Neighborhood-Proportions>
 
 

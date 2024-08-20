@@ -224,6 +224,6 @@ There are no access and use limitations for this item.
 
 [Page Top]: #core-and-edge-metrics
 [Previous]: <Landscape-Characteristics>
-[Next]: <tool-land-cover-diversity>
+[Next]: <Tool-Land-Cover-Diversity>
 
 

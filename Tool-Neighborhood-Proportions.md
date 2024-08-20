@@ -185,7 +185,7 @@ There are no access and use limitations for this item.
 ***
 
 [Page Top]: #neighborhood-proportions
-[Previous]: <tool-Land-Cover-Proportions>
-[Next]: <tool-Patch-Metrics>
+[Previous]: <Tool-Land-Cover-Proportions>
+[Next]: <Tool-Patch-Metrics>
 
 

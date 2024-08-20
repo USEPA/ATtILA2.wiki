@@ -71,4 +71,4 @@ There are no access and use limitations for this item.
 
 [Page Top]: #process-navteq-for-enviroatlas-analyses
 [Previous]: <Utility-Identify-Overlapping-Polygons>
-[Next]: <Utility-Process-NHD-For-EnviroAtlas-Analyses>
+[Next]: <Utility-Process-NHD-for-EnviroAtlas-Analyses>

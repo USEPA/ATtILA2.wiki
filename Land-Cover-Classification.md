@@ -30,6 +30,6 @@ Customized LCC XML documents can exist anywhere on a local or network computer. 
 ***
 
 [Page Top]: #land-cover-classification
-[Previous]: <Utility-Process-NHD-For-EnviroAtlas-Analyses>
+[Previous]: <Utility-Process-NHD-for-EnviroAtlas-Analyses>
 [Next]: <LCC-XML-Document>
   

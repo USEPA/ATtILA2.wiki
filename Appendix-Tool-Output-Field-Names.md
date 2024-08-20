@@ -6,7 +6,7 @@ For more information about these fields, please visit the individual tool page.
 
 | **TOOL** | **CONVENTION** | ***EXAMPLE*** |
 | --- | --- | --- |
-| [Core and Edge Metrics](<Tool-Core-And-Edge-Metrics>) | \[class Id\]\_E2A\[edge width\] <br /> [class Id\]\_COR\[edge width\] <br /> \[class Id\]\_EDG\[edge width\] | agr_E2A3 |
+| [Core and Edge Metrics](<Tool-Core-and-Edge-Metrics>) | \[class Id\]\_E2A\[edge width\] <br /> [class Id\]\_COR\[edge width\] <br /> \[class Id\]\_EDG\[edge width\] | agr_E2A3 |
 | [Facility Land Cover Views](Tool-Facility-Land-Cover-Views) | \[class Id\]\_Low\[view threshold\] <br /> \[class Id\]\_High\[view threshold\] <br /> FAC_Count | agr_Low10 |
 | [Floodplain Land Cover Proportions](<Tool-Floodplain-Land-Cover-Proportions>) | f\[class Id\] | fagr <br /> *--optional--* <br /> *fagr_A* <br /> *fTOTA* <br /> *fEFFA* |
 | [Intersection Density](<Tool-Intersection-Density>) | None - Output is a raster with a user-defined name |  |
@@ -17,7 +17,7 @@ For more information about these fields, please visit the individual tool page.
 | [Neighborhood Proportions](<Tool-Neighborhood-Proportions>) | None - Output is a raster named: \[class Id\]\_\[neighborhood width\]\_Prox\# |  AGR_251_Prox |
 | [Patch Metrics](<Tool-Patch-Metrics>) | \[class Id\]\_PLGP <br /> \[class Id\]\_NUM <br /> \[class Id\]\_AVG <br /> \[class Id\]\_DENS <br /> \[class Id\]\_LRG <br /> \[class Id\]\_MDCP | agr_PLGP |
 | [Population Density Metrics](<Tool-Population-Density-Metrics>) | AREAKM2 <br /> POPCNT <br /> POPCNT_T1 <br /> POPCNT_T2 <br /> POPDENS <br /> POPDENS_T1 <br /> POPDENS_T2 <br /> POPCHG | _T1 and _T2 are added if POPCHG is selected |
-| [Population in Floodplain Metrics](<Tool-Population-in-Floodplain-Metrics>) | RU_POP <br /> FP_POP_C <br /> FP_POP_P |  |
+| [Population in Floodplain Metrics](<Tool-Population-In-Floodplain-Metrics>) | RU_POP <br /> FP_POP_C <br /> FP_POP_P |  |
 | [Population Land Cover Views](<Tool-Population-Land-Cover-Views>) | RU_POP <br /> \[class Id\]\_PV_C <br /> \[class Id\]\_PV_P <br /> \[class Id\]\_MV_C <br /> \[class Id\]\_MV_P | agr_PV_C <br /> agr_PV_P |
 | [Riparian Land Cover Proportions](<Tool-Riparian-Land-Cover-Proportions>) | r\[class Id\]\[buffer distance\] | ragr45 <br /> *--optional--* <br /> *ragr45_A* <br /> *rTOTA45* <br /> *rEFFA45* |
 | [Road Density Metrics](<Tool-Road-Density-Metrics>) | AREAKM2 <br /> RDKM\[road class category\] <br /> RDDENS\[road class category\] <br /> XCNT\[road class category\] <br /> STXRD\[road class category\] <br /> RNS\[buffer distance\]\[road class category\] | RDKM <br /> *--optional--* <br /> *RDKMClass1* <br /> *RDKMClass2* <br /> *RNS100Class2* |

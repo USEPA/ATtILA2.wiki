@@ -38,5 +38,5 @@ ATtILA requires ArcGIS Pro 2.9 or later and the Spatial Analyst extension. ATtIL
 
 [Page Top]: #installing-attila
 [Previous]: <home>
-[Next]: <attila-metrics>
+[Next]: <ATtILA-Metrics>
    
