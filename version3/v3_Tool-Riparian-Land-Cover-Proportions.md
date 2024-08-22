@@ -27,7 +27,7 @@ Additionally, reporting unit boundaries can be selected to act as an absolute ba
 
   - When more than one polygon has the same reporting unit ID, the areas for each polygon are combined and metrics are reported as a single record in the **Output table**.  
 
-  - ***NOTE**: ArcGIS software has been improved over the years to analyze larger and larger datasets. However, limits do exist and large datasets can still cause problems. The Riparian Land Cover Proportions calculator can fail if an input **Reporting unit feature** contains a large number of reporting units and/or the reporting units cover a significantly large geographical area. Often this type of failure will manifest itself in a [Failed to execute (Intersect)](<Troubleshooting-Failed-To-Execute-Intersect>) error. See [Failed to execute (Intersect)](<Troubleshooting-Failed-To-Execute-Intersect>) for possible workarounds.*
+  - ***NOTE**: ArcGIS software has been improved over the years to analyze larger and larger datasets. However, limits do exist and large datasets can still cause problems. The Riparian Land Cover Proportions calculator can fail if an input **Reporting unit feature** contains a large number of reporting units and/or the reporting units cover a significantly large geographical area. Often this type of failure will manifest itself in a [Failed to execute (Intersect)](<v3_Troubleshooting-Failed-To-Execute-Intersect>) error. See [Failed to execute (Intersect)](<v3_Troubleshooting-Failed-To-Execute-Intersect>) for possible workarounds.*
 
 - The tool extracts the **Reporting unit feature** polygons that overlay the **Stream features** buffers using an Intersect and Query. This results in an intermediate polygon feature class containing multipart features of all buffer areas in each reporting unit. The tool then performs a vector to raster conversion of the multipart features to create zones for each reporting unit.    
 
@@ -41,11 +41,11 @@ Additionally, reporting unit boundaries can be selected to act as an absolute ba
 
 - The **Land cover classification scheme** must correspond to the **Land cover grid**.  
 
-  - Schemes for common land cover datasets are included with ATtILA. Supplied schemes may be designated as either "ALL" or "LAND" (e.g. NLCD 2001 ALL vs. NLCD 2001 LAND). Schemes designated as "ALL" include all land cover classes in the metric calculations, while those designated as "LAND" include only terrestrial land cover classes, with non-terrestrial land cover classes such as water and snow/ice excluded. More information about each of the classification schemes supplied with ATtILA may be found in [Supplied Land Cover Classification Schemas](<Supplied-Land-Cover-Classification-Schemas>).  
+  - Schemes for common land cover datasets are included with ATtILA. Supplied schemes may be designated as either "ALL" or "LAND" (e.g. NLCD 2001 ALL vs. NLCD 2001 LAND). Schemes designated as "ALL" include all land cover classes in the metric calculations, while those designated as "LAND" include only terrestrial land cover classes, with non-terrestrial land cover classes such as water and snow/ice excluded. More information about each of the classification schemes supplied with ATtILA may be found in [Supplied Land Cover Classification Schemas](<v3_Supplied-Land-Cover-Classification-Schemas>).  
 
-  - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file**. Refer to [Land Cover Classification](<Land-Cover-Classification>) for more information on how ATtILA may be customized for user-specific needs.  
+  - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file**. Refer to [Land Cover Classification](<v3_Land-Cover-Classification>) for more information on how ATtILA may be customized for user-specific needs.  
 
-  - ***NOTE**: When a classification scheme with [excluded](<LCC-XML-Document-Values-Element#excluded-Attribute-optional>) land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit. See [Values Element](<LCC-XML-Document-Values-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) and [Values Window](<Editor-Values-Window>) in the [Land Cover Classification Editor](<Editor>) for more information on excluded values.*  
+  - ***NOTE**: When a classification scheme with [excluded](<LCC-XML-Document-Values-Element#excluded-Attribute-optional>) land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit. See [Values Element](<v3_LCC-XML-Document-Values-Element>) in [ATtILA's LCC XML Document](<v3_LCC-XML-Document>) and [Values Window](<v3_Editor-Values-Window>) in the [Land Cover Classification Editor](<v3_Editor>) for more information on excluded values.*  
 
 - **Stream features** may be one or more vector line or polygon datasets. The **Buffer distance** specifies the distance around the input features for which buffer zones are created.  
 
@@ -73,7 +73,7 @@ Additionally, reporting unit boundaries can be selected to act as an absolute ba
 	
 	  - (e.g., **rfor45** for \<class Id="for" Name="Forest and Woody Wetland" filter=""\> and a 45 meter buffer distance is used)  
 
-  - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** with the [Land Cover Classification Editor](<Editor>) (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
+  - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** with the [Land Cover Classification Editor](<v3_Editor>) (Refer to [Classes Element](<v3_LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<v3_LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
 
   - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*
 
@@ -292,6 +292,6 @@ There are no access and use limitations for this item.
 ***
 
 [Page Top]: #riparian-land-cover-proportions
-[Previous]: <Tool-Floodplain-Land-Cover-Proportions>
-[Next]: <Tool-Sample-Point-Land-Cover-Proportions>
+[Previous]: <v3_Tool-Floodplain-Land-Cover-Proportions>
+[Next]: <v3_Tool-Sample-Point-Land-Cover-Proportions>
    

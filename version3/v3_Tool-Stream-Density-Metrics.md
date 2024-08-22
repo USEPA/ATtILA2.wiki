@@ -179,6 +179,6 @@ There are no access and use limitations for this item.
 ***
 
 [Page Top]: #stream-density-metrics
-[Previous]: <Tool-Sample-Point-Land-Cover-Proportions>
-[Next]: <Utilities>
+[Previous]: <v3_Tool-Sample-Point-Land-Cover-Proportions>
+[Next]: <v3_Utilities>
  

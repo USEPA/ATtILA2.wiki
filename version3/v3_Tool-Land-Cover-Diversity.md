@@ -195,7 +195,7 @@ There are no access and use limitations for this item.
 ***
 
 [Page Top]: #land-cover-diversity
-[Previous]: <Tool-core-and-edge-metrics>
-[Next]: <tool-land-cover-on-slope-proportions>
+[Previous]: <v3_Tool-Core-and-Edge-Metrics>
+[Next]: <v3_Tool-Land-Cover-on-Slope-Proportions>
 
 

@@ -10,35 +10,35 @@ When a classification scheme with excluded land cover classes is selected, the a
 
 Five sets of land cover classification schemas supplied with ATtILA:
 
-  * [**C-CAP ALL**](<LCC-C-CAP-ALL>)
-  * [**C-CAP LAND**](<LCC-C-CAP-LAND>)
+  * [**C-CAP ALL**](<v3_LCC-C-CAP-ALL>)
+  * [**C-CAP LAND**](<v3_LCC-C-CAP-LAND>)
 
 <br>
 
-  * [**MULC Blended Levels ALL**](<LCC-MULC-Blended-Levels-ALL>)
-  * [**MULC Blended Levels LAND**](<LCC-MULC-Blended-Levels-LAND>)
+  * [**MULC Blended Levels ALL**](<v3_LCC-MULC-Blended-Levels-ALL>)
+  * [**MULC Blended Levels LAND**](<v3_LCC-MULC-Blended-Levels-LAND>)
 
 <br>
 
-  * [**NLCD (1992 Beta) ALL**](<LCC-NLCD-1992-Beta-ALL>)
-  * [**NLCD (1992 Beta) LAND**](<LCC-NLCD-1992-Beta-LAND>)
+  * [**NLCD (1992 Beta) ALL**](<v3_LCC-NLCD-1992-Beta-ALL>)
+  * [**NLCD (1992 Beta) LAND**](<v3_LCC-NLCD-1992-Beta-LAND>)
 
 <br>
 
-  * [**NLCD ALL**](<LCC-NLCD-ALL>)
-  * [**NLCD LAND**](<LCC-NLCD-LAND>)
+  * [**NLCD ALL**](<v3_LCC-NLCD-ALL>)
+  * [**NLCD LAND**](<v3_LCC-NLCD-LAND>)
 
 <br>
 
-  * [**WorldCover 2020 ALL**](<LCC-Worldcover-2020-ALL>)
-  * [**WorldCover 2020 LAND**](<LCC-Worldcover-2020-LAND>)
+  * [**WorldCover 2020 ALL**](<v3_LCC-Worldcover-2020-ALL>)
+  * [**WorldCover 2020 LAND**](<v3_LCC-Worldcover-2020-LAND>)
 
-They are stored in the ToolboxSource \> LandCoverClassifications folder in the ATtILA toolbox destination folder (see [Installing ATtILA](<Installing-ATtILA>)).
+They are stored in the ToolboxSource \> LandCoverClassifications folder in the ATtILA toolbox destination folder (see [Installing ATtILA](<v3_Installing-ATtILA>)).
 
 ***
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Shortcut Keys][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") C-CAP ALL][Next]
 ***
 
 [Page Top]: #supplied-land-cover-classification-schemas
-[Previous]: <Editor-Shortcut-Keys>
-[Next]: <LCC-C-CAP-ALL>
+[Previous]: <v3_Editor-Shortcut-Keys>
+[Next]: <v3_LCC-C-CAP-ALL>

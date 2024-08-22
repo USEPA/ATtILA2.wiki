@@ -27,7 +27,7 @@ Optionally, divided roads (i.e., roads of the same classification that run paral
   
   - **Merge distance** is the maximum separation distance for two parallel road segments of the same classification to be merged.
 
-  - ***NOTE**: If the input feature class for **Road feature** is the [prefix]_RdsIntDens feature class produced by ATtILA's [Process NAVTEQ for EnviroAtlas Analyses](<Utility-Process-NAVTEQ-for-EnviroAtlas-Analyses>) utility, the road features have already been merged.* 
+  - ***NOTE**: If the input feature class for **Road feature** is the [prefix]_RdsIntDens feature class produced by ATtILA's [Process NAVTEQ for EnviroAtlas Analyses](<v3_Utility-Process-NAVTEQ-for-EnviroAtlas-Analyses>) utility, the road features have already been merged.* 
 
 - The parameters **Output Coordinate System**, **Density raster cell size**, **Density raster search radius**, and **Density raster area units** are used to control the Spatial Analyst Kernel Density function for generating the final **Output raster**. For more information about the Kernel Density operation, search on "How Kernel Density works" in the ArcGIS help documentation.
 
@@ -187,5 +187,5 @@ There are no access and use limitations for this item.
 ***
 
 [Page Top]: #intersection-density
-[Previous]: <Tool-Facility-Land-Cover-Views>
-[Next]: <Tool-Land-Cover-Coefficient-Calculator>
+[Previous]: <v3_Tool-Facility-Land-Cover-Views>
+[Next]: <v3_Tool-Land-Cover-Coefficient-Calculator>

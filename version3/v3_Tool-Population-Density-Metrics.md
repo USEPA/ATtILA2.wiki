@@ -189,6 +189,6 @@ There are no access and use limitations for this item.
 ***
 
 [Page Top]: #population-density-metrics
-[Previous]: <Tool-Land-Cover-Coefficient-Calculator>
-[Next]: <Tool-Population-In-Floodplain-Metrics>
+[Previous]: <v3_Tool-Pedestrian-Access-Metrics>
+[Next]: <v3_Tool-Population-In-Floodplain-Metrics>
 
