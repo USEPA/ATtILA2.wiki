@@ -151,19 +151,19 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Using Roads's extent for geoprocessing steps.
-Time: yyyy-mm-dd hh:mm:ss Projecting Roads to Albers_Conical_Equal_Area. Intermediate: id_Roads_Prj_0
-Time: yyyy-mm-dd hh:mm:ss Converting Multipart features to Singlepart. Intermediary output: id_Roads_SglPrt_0
-Time: yyyy-mm-dd hh:mm:ss Merging divided road features. Intermediary output: id_Roads_Merged_0
-Time: yyyy-mm-dd hh:mm:ss Unsplitting id_Roads_Merged_0. Intermediate: id_Roads_UnSplit_0
-Time: yyyy-mm-dd hh:mm:ss Finding intersections. Intermediate: id_Roads_Intersections_0.
-Time: yyyy-mm-dd hh:mm:ss Deleting identical intersections...
-Time: yyyy-mm-dd hh:mm:ss Performing kernel density: Result saved as Road_Intersection_Hotspots2.
+Time: YYYY-MM-DD hh:mm:ss Projecting Roads to Albers_Conical_Equal_Area. Intermediate: id_Roads_Prj_0
+Time: YYYY-MM-DD hh:mm:ss Converting Multipart features to Singlepart. Intermediary output: id_Roads_SglPrt_0
+Time: YYYY-MM-DD hh:mm:ss Merging divided road features. Intermediary output: id_Roads_Merged_0
+Time: YYYY-MM-DD hh:mm:ss Unsplitting id_Roads_Merged_0. Intermediate: id_Roads_UnSplit_0
+Time: YYYY-MM-DD hh:mm:ss Finding intersections. Intermediate: id_Roads_Intersections_0.
+Time: YYYY-MM-DD hh:mm:ss Deleting identical intersections...
+Time: YYYY-MM-DD hh:mm:ss Performing kernel density: Result saved as Road_Intersection_Hotspots2.
 Adding output raster to Map view
 Cleaning up intermediate datasets
-Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

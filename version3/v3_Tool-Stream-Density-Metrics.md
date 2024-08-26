@@ -148,14 +148,14 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-Time: yyyy-mm-dd hh:mm:ss Creating temporary copy of Watersheds
-Time: yyyy-mm-dd hh:mm:ss Calculating reporting unit area
-Time: yyyy-mm-dd hh:mm:ss Calculating feature density
-Time: yyyy-mm-dd hh:mm:ss Compiling calculated values into output table
-Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Time: YYYY-MM-DD hh:mm:ss Creating temporary copy of Watersheds
+Time: YYYY-MM-DD hh:mm:ss Calculating reporting unit area
+Time: YYYY-MM-DD hh:mm:ss Calculating feature density
+Time: YYYY-MM-DD hh:mm:ss Compiling calculated values into output table
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

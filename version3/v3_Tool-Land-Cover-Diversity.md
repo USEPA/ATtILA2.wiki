@@ -164,12 +164,12 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-Time: yyyy-mm-dd hh:mm:ss Constructing the ATtILA metric output table
-Time: yyyy-mm-dd hh:mm:ss Generating a zonal tabulate area table
-Time: yyyy-mm-dd hh:mm:ss Processing the tabulate area table and computing metric values
+Time: YYYY-MM-DD hh:mm:ss Constructing the ATtILA metric output table
+Time: YYYY-MM-DD hh:mm:ss Generating a zonal tabulate area table
+Time: YYYY-MM-DD hh:mm:ss Processing the tabulate area table and computing metric values
 Succeeded at Tuesday, August 30, 2022 2:26:37 PM (Elapsed Time: 12.37 seconds)
 
 ```

@@ -198,16 +198,16 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-Time: yyyy-mm-dd hh:mm:ss Generating land cover above slope threshold grid...
-Time: yyyy-mm-dd hh:mm:ss Inserting EXCLUDED values into areas below slope threshold...
-Time: yyyy-mm-dd hh:mm:ss Save intermediate grid complete: lcosp_Raster_SL6_0
-Time: yyyy-mm-dd hh:mm:ss Constructing the ATtILA metric output table
-Time: yyyy-mm-dd hh:mm:ss Generating a zonal tabulate area table
-Time: yyyy-mm-dd hh:mm:ss Processing the tabulate area table and computing metric values
-Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Time: YYYY-MM-DD hh:mm:ss Generating land cover above slope threshold grid...
+Time: YYYY-MM-DD hh:mm:ss Inserting EXCLUDED values into areas below slope threshold...
+Time: YYYY-MM-DD hh:mm:ss Save intermediate grid complete: lcosp_Raster_SL6_0
+Time: YYYY-MM-DD hh:mm:ss Constructing the ATtILA metric output table
+Time: YYYY-MM-DD hh:mm:ss Generating a zonal tabulate area table
+Time: YYYY-MM-DD hh:mm:ss Processing the tabulate area table and computing metric values
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

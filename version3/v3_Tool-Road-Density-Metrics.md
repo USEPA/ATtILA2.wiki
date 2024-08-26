@@ -195,22 +195,22 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-Time: yyyy-mm-dd hh:mm:ss Creating temporary copy of reporting unit layer
-Time: yyyy-mm-dd hh:mm:ss Calculating reporting unit area
-Time: yyyy-mm-dd hh:mm:ss Calculating road density
-Time: yyyy-mm-dd hh:mm:ss Compiling calculated values into output table
-Time: yyyy-mm-dd hh:mm:ss Calculating Stream and Road Crossings (STXRD)
-Time: yyyy-mm-dd hh:mm:ss Compiling calculated values into output table
-Time: yyyy-mm-dd hh:mm:ss Calculating Roads Near Streams (RNS)
+Time: YYYY-MM-DD hh:mm:ss Creating temporary copy of reporting unit layer
+Time: YYYY-MM-DD hh:mm:ss Calculating reporting unit area
+Time: YYYY-MM-DD hh:mm:ss Calculating road density
+Time: YYYY-MM-DD hh:mm:ss Compiling calculated values into output table
+Time: YYYY-MM-DD hh:mm:ss Calculating Stream and Road Crossings (STXRD)
+Time: YYYY-MM-DD hh:mm:ss Compiling calculated values into output table
+Time: YYYY-MM-DD hh:mm:ss Calculating Roads Near Streams (RNS)
 Buffering stream features...
 Intersecting road features with stream buffers...
 Assigning reporting unit feature ID values to road segments...
 Dissolving intersection result and calculating values...
-Time: yyyy-mm-dd hh:mm:ss Compiling calculated values into output table
-Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Time: YYYY-MM-DD hh:mm:ss Compiling calculated values into output table
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

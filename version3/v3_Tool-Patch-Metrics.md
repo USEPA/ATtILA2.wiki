@@ -221,35 +221,35 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-Time: yyyy-mm-dd hh:mm:ss Creating output table
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Time: YYYY-MM-DD hh:mm:ss Creating output table
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: D:\pyexamples\results.gdb
-Time: yyyy-mm-dd hh:mm:ss Creating Patch Grid for Class:for
-Time: yyyy-mm-dd hh:mm:ss Reclassing land cover to Class:for = 3, Other = 0, and Excluded = -9999...
-Time: yyyy-mm-dd hh:mm:ss Connecting clusters of Class:for within maximum separation distance...
-Time: yyyy-mm-dd hh:mm:ss Assigning unique numbers to each unconnected cluster of Class:for...
-Time: yyyy-mm-dd hh:mm:ss Eliminating clusters below minimum patch size...
-Time: yyyy-mm-dd hh:mm:ss Patch Grid Completed for Class:for
-Time: yyyy-mm-dd hh:mm:ss Calculating Patch Numbers by Reporting Unit for Class:for
+Time: YYYY-MM-DD hh:mm:ss Creating Patch Grid for Class:for
+Time: YYYY-MM-DD hh:mm:ss Reclassing land cover to Class:for = 3, Other = 0, and Excluded = -9999...
+Time: YYYY-MM-DD hh:mm:ss Connecting clusters of Class:for within maximum separation distance...
+Time: YYYY-MM-DD hh:mm:ss Assigning unique numbers to each unconnected cluster of Class:for...
+Time: YYYY-MM-DD hh:mm:ss Eliminating clusters below minimum patch size...
+Time: YYYY-MM-DD hh:mm:ss Patch Grid Completed for Class:for
+Time: YYYY-MM-DD hh:mm:ss Calculating Patch Numbers by Reporting Unit for Class:for
 1 out of 4 loops, 25.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
 2 out of 4 loops, 50.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
 3 out of 4 loops, 75.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
 4 out of 4 loops, 100.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-Time: yyyy-mm-dd hh:mm:ss Patch analysis has been run for Class:for
-Time: yyyy-mm-dd hh:mm:ss Calculating MDCP for Class:for
-Time: yyyy-mm-dd hh:mm:ss Converting raster patches to polygons...
-Time: yyyy-mm-dd hh:mm:ss Dissolving patch polygons by value field...
-Time: yyyy-mm-dd hh:mm:ss Converting raster patch cells to centroid points...
-Time: yyyy-mm-dd hh:mm:ss Analyzing MDCP by reporting unit...
+Time: YYYY-MM-DD hh:mm:ss Patch analysis has been run for Class:for
+Time: YYYY-MM-DD hh:mm:ss Calculating MDCP for Class:for
+Time: YYYY-MM-DD hh:mm:ss Converting raster patches to polygons...
+Time: YYYY-MM-DD hh:mm:ss Dissolving patch polygons by value field...
+Time: YYYY-MM-DD hh:mm:ss Converting raster patch cells to centroid points...
+Time: YYYY-MM-DD hh:mm:ss Analyzing MDCP by reporting unit...
 1 out of 4 loops, 25.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
 2 out of 4 loops, 50.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
 3 out of 4 loops, 75.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
 4 out of 4 loops, 100.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-Time: yyyy-mm-dd hh:mm:ss MDCP analysis has been run for Class:for
-Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Time: YYYY-MM-DD hh:mm:ss MDCP analysis has been run for Class:for
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

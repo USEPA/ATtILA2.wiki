@@ -14,7 +14,7 @@ Adjusted Patch Metrics in order to record higher numbers for output metrics.
 
 Cleaned up code. Removed unnecessary comments and/or old code.
 
-Pedestrian Access Metrics is fully implemented with the ability to accept both a raster and polygon population feature input.
+Pedestrian Access and Availability is fully implemented with the ability to accept both a raster and polygon population feature input.
 
 Changed default short field types to either double or long to allow larger numbers in count and sum type fields. Kept float default field type for percentage value fields.
 

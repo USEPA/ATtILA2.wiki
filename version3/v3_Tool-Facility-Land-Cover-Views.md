@@ -202,21 +202,21 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-Time: yyyy-mm-dd hh:mm:ss Creating a copy of the Facility feature. Intermediate: filename
-Time: yyyy-mm-dd hh:mm:ss Deleting unnecessary fields from filename
-Time: yyyy-mm-dd hh:mm:ss Assigning reporting unit ID to filename. Intermediate: filename
-Time: yyyy-mm-dd hh:mm:ss Buffering filename to view radius. Intermediate: filename
-Time: yyyy-mm-dd hh:mm:ss Constructing facility buffer land cover proportions table. Intermediate: filename
-Time: yyyy-mm-dd hh:mm:ss Constructing the ATtILA metric output table: filename
-Time: yyyy-mm-dd hh:mm:ss Generating a zonal tabulate area table for view buffer areas
-Time: yyyy-mm-dd hh:mm:ss Completed zonal tabulate area table. Intermediate: filename
-Time: yyyy-mm-dd hh:mm:ss Processing the tabulate area table and computing metric values
-Time: yyyy-mm-dd hh:mm:ss Finding facilities with views below threshold limit for selected class(es)...
-Time: yyyy-mm-dd hh:mm:ss Summarizing facilities with low views by Reporting Unit...
-Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Time: YYYY-MM-DD hh:mm:ss Creating a copy of the Facility feature. Intermediate: filename
+Time: YYYY-MM-DD hh:mm:ss Deleting unnecessary fields from filename
+Time: YYYY-MM-DD hh:mm:ss Assigning reporting unit ID to filename. Intermediate: filename
+Time: YYYY-MM-DD hh:mm:ss Buffering filename to view radius. Intermediate: filename
+Time: YYYY-MM-DD hh:mm:ss Constructing facility buffer land cover proportions table. Intermediate: filename
+Time: YYYY-MM-DD hh:mm:ss Constructing the ATtILA metric output table: filename
+Time: YYYY-MM-DD hh:mm:ss Generating a zonal tabulate area table for view buffer areas
+Time: YYYY-MM-DD hh:mm:ss Completed zonal tabulate area table. Intermediate: filename
+Time: YYYY-MM-DD hh:mm:ss Processing the tabulate area table and computing metric values
+Time: YYYY-MM-DD hh:mm:ss Finding facilities with views below threshold limit for selected class(es)...
+Time: YYYY-MM-DD hh:mm:ss Summarizing facilities with low views by Reporting Unit...
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

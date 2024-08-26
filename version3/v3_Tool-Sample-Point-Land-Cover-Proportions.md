@@ -214,8 +214,8 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
 Buffering input features...
 Clipping buffered features to each reporting unit...
@@ -223,10 +223,10 @@ Clipping buffered features to each reporting unit...
 2 out of 4 loops, 50.0% complete, 0:00:03 elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
 3 out of 4 loops, 75.0% complete, 0:00:05 elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
 4 out of 4 loops, 100.0% complete, 0:00:07 elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-Time: yyyy-mm-dd hh:mm:ss Constructing the ATtILA metric output table
-Time: yyyy-mm-dd hh:mm:ss Generating a zonal tabulate area table
-Time: yyyy-mm-dd hh:mm:ss Processing the tabulate area table and computing metric values
-Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Time: YYYY-MM-DD hh:mm:ss Constructing the ATtILA metric output table
+Time: YYYY-MM-DD hh:mm:ss Generating a zonal tabulate area table
+Time: YYYY-MM-DD hh:mm:ss Processing the tabulate area table and computing metric values
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

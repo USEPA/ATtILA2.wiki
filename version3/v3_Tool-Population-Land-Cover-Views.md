@@ -179,24 +179,24 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-Time: yyyy-mm-dd hh:mm:ss Calculating population within each reporting unit
-Time: yyyy-mm-dd hh:mm:ss Reclassifying selected land cover class, FOR, to 1. All other values = 0...
-Time: yyyy-mm-dd hh:mm:ss Save intermediate grid complete: plcv_FOR_ViewPatch_0
-Time: yyyy-mm-dd hh:mm:ss Performing focal SUM on patches of FOR using 50 cell radius neighborhood...
-Time: yyyy-mm-dd hh:mm:ss Reclassifying focal SUM results into a single-value raster where 1 = potential view area...
-Time: yyyy-mm-dd hh:mm:ss Save intermediate grid complete: plcv_FOR_ViewArea_0
-Time: yyyy-mm-dd hh:mm:ss Converting view raster to a polygon feature
+Time: YYYY-MM-DD hh:mm:ss Calculating population within each reporting unit
+Time: YYYY-MM-DD hh:mm:ss Reclassifying selected land cover class, FOR, to 1. All other values = 0...
+Time: YYYY-MM-DD hh:mm:ss Save intermediate grid complete: plcv_FOR_ViewPatch_0
+Time: YYYY-MM-DD hh:mm:ss Performing focal SUM on patches of FOR using 50 cell radius neighborhood...
+Time: YYYY-MM-DD hh:mm:ss Reclassifying focal SUM results into a single-value raster where 1 = potential view area...
+Time: YYYY-MM-DD hh:mm:ss Save intermediate grid complete: plcv_FOR_ViewArea_0
+Time: YYYY-MM-DD hh:mm:ss Converting view raster to a polygon feature
 Setting geoprocessing environmental parameters for snap raster and cell size to match population raster
-Time: yyyy-mm-dd hh:mm:ss Extracting population pixels within the potential view area...
-Time: yyyy-mm-dd hh:mm:ss Save intermediate grid complete: plcv_FOR_ViewPopulation_0
-Time: yyyy-mm-dd hh:mm:ss Calculating population within minimal-view areas for each reporting unit
+Time: YYYY-MM-DD hh:mm:ss Extracting population pixels within the potential view area...
+Time: YYYY-MM-DD hh:mm:ss Save intermediate grid complete: plcv_FOR_ViewPopulation_0
+Time: YYYY-MM-DD hh:mm:ss Calculating population within minimal-view areas for each reporting unit
 Restoring snap raster geoprocessing environmental parameter to original setting
 Restoring cell size geoprocessing environmental parameter to original setting
-Time: yyyy-mm-dd hh:mm:ss Calculation complete
-Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Time: YYYY-MM-DD hh:mm:ss Calculation complete
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

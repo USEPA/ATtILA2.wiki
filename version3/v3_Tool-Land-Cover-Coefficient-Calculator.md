@@ -189,11 +189,11 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: D:\pyexamples\results.gdb
-Time: yyyy-mm-dd hh:mm:ss Generating a zonal tabulate area table
-Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Time: YYYY-MM-DD hh:mm:ss Generating a zonal tabulate area table
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 
@@ -218,4 +218,4 @@ There are no access and use limitations for this item.
 
 [Page Top]: #land-cover-coefficient-calculator
 [Previous]: <v3_Tool-Intersection-Density>
-[Next]: <v3_Tool-Pedestrian-Access-Metrics>
+[Next]: <v3_Tool-Pedestrian-Access-and-Availability>

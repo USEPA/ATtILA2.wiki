@@ -156,16 +156,16 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-Time: yyyy-mm-dd hh:mm:ss Creating temporary copy of Watersheds
-Time: yyyy-mm-dd hh:mm:ss Creating output table
-Time: yyyy-mm-dd hh:mm:ss Calculating population density
-Time: yyyy-mm-dd hh:mm:ss Calculating population density for second feature class
-Time: yyyy-mm-dd hh:mm:ss Calculating population change
-Time: yyyy-mm-dd hh:mm:ss Calculation complete
-Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Time: YYYY-MM-DD hh:mm:ss Creating temporary copy of Watersheds
+Time: YYYY-MM-DD hh:mm:ss Creating output table
+Time: YYYY-MM-DD hh:mm:ss Calculating population density
+Time: YYYY-MM-DD hh:mm:ss Calculating population density for second feature class
+Time: YYYY-MM-DD hh:mm:ss Calculating population change
+Time: YYYY-MM-DD hh:mm:ss Calculation complete
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 
@@ -189,6 +189,6 @@ There are no access and use limitations for this item.
 ***
 
 [Page Top]: #population-density-metrics
-[Previous]: <v3_Tool-Pedestrian-Access-Metrics>
+[Previous]: <v3_Tool-Pedestrian-Access-and-Availability>
 [Next]: <v3_Tool-Population-In-Floodplain-Metrics>
 

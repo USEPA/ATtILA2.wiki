@@ -165,7 +165,7 @@ LCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, La
 
 ## Code Samples  
 
-Pedestrian Access Metrics example 1 (Python window)
+Pedestrian Access and Availability example 1 (Python window)
 
 This example returns a table with the proportion of the reporting unit zone comprised of agriculture and all natural land cover classes. The options to calculate the square meters of each land cover class per captia, to retain the intermediate calculation products, and to generate the quality assurance fields have also been selected.
 
@@ -187,7 +187,7 @@ Snap_raster = r"D:\pyexamples\data.gdb\\SurfaceCostRaster"
 Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation','LOGFILE  -  Record Process Steps Taken During Metric Calculation'"
 
 
-arcpy.ATtILA.PAM(Park_feature,
+arcpy.ATtILA.PAAA(Park_feature,
                  Dissolve_parks,
                  Cost_surface_raster,
                  Population_raster_or_polygon_feature,
@@ -201,22 +201,22 @@ arcpy.ATtILA.PAM(Park_feature,
 
 ```
 
-Pedestrian Access Metrics example 2 (Tool Details Messages)
+Pedestrian Access and Availability example 2 (Tool Details Messages)
 
 This is a sample capture of the geoprocessing messages generated during a typical tool run. It is provided here to assist in the understanding of the tool's processing steps.
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\\filename
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-[yyyy-mm-dd hh:mm:ss] Using SurfaceCostRaster's extent for geoprocessing steps.
-[yyyy-mm-dd hh:mm:ss] Using SurfaceCostRaster's spatial reference for geoprocessing steps: Albers_Conical_Equal_Area
-[yyyy-mm-dd hh:mm:ss] Creating temporary copy of Parks. Intermediate: pam_Parks_0
-[yyyy-mm-dd hh:mm:ss] Collecting id values from OBJECTID for each park
-[yyyy-mm-dd hh:mm:ss] Calculating park area in square meters
-[yyyy-mm-dd hh:mm:ss] Calculating access and availability for 9 areas
+[YYYY-MM-DD hh:mm:ss] Using SurfaceCostRaster's extent for geoprocessing steps.
+[YYYY-MM-DD hh:mm:ss] Using SurfaceCostRaster's spatial reference for geoprocessing steps: Albers_Conical_Equal_Area
+[YYYY-MM-DD hh:mm:ss] Creating temporary copy of Parks. Intermediate: paaa_Parks_0
+[YYYY-MM-DD hh:mm:ss] Collecting id values from OBJECTID for each park
+[YYYY-MM-DD hh:mm:ss] Calculating park area in square meters
+[YYYY-MM-DD hh:mm:ss] Calculating access and availability for 9 areas
 The following steps are performed for each park:
             1) Select park by its id value and create a feature layer
             2) Create a buffer around the park extending 5% beyond the maximum travel distance
@@ -245,8 +245,8 @@ Starting calculations per park...
 Finished last park
 Number of areas which did not rasterize: 1
   Ids for these areas can be found in the log file if the LOGFILE Additional option was selected.
-[yyyy-mm-dd hh:mm:ss] Merging 8 calculated park/population rasters. Output: AccessAndAvailability.
-Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+[YYYY-MM-DD hh:mm:ss] Merging 8 calculated park/population rasters. Output: AccessAndAvailability.
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

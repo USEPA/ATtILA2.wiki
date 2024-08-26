@@ -4,7 +4,7 @@ The Utilities toolset consists of the following tools:
 
   - [**Create or Modify Land Cover Classification (.xml)**](<v3_Utility-Create-or-Modify-Land-Cover-Classification>) Launches a user-friendly interface to create or edit a Land Cover Classification XML file for use in ATtILA.  
   
-  - [**Create Walkability Cost Raster**](<utility-create-walkability-cost-raster>) Creates a cost-surface raster from user-supplied walkable and impassible feature datasets. The output from this tool can be used as input for the cost surface raster in the [*Pedestrian Access Metrics* tool](<tool>) in the [*People in the Landscape* toolset](<v3_People-in-the-Landscape>).
+  - [**Create Walkability Cost Raster**](<v3_Utility-Create-Walkability-Cost-Raster>) Creates a cost-surface raster from user-supplied walkable and impassible feature datasets. The output from this tool can be used as input for the cost surface raster in the [*Pedestrian Access and Availability* tool](<v3_Tool-Pedestrian-Access-and-Availability>) in the [*People in the Landscape* toolset](<v3_People-in-the-Landscape>).
   
   - [**Identify Overlapping Polygons**](<v3_Utility-Identify-Overlapping-Polygons>) Determines whether an input polygon feature layer contains overlapping polygons, and optionally creates new non-overlapping feature layers.  
   
