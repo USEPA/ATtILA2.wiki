@@ -1,5 +1,7 @@
 # Land Cover on Slope Proportions
 
+Available with Spatial Analyst license.
+
 ## Summary
 
 Calculates percentages of land cover types on slopes greater than a specified threshold value within reporting unit polygons and creates an output table.

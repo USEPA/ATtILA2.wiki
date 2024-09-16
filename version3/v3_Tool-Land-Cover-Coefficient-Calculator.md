@@ -1,5 +1,7 @@
 # Land Cover Coefficient Calculator
 
+Available with Spatial Analyst license.
+
 ## Summary
 
 Calculates metrics based on coefficient values (multipliers) associated with specific land cover classes within each reporting unit polygon and creates an output table.

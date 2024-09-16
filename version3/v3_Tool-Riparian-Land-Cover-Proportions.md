@@ -1,5 +1,7 @@
 # Riparian Land Cover Proportions
 
+Available with Spatial Analyst license.
+
 ## Summary
 
 Calculates the percentages of selected land cover types within the area adjacent to input features in each reporting unit and creates an output table.

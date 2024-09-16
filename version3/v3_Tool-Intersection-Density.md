@@ -1,5 +1,7 @@
 # Intersection Density  
 
+Available with Spatial Analyst license.
+
 ## Summary  
 
 Estimates the intersection density of roads within a given search radius for any pixel in the output raster. Intersections are defined as any point where three or more roads meet and density is calculated using kernel density, where closer intersections are weighted higher than further intersections.  

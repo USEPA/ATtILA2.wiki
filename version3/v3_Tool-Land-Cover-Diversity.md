@@ -1,5 +1,7 @@
 # Land Cover Diversity
 
+Available with Spatial Analyst license.
+
 ## Summary
 
 Calculates land cover diversity within each reporting unit and creates an output table. Metrics include Shannon-Weiner index, standardized Shannon-Weiner index, Simpson's index, and simple diversity.

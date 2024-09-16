@@ -1,5 +1,7 @@
 # Population within Zone Metrics
 
+Available with Spatial Analyst license.
+
 ## Summary
 
 Insert Text

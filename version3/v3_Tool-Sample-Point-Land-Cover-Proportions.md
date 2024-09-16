@@ -1,5 +1,7 @@
 # Sample Point Land Cover Proportions
 
+Available with Spatial Analyst license.
+
 ## Summary
 
 Calculates the percentages of selected land cover types within the area adjacent to input point features in each reporting unit and creates an output table. 

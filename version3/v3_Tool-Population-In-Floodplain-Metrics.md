@@ -1,5 +1,7 @@
 # Population in Floodplain Metrics  
 
+Available with Spatial Analyst license.
+
 ## Summary  
 
 Calculates percentage of total population living in floodplain areas for each reporting unit polygon and creates an output table. 

@@ -1,5 +1,7 @@
 # Population Land Cover Views  
 
+Available with Spatial Analyst license.
+
 ## Summary  
 
 Estimates the percentage of the population in each reporting unit that have potential views of selected land cover classes within a given distance from their location and creates an output table. A land cover class is visible if it is found within the neighborhood defined by the View radius and in a group of cells larger than or equal to the Minimum visible patch size. The Minimum visible patch size and View radius are provided by the user. The neighborhood is circular in shape.  

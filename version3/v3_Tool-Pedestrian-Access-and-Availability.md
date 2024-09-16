@@ -1,5 +1,7 @@
 # Pedestrian Access and Availability
 
+Available with Spatial Analyst license.
+
 ## Summary
 
 Insert Text

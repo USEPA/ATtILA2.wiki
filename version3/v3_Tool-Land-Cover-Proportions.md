@@ -1,5 +1,7 @@
 # Land Cover Proportions
 
+Available with Spatial Analyst license.
+
 ## Summary
 
 Calculates percentages of selected land cover types within reporting unit polygons and creates an output table.

@@ -1,5 +1,7 @@
 # Patch Metrics
 
+Available with Spatial Analyst license.
+
 ## Summary
 
 Calculates the number of patches (NUM), largest patch size (LRG), average patch size (AVG), median patch size (MDN), the number of patches per square kilometer (DENS), and proportion of largest patch area to total patch area (PLGP) within each reporting unit for selected land cover classes and creates an output table. Minimum patch size and maximum patch separation are provided by the user. 

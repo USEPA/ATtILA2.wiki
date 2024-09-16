@@ -1,5 +1,7 @@
 # Floodplain Land Cover Proportions  
 
+Available with Spatial Analyst license.
+
 ## Summary
 
 Calculates the percentage of floodplain area within a reporting unit classified as selected land cover classes and creates an output table.  

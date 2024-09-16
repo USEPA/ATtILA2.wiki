@@ -1,5 +1,7 @@
 # Facility Land Cover Views  
 
+Available with Spatial Analyst license.
+
 ## Summary  
 
 Counts the number of facilities in each reporting unit polygon that have less than or equal to a threshold percentage of selected land cover classes within a given distance and creates an output table. The percentage threshold value and buffer distance are provided by the user.  

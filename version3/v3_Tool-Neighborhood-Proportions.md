@@ -1,5 +1,7 @@
 # Neighborhood Proportions
 
+Available with Spatial Analyst license.
+
 ## Summary
 
 Calculates the area percentage of selected land cover classes within a given neighborhood. The neighborhood is square in shape. Its size is provided by the user.  
