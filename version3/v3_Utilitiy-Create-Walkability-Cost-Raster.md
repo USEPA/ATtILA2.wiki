@@ -4,27 +4,42 @@ Available with Spatial Analyst license.
 
 ## Summary
 
-Generates a cost surface raster for input into the Pedestrian Access and Availability tool.
+Generates a cost surface raster suitable for input into the Pedestrian Access and Availability tool. The output raster will consist of three values representing walkable areas, walking-resistant areas, and impassable areas.
 
 
 ## Usage
 
-- Multiple inputs can be supplied for both the **Walkable features** and **Impassable features**. ons is not supported in this release.
+- Multiple polyline and/or polygon feature layers can be supplied for **Walkable features**. Features used from each layer can be limited in the **Output cost raster** creation to just those currently selected.  
+
+- Multiple polyline and/or polygon feature layers can be supplied for **Impassable features**. Features used from each layer can be limited in the **Output cost raster** creation to just those currently selected.  
 
 - ***NOTE**: For the most accurate results and shortest processing times, it is highly recommended that all input layers be in the same spatial reference.*
 
-- ***NOTE**: Enabling the Parallel Processing Factor environment can improve computation time for several ATtILA tools, but we have detected, on rare occasions, doing so can lead to spurious results. As a precaution, ATtILA will disable the Parallel Processing Factor environment for this tool. We hope to return this choice to the user once the impact on operational speed and accuracy of swapping geoprocessing tools with their pairwise counterparts has been assessed.*
-
-- Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, or a dBASE Table.
+- Final output is written to the location specified in the **Output cost raster** parameter. The **Output cost raster** may be saved in a file folder or a geodatabase.
   
   - ***NOTE**: For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.*
   
-  - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase.
+  - When saving in a File Geodatabase, no extension is permitted for the **Output raster** name.
+
+  - When saving in a file folder, the following extensions are allowed for the **Output cost raster** name:
+  
+    - .img for ERDAS IMAGINE
+
+    - .tif for TIFF
+  
+    - No extension for Esri Grid
+  
+  - ***NOTE**: For detailed information on raster naming rules, please see, ['Output raster formats and names'](https://pro.arcgis.com/en/pro-app/latest/help/analysis/spatial-analyst/performing-analysis/output-raster-formats-and-names.htm), in ArcGIS Pro's Online Help.*
+  
+  - When saving as a File Geodatabase Raster, no extension is necessary for the **Output cost raster** name. The output location must be a file geodatabase.
   
   - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.
-    
 
 - It is recommended that the extent and cell size of the **Snap raster** match the desired cell size and extent of the Pedestrian Access and Availability tool's **Output raster**.
+
+- ***NOTE**: If no specific geoprocessing environment extent is set (i.e., environment extent equals "NONE", "MAXOF", or "MINOF"), this tool will temporarily set it to match the **Snap raster**. It will be reset upon tool completion.* 
+
+- ***NOTE**: If no specific geoprocessing environment output coodinate system is set (i.e., environment output coordinate system equals "NONE", this tool will temporarily set it to match the **Snap raster**. It will be reset upon tool completion.*
 
 - In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing', and/or 'Record Process Steps Taken During Metric Calculation'.  
 	
@@ -87,8 +102,8 @@ CWCR (Walkable_features, {Impassable_features}, Maximum_travel_distance, Walk_va
 
 | Parameter | Explanation | Data Type |
 | --- | --- | --- |
-| Walkable\_features | The vector polygon and/or polyline Feature Layers that define walkable routes.<br><br> If selected features exist in the input feature layers, the user can elect to use only those features for generating the Output cost raster. | Multiple Value |  
-| Impassable\_features (Optional) | The vector polygon and/or polyline Feature Layers that define impassable features.<br><br> If selected features exist in the input feature layers, the user can elect to use only those features for generating the Output cost raster. | Multiple Value |
+| Walkable\_features | The vector polyline and/or polygon Feature Layers that define walkable routes.<br><br> If selected features exist in the input feature layers, the user can elect to use only those features for generating the Output cost raster. | Multiple Value |  
+| Impassable\_features (Optional) | The vector polyline and/or polygon Feature Layers that define impassable features.<br><br> If selected features exist in the input feature layers, the user can elect to use only those features for generating the Output cost raster. | Multiple Value |
 | Maximum_travel_distance | The distance where further travel is not possisble.<br><br> This value is used along with the Cost raster cell size to define the Output cost raster's impassable value in the Output cost raster. Impassable value = (Maximum walking distance / Cost raster cell size) rounded up to the nearest integer.<br><br> The value units must be a positive integer value. | Long |  
 | Walk\_value | The cost of traveling through a walkable cell.<br><br> The value defines the cost of least resistance.<br><br> Value units must be a positive integer value. | Long |  
 | Base\_value | The cost of traveling through a walking-resistant cell.<br><br> The value defines the cost of difficult, but passable, resistance.<br><br> Value units must be a positive integer value. | Long |  
