@@ -2,44 +2,18 @@
 
 Available with Spatial Analyst license.
 
-Available with Spatial Analyst license.
-
 ## Summary
 
-Insert Text
+Generates a cost surface raster for input into the Pedestrian Access and Availability tool.
 
 
 ## Usage
 
-- This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit calculations to only selected reporting unit polygons is not supported in this release.
+- Multiple inputs can be supplied for both the **Walkable features** and **Impassable features**. ons is not supported in this release.
 
 - ***NOTE**: For the most accurate results and shortest processing times, it is highly recommended that all input layers be in the same spatial reference.*
 
 - ***NOTE**: Enabling the Parallel Processing Factor environment can improve computation time for several ATtILA tools, but we have detected, on rare occasions, doing so can lead to spurious results. As a precaution, ATtILA will disable the Parallel Processing Factor environment for this tool. We hope to return this choice to the user once the impact on operational speed and accuracy of swapping geoprocessing tools with their pairwise counterparts has been assessed.*
-
-- The **Reporting unit feature** is a zone dataset.
-
-  - A zone is defined as all areas in the input that have the same value. The areas do not have to be contiguous. The term "value" in this definition refers to the unique values in the **Reporting unit ID field**. Therefore, all polygons with the same reporting unit ID are treated as a single zone.
-  
-  - When more than one polygon has the same reporting unit ID, the areas for each polygon are combined and metrics are reported as a single record in the **Output table**.
-
-- As the **Reporting unit feature** is a vector dataset, ArcGIS will perform a vector to raster conversion during processing.
-  
-  - To better control the vector to raster conversion, the tool defaults the **Snap raster** and the **Processing cell size** to that of the **Land cover grid**. These may be changed from within the tool.
-  
-  - If a large size disparity exists between the extents of the **Reporting unit feature** and the **Land cover grid**, the user may wish to set the Extent in Environment Settings \> Processing Extent to the smaller of the two to avoid unnecessary processing.  
-
-- If the **Reporting unit feature** has overlapping features, the zonal analysis will be performed for each individual feature.
-
-- If a feature in the **Reporting unit feature** zone data does not overlap any cell centers in the secondary class rasters (e.g.,**Land cover grid**), those zones will not get converted to the internal zone raster. As a result, those zones will not be represented in the **Output table**. 
-
-- The **Land cover classification scheme** must correspond to the **Land cover grid**.
-  
-  - Schemes for common land cover datasets are included with ATtILA. Supplied schemes may be designated as either "ALL" or "LAND" (e.g. NLCD 2001 ALL vs. NLCD 2001 LAND). Schemes designated as "ALL" include all land cover classes in reporting unit area calculations, while those designated as "LAND" include only terrestrial land cover classes, with non-terrestrial land cover classes such as water and snow/ice excluded. More information about each of the classification schemes supplied with ATtILA may be found in [Supplied Land Cover Classification Schemas](<v3_Supplied-Land-Cover-Classification-Schemas>).
-  
-  - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file**. Refer to [Land Cover Classification](<v3_Land-Cover-Classification>) for more information on how ATtILA may be customized for user-specific needs.
-  
-  - ***NOTE**: When a classification scheme with [excluded](<LCC-XML-Document-Values-Element#excluded-Attribute-optional>) land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit. See [Values Element](<v3_LCC-XML-Document-Values-Element>) in [ATtILA's LCC XML Document](<v3_LCC-XML-Document>) and [Values Window](<v3_Editor-Values-Window>) in the [Land Cover Classification Editor](<v3_Editor>) for more information on excluded values.*
 
 - Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, or a dBASE Table.
   
@@ -48,40 +22,9 @@ Insert Text
   - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase.
   
   - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.
-  
-- When the optional **PER CAPITA** (square meters of land cover type per individual) selection is checked, the tool allows the user to select a **Population raster or polygon feature** and a corresponding **Population field**.  
+    
 
-  - The **Population raster or polygon feature** will allow you to choose either a raster, or a polygon feature.
-
-    - When choosing a raster, this tool assumes the grid cell value to be the population count for the grid cell.
-
-    - When choosing a polygon feature, this tool assumes that population is distributed evenly throughout each feature polygon. The tool apportions population by area weighting. For example, if 50% of a population polygon is within a reporting unit, the tool will assign 50% of the value in the polygon's **Population field** to that reporting unit. Caution should be exercised when population polygons do not have even population distributions as this could result in an overweighting or underweighting of population when the tool performs the apportionment. Generally, greater accuracy will be achieved if the population polygons are smaller than the smallest **Reporting unit feature** polygons.
-
-    - ***NOTE**: The **Population field** dropdown is only available when the **Population raster or polygon feature** is a polygon feature.*
-
-    - ***NOTE**: The **Population field** will default to 'Value' when the **Population raster or polygon feature** is an integer grid.* 
-
-    - ***NOTE**: The **Population field** will be empty when the **Population raster or polygon feature** is a non-integer grid.*
-  
-- Field names in the **Output table** follow this naming scheme:  
-
-  - **\[class lcpField\]** or **p\[class Id\]** - The percent of the non-excluded reporting unit occupied by the land cover class.
-  
-    - **\[class lcpField\]** is used if an lcpField attribute is provided in the class's element in the selected **Land cover classification file**.
-	
-	  - (e.g., **NINDEX** for \<class Id="NI" Name="All Natural Land Use" filter="" lcpField="NINDEX"\>)  
-	
-    - **p\[class Id\]** - is used if an lcpField attribute is not provided. 
-	
-	  - (e.g., **pNI** for \<class Id="NI" Name="All Natural Land Use" filter=""\>)  
-	  
-  - When the **PER CAPITA** option is selected:  
-	
-	  - **\[class lcpField\]\_PC** or **p\[class Id\]\_PC** - The area (m²) per person of the land cover class by reporting unit.  
-
-  - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** with the [Land Cover Classification Editor](<v3_Editor>) (Refer to [Classes Element](<v3_LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<v3_LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
-
-  - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*
+- It is recommended that the extent and cell size of the **Snap raster** match the desired cell size and extent of the Pedestrian Access and Availability tool's **Output raster**.
 
 - In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing', and/or 'Record Process Steps Taken During Metric Calculation'.  
 	
@@ -144,11 +87,11 @@ CWCR (Walkable_features, {Impassable_features}, Maximum_travel_distance, Walk_va
 
 | Parameter | Explanation | Data Type |
 | --- | --- | --- |
-| Walkable\_features | The vector polygon and/or polyline Feature Layers that defines walkable routes. | Multiple Value |  
-| Impassable\_features (Optional) | The vector polygon and/or polyline Feature Layers that define impassable features. | Multiple Value |
+| Walkable\_features | The vector polygon and/or polyline Feature Layers that define walkable routes.<br><br> If selected features exist in the input feature layers, the user can elect to use only those features for generating the Output cost raster. | Multiple Value |  
+| Impassable\_features (Optional) | The vector polygon and/or polyline Feature Layers that define impassable features.<br><br> If selected features exist in the input feature layers, the user can elect to use only those features for generating the Output cost raster. | Multiple Value |
 | Maximum_travel_distance | The distance where further travel is not possisble.<br><br> This value is used along with the Cost raster cell size to define the Output cost raster's impassable value in the Output cost raster. Impassable value = (Maximum walking distance / Cost raster cell size) rounded up to the nearest integer.<br><br> The value units must be a positive integer value. | Long |  
-| Walk\_value | The cost of traveling through a walkable cell.<br><br> The value defines the cost of least resistance.<br><br> The value units must be a positive integer value. | Long |  
-| Base\_value | The cost of traveling through a walking-resistant cell.<br><br> The value defines the cost of difficult, but passable, resistance.<br><br> The value units must be a positive integer value. | Long |  
+| Walk\_value | The cost of traveling through a walkable cell.<br><br> The value defines the cost of least resistance.<br><br> Value units must be a positive integer value. | Long |  
+| Base\_value | The cost of traveling through a walking-resistant cell.<br><br> The value defines the cost of difficult, but passable, resistance.<br><br> Value units must be a positive integer value. | Long |  
 | Output\_cost\_raster | The output cost surface raster.<br><br> It is always an integer raster. | Raster Dataset |  
 | Cost\_raster\_cell\_size | The cell size of the output raster that will be created.<br><br> Units use the linear unit of the geoprocessing outputCoordinateSystem environment setting. If no outputCoordinateSystem is set, the linear unit of the Snap raster's is used. | Double |  
 | Snap\_raster | The raster that the cell alignment of the Output cost raster will be set to.<br><br> The Snap raster's linear unit will be used for the Cost raster cell size if no outputCoordinateSystem environment is set. | Raster Layer |  
