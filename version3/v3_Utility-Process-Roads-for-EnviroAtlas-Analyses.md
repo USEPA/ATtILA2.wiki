@@ -2,7 +2,7 @@
 
 ## Summary
 
-Processes roads data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011** geodatabases to optionally produced the three road feature classes used in the EnviroAtlas community-based metrics:  
+Processes roads data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011** structured geodatabases to produce three road feature classes used in the EnviroAtlas community-based metrics:  
 
 - Walkable Roads  
 
@@ -14,7 +14,7 @@ Processes roads data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011
 
 - ***NOTE**: Enabling the Parallel Processing Factor environment can improve computation time for several ATtILA tools, but we have detected, on rare occasions, doing so can lead to spurious results. As a precaution, ATtILA will disable the Parallel Processing Factor environment for this tool. We hope to return this choice to the user once the impact on operational speed and accuracy of swapping geoprocessing tools with their pairwise counterparts has been assessed.*  
 
-- The Version must correspond to the selected **Roads geodatabase** type  
+- The **Version** must correspond to the selected **Roads geodatabase** type.  
 
 - The **Roads geodatabase** must be an **ESRI StreetMap**, **NAVTEQ 2019**, or **NAVTEQ 2011** structured geodatabase.  
 
@@ -48,13 +48,15 @@ Processes roads data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011
 	
     - **\[Filename\_prefix\]\_RdsWalkable** - Polyline feature class of walkable roads using procedures and selections as described below.
 	
-	- **\[Filename\_prefix\]\_RdsIntDens** - Polyline feature class roads suitable for the [**Intersection Density** tool](<v3_Tool-Intersection-Density>)using procedures and selections as described below.
+	- **\[Filename\_prefix\]\_RdsIntDens** - Polyline feature class roads suitable for the [**Intersection Density**](<v3_Tool-Intersection-Density>) tool using procedures and selections as described below.
 	
 	- **\[Filename\_prefix\]\_RdsIAC** - Polyline feature class of interstates, arterials, and collectors (i.e., busy roads) using procedures and selections as described below.
 	
 	- ***WARNING:** This tool will ignore the geoprocessing's 'Allow geoprocessing tools to overwrite existing datasets' setting and overwrite generated outputs.*
 
     - ***NOTE**: The filename prefix for the standard outputs is obtained from the **Filename prefix** parameter.*
+
+    - ***NOTE**: If the Output workspace is a file folder, new layers will be saved as shapefiles. If the Output workspace is a geodatabase, new layers will be saved as geodatabase feature classes.*
 
 - In **Additional Options**, the user may elect to 'Record Process Steps Taken During Metric Calculation'.
 
@@ -226,7 +228,7 @@ PRFEA (Version, Roads\_geodatabase, \{Walkable\_roads\}, \{Intersection\_density
 
 | Parameter | Explanation | Data Type |
 | --- | --- | --- |
-| Version | The version of the Roads geodatabase selected for processing. Must correspond to the selected Roads geodatabase.<br>For ESRI StreetMap the following feature classes must be present:<br> <ul> <li>.gdb\Streets</li> <li>.gdb\MapLandArea\MapLandArea</li></ul> <br>For NAVTEQ 2019 the following feature classes must be present: <br> <ul><li>.gdb\RoutingApplication\Streets </li><li>.gdb\MapFacilityArea </li><li>.gdb\MapLanduseArea </li><li>.gdb\link </li></ul> For NAVTEQ 2011 the following feature classes must be present: <br> <ul><li>.gdb\Streets</li><li>,gdb\LandUseA </li><li>.gdb\LandUseB </li></ul> | String |
+| Version | The version of the Roads geodatabase selected for processing. Must correspond to the selected Roads geodatabase. <br><br>For ESRI StreetMap the following feature classes must be present:<br> <ul> <li>.gdb\Streets</li> <li>.gdb\MapLandArea\MapLandArea</li></ul> For NAVTEQ 2019 the following feature classes must be present: <br> <ul><li>.gdb\RoutingApplication\Streets </li><li>.gdb\MapFacilityArea </li><li>.gdb\MapLanduseArea </li><li>.gdb\link </li></ul> For NAVTEQ 2011 the following feature classes must be present: <br> <ul><li>.gdb\Streets</li><li>,gdb\LandUseA </li><li>.gdb\LandUseB </li></ul> | String |
 | Roads\_geodatabase | The path to the geodatabase. | Workspace |  
 | Walkable\_roads (Optional) | Specifies whether the Walkable Roads feature class will be generated.<br>  <ul> <li>false - Walkable Roads feature class will not be output. This is the default.</li> <li>true - Walkable Roads feature class will be output. | Boolean |  
 | Intersection\_density\_roads (Optional) | Specifies whether the Intersection Density Roads feature class will be generated.<br><br>  <ul> <li>false - Intersection Density Roads feature class will not be output. This is the default.<br>  </li> <li>true - Intersection Density Roads feature class will be output.</li> </ul> | Boolean |  
