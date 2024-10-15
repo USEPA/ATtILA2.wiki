@@ -237,7 +237,78 @@ PRFEA (Version, Roads\_geodatabase, \{Walkable\_roads\}, \{Intersection\_density
 | Filename\_prefix | A character string used as the file name prefix for all output feature classes. | String |  
 | Select\_options (Optional) | Tool options available to provide additional information:<br><br> <ul> <li>Record Process Steps Taken During Metric Calculation - Saves a log file containing information on tool inputs, selections, and operations.</li> </ul> | Multiple Value |  
 
+
+## Code Samples  
+
+Process Roads for EnviroAtlas Analyses example 1 (Python window)
+
+This example creates a Walkable Roads feature class and a Roads for Intersection Density feature class to be used in the Intersection Density tool. The option to generate a log file has also been selected.
+
+```PYTHON
+
+import arcpy
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v3.tbx")
+
+Version="NAVTEQ 2019",
+Roads_geodatabase=r"D:\pyexamples\NAVTEQ2019.gdb",
+Walkable_roads=True,
+Intersection_density_roads=False,
+Interstates_arterials_and_collectors=True,
+Output_workspace=r"D:\pyexamples\results.gdb",
+Filename_prefix="Roads",
+Select_options="'LOGFILE  -  Record Process Steps Taken During Metric Calculation'"
+
+arcpy.ATtILA.PRFEA(Version="NAVTEQ 2019",
+    		       Roads_geodatabase=r"D:\pyexamples\NAVTEQ2019.gdb",
+                   Walkable_roads=True,
+                   Intersection_density_roads=True,
+                   Interstates_arterials_and_collectors=False,
+                   Output_workspace=r"D:\pyexamples\results.gdb",
+                   Filename_prefix="Rds_2019",
+                   Select_options="'LOGFILE  -  Record Process Steps Taken During Metric Calculation'")
+
+'''
+
+Process Roads for EnviroAtlas Analyses example 2 (Tool Details Messages)
+
+This is a sample capture of the geoprocessing messages generated during a typical tool run. It is provided here to assist in the understanding of the tool's processing steps.
+
+```
+
+Created log file: C:\...\Profile\Documents\ArcGIS\Projects\Rds_2019_YYYYMMDD_hh-mm-ss.txt
+Started: Time: YYYY-MM-DD hh:mm:ss Setting up initial environment variables
+[Time: YYYY-MM-DD hh:mm:ss] Creating feature layer from D:\pyexamples\NAVTEQ2019.gdb\Streets
+[Time: YYYY-MM-DD hh:mm:ss] Processing walkable roads
+[Time: YYYY-MM-DD hh:mm:ss] Selecting and removing features where FuncClass < 3; SpeedCat < 4; RestrictPedestrians = 'Y'; FerryType <> 'H'; Ramp = 'Y'; ContrAcc = 'Y'; TollWay = 'Y'
+[Time: YYYY-MM-DD hh:mm:ss] Saving selected features to: Rds_2019_RdsWalkable
+[Time: YYYY-MM-DD hh:mm:ss] Continuing with the selected features for processing intersection density roads
+[Time: YYYY-MM-DD hh:mm:ss] Removing from the selection features where SpeedCat = 8
+[Time: YYYY-MM-DD hh:mm:ss] Assigning landArea codes to road segments
+[Time: YYYY-MM-DD hh:mm:ss] Assigning FacilityArea codes to road segments
+[Time: YYYY-MM-DD hh:mm:ss] Transferring values from FEATURE_TYPE_1 to FEATURE_TYPE
+[Time: YYYY-MM-DD hh:mm:ss] Removing roads with no street names from the following land use type areas: AIRPORT, AMUSEMENT PARK, BEACH, CEMETERY, HOSPITAL, INDUSTRIAL COMPLEX, MILITARY BASE, RAILYARD, SHOPPING CENTER, or GOLF COURSE
+[Time: YYYY-MM-DD hh:mm:ss] Adding a MergeClass field
+[Time: YYYY-MM-DD hh:mm:ss] Setting MergeClass to an initial value of 1
+[Time: YYYY-MM-DD hh:mm:ss] Replacing MergeClass value to 0 for rows where DirTravel = 'B'
+[Time: YYYY-MM-DD hh:mm:ss] Converting any multipart roads to singlepart
+[Time: YYYY-MM-DD hh:mm:ss] Merging divided roads to Rds_2019_RdsIntDens using the MergeClass field and a merge distance of '30 Meters'. Only roads with the same value in the mergeField and within the mergeDistance will be merged. Roads with a MergeClass value equal to zero are locked and will not be merged. All non-merged roads are retained.
+[Time: YYYY-MM-DD hh:mm:ss] Finished processing Rds_2019_RdsIntDens
+Adding output(s) to Map view
+Adding Rds_2019_RdsWalkable to Map view
+Adding Rds_2019_RdsIntDens to Map view
+Log file closed
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+
+```
+
+
+## Tags
+
+There are no tags for this item.
+
+
 ## Credits
+
 
 ## Use limitations
 
