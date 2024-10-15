@@ -187,7 +187,7 @@ metric.runCoreAndEdgeMetrics(Reporting_unit_feature,
 
 ```
 
-Land Cover Proportions example 2 (Tool Details Messages)
+Core and Edge Metrics example 2 (Tool Details Messages)
 
 This is a sample capture of the geoprocessing messages generated during a typical tool run. It is provided here to assist in the understanding of the tool's processing steps.
 
