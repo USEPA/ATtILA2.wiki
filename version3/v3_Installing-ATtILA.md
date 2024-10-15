@@ -12,7 +12,7 @@ ATtILA requires ArcGIS Pro 2.9 or later and the Spatial Analyst extension. ATtIL
 
 2. Extract the contents of the ATtILA zip file to a location on the file system where you commonly store personal Toolboxes. After extraction, ensure the ATtILA  v2.tbx file and the ToolboxSource folder are at the same directory level. ATtILA's directory structure is illustrated below.
 
-    ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaDirectoryStructurePro3.png?raw=true> "ATtILA directory structure")
+    ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaDirectoryStructurePro.png?raw=true> "ATtILA directory structure")
 
 
 3. Start ArcGIS Pro. In the Catalog View or Catalog Pane, right click on Toolboxes, and click on Add Toolbox. 
