@@ -104,7 +104,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 	
 - Processing steps for **Intersection density roads**:  
 
-  - Process ESRI\_StreetMap.gdb\_2019  
+  - Process ESRI\_StreetMap.gdb  
 
     - select features where FuncClass < 3 or SpeedCat < 4 Or FerryType<> ‘H’ Or RestrictPedestrians = ‘Y’ Or Ramp = ‘Y’, Or ContrAcc = ‘Y’ Or Tollway = ‘Y’  
 
@@ -130,7 +130,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 
     - ***NOTE**: Only roads with the same value in the mergeField and within the mergeDistance will be merged. Roads with a MergeClass value equal to zero are locked and will not be merged. All non\-merged roads are retained.*  
 
-  - Process Navteq.gdb\_2019  
+  - Process Navteq\_2019.gdb  
 
     - select features where FuncClass < 3 or SpeedCat < 4 Or FerryType<> ‘H’ Or RestrictPedestrians = ‘Y’ Or Ramp = ‘Y’, Or ContrAcc = ‘Y’ Or Tollway = ‘Y’  
 
@@ -156,7 +156,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 
     - merge divided roads to [prefix]\_RdsIntDens using the MergeClass field and a merge distance of '30 Meters'  
 
-  - Process Navteq.gdb\_2011  
+  - Process Navteq\_2011.gdb  
 
     - select features where FUNC\_CLASS IN (‘1’, ‘2’) Or SPEED\_CAT IN ('1', '2', '3') Or FERRY\_TYPE <> ‘H’ Or AR\_PEDEST = ‘N’ Or RAMP = ‘Y’, Or CONTRACC = ‘Y’ Or TOLLWAY = ‘Y’  
 
