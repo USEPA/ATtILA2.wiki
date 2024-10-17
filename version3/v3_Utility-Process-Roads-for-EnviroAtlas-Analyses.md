@@ -26,7 +26,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 
 - For **NAVTEQ 2019** the following feature classes must be present:  
 
-  - .gdb\\RoutingApplication\Streets  
+  - .gdb\\RoutingApplication\\Streets  
   
   - .gdb\\MapFacilityArea  
   
@@ -78,7 +78,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
   
 - Processing steps for **Walkable roads**:  
 
-  - Process ESRI\_StreetMap.gdb\Streets  
+  - Process {**ESRI StreetMap**}.gdb\\Streets  
   
     - select features where FuncClass < 3 or SpeedCat < 4 Or FerryType<> ‘H’ Or RestrictPedestrians = ‘Y’ Or Ramp = ‘Y’, Or ContrAcc = ‘Y’ Or Tollway = ‘Y’  
 
@@ -86,7 +86,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 
     - copy remaining selected features to [prefix]\_RdsWalkable  
 
-  - Process Navteq\_2019.gdb  
+  - Process {**NAVTEQ 2019**}.gdb\\RoutingApplication\\Streets  
 
     - select features where FuncClass < 3 or SpeedCat < 4 Or FerryType<> ‘H’ Or RestrictPedestrians = ‘Y’ Or Ramp = ‘Y’, Or ContrAcc = ‘Y’ Or Tollway = ‘Y’  
 
@@ -94,7 +94,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 
     - copy remaining selected features to [prefix]\_RdsWalkable  
 
-  - Process Navteq\_2011.gdb  
+  - Process {**NAVTEQ 2011**}.gdb\\Streets   
 
     - select features where FUNC\_CLASS IN (‘1’, ‘2’) o Or SPEED\_CAT IN ('1', '2', '3') Or FERRY\_TYPE <> ‘H’ Or AR\_PEDEST = ‘N’ Or RAMP = ‘Y’, Or CONTRACC = ‘Y’ Or TOLLWAY = ‘Y’  
 
@@ -104,7 +104,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 	
 - Processing steps for **Intersection density roads**:  
 
-  - Process ESRI\_StreetMap.gdb  
+  - Process {**ESRI StreetMap**}.gdb\\Streets  
 
     - select features where FuncClass < 3 or SpeedCat < 4 Or FerryType<> ‘H’ Or RestrictPedestrians = ‘Y’ Or Ramp = ‘Y’, Or ContrAcc = ‘Y’ Or Tollway = ‘Y’  
 
@@ -112,9 +112,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 
     - remove from the selection features where SpeedCat = 8  
 
-    - assign ESRI\_StreetMap.gdb\MapLandArea codes to road segments  
-
-    - trim unnecessary fields  
+    - assign ESRI\_StreetMap.gdb\MapLandArea codes to road segments   
 
     - remove roads with no street names from these land use type areas: AIRPORT, AMUSEMENT PARK, BEACH, CEMETERY, HOSPITAL, INDUSTRIAL COMPLEX, MILITARY BASE, RAILYARD, SHOPPING CENTRE, or GOLF COURSE  
 
@@ -130,7 +128,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 
     - ***NOTE**: Only roads with the same value in the mergeField and within the mergeDistance will be merged. Roads with a MergeClass value equal to zero are locked and will not be merged. All non\-merged roads are retained.*  
 
-  - Process Navteq\_2019.gdb  
+  - Process {**NAVTEQ 2019**}.gdb\\RoutingApplication\\Streets  
 
     - select features where FuncClass < 3 or SpeedCat < 4 Or FerryType<> ‘H’ Or RestrictPedestrians = ‘Y’ Or Ramp = ‘Y’, Or ContrAcc = ‘Y’ Or Tollway = ‘Y’  
 
@@ -140,9 +138,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 
     - assign Navteq\_2019.gdb\LandArea codes to road segments  
 
-    - assign Navteq\_2019.gdb\FacilityArea codes to road segments  
-
-    - trim unnecessary fields  
+    - assign Navteq\_2019.gdb\FacilityArea codes to road segments    
 
     - remove roads with no street names from these land use type areas: AIRPORT, AMUSEMENT PARK, BEACH, CEMETERY, HOSPITAL, INDUSTRIAL COMPLEX, MILITARY BASE, RAILYARD, SHOPPING CENTRE, or GOLF COURSE  
 
@@ -156,7 +152,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 
     - merge divided roads to [prefix]\_RdsIntDens using the MergeClass field and a merge distance of '30 Meters'  
 
-  - Process Navteq\_2011.gdb  
+  - Process {**NAVTEQ 2011**}.gdb\\Streets  
 
     - select features where FUNC\_CLASS IN (‘1’, ‘2’) Or SPEED\_CAT IN ('1', '2', '3') Or FERRY\_TYPE <> ‘H’ Or AR\_PEDEST = ‘N’ Or RAMP = ‘Y’, Or CONTRACC = ‘Y’ Or TOLLWAY = ‘Y’  
 
@@ -166,9 +162,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 
     - assign Navteq\_2011.gdb\landUseA codes to road segments  
 
-    - assign Navteq\_2011.gdb\landUseB codes to road segments  
-
-    - trim unnecessary fields  
+    - assign Navteq\_2011.gdb\landUseB codes to road segments    
 
     - remove roads with no street names from these land use type areas: AIRPORT, AMUSEMENT PARK, BEACH, CEMETERY, HOSPITAL, INDUSTRIAL COMPLEX, MILITARY BASE, RAILYARD, SHOPPING CENTRE, or GOLF COURSE  
 
@@ -184,7 +178,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 
 - Processing steps for **Interstates, arterials, and collectors**:  
 
-  - Process ESRI\_StreetMap.gdb  
+  - Process {**ESRI StreetMap**}.gdb\\Streets  
 
     - select features where FuncClass <=4  
 
@@ -198,7 +192,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 
     - ***NOTE**: The user can locate and change these records with the following query: TO\_LANES = 0 And FROM\_LANES = 0*  
 
-  - Process Navteq\_2019.gdb  
+  - Process {**NAVTEQ 2019**}.gdb\\RoutingApplication\\Streets  
 
     - select features where FuncClass <=4  
 
@@ -210,7 +204,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 
     - replace LANES field value to 2 for features where LANES field = 0  
 
-  - Process Navteq\_2011.gdb  
+  - Process {**NAVTEQ 2011**}.gdb\\Streets  
 
     - select features where FUNC\_CLASS = 1, 2, 3, or 4  
 
