@@ -42,7 +42,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
   
   - .gdb\\LandUseB  
 
-- **Intersection Density Roads** option requires all input feature classes to be in a projected coordinate system. Its final processing step, merge divided roads, relies on linear distance units, which will create unexpected results in an unprojected coordinate system. Please see, [Merge Divided Roads (Cartography)](https://pro.arcgis.com/en/pro-app/3.2/tool-reference/cartography/merge-divided-roads.htm), in ArcGIS Pro's Online Help for more information.*
+- **Intersection Density Roads** option requires all input feature classes to be in a projected coordinate system. Its final processing step, merge divided roads, relies on linear distance units, which will create unexpected results in an unprojected coordinate system. Please see, [Merge Divided Roads (Cartography)](https://pro.arcgis.com/en/pro-app/3.2/tool-reference/cartography/merge-divided-roads.htm), in ArcGIS Pro's Online Help for more information.
 
 - In **Output workspace**, select the geodatabase or folder where the standard tool outputs are to be stored.
 
