@@ -106,7 +106,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 	
 - Processing steps for **Intersection density roads**:  
 
-  - ***NOTE**: Input feature classes for this option need to be in a projected coordinate system. The final merge divided roads step relies on linear distance units, which will create unexpected results in an unprojected coordinate system. Please see, ['Merge Divided Roads (Cartography)'](https://pro.arcgis.com/en/pro-app/3.2/tool-reference/cartography/merge-divided-roads.htm), in ArcGIS Pro's Online Help for more information.*
+  - ***NOTE**: Input feature classes for this option need to be in a projected coordinate system. The final merge divided roads step relies on linear distance units, which will create unexpected results in an unprojected coordinate system. Please see, [Merge Divided Roads (Cartography)](https://pro.arcgis.com/en/pro-app/3.2/tool-reference/cartography/merge-divided-roads.htm), in ArcGIS Pro's Online Help for more information.*
 
   - Process {**ESRI StreetMap**}.gdb\\Streets  
 
@@ -226,8 +226,8 @@ PRFEA (Version, Roads\_geodatabase, \{Walkable\_roads\}, \{Intersection\_density
 
 | Parameter | Explanation | Data Type |
 | --- | --- | --- |
-| Version | The version of the Roads geodatabase selected for processing. Must correspond to the selected **Roads geodatabase**. <br><br>For ESRI StreetMap the following feature classes must be present:<br> <ul> <li>.gdb\Streets</li> <li>.gdb\MapLandArea\MapLandArea</li></ul> For NAVTEQ 2019 the following feature classes must be present: <br> <ul><li>.gdb\RoutingApplication\Streets </li><li>.gdb\MapFacilityArea </li><li>.gdb\MapLanduseArea </li><li>.gdb\link </li></ul> For NAVTEQ 2011 the following feature classes must be present: <br> <ul><li>.gdb\Streets</li><li>,gdb\LandUseA </li><li>.gdb\LandUseB </li></ul> | String |
-| Roads\_geodatabase | The path to the geodatabase. Database structure for the selected geodatabase must correspond to the selected **Version**. | Workspace |  
+| Version | The version of the Roads geodatabase selected for processing. Must correspond to the selected **Roads geodatabase**. <br><br>For **ESRI StreetMap** the following feature classes must be present:<br> <ul> <li>.gdb\Streets</li> <li>.gdb\MapLandArea\MapLandArea</li></ul> For **NAVTEQ 2019** the following feature classes must be present: <br> <ul><li>.gdb\RoutingApplication\Streets </li><li>.gdb\MapFacilityArea </li><li>.gdb\MapLanduseArea </li><li>.gdb\link </li></ul> For **NAVTEQ 2011** the following feature classes must be present: <br> <ul><li>.gdb\Streets</li><li>,gdb\LandUseA </li><li>.gdb\LandUseB </li></ul> | String |
+| Roads\_geodatabase | The path to the geodatabase. <br><br>**NOTE**: Necessary file structure for the selected geodatabase must correspond to the selected **Version**. | Workspace |  
 | Walkable\_roads (Optional) | Specifies whether the Walkable Roads feature class will be generated.<br>  <ul> <li>false - Walkable Roads feature class will not be output. This is the default.</li> <li>true - Walkable Roads feature class will be output. | Boolean |  
 | Intersection\_density\_roads (Optional) | Specifies whether the Intersection Density Roads feature class will be generated.<br><br>  <ul> <li>false - Intersection Density Roads feature class will not be output. This is the default.<br>  </li> <li>true - Intersection Density Roads feature class will be output.</li> </ul> <br><br>**NOTE**: This option requires all needed feature classes to be in a projected coordinate system.| Boolean |  
 | Interstates,\_arterials,\_and\_collectors (Optional) | Specifies whether the Interstate, Arterial, and Collector Roads feature class will be generated.<br><br>  <ul> <li>false - Interstate, Arterial, and Collector Roads feature class will not be output. This is the default.</li> <li>true - Interstate, Arterial, and Collector Roads feature class will be output.</li> </ul> | Boolean |  
