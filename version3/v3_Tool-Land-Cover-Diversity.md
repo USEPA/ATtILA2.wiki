@@ -137,7 +137,7 @@ Land Cover Diversity example 1 (Python window)
 
 This example returns a table with the Shannon-Weiner index, standardized Shannon-Weiner index, Simpson's index, and simple diversity index of land cover categories within each reporting unit. The options to retain the intermediate calculation products, to record the process steps in a log file, and to generate the quality assurance fields have also been selected.
 
-***NOTE**: By running this script with local data in ArcGIS Pro's Python Window, all geoprocessing operations performed by this tool can be viewed in the History Pane.*
+***NOTE**: By running scripts which launch an ATtILA tool via 'metric.run' within ArcGIS Pro's Python Window, all geoprocessing functions run by that tool can be viewed in the History Pane.*
 
 ```PYTHON
 

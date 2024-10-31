@@ -159,24 +159,26 @@ This example returns a table with the population count within the reporting unit
 ```PYTHON
 
 import arcpy
+from arcpy.sa import *
 arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 
-Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+Reporting_unit_feature = "D:\\pyexamples\\data.gdb\\Watersheds"
 Reporting_unit_ID_field = "HUC_12"
-Population_raster_or_polygon_feature = r"D:\pyexamples\data.gdb\Census2010"
+Population_raster_or_polygon_feature = "D:\\pyexamples\\data.gdb\\Census2010"
 Population_field = "TOTALPOP"
-Floodplain_raster_or_polygon_feature = r"D:\pyexamples\data.gdb\Floodplain_Raster"
-Output_table = r"D:\pyexamples\results.gdb\Watersheds_PIFM"
-Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation'"
+Floodplain_raster_or_polygon_feature = "D:\\pyexamples\\data.gdb\\Floodplain_Raster"
+Output_table = "D:\\pyexamples\\results.gdb\\Watersheds_PIFM"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'LOGFILE  -  Record Process Steps Taken During Metric Calculation'" 
 
-
-arcpy.ATtILA.PIFM(Reporting_unit_feature,
+arcpy.ATtILA.PIFM(
+                  Reporting_unit_feature,
                   Reporting_unit_ID_field,
                   Population_raster_or_polygon_feature,
                   Population_field,
                   Floodplain_raster_or_polygon_feature,
                   Output_table,
-                  Select_options)
+                  Select_options
+                  )
 
 ```
 
@@ -187,15 +189,20 @@ This is a sample capture of the geoprocessing messages generated during a typica
 ```
 
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
-Intermediates are stored in this directory: workspace path
-Time: YYYY-MM-DD hh:mm:ss Calculating population within each reporting unit
-Time: YYYY-MM-DD hh:mm:ss Converting floodplain raster to a polygon feature
-Time: YYYY-MM-DD hh:mm:ss Assigning reporting unit IDs to flood plain features
-Time: YYYY-MM-DD hh:mm:ss Calculating population within floodplain areas for each reporting unit
-Time: YYYY-MM-DD hh:mm:ss Calculating the percent of the population that is within a flood plain
-Time: YYYY-MM-DD hh:mm:ss Calculation complete
+Intermediates are stored in this directory: D:\pyexamples\results.gdb
+[YYYY-MM-DD hh:mm:ss] Calculating population within each reporting unit
+[YYYY-MM-DD hh:mm:ss] Converting floodplain raster to a polygon feature
+[YYYY-MM-DD hh:mm:ss] Assigning reporting unit IDs to floodplain features
+[YYYY-MM-DD hh:mm:ss] Calculating population within floodplain areas for each reporting unit
+[YYYY-MM-DD hh:mm:ss] Calculating the percent of the population that is within a floodplain
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+[YYYY-MM-DD hh:mm:ss] Calculation complete
+Summarizing the ATtILA metric output table to log file
+Summary complete
+Log file closed
 
 ```
 

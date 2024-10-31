@@ -15,6 +15,22 @@ Insert Text
 
 - ***NOTE**: Enabling the Parallel Processing Factor environment can improve computation time for several ATtILA tools, but we have detected, on rare occasions, doing so can lead to spurious results. As a precaution, ATtILA will disable the Parallel Processing Factor environment for this tool. We hope to return this choice to the user once the impact on operational speed and accuracy of swapping geoprocessing tools with their pairwise counterparts has been assessed.*
 
+- This tool performs the following steps for each individual park:
+
+  - Select park by its id value and create a feature layer
+  - Create a buffer around the park extending 5% beyond the maximum travel distance
+  - Create Cost Distance raster to the Maximum travel distance with the buffer area as the processing extent
+  - Designate the accessible area by setting all cell values to 1 for any cell in the Cost Distance raster with a value >= 0
+  - Expand the accessible area if indicated by the Expand area served parameter
+  - Determine Population within accessible area
+    - if Population parameter is a raster:
+	  1. Set the geoprocessing snap raster and processing cell size environments to match the population raster 
+	  2. Zonal Statistics As Table with the SUM option is used to calculate the surrounding population
+	- if Population parameter is a polygon feature:
+      1. the accessible area raster is converted to a polygon
+      2. Tabulate Intersection is used with this polygon and the Population polygon feature to get an area-weighted estimate of the surrounding population
+  - Determine Availability (Cost distance value to park area divided by surrounding population)
+
 - The **Reporting unit feature** is a zone dataset.
 
   - A zone is defined as all areas in the input that have the same value. The areas do not have to be contiguous. The term "value" in this definition refers to the unique values in the **Reporting unit ID field**. Therefore, all polygons with the same reporting unit ID are treated as a single zone.
@@ -31,55 +47,35 @@ Insert Text
 
 - If a feature in the **Reporting unit feature** zone data does not overlap any cell centers in the secondary class rasters (e.g.,**Land cover grid**), those zones will not get converted to the internal zone raster. As a result, those zones will not be represented in the **Output table**. 
 
-- The **Land cover classification scheme** must correspond to the **Land cover grid**.
-  
-  - Schemes for common land cover datasets are included with ATtILA. Supplied schemes may be designated as either "ALL" or "LAND" (e.g. NLCD 2001 ALL vs. NLCD 2001 LAND). Schemes designated as "ALL" include all land cover classes in reporting unit area calculations, while those designated as "LAND" include only terrestrial land cover classes, with non-terrestrial land cover classes such as water and snow/ice excluded. More information about each of the classification schemes supplied with ATtILA may be found in [Supplied Land Cover Classification Schemas](<v3_Supplied-Land-Cover-Classification-Schemas>).
-  
-  - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file**. Refer to [Land Cover Classification](<v3_Land-Cover-Classification>) for more information on how ATtILA may be customized for user-specific needs.
-  
-  - ***NOTE**: When a classification scheme with [excluded](<LCC-XML-Document-Values-Element#excluded-Attribute-optional>) land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit. See [Values Element](<v3_LCC-XML-Document-Values-Element>) in [ATtILA's LCC XML Document](<v3_LCC-XML-Document>) and [Values Window](<v3_Editor-Values-Window>) in the [Land Cover Classification Editor](<v3_Editor>) for more information on excluded values.*
+- The **Population raster or polygon feature** will allow you to choose either a raster, or a polygon feature.
 
-- Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, or a dBASE Table.
+	- When choosing a raster, this tool assumes the grid cell value to be the population count for the grid cell.
+
+	- When choosing a polygon feature, this tool assumes that population is distributed evenly throughout each feature polygon. The tool apportions population by area weighting. For example, if 50% of a population polygon is within a reporting unit, the tool will assign 50% of the value in the polygon's **Population field** to that reporting unit. Caution should be exercised when population polygons do not have even population distributions as this could result in an overweighting or underweighting of population when the tool performs the apportionment. Generally, greater accuracy will be achieved if the population polygons are smaller than the smallest **Reporting unit feature** polygons.
+
+	- ***NOTE**: The **Population field** dropdown is only available when the **Population raster or polygon feature** is a polygon feature.*
+
+	- ***NOTE**: The **Population field** will default to 'Value' when the **Population raster or polygon feature** is an integer grid.* 
+
+	- ***NOTE**: The **Population field** will be empty when the **Population raster or polygon feature** is a non-integer grid.*
+	
+- Final output is written to the location specified in the **Output raster** parameter. The **Output raster** may be saved in a file folder or a geodatabase.  
+
+  - ***NOTE**: For most consistent results, It is highly recommended that tool output be saved to a file geodatabase.*
+
+  - When saving in a File Geodatabase, no extension is permitted for the **Output raster** name.
+
+  - When saving in a file folder, the following extensions are allowed for the **Output raster** name:
   
-  - ***NOTE**: For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.*
+    - .img for ERDAS IMAGINE
+
+    - .tif for TIFF
   
-  - When saving as a File Geodatabase Table, no extension is necessary for the **Output table** name. The output location must be a file geodatabase.
-  
-  - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.
-  
-- When the optional **PER CAPITA** (square meters of land cover type per individual) selection is checked, the tool allows the user to select a **Population raster or polygon feature** and a corresponding **Population field**.  
-
-  - The **Population raster or polygon feature** will allow you to choose either a raster, or a polygon feature.
-
-    - When choosing a raster, this tool assumes the grid cell value to be the population count for the grid cell.
-
-    - When choosing a polygon feature, this tool assumes that population is distributed evenly throughout each feature polygon. The tool apportions population by area weighting. For example, if 50% of a population polygon is within a reporting unit, the tool will assign 50% of the value in the polygon's **Population field** to that reporting unit. Caution should be exercised when population polygons do not have even population distributions as this could result in an overweighting or underweighting of population when the tool performs the apportionment. Generally, greater accuracy will be achieved if the population polygons are smaller than the smallest **Reporting unit feature** polygons.
-
-    - ***NOTE**: The **Population field** dropdown is only available when the **Population raster or polygon feature** is a polygon feature.*
-
-    - ***NOTE**: The **Population field** will default to 'Value' when the **Population raster or polygon feature** is an integer grid.* 
-
-    - ***NOTE**: The **Population field** will be empty when the **Population raster or polygon feature** is a non-integer grid.*
+    - No extension for Esri Grid
   
 - Field names in the **Output table** follow this naming scheme:  
 
   - **\[class lcpField\]** or **p\[class Id\]** - The percent of the non-excluded reporting unit occupied by the land cover class.
-  
-    - **\[class lcpField\]** is used if an lcpField attribute is provided in the class's element in the selected **Land cover classification file**.
-	
-	  - (e.g., **NINDEX** for \<class Id="NI" Name="All Natural Land Use" filter="" lcpField="NINDEX"\>)  
-	
-    - **p\[class Id\]** - is used if an lcpField attribute is not provided. 
-	
-	  - (e.g., **pNI** for \<class Id="NI" Name="All Natural Land Use" filter=""\>)  
-	  
-  - When the **PER CAPITA** option is selected:  
-	
-	  - **\[class lcpField\]\_PC** or **p\[class Id\]\_PC** - The area (m²) per person of the land cover class by reporting unit.  
-
-  - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** with the [Land Cover Classification Editor](<v3_Editor>) (Refer to [Classes Element](<v3_LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<v3_LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
-
-  - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*
 
 - In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing', and/or 'Record Process Steps Taken During Metric Calculation'.  
 	
@@ -87,16 +83,14 @@ Insert Text
   
     - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated:
     
-	  - **lcp\_TabArea\#** (table) - A table of areas corresponding to the values in the **Land cover grid** within each reporting unit. The name of the intermediate table has the prefix "lcpTabArea" followed by a number (e.g. lcpTabArea0, lcpTabArea1, lcpTabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
+	  - **paaa\_Parks\_#** (vector) - A copy of the **Park feature** with three additional fields: **CalcAreaM2**, **Pop_Access**, and **SQM_Avail**.
 	  
-	  - **lcp\_\[Population polygon feature\]\#** (vector) - A copy of the **Population raster or polygon feature** with all but its the **Population field** removed. A tmpClass field is added to the attribute table and populated with a value of 1 to facilitate reporting unit population calculations. This feature class is only produced when the optional **PER CAPITA** selection is checked and the **Population raster or polygon feature** is a polygon feature.
-	
-	  - **lcp\_populationCnt\#** (table) - A table with the population count within each reporting unit. It is produced only when the optional **PER CAPITA** selection is checked. 
-	  
-	    - If the **Population raster or polygon feature** is a polygon feature, the table is generated by performing a Tabulate Intersection operation using the **Reporting unit feature** as the Input Zone Feature, the **Reporting unit ID field** as the Zone Field, and the **lcp\_[Population polygon feature\]\#** as the Input Class Features. 
+	    - **CalcAreaM2** - The area (m²) per person of the land cover class by reporting unit.
 		
-		- If the **Population raster or polygon feature** is a raster, the table is generated by performing a Zonal Statistics as Table operation using the **Reporting unit feature** as the Input raster or feature zone data, the **Reporting unit ID field** as the Zone field, and the **Population raster or polygon feature** as the Input value raster. The statistics type is "Sum" and the Ignore NoData in calculations is checked.
-	  
+		- **Pop_Access** -
+		
+		- **SQM_Avail** - 
+		  
 	  - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
 	  
 	  - ***NOTE**: The appended number may not be the same for all intermediate products saved during a tool run. Running a tool with different input options can result in different intermediate products being produced. If a tool is run more than once using the same output workspace, different number suffixes may be generated depending on the files already present in the output workspace.*
@@ -149,27 +143,30 @@ PAAA (Park\_feature, {Dissolve\_parks}, Cost\_surface\_raster, Population\_raste
 
 Pedestrian Access and Availability example 1 (Python window)
 
-This example returns a table with the proportion of the reporting unit zone comprised of agriculture and all natural land cover classes. The options to calculate the square meters of each land cover class per captia, to retain the intermediate calculation products, and to generate the quality assurance fields have also been selected.
+This example returns a raster. The options to retain the intermediate calculation products, and to record the process steps in a log file have also been selected.
+
+***NOTE**: By running scripts which launch an ATtILA tool via 'metric.run' within ArcGIS Pro's Python Window, all geoprocessing functions run by that tool can be viewed in the History Pane.*
 
 ```PYTHON
 
 import arcpy
+from arcpy.sa import *
 arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 
-Park_feature = r"D:\pyexamples\data.gdb\Parks",
-Dissolve_parks = False,
-Cost_surface_raster = r"D:\pyexamples\data.gdb\\SurfaceCostRaster",
-Population_raster_or_polygon_feature = r"D:\pyexamples\data.gdb\CensusBlocks",
-Population_field = "Pop",
-Maximum_travel_distance = 800,
-Expand_area_served = 3,
-Output_raster = r"D:\pyexamples\results.gdb\AccessAndAvailability",
-Processing_cell_size = 10,
-Snap_raster = r"D:\pyexamples\data.gdb\\SurfaceCostRaster",
-Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation','LOGFILE  -  Record Process Steps Taken During Metric Calculation'"
+Park_feature = "D:\\pyexamples\\data.gdb\\Parks"
+Dissolve_parks = "false"
+Cost_surface_raster = "D:\\pyexamples\\data.gdb\\Walkable_Cost_Surface"
+Population_raster_or_polygon_feature = "D:\\pyexamples\\data.gdb\\DASY_Population"
+Population_field = ""
+Maximum_travel_distance = "800"
+Expand_area_served = "8"
+Output_raster = "D:\\pyexamples\\results.gdb\\ParksEval_PAAA"
+Processing_cell_size = "10"
+Snap_raster = "D:\\pyexamples\\data.gdb\\Walkable_Cost_Surface"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'LOGFILE  -  Record Process Steps Taken During Metric Calculation'" 
 
-
-arcpy.ATtILA.PAAA(Park_feature,
+arcpy.ATtILA.PAAA(
+                  Park_feature,
                   Dissolve_parks,
                   Cost_surface_raster,
                   Population_raster_or_polygon_feature,
@@ -179,7 +176,8 @@ arcpy.ATtILA.PAAA(Park_feature,
                   Output_raster,
                   Processing_cell_size,
                   Snap_raster,
-                  Select_options)
+                  Select_options
+                  )
 
 ```
 
@@ -193,19 +191,19 @@ Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\\filename
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-[YYYY-MM-DD hh:mm:ss] Using SurfaceCostRaster's extent for geoprocessing steps.
-[YYYY-MM-DD hh:mm:ss] Using SurfaceCostRaster's spatial reference for geoprocessing steps: Albers_Conical_Equal_Area
+[YYYY-MM-DD hh:mm:ss] Using Walkable_Cost_Surface's extent for geoprocessing steps.
+[YYYY-MM-DD hh:mm:ss] Using Walkable_Cost_Surface's spatial reference for geoprocessing steps: Albers_Conical_Equal_Area
 [YYYY-MM-DD hh:mm:ss] Creating temporary copy of Parks. Intermediate: paaa_Parks_0
-[YYYY-MM-DD hh:mm:ss] Collecting id values from OBJECTID for each park
+[YYYY-MM-DD hh:mm:ss] Collecting id values from OBJECTID_1 for each park
 [YYYY-MM-DD hh:mm:ss] Calculating park area in square meters
-[YYYY-MM-DD hh:mm:ss] Calculating access and availability for 9 areas
+[YYYY-MM-DD hh:mm:ss] Calculating access and availability for 20 areas
 The following steps are performed for each park:
             1) Select park by its id value and create a feature layer
             2) Create a buffer around the park extending 5% beyond the maximum travel distance
             3) Create Cost Distance raster to the Maximum travel distance with the buffer area as the processing extent
             4) Designate the accessible area by setting all cell values to 1 for any cell in the Cost Distance raster with a value >= 0
-            4) Expand the accessible area if indicated by the Expand area served parameter
-            5) Determine Population within accessible area
+            5) Expand the accessible area if indicated by the Expand area served parameter
+            6) Determine Population within accessible area
                 a) if Population parameter is a raster:
                     1) Set the geoprocessing snap raster and processing cell size environments to match the population raster 
                     2) Zonal Statistics As Table with the SUM option is used to calculate the surrounding population
@@ -213,21 +211,23 @@ The following steps are performed for each park:
                     1) the accessible area raster is converted to a polygon
                     2) Tabulate Intersection is used with this polygon and the Population polygon feature to get 
                        an area-weighted estimate of the surrounding population
-            6) Determine Availability (Cost distance value to park area divided by surrounding population)
-Starting calculations per park...
-1 out of 9 loops, 11.11% complete, 0:00:19 elapsed, est. 0:02:32 remaining, average time per loop: 0:00:19
-2 out of 9 loops, 22.22% complete, 0:00:23 elapsed, est. 0:01:20 remaining, average time per loop: 0:00:11
-3 out of 9 loops, 33.33% complete, 0:00:50 elapsed, est. 0:01:40 remaining, average time per loop: 0:00:16
-4 out of 9 loops, 44.44% complete, 0:01:18 elapsed, est. 0:01:37 remaining, average time per loop: 0:00:19
-5 out of 9 loops, 55.56% complete, 0:01:46 elapsed, est. 0:01:24 remaining, average time per loop: 0:00:21
-6 out of 9 loops, 66.67% complete, 0:02:15 elapsed, est. 0:01:07 remaining, average time per loop: 0:00:22
-7 out of 9 loops, 77.78% complete, 0:02:42 elapsed, est. 0:00:46 remaining, average time per loop: 0:00:23
-8 out of 9 loops, 88.89% complete, 0:03:10 elapsed, est. 0:00:23 remaining, average time per loop: 0:00:23
-9 out of 9 loops, 100.0% complete, 0:03:38 elapsed, est. 0:00:00 remaining, average time per loop: 0:00:24
-Finished last park
-Number of areas which did not rasterize: 1
-  Ids for these areas can be found in the log file if the LOGFILE Additional option was selected.
-[YYYY-MM-DD hh:mm:ss] Merging 8 calculated park/population rasters. Output: AccessAndAvailability.
+            7) Determine Availability (Cost distance value to park area divided by surrounding population)
+[YYYY-MM-DD hh:mm:ss] Starting calculations per park...
+2 out of 20 loops, 10.0% complete, 0:00:29 elapsed, est. 0:04:21 remaining, average time per loop: 0:00:14
+4 out of 20 loops, 20.0% complete, 0:01:10 elapsed, est. 0:04:40 remaining, average time per loop: 0:00:17
+6 out of 20 loops, 30.0% complete, 0:01:51 elapsed, est. 0:04:19 remaining, average time per loop: 0:00:18
+8 out of 20 loops, 40.0% complete, 0:02:32 elapsed, est. 0:03:48 remaining, average time per loop: 0:00:19
+10 out of 20 loops, 50.0% complete, 0:03:12 elapsed, est. 0:03:12 remaining, average time per loop: 0:00:19
+12 out of 20 loops, 60.0% complete, 0:03:53 elapsed, est. 0:02:35 remaining, average time per loop: 0:00:19
+14 out of 20 loops, 70.0% complete, 0:04:34 elapsed, est. 0:01:57 remaining, average time per loop: 0:00:19
+16 out of 20 loops, 80.0% complete, 0:05:15 elapsed, est. 0:01:18 remaining, average time per loop: 0:00:19
+18 out of 20 loops, 90.0% complete, 0:05:55 elapsed, est. 0:00:39 remaining, average time per loop: 0:00:19
+20 out of 20 loops, 100.0% complete, 0:06:42 elapsed, est. 0:00:00 remaining, average time per loop: 0:00:20
+[YYYY-MM-DD hh:mm:ss] Finished last park
+[YYYY-MM-DD hh:mm:ss] Merging 20 calculated park/population rasters. Output: ParksEval_PAAA.
+[YYYY-MM-DD hh:mm:ss] Deleting individual park rasters...
+[YYYY-MM-DD hh:mm:ss] Individual park rasters deletion complete
+Log file closed
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```

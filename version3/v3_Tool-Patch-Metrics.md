@@ -178,7 +178,7 @@ This example creates a table with the number of patches (NUM), largest patch siz
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
 
-***NOTE**: By running this script with local data in ArcGIS Pro's Python Window, all geoprocessing operations performed by this tool can be viewed in the History Pane.*
+***NOTE**: By running scripts which launch an ATtILA tool via 'metric.run' within ArcGIS Pro's Python Window, all geoprocessing functions run by that tool can be viewed in the History Pane.*
 
 ```PYTHON
 
@@ -261,36 +261,6 @@ Intermediates are stored in this directory: D:\pyexamples\results.gdb
 Summarizing the ATtILA metric output table to log file
 Summary complete
 Log file closed
-Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
-
-Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
-Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
-Intermediates are stored in this directory: workspace path
-Time: YYYY-MM-DD hh:mm:ss Creating output table
-Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
-Intermediates are stored in this directory: D:\pyexamples\results.gdb
-Time: YYYY-MM-DD hh:mm:ss Creating Patch Grid for Class:for
-Time: YYYY-MM-DD hh:mm:ss Reclassing land cover to Class:for = 3, Other = 0, and Excluded = -9999...
-Time: YYYY-MM-DD hh:mm:ss Connecting clusters of Class:for within maximum separation distance...
-Time: YYYY-MM-DD hh:mm:ss Assigning unique numbers to each unconnected cluster of Class:for...
-Time: YYYY-MM-DD hh:mm:ss Eliminating clusters below minimum patch size...
-Time: YYYY-MM-DD hh:mm:ss Patch Grid Completed for Class:for
-Time: YYYY-MM-DD hh:mm:ss Calculating Patch Numbers by Reporting Unit for Class:for
-1 out of 4 loops, 25.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-2 out of 4 loops, 50.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-3 out of 4 loops, 75.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-4 out of 4 loops, 100.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-Time: YYYY-MM-DD hh:mm:ss Patch analysis has been run for Class:for
-Time: YYYY-MM-DD hh:mm:ss Calculating MDCP for Class:for
-Time: YYYY-MM-DD hh:mm:ss Converting raster patches to polygons...
-Time: YYYY-MM-DD hh:mm:ss Dissolving patch polygons by value field...
-Time: YYYY-MM-DD hh:mm:ss Converting raster patch cells to centroid points...
-Time: YYYY-MM-DD hh:mm:ss Analyzing MDCP by reporting unit...
-1 out of 4 loops, 25.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-2 out of 4 loops, 50.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-3 out of 4 loops, 75.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-4 out of 4 loops, 100.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-Time: YYYY-MM-DD hh:mm:ss MDCP analysis has been run for Class:for
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```

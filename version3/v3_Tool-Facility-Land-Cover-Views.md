@@ -157,9 +157,11 @@ FLCV (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 
 Facility Land Cover Views example 1 (Python window)
 
-This example returns a table with number of daycares in the reporting unit and the number of daycares in the reporting unit with less than 10 percent coverage of natural land cover within 250 meters of the facility. No **Additional options** were selected.
+This example returns a table with number of daycares in the reporting unit and the number of daycares in the reporting unit with less than 10 percent coverage of natural land cover within 250 meters of the facility. The options to retain the intermediate calculation products, and to record the process steps in a log file have also been selected.
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
+
+***NOTE**: By running scripts which launch an ATtILA tool via 'metric.run' within ArcGIS Pro's Python Window, all geoprocessing functions run by that tool can be viewed in the History Pane.*
 
 ```PYTHON
 
@@ -168,21 +170,24 @@ from arcpy.sa import *
 arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 from ATtILA2 import metric
 
-Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+toolPath = "D:\\Destination Folder\\ToolboxSource\\ATtILA2\\scripts\\FacilityLandCoverViews_ArcGIS.py"
+Reporting_unit_feature = "D:\\pyexamples\\data.gdb\\Watersheds"
 Reporting_unit_ID_field = "HUC_12"
-Land_cover_grid = r"D:\pyexamples\data.gdb\NLCD_2016"
+Land_cover_grid = "D:\\pyexamples\\data.gdb\\NLCD_2016"
 Land_cover_classification_scheme = "NLCD LAND"
-Land_cover_classification_file = r"D:\Destination Folder\ToolboxSource\LandCoverClassifications\NLCD LAND.xml"
-Report_metrics_for_these_classes = "'NI  -  [NI_Low]  All Natural Land Use'"
-Facility_feature = r"D:\pyexamples\data.gdb\Daycares"
+Land_cover_classification_file = "D:\\Destination Folder\\ToolboxSource\\LandCoverClassifications\\NLCD LAND.xml"
+Report_metrics_for_these_classes = "NI  -  [NI_Low]  All Natural Land Use"
+Facility_feature = "D:\\pyexamples\\data.gdb\\Daycares"
 View_radius = "250 Meters"
 View_threshold = "10"
-Output_table = r"D:\pyexamples\results.gdb\Watersheds_FLCV"
+Output_table = "D:\\pyexamples\\results.gdb\\Watersheds_FLCV"
 Processing_cell_size = "30"
-Snap_raster = r"D:\pyexamples\data.gdb\NLCD_2016"
-Select_options = ""
+Snap_raster = "D:\\pyexamples\\data.gdb\\NLCD_2016"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'LOGFILE  -  Record Process Steps Taken During Metric Calculation'" 
 
-metric.runFacilityLandCoverViews(Reporting_unit_feature,
+metric.runFacilityLandCoverViews(
+                                 toolPath,
+                                 Reporting_unit_feature,
                                  Reporting_unit_ID_field,
                                  Land_cover_grid,
                                  Land_cover_classification_scheme,
@@ -194,7 +199,8 @@ metric.runFacilityLandCoverViews(Reporting_unit_feature,
                                  Output_table,
                                  Processing_cell_size,
                                  Snap_raster,
-                                 Select_options)
+                                 Select_options
+                                 ) 
 
 ```
 
@@ -205,19 +211,23 @@ This is a sample capture of the geoprocessing messages generated during a typica
 ```
 
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
-Intermediates are stored in this directory: workspace path
-Time: YYYY-MM-DD hh:mm:ss Creating a copy of the Facility feature. Intermediate: filename
-Time: YYYY-MM-DD hh:mm:ss Deleting unnecessary fields from filename
-Time: YYYY-MM-DD hh:mm:ss Assigning reporting unit ID to filename. Intermediate: filename
-Time: YYYY-MM-DD hh:mm:ss Buffering filename to view radius. Intermediate: filename
-Time: YYYY-MM-DD hh:mm:ss Constructing facility buffer land cover proportions table. Intermediate: filename
-Time: YYYY-MM-DD hh:mm:ss Constructing the ATtILA metric output table: filename
-Time: YYYY-MM-DD hh:mm:ss Generating a zonal tabulate area table for view buffer areas
-Time: YYYY-MM-DD hh:mm:ss Completed zonal tabulate area table. Intermediate: filename
-Time: YYYY-MM-DD hh:mm:ss Processing the tabulate area table and computing metric values
-Time: YYYY-MM-DD hh:mm:ss Finding facilities with views below threshold limit for selected class(es)...
-Time: YYYY-MM-DD hh:mm:ss Summarizing facilities with low views by Reporting Unit...
+Intermediates are stored in this directory: D:\pyexamples\results.gdb
+[YYYY-MM-DD hh:mm:ss] Creating a copy of the Facility feature. Intermediate: flcv_Facility250_0
+[YYYY-MM-DD hh:mm:ss] Deleting unnecessary fields from flcv_Facility250_0
+[YYYY-MM-DD hh:mm:ss] Assigning reporting unit ID to flcv_Facility250_0. Intermediate: flcv_FacilityRUID250_0
+[YYYY-MM-DD hh:mm:ss] Buffering flcv_FacilityRUID250_0 to 250 Meters. Intermediate: flcv_ViewBuffer250_0
+[YYYY-MM-DD hh:mm:ss] Constructing facility buffer land cover proportions table. Intermediate: flcv_ViewLCP250_0
+[YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Watersheds_FLCV
+[YYYY-MM-DD hh:mm:ss] Generating a zonal tabulate area table for view buffer areas
+[YYYY-MM-DD hh:mm:ss] Completed zonal tabulate area table. Intermediate: flcv_TabArea0
+[YYYY-MM-DD hh:mm:ss] Processing the tabulate area table and computing metric values
+[YYYY-MM-DD hh:mm:ss] Finding facilities with views below threshold limit for selected class(es)...
+[YYYY-MM-DD hh:mm:ss] Summarizing facilities with low views by Reporting Unit...
+Summarizing the ATtILA metric output table to log file
+Summary complete
+Log file closed
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```

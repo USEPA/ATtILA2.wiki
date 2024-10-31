@@ -210,7 +210,7 @@ from arcpy.sa import *
 arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 from ATtILA2 import metric
 
-
+toolPath = r"D:\Destination Folder\ToolboxSource\ATtILA2\scripts\RiparianLandCoverProportions_ArcGIS.py"
 Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
 Reporting_unit_ID_field = "HUC_12"
 Land_cover_grid = r"D:\pyexamples\data.gdb\NLCD_2016"
@@ -225,19 +225,20 @@ Processing_cell_size = "30"
 Snap_raster = r"D:\pyexamples\data.gdb\NLCD_2016"
 Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'QAFIELDS  -  Add Quality Assurance Fields'"
 
-metric.runRiparianLandCoverProportions(Reporting_unit_feature,
-                                         Reporting_unit_ID_field,
-                                         Land_cover_grid,
-                                         Land_cover_classification_scheme,
-                                         Land_cover_classification_file,
-                                         Report_metrics_for_these_classes,
-                                         Stream_features,
-                                         Buffer_distance,
-                                         Enforce_reporting_unit_boundaries,
-                                         Output_table,
-                                         Processing_cell_size,
-                                         Snap_raster,
-                                         Select_options)
+metric.runRiparianLandCoverProportions(toolPath,
+                                       Reporting_unit_feature,
+                                       Reporting_unit_ID_field,
+                                       Land_cover_grid,
+                                       Land_cover_classification_scheme,
+                                       Land_cover_classification_file,
+                                       Report_metrics_for_these_classes,
+                                       Stream_features,
+                                       Buffer_distance,
+                                       Enforce_reporting_unit_boundaries,
+                                       Output_table,
+                                       Processing_cell_size,
+                                       Snap_raster,
+                                       Select_options)
 
 ```
 

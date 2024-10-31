@@ -116,25 +116,29 @@ ID (Road\_feature, \{Merge\_divided\_roads\}, \{Merge\_field\}, Merge\_distance,
 
 Intersection Density example 1 (Python window)
 
-This example returns a raster with an estimate of the number of road intersections per square kilometer for every cell in the output raster. The option to merge roads of the same class in close proximity to each other was not selected. The option to retain the intermediate calculation products was selected.
+This example returns a raster with an estimate of the number of road intersections per square kilometer for every cell in the output raster. The option to merge roads of the same class in close proximity to each other was not selected. The options to retain the intermediate calculation products, and to record the process steps in a log file have also been selected.
+
+***NOTE**: By running scripts which launch an ATtILA tool via 'metric.run' within ArcGIS Pro's Python Window, all geoprocessing functions run by that tool can be viewed in the History Pane.*
 
 ```PYTHON
 
 import arcpy
+from arcpy.sa import *
 arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 
-Road_feature = r"D:\pyexamples\data.gdb\Roads"
-Merge_divided_roads = False
-Merge_field = None
-Merge_distance = None
-Output_Coordinate_System =  'PROJCS["Albers_Conical_Equal_Area",GEOGCS["GCS_North_American_1983",DATUM["D_North_American_1983",SPHEROID["GRS_1980",6378137.0,298.257222101]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]],PROJECTION["Albers"],PARAMETER["false_easting",0.0],PARAMETER["false_northing",0.0],PARAMETER["central_meridian",-96.0],PARAMETER["standard_parallel_1",29.5],PARAMETER["standard_parallel_2",45.5],PARAMETER["latitude_of_origin",23.0],UNIT["Meter",1.0]]'
-Density_raster_cell_size = 10
-Density_raster_search_radius = 750
+Road_feature = "D:\\pyexamples\\data.gdb\\Roads"
+Merge_divided_roads = ""
+Merge_field = ""
+Merge_distance = ""
+Output_Coordinate_System = "PROJCS['Albers_Conical_Equal_Area',GEOGCS['GCS_North_American_1983',DATUM['D_North_American_1983',SPHEROID['GRS_1980',6378137.0,298.257222101]],PRIMEM['Greenwich',0.0],UNIT['Degree',0.0174532925199433]],PROJECTION['Albers'],PARAMETER['false_easting',0.0],PARAMETER['false_northing',0.0],PARAMETER['central_meridian',-96.0],PARAMETER['standard_parallel_1',29.5],PARAMETER['standard_parallel_2',45.5],PARAMETER['latitude_of_origin',23.0],UNIT['Meter',1.0]]"
+Density_raster_cell_size = "10"
+Density_raster_search_radius = "750"
 Density_raster_area_units = "SQUARE KILOMETERS"
-Output_raster = r"D:\pyexamples\results.gdb\Road_Intersection_Hotspots2"
-Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation'"
+Output_raster = "D:\\pyexamples\\results.gdb\\Road_Intersection_Hotspots"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'LOGFILE  -  Record Process Steps Taken During Metric Calculation'" 
 
-arcpy.ATtILA.ID(Road_feature,
+arcpy.ATtILA.ID(
+                Road_feature,
                 Merge_divided_roads,
                 Merge_field,
                 Merge_distance,
@@ -143,7 +147,8 @@ arcpy.ATtILA.ID(Road_feature,
                 Density_raster_search_radius,
                 Density_raster_area_units,
                 Output_raster,
-                Select_options)
+                Select_options
+                ) 
 
 ```
 
@@ -154,17 +159,16 @@ This is a sample capture of the geoprocessing messages generated during a typica
 ```
 
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
-Using Roads's extent for geoprocessing steps.
-Time: YYYY-MM-DD hh:mm:ss Projecting Roads to Albers_Conical_Equal_Area. Intermediate: id_Roads_Prj_0
-Time: YYYY-MM-DD hh:mm:ss Converting Multipart features to Singlepart. Intermediary output: id_Roads_SglPrt_0
-Time: YYYY-MM-DD hh:mm:ss Merging divided road features. Intermediary output: id_Roads_Merged_0
-Time: YYYY-MM-DD hh:mm:ss Unsplitting id_Roads_Merged_0. Intermediate: id_Roads_UnSplit_0
-Time: YYYY-MM-DD hh:mm:ss Finding intersections. Intermediate: id_Roads_Intersections_0.
-Time: YYYY-MM-DD hh:mm:ss Deleting identical intersections...
-Time: YYYY-MM-DD hh:mm:ss Performing kernel density: Result saved as Road_Intersection_Hotspots2.
-Adding output raster to Map view
-Cleaning up intermediate datasets
+Intermediates are stored in this directory: D:\pyexamples\results.gdb
+[YYYY-MM-DD hh:mm:ss] Using Roads's extent for geoprocessing steps.
+[YYYY-MM-DD hh:mm:ss] Unsplitting Roads. Intermediate: id_Roads_UnSplit_0
+[YYYY-MM-DD hh:mm:ss] Finding intersections. Intermediate: id_Roads_Intersections_0.
+[YYYY-MM-DD hh:mm:ss] Deleting identical intersections...
+[YYYY-MM-DD hh:mm:ss] Performing kernel density: Result saved as Road_Intersection_Hotspots.
+Adding Road_Intersection_Hotspots to Map view
+Log file closed
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```

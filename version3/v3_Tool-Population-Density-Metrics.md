@@ -121,24 +121,25 @@ PDM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Census\_feature, Popu
 
 Population Density Metrics example 1 (Python window)
 
-This example returns a table with the population density of the reporting unit zone in capita per square kilometer along with the reporting unit's total population count and square kilometer area calculation. The option to retain the intermediate calculation products is also selected.
+This example returns a table with the population density of the reporting unit zone in capita per square kilometer along with the reporting unit's total population count and square kilometer area calculation. The options to retain the intermediate calculation products, and to record the process steps in a log file have also been selected.
 
 ```PYTHON
 
 import arcpy
 arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 
-Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+Reporting_unit_feature = "D:\\pyexamples\\data.gdb\\Watersheds"
 Reporting_unit_ID_field = "HUC_12"
-Census_feature = r"D:\pyexamples\data.gdb\Census2010"
+Census_feature = "D:\\pyexamples\\data.gdb\\Census2010"
 Population_field = "TOTALPOP"
-Output_table = r"D:\pyexamples\results.gdb\Watersheds_PDM"
-POPCHG = "false"
-Census_T2_feature = ""
+Output_table = "D:\\pyexamples\\results.gdb\\Watersheds_PDM"
+POPCHG = ""
+Census_T2_feature = "#"
 Population_T2_field = ""
-Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation'"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'LOGFILE  -  Record Process Steps Taken During Metric Calculation'" 
 
-arcpy.ATtILA.PDM(Reporting_unit_feature,
+arcpy.ATtILA.PDM(
+                 Reporting_unit_feature,
                  Reporting_unit_ID_field,
                  Census_feature,
                  Population_field,
@@ -146,7 +147,8 @@ arcpy.ATtILA.PDM(Reporting_unit_feature,
                  POPCHG,
                  Census_T2_feature,
                  Population_T2_field,
-                 Select_options)
+                 Select_options
+                 )  
 
 ```
 
@@ -157,15 +159,18 @@ This is a sample capture of the geoprocessing messages generated during a typica
 ```
 
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
-Intermediates are stored in this directory: workspace path
-Time: YYYY-MM-DD hh:mm:ss Creating temporary copy of Watersheds
-Time: YYYY-MM-DD hh:mm:ss Creating output table
-Time: YYYY-MM-DD hh:mm:ss Calculating population density
-Time: YYYY-MM-DD hh:mm:ss Calculating population density for second feature class
-Time: YYYY-MM-DD hh:mm:ss Calculating population change
-Time: YYYY-MM-DD hh:mm:ss Calculation complete
+Intermediates are stored in this directory: D:\pyexamples\results.gdb
+[YYYY-MM-DD hh:mm:ss] Creating temporary copy of Watersheds. Intermediate: pdm_Watersheds_0
+[YYYY-MM-DD hh:mm:ss] Creating output table
+[YYYY-MM-DD hh:mm:ss] Calculating population density
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+[YYYY-MM-DD hh:mm:ss] Calculation complete
+Summarizing the ATtILA metric output table to log file
+Summary complete
+Log file closed
 
 ```
 

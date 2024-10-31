@@ -168,6 +168,7 @@ from arcpy.sa import *
 arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 from ATtILA2 import metric
 
+toolPath = r"D:\Destination Folder\ToolboxSource\ATtILA2\scripts\FloodplainLandCoverProportions_ArcGIS.py"
 Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
 Reporting_unit_ID_field = "HUC_12"
 Land_cover_grid = r"D:\pyexamples\data.gdb\NLCD_2016"
@@ -181,7 +182,8 @@ Snap_raster = r"D:\pyexamples\data.gdb\NLCD_2016"
 Select_options = "'AREAFIELDS  -  Add Area Fields for All Land Cover Classes';'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'QAFIELDS  -  Add Quality Assurance Fields'"
 Reduce_land_cover_grid_to_smallest_recommended_size = "false"
 
-metric.runFloodplainLandCoverProportions(Reporting_unit_feature,
+metric.runFloodplainLandCoverProportions(toolPath,
+                                         Reporting_unit_feature,
                                          Reporting_unit_ID_field,
                                          Land_cover_grid,
                                          Land_cover_classification_scheme,

@@ -147,43 +147,45 @@ PAAA (Park\_feature, {Dissolve\_parks}, Cost\_surface\_raster, Population\_raste
 
 ## Code Samples  
 
-Pedestrian Access and Availability example 1 (Python window)
+Population Within Zone Metrics example 1 (Python window)
 
 This example returns a table with the proportion of the reporting unit zone comprised of agriculture and all natural land cover classes. The options to calculate the square meters of each land cover class per captia, to retain the intermediate calculation products, and to generate the quality assurance fields have also been selected.
+
+***NOTE**: By running scripts which launch an ATtILA tool via 'metric.run' within ArcGIS Pro's Python Window, all geoprocessing functions run by that tool can be viewed in the History Pane.*
 
 ```PYTHON
 
 import arcpy
+from arcpy.sa import *
 arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 
-Park_feature = r"D:\pyexamples\data.gdb\Parks",
-Dissolve_parks = False,
-Cost_surface_raster = r"D:\pyexamples\data.gdb\\SurfaceCostRaster",
-Population_raster_or_polygon_feature = r"D:\pyexamples\data.gdb\CensusBlocks",
-Population_field = "Pop",
-Maximum_travel_distance = 800,
-Expand_area_served = 3,
-Output_raster = r"D:\pyexamples\results.gdb\AccessAndAvailability",
-Processing_cell_size = 10,
-Snap_raster = r"D:\pyexamples\data.gdb\\SurfaceCostRaster",
-Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation','LOGFILE  -  Record Process Steps Taken During Metric Calculation'"
+Reporting_unit_feature = "D:\\pyexamples\\data.gdb\\Blockgroups"
+Reporting_unit_ID_field = "GEOID10"
+Population_raster_or_polygon_feature = "D:\\pyexamples\\data.gdb\\Census2010"
+Population_field = "TOTALPOP"
+Zone_raster_or_polygon_feature = "D:\\pyexamples\\data.gdb\\Daycares"
+Buffer_distance = "2000 Meters"
+Group_by_zone = ""
+Zone_ID_field = ""
+Output_table = "D:\\pyexamples\\results.gdb\\Blockgroups_PWZM"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'LOGFILE  -  Record Process Steps Taken During Metric Calculation'" 
 
-
-arcpy.ATtILA.PAAA(Park_feature,
-                 Dissolve_parks,
-                 Cost_surface_raster,
-                 Population_raster_or_polygon_feature,
-                 Population_field,
-                 Maximum_travel_distance,
-                 Expand_area_served,
-                 Output_raster,
-                 Processing_cell_size,
-                 Snap_raster,
-                 Select_options)
+arcpy.ATtILA.PWZM(
+                  Reporting_unit_feature,
+                  Reporting_unit_ID_field,
+                  Population_raster_or_polygon_feature,
+                  Population_field,
+                  Zone_raster_or_polygon_feature,
+                  Buffer_distance,
+                  Group_by_zone,
+                  Zone_ID_field,
+                  Output_table,
+                  Select_options
+                  ) 
 
 ```
 
-Pedestrian Access and Availability example 2 (Tool Details Messages)
+Population Within Zone Metrics example 2 (Tool Details Messages)
 
 This is a sample capture of the geoprocessing messages generated during a typical tool run. It is provided here to assist in the understanding of the tool's processing steps.
 
@@ -193,42 +195,20 @@ Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\\filename
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-[YYYY-MM-DD hh:mm:ss] Using SurfaceCostRaster's extent for geoprocessing steps.
-[YYYY-MM-DD hh:mm:ss] Using SurfaceCostRaster's spatial reference for geoprocessing steps: Albers_Conical_Equal_Area
-[YYYY-MM-DD hh:mm:ss] Creating temporary copy of Parks. Intermediate: paaa_Parks_0
-[YYYY-MM-DD hh:mm:ss] Collecting id values from OBJECTID for each park
-[YYYY-MM-DD hh:mm:ss] Calculating park area in square meters
-[YYYY-MM-DD hh:mm:ss] Calculating access and availability for 9 areas
-The following steps are performed for each park:
-            1) Select park by its id value and create a feature layer
-            2) Create a buffer around the park extending 5% beyond the maximum travel distance
-            3) Create Cost Distance raster to the Maximum travel distance with the buffer area as the processing extent
-            4) Designate the accessible area by setting all cell values to 1 for any cell in the Cost Distance raster with a value >= 0
-            4) Expand the accessible area if indicated by the Expand area served parameter
-            5) Determine Population within accessible area
-                a) if Population parameter is a raster:
-                    1) Set the geoprocessing snap raster and processing cell size environments to match the population raster 
-                    2) Zonal Statistics As Table with the SUM option is used to calculate the surrounding population
-                b) if Population parameter is a polygon feature:
-                    1) the accessible area raster is converted to a polygon
-                    2) Tabulate Intersection is used with this polygon and the Population polygon feature to get 
-                       an area-weighted estimate of the surrounding population
-            6) Determine Availability (Cost distance value to park area divided by surrounding population)
-Starting calculations per park...
-1 out of 9 loops, 11.11% complete, 0:00:19 elapsed, est. 0:02:32 remaining, average time per loop: 0:00:19
-2 out of 9 loops, 22.22% complete, 0:00:23 elapsed, est. 0:01:20 remaining, average time per loop: 0:00:11
-3 out of 9 loops, 33.33% complete, 0:00:50 elapsed, est. 0:01:40 remaining, average time per loop: 0:00:16
-4 out of 9 loops, 44.44% complete, 0:01:18 elapsed, est. 0:01:37 remaining, average time per loop: 0:00:19
-5 out of 9 loops, 55.56% complete, 0:01:46 elapsed, est. 0:01:24 remaining, average time per loop: 0:00:21
-6 out of 9 loops, 66.67% complete, 0:02:15 elapsed, est. 0:01:07 remaining, average time per loop: 0:00:22
-7 out of 9 loops, 77.78% complete, 0:02:42 elapsed, est. 0:00:46 remaining, average time per loop: 0:00:23
-8 out of 9 loops, 88.89% complete, 0:03:10 elapsed, est. 0:00:23 remaining, average time per loop: 0:00:23
-9 out of 9 loops, 100.0% complete, 0:03:38 elapsed, est. 0:00:00 remaining, average time per loop: 0:00:24
-Finished last park
-Number of areas which did not rasterize: 1
-  Ids for these areas can be found in the log file if the LOGFILE Additional option was selected.
-[YYYY-MM-DD hh:mm:ss] Merging 8 calculated park/population rasters. Output: AccessAndAvailability.
+[YYYY-MM-DD hh:mm:ss] Adding 2000 Meters buffer to Daycares. Intermediate: pwzm_Daycares_Buffer_0
+[YYYY-MM-DD hh:mm:ss] Calculating population within each reporting unit. Intermediate: pwzm_populationCnt_0
+[YYYY-MM-DD hh:mm:ss] Making a working copy of Census2010. Intermediate: pwzm_Census2010_Work_0
+[YYYY-MM-DD hh:mm:ss] Making a working copy of Daycares. Intermediate: pwzm_Daycares_Work_0
+[YYYY-MM-DD hh:mm:ss] Dissolving pwzm_Daycares_Work_1. Intermediate: pwzm_Daycares_Dissolve_0
+[YYYY-MM-DD hh:mm:ss] Assigning reporting unit IDs to Daycares. Intermediate: pwzm_Daycares_Identity_0
+[YYYY-MM-DD hh:mm:ss] Calculating population within zone areas for each reporting unit. Intermediate: pwzm_populationCnt_0
+[YYYY-MM-DD hh:mm:ss] Calculating the percent of the population that is within a zone for each reporting unit
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+[YYYY-MM-DD hh:mm:ss] Calculation complete
+Summarizing the ATtILA metric output table to log file
+Summary complete
+Log file closed
 
 ```
 

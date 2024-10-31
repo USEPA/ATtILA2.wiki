@@ -134,9 +134,11 @@ PLCV (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 
 Population Land Cover Views example 1 (Python window)
 
-This example returns a table with the percentage of the population in each reporting unit that have potential views of forest land cover within 50 meters from their location. The forest class is visible if it is in a group of cells larger than or equal to one cell.  Additional fields for total population count within the reporting unit, the total population count in the reporting unit with potential views, the total population count in the reporting unit without potential views, and the percentage of the total population in the reporting unit without potential views are also output.
+This example returns a table with the percentage of the population in each reporting unit that have potential views of forest land cover within 50 meters from their location. The forest class is visible if it is in a group of cells larger than or equal to one cell.  Additional fields for total population count within the reporting unit, the total population count in the reporting unit with potential views, the total population count in the reporting unit without potential views, and the percentage of the total population in the reporting unit without potential views are also output. The options to retain the intermediate calculation products, and to record the process steps in a log file have also been selected.
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
+
+***NOTE**: By running scripts which launch an ATtILA tool via 'metric.run' within ArcGIS Pro's Python Window, all geoprocessing functions run by that tool can be viewed in the History Pane.*
 
 ```PYTHON
 
@@ -145,21 +147,24 @@ from arcpy.sa import *
 arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 from ATtILA2 import metric
 
-Reporting_unit_feature = r"D:\pyexamples\data.gdb\Blockgroups"
+toolPath = "D:\\Destination Folder\\ToolboxSource\\ATtILA2\\scripts\\PopulationLandCoverViews_ArcGIS.py"
+Reporting_unit_feature = "D:\\pyexamples\\data.gdb\\Blockgroups"
 Reporting_unit_ID_field = "bgrp"
-Land_cover_grid = r"D:\pyexamples\data.gdb\MULC_2017"
+Land_cover_grid = "D:\\pyexamples\\data.gdb\\MULC_2017"
 Land_cover_classification_scheme = "MULC Blended Levels ALL"
-Land_cover_classification_file = r"D:\Destination Folder\ToolboxSource\LandCoverClassifications\MULC Blended Levels ALL.xml"
-Report_metrics_for_these_classes = "'for  -  [for_PV_C]  Trees/Forest, and Woody Wetlands'"
+Land_cover_classification_file = "D:\\Destination Folder\\ToolboxSource\\LandCoverClassifications\\MULC Blended Levels ALL.xml"
+Report_metrics_for_these_classes = "for  -  [for_PV_C]  Trees/Forest, and Woody Wetlands"
 View_radius = "50"
 Minimum_visible_patch_size = "1"
-Population_raster = r"D:\pyexamples\data.gdb\DASY_Population"
-Output_table = r"D:\pyexamples\results.gdb\Blockgroup_PLCV"
+Population_raster = "D:\\pyexamples\\data.gdb\\DASY_Population"
+Output_table = "D:\\pyexamples\\results.gdb\\Blockgroups_PLCV"
 Processing_cell_size = "1"
-Snap_raster = r"D:\pyexamples\data.gdb\MULC_2017"
-Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation'"
+Snap_raster = "D:\\pyexamples\\data.gdb\\MULC_2017"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'LOGFILE  -  Record Process Steps Taken During Metric Calculation'" 
 
-metric.runPopulationLandCoverViews(Reporting_unit_feature,
+metric.runPopulationLandCoverViews(
+                                   toolPath,
+                                   Reporting_unit_feature,
                                    Reporting_unit_ID_field,
                                    Land_cover_grid,
                                    Land_cover_classification_scheme,
@@ -171,7 +176,8 @@ metric.runPopulationLandCoverViews(Reporting_unit_feature,
                                    Output_table,
                                    Processing_cell_size,
                                    Snap_raster,
-                                   Select_options)
+                                   Select_options
+                                   )
 
 ```
 
@@ -182,23 +188,29 @@ This is a sample capture of the geoprocessing messages generated during a typica
 ```
 
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
-Intermediates are stored in this directory: workspace path
-Time: YYYY-MM-DD hh:mm:ss Calculating population within each reporting unit
-Time: YYYY-MM-DD hh:mm:ss Reclassifying selected land cover class, FOR, to 1. All other values = 0...
-Time: YYYY-MM-DD hh:mm:ss Save intermediate grid complete: plcv_FOR_ViewPatch_0
-Time: YYYY-MM-DD hh:mm:ss Performing focal SUM on patches of FOR using 50 cell radius neighborhood...
-Time: YYYY-MM-DD hh:mm:ss Reclassifying focal SUM results into a single-value raster where 1 = potential view area...
-Time: YYYY-MM-DD hh:mm:ss Save intermediate grid complete: plcv_FOR_ViewArea_0
-Time: YYYY-MM-DD hh:mm:ss Converting view raster to a polygon feature
-Setting geoprocessing environmental parameters for snap raster and cell size to match population raster
-Time: YYYY-MM-DD hh:mm:ss Extracting population pixels within the potential view area...
-Time: YYYY-MM-DD hh:mm:ss Save intermediate grid complete: plcv_FOR_ViewPopulation_0
-Time: YYYY-MM-DD hh:mm:ss Calculating population within minimal-view areas for each reporting unit
-Restoring snap raster geoprocessing environmental parameter to original setting
-Restoring cell size geoprocessing environmental parameter to original setting
-Time: YYYY-MM-DD hh:mm:ss Calculation complete
+Intermediates are stored in this directory: D:\pyexamples\results.gdb
+[YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Blockgroups_PLCV
+[YYYY-MM-DD hh:mm:ss] Calculating population within each reporting unit
+[YYYY-MM-DD hh:mm:ss] Reclassifying selected FOR land cover class to 1. All other values = 0...
+[YYYY-MM-DD hh:mm:ss] Performing focal SUM on patches of FOR using 50 cell radius neighborhood...
+[YYYY-MM-DD hh:mm:ss] Reclassifying focal SUM results into a single-value raster where 1 = potential view area...
+[YYYY-MM-DD hh:mm:ss] Save intermediate grid complete: plcv_FOR_ViewPatch_1
+[YYYY-MM-DD hh:mm:ss] Save intermediate grid complete: plcv_FOR_ViewArea_1
+[YYYY-MM-DD hh:mm:ss] Converting view raster to a polygon feature
+[YYYY-MM-DD hh:mm:ss] Setting geoprocessing environmental parameters for snap raster and cell size to match DASY_Population_Fresno
+[YYYY-MM-DD hh:mm:ss] Extracting population pixels within the potential view area...
+[YYYY-MM-DD hh:mm:ss] Save intermediate grid complete: plcv_FOR_ViewPopulation_0
+[YYYY-MM-DD hh:mm:ss] Calculating population within minimal-view areas for each reporting unit
+[YYYY-MM-DD hh:mm:ss] Restoring snap raster geoprocessing environmental parameter to MULC_2017
+[YYYY-MM-DD hh:mm:ss] Restoring cell size geoprocessing environmental parameter to 1
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+[YYYY-MM-DD hh:mm:ss] Calculation complete
+Summarizing the ATtILA metric output table to log file
+Summary complete
+Log file closed
 
 ```
 
