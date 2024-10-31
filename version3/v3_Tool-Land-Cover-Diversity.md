@@ -135,28 +135,32 @@ LCD (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Ou
 
 Land Cover Diversity example 1 (Python window)
 
-This example returns a table with the Shannon-Weiner index, standardized Shannon-Weiner index, Simpson's index, and simple diversity index of land cover categories within each reporting unit.
+This example returns a table with the Shannon-Weiner index, standardized Shannon-Weiner index, Simpson's index, and simple diversity index of land cover categories within each reporting unit. The options to retain the intermediate calculation products, to record the process steps in a log file, and to generate the quality assurance fields have also been selected.
+
+***NOTE**: By running this script with local data in ArcGIS Pro's Python Window, all geoprocessing operations performed by this tool can be viewed in the History Pane.*
 
 ```PYTHON
 
 import arcpy
 arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 
-Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+Reporting_unit_feature = "D:\\pyexamples\\data.gdb\\Watersheds"
 Reporting_unit_ID_field = "HUC_12"
-Land_cover_grid = r"D:\pyexamples\data.gdb\NLCD_2016"
-Output_table = r"D:\pyexamples\results.gdb\Watersheds_LCD"
-Processing_cell_size = 30
-Snap_raster = r"D:\pyexamples\data.gdb\NLCD_2016"
-Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'QAFIELDS  -  Add Quality Assurance Fields'"
+Land_cover_grid = "D:\\pyexamples\\data.gdb\\NLCD_2016"
+Output_table = "D:\\pyexamples\\results.gdb\\Watersheds_LCD"
+Processing_cell_size = "30"
+Snap_raster = "D:\\pyexamples\\data.gdb\\NLCD_2016"
+Select_options = "'LOGFILE  -  Record Process Steps Taken During Metric Calculation';'QAFIELDS  -  Add Quality Assurance Fields';'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation'" 
 
-arcpy.ATtILA.LCD(Reporting_unit_feature,
+arcpy.ATtILA.LCD(
+                 Reporting_unit_feature,
                  Reporting_unit_ID_field,
                  Land_cover_grid,
                  Output_table,
                  Processing_cell_size,
                  Snap_raster,
-                 Select_options)
+                 Select_options
+                 )
 
 ```
 
@@ -165,14 +169,17 @@ Land Cover Diversity example 2 (Tool Details Messages)
 This is a sample capture of the geoprocessing messages generated during a typical tool run. It is provided here to assist in the understanding of the tool's processing steps.
 
 ```
-
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
-Intermediates are stored in this directory: workspace path
-Time: YYYY-MM-DD hh:mm:ss Constructing the ATtILA metric output table
-Time: YYYY-MM-DD hh:mm:ss Generating a zonal tabulate area table
-Time: YYYY-MM-DD hh:mm:ss Processing the tabulate area table and computing metric values
-Succeeded at Tuesday, August 30, 2022 2:26:37 PM (Elapsed Time: 12.37 seconds)
+Intermediates are stored in this directory: D:\pyexamples\results.gdb
+[YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Watersheds_LCD
+[YYYY-MM-DD hh:mm:ss] Generating a zonal tabulate area table
+[YYYY-MM-DD hh:mm:ss] Processing the tabulate area table and computing metric values
+Summarizing the ATtILA metric output table to log file
+Summary complete
+Log file closed
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

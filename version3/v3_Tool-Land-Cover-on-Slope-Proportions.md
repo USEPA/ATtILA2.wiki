@@ -153,9 +153,11 @@ LCOSP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, 
 
 Land Cover on Slope Proportions example 1 (Python window)
 
-The example outputs a table with the percent of the reporting unit occupied by agriculture and pasture land cover classes on slopes that are equal to or exceed the Slope threshold of 6 percent. No other options were selected.
+The example outputs a table with the percent of the reporting unit occupied by agriculture and pasture land cover classes on slopes that are equal to or exceed the Slope threshold of 6 percent. The option to record the process steps in a log file has also been selected.
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
+
+***NOTE**: By running this script with local data in ArcGIS Pro's Python Window, all geoprocessing operations performed by this tool can be viewed in the History Pane.*
 
 ```PYTHON
 
@@ -164,21 +166,24 @@ from arcpy.sa import *
 arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 from ATtILA2 import metric
 
-Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+toolPath = "D:\\Destination Folder\\ToolboxSource\\ATtILA2\\scripts\\LandCoverOnSlopeProportions_ArcGIS.py"
+Reporting_unit_feature = "D:\\pyexamples\\data.gdb\\Watersheds"
 Reporting_unit_ID_field = "HUC_12"
-Land_cover_grid = r"D:\pyexamples\data.gdb\NLCD_2016"
+Land_cover_grid = "D:\\pyexamples\\data.gdb\\NLCD_2016"
 Land_cover_classification_scheme = "NLCD LAND"
-Land_cover_classification_file = r"D:\Destination Folder\ToolboxSource\LandCoverClassifications\NLCD LAND.xml"
-Report_metrics_for_these_classes = "'agr  -  [agr_SL]  Agriculture';'agrc  -  [agrc_SL]  Cultivated Crop'"
-Slope_grid = r"D:\pyexamples\data.gdb\Slope"
+Land_cover_classification_file = "D:\\Destination Folder\\ToolboxSource\\LandCoverClassifications\\NLCD LAND.xml"
+Report_metrics_for_these_classes = "agr  -  [agr_SL]  Agriculture';'agrc  -  [agrc_SL]  Cultivated Crop"
+Slope_grid = "D:\\pyexamples\\data.gdb\\Slope"
 Slope_threshold = "6"
-Output_table = r"D:\pyexamples\results.gdb\Watersheds_LCOSP"
+Output_table = "D:\\pyexamples\\results.gdb\\Watersheds_LCOSP"
 Processing_cell_size = "30"
-Snap_raster = r"D:\pyexamples\data.gdb\NLCD_2016"
-Select_options = ""
-Reduce_land_cover_grid_to_smallest_recommended_size = "false"
+Snap_raster = "D:\\pyexamples\\data.gdb\\NLCD_2016"
+Select_options = "'LOGFILE  -  Record Process Steps Taken During Metric Calculation'"
+Reduce_land_cover_grid_to_smallest_recommended_size = "" 
 
-metric.runLandCoverOnSlopeProportions(Reporting_unit_feature,
+metric.runLandCoverOnSlopeProportions(
+                                      toolPath,
+                                      Reporting_unit_feature,
                                       Reporting_unit_ID_field,
                                       Land_cover_grid,
                                       Land_cover_classification_scheme,
@@ -189,8 +194,9 @@ metric.runLandCoverOnSlopeProportions(Reporting_unit_feature,
                                       Output_table,
                                       Processing_cell_size,
                                       Snap_raster,
-                                      Select_options, 
-                                      Reduce_land_cover_grid_to_smallest_recommended_size)
+                                      Select_options,
+                                      Reduce_land_cover_grid_to_smallest_recommended_size
+                                      )
 
 ```
 
@@ -201,14 +207,16 @@ This is a sample capture of the geoprocessing messages generated during a typica
 ```
 
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
-Intermediates are stored in this directory: workspace path
-Time: YYYY-MM-DD hh:mm:ss Generating land cover above slope threshold grid...
-Time: YYYY-MM-DD hh:mm:ss Inserting EXCLUDED values into areas below slope threshold...
-Time: YYYY-MM-DD hh:mm:ss Save intermediate grid complete: lcosp_Raster_SL6_0
-Time: YYYY-MM-DD hh:mm:ss Constructing the ATtILA metric output table
-Time: YYYY-MM-DD hh:mm:ss Generating a zonal tabulate area table
-Time: YYYY-MM-DD hh:mm:ss Processing the tabulate area table and computing metric values
+[YYYY-MM-DD hh:mm:ss] Generating land cover above slope threshold grid
+[YYYY-MM-DD hh:mm:ss] Inserting EXCLUDED values into areas below slope threshold
+[YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Watersheds_LCOSP
+[YYYY-MM-DD hh:mm:ss] Generating a zonal tabulate area table
+[YYYY-MM-DD hh:mm:ss] Processing the tabulate area table and computing metric values
+Summarizing the ATtILA metric output table to log file
+Summary complete
+Log file closed
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
