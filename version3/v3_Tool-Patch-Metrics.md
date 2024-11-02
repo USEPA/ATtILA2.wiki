@@ -174,7 +174,7 @@ PM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Lan
 
 Patch Metrics example 1 (Python window)
 
-This example creates a table with the number of patches (NUM), largest patch size (LRG), average patch size (AVG), the number of patches per square kilometer (DENS), and proportion of largest patch area to total patch area (PLGP) within each reporting unit for the forest land cover class as defined in the 'NLCD LAND' land cover classification file. Patches needed to be clumps of four or more connected cells, but adjacent patches would be considered connected if they were within the maximum patch separation distance. The options to retain the intermediate calculation products, to record the process steps in a log file, and to generate the quality assurance fields have also been selected.
+This example creates a table with the number of patches (NUM), largest patch size (LRG), average patch size (AVG), the number of patches per square kilometer (DENS), and proportion of largest patch area to total patch area (PLGP) within each reporting unit for the forest land cover class as defined in the 'NLCD LAND' land cover classification file. Patches needed to be clumps of four or more connected cells, but adjacent patches would be considered connected if they were within the maximum patch separation distance. The options to retain the intermediate calculation products, to record the process steps into a log file, and to generate the quality assurance fields have also been selected.
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
 
@@ -232,10 +232,10 @@ This is a sample capture of the geoprocessing messages generated during a typica
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up initial environment variables
-Intermediates are stored in this directory: D:\pyexamples\results.gdb
+Intermediates are stored in this directory: workspace path
 [YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Watersheds_PM
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
-Intermediates are stored in this directory: D:\pyexamples\results.gdb
+Intermediates are stored in this directory: workspace path
 [YYYY-MM-DD hh:mm:ss] Creating Patch Grid for Class:for
 [YYYY-MM-DD hh:mm:ss] Reclassing land cover to Class:for = 3, Other = 0, and Excluded = -9999...
 [YYYY-MM-DD hh:mm:ss] Connecting clusters of Class:for within maximum separation distance...

@@ -117,7 +117,7 @@ NP (Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classif
 
 Neighborhood Proportions example 1 (Python window)
 
-This example returns a raster with the area percentage of the 'All Natural Land Use' land cover class within a nine cell x nine cell neighborhood around each grid cell. Patches of excluded values designated in the 'NLCD LAND' land cover classification file which were larger than or equal to ten cells in size were given a value of -99999 in the output raster. The options to retain the intermediate calculation products, and to record the process steps in a log file were also selected.
+This example returns a raster with the area percentage of the 'All Natural Land Use' land cover class within a nine cell x nine cell neighborhood around each grid cell. Patches of excluded values designated in the 'NLCD LAND' land cover classification file which were larger than or equal to ten cells in size were given a value of -99999 in the output raster. The options to retain the intermediate calculation products, and to record the process steps into a log file were also selected.
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
 
@@ -173,7 +173,7 @@ This is a sample capture of the geoprocessing messages generated during a typica
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
-Intermediates are stored in this directory: D:\pyexamples\results.gdb
+Intermediates are stored in this directory: workspace path
 [YYYY-MM-DD hh:mm:ss] Processing BURN IN areas
 [YYYY-MM-DD hh:mm:ss] Reclassing excluded values in land cover to 1. All other values = 0
 [YYYY-MM-DD hh:mm:ss] Calculating size of excluded area patches

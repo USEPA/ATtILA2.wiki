@@ -199,9 +199,11 @@ RLCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 
 Riparian Land Cover Proportions example 1 (Python window)
 
-This example returns a table with the following fields: the proportion of the buffer area adjacent to streams in the reporting unit zone comprised of agriculture land cover, and the proportion of the buffer area adjacent to streams in the reporting unit zone comprised of forest land cover. The buffer distance was set at 45 meters and the buffer area could not cross the reporting unit boundary. The options to retain the intermediate calculation products, and to generate the quality assurance fields have also been selected.
+This example returns a table with the following fields: the proportion of the buffer area adjacent to streams in the reporting unit zone comprised of agriculture land cover, and the proportion of the buffer area adjacent to streams in the reporting unit zone comprised of forest land cover. The buffer distance was set at 45 meters and the buffer area could not cross the reporting unit boundary. The options to retain the intermediate calculation products, to record the process steps into a log file, and to generate the quality assurance fields have also been selected.
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
+
+***NOTE**: By running scripts which launch an ATtILA tool via 'metric.run' within ArcGIS Pro's Python Window, all geoprocessing functions run by that tool can be viewed in the History Pane.*
 
 ```PYTHON
 
@@ -210,22 +212,23 @@ from arcpy.sa import *
 arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 from ATtILA2 import metric
 
-toolPath = r"D:\Destination Folder\ToolboxSource\ATtILA2\scripts\RiparianLandCoverProportions_ArcGIS.py"
-Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+toolPath = "D:\\Destination Folder\\ToolboxSource\\ATtILA2\\scripts\\RiparianLandCoverProportions_ArcGIS.py"
+Reporting_unit_feature = "D:\\pyexamples\\data.gdb\\Watersheds"
 Reporting_unit_ID_field = "HUC_12"
-Land_cover_grid = r"D:\pyexamples\data.gdb\NLCD_2016"
+Land_cover_grid = "D:\\pyexamples\\data.gdb\\NLCD_2016"
 Land_cover_classification_scheme = "NLCD LAND"
-Land_cover_classification_file = r"D:\Destination Folder\ToolboxSource\LandCoverClassifications\NLCD LAND.xml"
-Report_metrics_for_these_classes = "'agrc  -  [ragrc]  Cultivated Crop';'for  -  [rfor]  Forest'"
-Stream_features = r"D:\pyexamples\data.gdb\Stream_Lines;D:\pyexamples\data.gdb\Stream_Polygons"
+Land_cover_classification_file = "D:\\Destination Folder\\ToolboxSource\\LandCoverClassifications\\NLCD LAND.xml"
+Report_metrics_for_these_classes = "agrc  -  [ragrc]  Cultivated Crop';'for  -  [rfor]  Forest"
+Stream_features = "Stream_Lines;Stream_Polygons"
 Buffer_distance = "45 Meters"
 Enforce_reporting_unit_boundaries = "true"
-Output_table = r"D:\pyexamples\results.gdb\Watersheds_RLCP"
+Output_table = "D:\\pyexamples\\results.gdb\\Watersheds_RLCP"
 Processing_cell_size = "30"
-Snap_raster = r"D:\pyexamples\data.gdb\NLCD_2016"
-Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'QAFIELDS  -  Add Quality Assurance Fields'"
+Snap_raster = "D:\\pyexamples\\data.gdb\\NLCD_2016"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'LOGFILE  -  Record Process Steps Taken During Metric Calculation';'QAFIELDS  -  Add Quality Assurance Fields'" 
 
-metric.runRiparianLandCoverProportions(toolPath,
+metric.runRiparianLandCoverProportions(
+                                       toolPath,
                                        Reporting_unit_feature,
                                        Reporting_unit_ID_field,
                                        Land_cover_grid,
@@ -238,7 +241,8 @@ metric.runRiparianLandCoverProportions(toolPath,
                                        Output_table,
                                        Processing_cell_size,
                                        Snap_raster,
-                                       Select_options)
+                                       Select_options
+                                       )
 
 ```
 
@@ -249,28 +253,31 @@ This is a sample capture of the geoprocessing messages generated during a typica
 ```
 
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-Time: YYYY-MM-DD hh:mm:ss Excluded values found in the land cover grid. Calculating effective areas for each reporting unit...
-Selecting features from inStreamFeature1 within 45 Meters of Reporting units...
-Buffering selected features...
-Repairing buffer areas for input features...
-Selecting features from inStreamFeature2 within 45 Meters of Reporting units...
-Buffering selected features...
-Repairing buffer areas for input features...
-Selecting features from inStreamFeature3 within 45 Meters of Reporting units...
-Buffering selected features...
-Repairing buffer areas for input features...
-Selecting features from inStreamFeature4 within 45 Meters of Reporting units...
-Buffering selected features...
-Repairing buffer areas for input features...
-Merging buffer zones from all input Stream features...
-Assigning Reporting unit ID values to buffer zones...
-Removing interior waterbody areas from buffer result...
-Dissolving intersections by reporting unit...
-Time: YYYY-MM-DD hh:mm:ss Constructing the ATtILA metric output table
-Time: YYYY-MM-DD hh:mm:ss Generating a zonal tabulate area table
-Time: YYYY-MM-DD hh:mm:ss Processing the tabulate area table and computing metric values
+[YYYY-MM-DD hh:mm:ss] Excluded values found in the land cover grid. Calculating effective areas for each reporting unit...
+[YYYY-MM-DD hh:mm:ss] Intersecting Stream_Lines and reporting units: rlcp_Stream_Lines_intersect_0
+[YYYY-MM-DD hh:mm:ss] Buffering intersected features: rlcp_Stream_Lines_buffer_0
+[YYYY-MM-DD hh:mm:ss] Repairing buffer areas for input linear features...
+[YYYY-MM-DD hh:mm:ss] Intersecting buffer features and reporting units: rlcp_Stream_Lines_2ndintersect_0
+[YYYY-MM-DD hh:mm:ss] Trimming buffer zones to reporting unit boundaries
+[YYYY-MM-DD hh:mm:ss] Dissolving second intersection by reporting unit: rlcp_Stream_Lines_final_0
+[YYYY-MM-DD hh:mm:ss] Intersecting Stream_Polygons and reporting units: rlcp_Stream_Polygons_intersect_0
+[YYYY-MM-DD hh:mm:ss] Buffering intersected features: rlcp_Stream_Polygons_buffer_0
+[YYYY-MM-DD hh:mm:ss] Repairing buffer areas for input areal features...
+[YYYY-MM-DD hh:mm:ss] Intersecting buffer features and reporting units: rlcp_Stream_Polygons_2ndintersect_0
+[YYYY-MM-DD hh:mm:ss] Trimming buffer zones to reporting unit boundaries
+[YYYY-MM-DD hh:mm:ss] Dissolving second intersection by reporting unit: rlcp_Stream_Polygons_final_0
+[YYYY-MM-DD hh:mm:ss] Merging buffer zones from all input Stream features: rlcp_merge_0
+[YYYY-MM-DD hh:mm:ss] Dissolving merged buffer zones: rlcp_Buffer45Meters_0
+[YYYY-MM-DD hh:mm:ss] Removing interior waterbody areas from dissolve result...
+[YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Watersheds_RLCP
+[YYYY-MM-DD hh:mm:ss] Generating a zonal tabulate area table
+[YYYY-MM-DD hh:mm:ss] Processing the tabulate area table and computing metric values
+Summarizing the ATtILA metric output table to log file
+Summary complete
+Log file closed
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```

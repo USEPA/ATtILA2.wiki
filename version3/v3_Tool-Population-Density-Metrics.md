@@ -121,7 +121,7 @@ PDM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Census\_feature, Popu
 
 Population Density Metrics example 1 (Python window)
 
-This example returns a table with the population density of the reporting unit zone in capita per square kilometer along with the reporting unit's total population count and square kilometer area calculation. The options to retain the intermediate calculation products, and to record the process steps in a log file have also been selected.
+This example returns a table with the population density of the reporting unit zone in capita per square kilometer along with the reporting unit's total population count and square kilometer area calculation. The options to retain the intermediate calculation products, and to record the process steps into a log file have also been selected.
 
 ```PYTHON
 
@@ -161,7 +161,7 @@ This is a sample capture of the geoprocessing messages generated during a typica
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
-Intermediates are stored in this directory: D:\pyexamples\results.gdb
+Intermediates are stored in this directory: workspace path
 [YYYY-MM-DD hh:mm:ss] Creating temporary copy of Watersheds. Intermediate: pdm_Watersheds_0
 [YYYY-MM-DD hh:mm:ss] Creating output table
 [YYYY-MM-DD hh:mm:ss] Calculating population density

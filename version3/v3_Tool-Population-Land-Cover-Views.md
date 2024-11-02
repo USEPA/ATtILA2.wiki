@@ -134,7 +134,7 @@ PLCV (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 
 Population Land Cover Views example 1 (Python window)
 
-This example returns a table with the percentage of the population in each reporting unit that have potential views of forest land cover within 50 meters from their location. The forest class is visible if it is in a group of cells larger than or equal to one cell.  Additional fields for total population count within the reporting unit, the total population count in the reporting unit with potential views, the total population count in the reporting unit without potential views, and the percentage of the total population in the reporting unit without potential views are also output. The options to retain the intermediate calculation products, and to record the process steps in a log file have also been selected.
+This example returns a table with the percentage of the population in each reporting unit that have potential views of forest land cover within 50 meters from their location. The forest class is visible if it is in a group of cells larger than or equal to one cell.  Additional fields for total population count within the reporting unit, the total population count in the reporting unit with potential views, the total population count in the reporting unit without potential views, and the percentage of the total population in the reporting unit without potential views are also output. The options to retain the intermediate calculation products, and to record the process steps into a log file have also been selected.
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
 
@@ -190,7 +190,7 @@ This is a sample capture of the geoprocessing messages generated during a typica
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
-Intermediates are stored in this directory: D:\pyexamples\results.gdb
+Intermediates are stored in this directory: workspace path
 [YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Blockgroups_PLCV
 [YYYY-MM-DD hh:mm:ss] Calculating population within each reporting unit
 [YYYY-MM-DD hh:mm:ss] Reclassifying selected FOR land cover class to 1. All other values = 0...

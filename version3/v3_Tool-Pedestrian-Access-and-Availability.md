@@ -143,9 +143,7 @@ PAAA (Park\_feature, {Dissolve\_parks}, Cost\_surface\_raster, Population\_raste
 
 Pedestrian Access and Availability example 1 (Python window)
 
-This example returns a raster. The options to retain the intermediate calculation products, and to record the process steps in a log file have also been selected.
-
-***NOTE**: By running scripts which launch an ATtILA tool via 'metric.run' within ArcGIS Pro's Python Window, all geoprocessing functions run by that tool can be viewed in the History Pane.*
+This example returns a raster. The options to retain the intermediate calculation products, and to record the process steps into a log file have also been selected.
 
 ```PYTHON
 

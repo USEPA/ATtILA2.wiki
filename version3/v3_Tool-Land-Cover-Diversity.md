@@ -135,9 +135,7 @@ LCD (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Ou
 
 Land Cover Diversity example 1 (Python window)
 
-This example returns a table with the Shannon-Weiner index, standardized Shannon-Weiner index, Simpson's index, and simple diversity index of land cover categories within each reporting unit. The options to retain the intermediate calculation products, to record the process steps in a log file, and to generate the quality assurance fields have also been selected.
-
-***NOTE**: By running scripts which launch an ATtILA tool via 'metric.run' within ArcGIS Pro's Python Window, all geoprocessing functions run by that tool can be viewed in the History Pane.*
+This example returns a table with the Shannon-Weiner index, standardized Shannon-Weiner index, Simpson's index, and simple diversity index of land cover categories within each reporting unit. The options to retain the intermediate calculation products, to record the process steps into a log file, and to generate the quality assurance fields have also been selected.
 
 ```PYTHON
 
@@ -172,7 +170,7 @@ This is a sample capture of the geoprocessing messages generated during a typica
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
-Intermediates are stored in this directory: D:\pyexamples\results.gdb
+Intermediates are stored in this directory: workspace path
 [YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Watersheds_LCD
 [YYYY-MM-DD hh:mm:ss] Generating a zonal tabulate area table
 [YYYY-MM-DD hh:mm:ss] Processing the tabulate area table and computing metric values

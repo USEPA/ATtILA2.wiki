@@ -153,7 +153,7 @@ LCOSP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, 
 
 Land Cover on Slope Proportions example 1 (Python window)
 
-The example outputs a table with the percent of the reporting unit occupied by agriculture and pasture land cover classes on slopes that are equal to or exceed the Slope threshold of 6 percent. The option to record the process steps in a log file has also been selected.
+The example outputs a table with the percent of the reporting unit occupied by agriculture and pasture land cover classes on slopes that are equal to or exceed the Slope threshold of 6 percent. The option to record the process steps into a log file has also been selected.
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
 

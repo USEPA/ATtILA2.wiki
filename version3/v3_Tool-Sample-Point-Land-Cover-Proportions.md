@@ -164,9 +164,11 @@ SPLCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, 
 
 Sample Point Land Cover Proportions example 1 (Python window)
 
-This example returns a table with the proportion of the area within 500 meters of a sample point within the reporting unit zone comprised of the agriculture and the developed land cover classes. The option to retain the intermediate calculation products has also been selected.
+This example returns a table with the proportion of the area within 500 meters of a sample point within the reporting unit zone comprised of the agriculture and the developed land cover classes. The options to retain the intermediate calculation products, and to record the process steps into a log file have also been selected.
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
+
+***NOTE**: By running scripts which launch an ATtILA tool via 'metric.run' within ArcGIS Pro's Python Window, all geoprocessing functions run by that tool can be viewed in the History Pane.*
 
 ```PYTHON
 
@@ -175,26 +177,24 @@ from arcpy.sa import *
 arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 from ATtILA2 import metric
 
-toolPath = r"D:\Destination Folder\ToolboxSource\ATtILA2\scripts\SamplePointLandCoverProportions.py"
-Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+toolPath = "D:\\Destination Folder\\ToolboxSource\\ATtILA2\\scripts\\SamplePointLandCoverProportions_ArcGIS.py"
+Reporting_unit_feature = "D:\\pyexamples\\data.gdb\\Watersheds"
 Reporting_unit_ID_field = "HUC_12"
-Land_cover_grid = r"D:\pyexamples\data.gdb\NLCD_2016"
+Land_cover_grid = "D:\\pyexamples\\data.gdb\\NLCD_2016"
 Land_cover_classification_scheme = "NLCD LAND"
-Land_cover_classification_file = r"D:\Destination Folder\ToolboxSource\LandCoverClassifications\NLCD LAND.xml"
-Report_metrics_for_these_classes = "'agr  -  [sagr]  Agriculture';'dev  -  [sdev]  Developed'"
-Sample_point_features = r"D:\pyexamples\data.gdb\SampleSites"
+Land_cover_classification_file = "D:\\Destination Folder\\ToolboxSource\\LandCoverClassifications\\NLCD LAND.xml"
+Report_metrics_for_these_classes = "agr  -  [sagr]  Agriculture';'dev  -  [sdev]  Developed"
+Sample_point_features = "D:\\pyexamples\\data.gdb\\SampleSites"
 Reporting_unit_link_field = "HUC_12"
 Buffer_distance = "500 Meters"
 Enforce_reporting_unit_boundaries = "true"
-Output_table = r"D:\pyexamples\results.gdb\Watersheds_SPLCP"
+Output_table = "D:\\pyexamples\\results.gdb\\Watersheds_SPLCP"
 Processing_cell_size = "30"
-Snap_Raster = r"D:\pyexamples\data.gdb\NLCD_2016"
-Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation'"
+Snap_raster = "D:\\pyexamples\\data.gdb\\NLCD_2016"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'LOGFILE  -  Record Process Steps Taken During Metric Calculation'" 
 
-
-
-
-metric.runSamplePointLandCoverProportions(toolPath,
+metric.runSamplePointLandCoverProportions(
+                                          toolPath,
                                           Reporting_unit_feature,
                                           Reporting_unit_ID_field,
                                           Land_cover_grid,
@@ -207,8 +207,9 @@ metric.runSamplePointLandCoverProportions(toolPath,
                                           Enforce_reporting_unit_boundaries,
                                           Output_table,
                                           Processing_cell_size,
-                                          Snap_Raster,
-                                          Select_options)
+                                          Snap_raster,
+                                          Select_options
+                                          )
 
 ```
 
@@ -219,17 +220,21 @@ This is a sample capture of the geoprocessing messages generated during a typica
 ```
 
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-Buffering input features...
-Clipping buffered features to each reporting unit...
-1 out of 4 loops, 25.0% complete, 0:00:01 elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-2 out of 4 loops, 50.0% complete, 0:00:03 elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-3 out of 4 loops, 75.0% complete, 0:00:05 elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-4 out of 4 loops, 100.0% complete, 0:00:07 elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-Time: YYYY-MM-DD hh:mm:ss Constructing the ATtILA metric output table
-Time: YYYY-MM-DD hh:mm:ss Generating a zonal tabulate area table
-Time: YYYY-MM-DD hh:mm:ss Processing the tabulate area table and computing metric values
+[YYYY-MM-DD hh:mm:ss] Buffering input features...
+[YYYY-MM-DD hh:mm:ss] Clipping buffered features to each reporting unit: splcp_Buffer500Meters_0
+1 out of 4 loops, 25.0% complete, 0:00:01 elapsed, est. 0:00:03 remaining, average time per loop: 0:00:01
+2 out of 4 loops, 50.0% complete, 0:00:02 elapsed, est. 0:00:02 remaining, average time per loop: 0:00:01
+3 out of 4 loops, 75.0% complete, 0:00:04 elapsed, est. 0:00:01 remaining, average time per loop: 0:00:01
+4 out of 4 loops, 100.0% complete, 0:00:05 elapsed, est. 0:00:00 remaining, average time per loop: 0:00:01
+[YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Watersheds_SPLCP
+[YYYY-MM-DD hh:mm:ss] Generating a zonal tabulate area table
+[YYYY-MM-DD hh:mm:ss] Processing the tabulate area table and computing metric values
+Summarizing the ATtILA metric output table to log file
+Summary complete
+Log file closed
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```

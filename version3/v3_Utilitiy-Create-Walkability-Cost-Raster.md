@@ -125,34 +125,35 @@ CWCR (Walkable\_features, {Impassable\_features}, Maximum\_travel\_distance, Wal
 
 Create Walkability Cost Raster example 1 (Python window)
 
-This example generates a cost surface raster where the cell values represent that cell's resistance to movement (1 = easy, 10 = resistant, and 80 = impassable). One line feature layer was entered as input for walkable pathways, while barriers to movement were represented by two line and one polygon feature layers.
+This example generates a cost surface raster where the cell values represent that cell's resistance to movement (1 = easy, 10 = resistant, and 80 = impassable). One line feature layer was entered as input for walkable pathways, while barriers to movement were represented by two line and one polygon feature layers. The options to retain the intermediate calculation products, and to record the process steps into a log file have also been selected.
 
 ```PYTHON
 
 import arcpy
 from arcpy.sa import *
 arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
-from ATtILA2 import metric
 
-Walkable_features = "Roads_Walkable",
-Impassable_features = "Roads_NonWalkable;Water_Lines;Water_Polygons",
-Maximum_travel_distance = 800,
-Walk_value = 1,
-Base_value = 10,
-Output_cost_raster = r"D:\pyexamples\results.gdb\WalkabilityRaster",
-Cost_raster_cell_size = 10,
-Snap_raster = r"D:\pyexamples\data.gdb\NLCD_2016",
-Select_options = ['INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation','LOGFILE  -  Record Process Steps Taken During Metric Calculation']
+Walkable_features = "Roads_Walkable"
+Impassable_features = "Water_Lines;Roads_NonWalkable;Water_Polygons"
+Maximum_travel_distance = "800"
+Walk_value = "1"
+Base_value = "10"
+Output_raster = "D:\\pyexamples\\results.gdb\\WalkCostSurface"
+Density_raster_cell_size = "10"
+Snap_raster = "D:\\pyexamples\\data.gdb\\DASY_Population"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'LOGFILE  -  Record Process Steps Taken During Metric Calculation'" 
 
-arcpy.ATtILA.CWCR(Walkable_features,
-				  Impassable_features,
-				  Maximum_travel_distance,
-				  Walk_value,
-				  Base_value10,
-				  Output_cost_raster,
-				  Cost_raster_cell_size,
-				  Snap_raster,
-				  Select_options)
+arcpy.ATtILA.CWCR(
+                  Walkable_features,
+                  Impassable_features,
+                  Maximum_travel_distance,
+                  Walk_value,
+                  Base_value,
+                  Output_raster,
+                  Density_raster_cell_size,
+                  Snap_raster,
+                  Select_options
+                  )
 
 ```
 
@@ -166,18 +167,19 @@ Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\\filename
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-[YYYY-MM-DD hh:mm:ss] Using NLCD_2016's extent for geoprocessing steps.
-[YYYY-MM-DD hh:mm:ss] Using NLCD_2016's spatial reference for geoprocessing steps: Albers_Conical_Equal_Area
+[YYYY-MM-DD hh:mm:ss] Using DASY_Population's extent for geoprocessing steps.
+[YYYY-MM-DD hh:mm:ss] Using DASY_Population's spatial reference for geoprocessing steps: Albers_Conical_Equal_Area
 [YYYY-MM-DD hh:mm:ss] Processing Walkability features
-[YYYY-MM-DD hh:mm:ss] Converting Roads_Walkable to raster. Intermediate: cwcr_Walk_Raster_Line_1
-[YYYY-MM-DD hh:mm:ss] Setting converted raster cell values to 1 where features exist. Everywhere else will be set to 10. Intermediate: cwcr_Walk_Raster_1
+[YYYY-MM-DD hh:mm:ss] Converting Roads_Walkable to raster. Intermediate: cwcr_Walk_Raster_Line_0
+[YYYY-MM-DD hh:mm:ss] Setting converted raster cell values to 1 where features exist. Everywhere else will be set to 10. Intermediate: cwcr_Walk_Raster_0
 [YYYY-MM-DD hh:mm:ss] Impass Value = 80. Calculated as (Maximum walking distance / Cost raster cell size) rounded up to the nearest integer
 [YYYY-MM-DD hh:mm:ss] Processing Impassable features
-[YYYY-MM-DD hh:mm:ss] Merging 2 line features from input features. Intermediate: cwcr_Impass_Line_Merge_1
-[YYYY-MM-DD hh:mm:ss] Converting cwcr_Impass_Line_Merge_1 to raster. Intermediate: cwcr_Impass_Raster_Line_1
-[YYYY-MM-DD hh:mm:ss] Converting Water_Polygons to raster. Intermediate: cwcr_Impass_Raster_Polygon_1
-[YYYY-MM-DD hh:mm:ss] Combining converted rasters and setting output cell values to 80 where features exist. Everywhere else will be set to 10. Intermediate: cwcr_Impass_Raster_1
+[YYYY-MM-DD hh:mm:ss] Merging 2 line features from input features. Intermediate: cwcr_Impass_Line_Merge_0
+[YYYY-MM-DD hh:mm:ss] Converting cwcr_Impass_Line_Merge_0 to raster. Intermediate: cwcr_Impass_Raster_Line_0
+[YYYY-MM-DD hh:mm:ss] Converting Water_Polygons to raster. Intermediate: cwcr_Impass_Raster_Polygon_0
+[YYYY-MM-DD hh:mm:ss] Combining converted rasters and setting output cell values to 80 where features exist. Everywhere else will be set to 10. Intermediate: cwcr_Impass_Raster_0
 [YYYY-MM-DD hh:mm:ss] Combining the Walkable raster with the Impassable raster for final output
+[YYYY-MM-DD hh:mm:ss] Finalizing WalkCostSurface by adding labels
 Log file closed
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 

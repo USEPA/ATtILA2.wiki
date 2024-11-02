@@ -191,7 +191,7 @@ This is a sample capture of the geoprocessing messages generated during a typica
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
-Intermediates are stored in this directory: D:\pyexamples\results.gdb
+Intermediates are stored in this directory: workspace path
 [YYYY-MM-DD hh:mm:ss] Calculating population within each reporting unit
 [YYYY-MM-DD hh:mm:ss] Converting floodplain raster to a polygon feature
 [YYYY-MM-DD hh:mm:ss] Assigning reporting unit IDs to floodplain features

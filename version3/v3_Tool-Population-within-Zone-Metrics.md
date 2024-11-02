@@ -149,9 +149,8 @@ PAAA (Park\_feature, {Dissolve\_parks}, Cost\_surface\_raster, Population\_raste
 
 Population Within Zone Metrics example 1 (Python window)
 
-This example returns a table with the proportion of the reporting unit zone comprised of agriculture and all natural land cover classes. The options to calculate the square meters of each land cover class per captia, to retain the intermediate calculation products, and to generate the quality assurance fields have also been selected.
 
-***NOTE**: By running scripts which launch an ATtILA tool via 'metric.run' within ArcGIS Pro's Python Window, all geoprocessing functions run by that tool can be viewed in the History Pane.*
+
 
 ```PYTHON
 

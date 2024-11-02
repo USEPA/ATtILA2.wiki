@@ -156,10 +156,12 @@ FLCP (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 
 Floodplain Land Cover Proportions example 1 (Python window)
 
-This example returns a table with the following fields: the proportion of the floodplain in the reporting unit zone comprised of agriculture land cover, and the proportion of the floodplain in the reporting unit zone comprised of developed land cover. The options to retain the intermediate calculation products, to add the square area values for the selected land cover classes in the floodplain, and to generate the quality assurance fields have also been selected.
+This example returns a table with the following fields: the proportion of the floodplain in the reporting unit zone comprised of agriculture land cover, and the proportion of the floodplain in the reporting unit zone comprised of developed land cover. The options to retain the intermediate calculation products, to record the process steps into a log file, to add the square area values for the selected land cover classes in the floodplain, and to generate the quality assurance fields have also been selected.
 
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
+
+***NOTE**: By running scripts which launch an ATtILA tool via 'metric.run' within ArcGIS Pro's Python Window, all geoprocessing functions run by that tool can be viewed in the History Pane.*
 
 ```PYTHON
 
@@ -168,21 +170,22 @@ from arcpy.sa import *
 arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 from ATtILA2 import metric
 
-toolPath = r"D:\Destination Folder\ToolboxSource\ATtILA2\scripts\FloodplainLandCoverProportions_ArcGIS.py"
-Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+toolPath = "D:\\Destination Folder\\ToolboxSource\\ATtILA2\\scripts\\FloodplainLandCoverProportions_ArcGIS.py"
+Reporting_unit_feature = "D:\\pyexamples\\data.gdb\\Watersheds"
 Reporting_unit_ID_field = "HUC_12"
-Land_cover_grid = r"D:\pyexamples\data.gdb\NLCD_2016"
+Land_cover_grid = "D:\\pyexamples\\data.gdb\\NLCD_2016"
 Land_cover_classification_scheme = "NLCD LAND"
-Land_cover_classification_file = r"D:\Destination Folder\ToolboxSource\LandCoverClassifications\NLCD LAND.xml"
-Report_metrics_for_these_classes = "'agr  -  [fagr]  Agriculture';'dev  -  [fdev]  Developed'"
-Floodplain_raster_or_polygon_feature = r"D:\pyexamples\data.gdb\Floodplain_Raster"
-Output_table = r"D:\pyexamples\results.gdb\Watersheds_FLCP"
+Land_cover_classification_file = "D:\\Destination Folder\\ToolboxSource\\LandCoverClassifications\\NLCD LAND.xml"
+Report_metrics_for_these_classes = "agr  -  [fagr]  Agriculture';'dev  -  [fdev]  Developed"
+Floodplain_raster_or_polygon_feature = "D:\\pyexamples\\data.gdb\\Floodplain_Raster"
+Output_table = "D:\\pyexamples\\results.gdb\\Watersheds_FLCP"
 Processing_cell_size = "30"
-Snap_raster = r"D:\pyexamples\data.gdb\NLCD_2016"
-Select_options = "'AREAFIELDS  -  Add Area Fields for All Land Cover Classes';'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'QAFIELDS  -  Add Quality Assurance Fields'"
-Reduce_land_cover_grid_to_smallest_recommended_size = "false"
+Snap_raster = "D:\\pyexamples\\data.gdb\\NLCD_2016"
+Select_options = "'AREAFIELDS  -  Add Area Fields for All Land Cover Classes';'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'LOGFILE  -  Record Process Steps Taken During Metric Calculation';'QAFIELDS  -  Add Quality Assurance Fields'"
+Reduce_land_cover_grid_to_smallest_recommended_size = "" 
 
-metric.runFloodplainLandCoverProportions(toolPath,
+metric.runFloodplainLandCoverProportions(
+                                         toolPath,
                                          Reporting_unit_feature,
                                          Reporting_unit_ID_field,
                                          Land_cover_grid,
@@ -193,8 +196,9 @@ metric.runFloodplainLandCoverProportions(toolPath,
                                          Output_table,
                                          Processing_cell_size,
                                          Snap_raster,
-                                         Select_options, 
-                                         Reduce_land_cover_grid_to_smallest_recommended_size)
+                                         Select_options,
+                                         Reduce_land_cover_grid_to_smallest_recommended_size
+                                         )
 
 ```
 
@@ -205,14 +209,19 @@ This is a sample capture of the geoprocessing messages generated during a typica
 ```
 
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-Time: YYYY-MM-DD hh:mm:ss Generating land cover in floodplain grid...
-Time: YYYY-MM-DD hh:mm:ss Save intermediate grid complete: flcp_Landcover0
-Time: YYYY-MM-DD hh:mm:ss Tabulating the area of the flood plains within each reporting unit...
-Time: YYYY-MM-DD hh:mm:ss Constructing the ATtILA metric output table
-Time: YYYY-MM-DD hh:mm:ss Generating a zonal tabulate area table
-Time: YYYY-MM-DD hh:mm:ss Processing the tabulate area table and computing metric values
+[YYYY-MM-DD hh:mm:ss] Excluded values found in the land cover grid. Calculating effective areas for each reporting unit
+[YYYY-MM-DD hh:mm:ss] Generating land cover in floodplain grid
+[YYYY-MM-DD hh:mm:ss] Save intermediate grid complete: flcp_Landcover_0
+[YYYY-MM-DD hh:mm:ss] Tabulating the area of the floodplains within each reporting unit
+[YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Watersheds_FLCP
+[YYYY-MM-DD hh:mm:ss] Generating a zonal tabulate area table
+[YYYY-MM-DD hh:mm:ss] Processing the tabulate area table and computing metric values
+Summarizing the ATtILA metric output table to log file
+Summary complete
+Log file closed
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```

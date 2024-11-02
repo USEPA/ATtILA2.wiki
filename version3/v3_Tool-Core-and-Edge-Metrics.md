@@ -148,7 +148,7 @@ CAEM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 
 Core and Edge Metrics example 1 (Python window)
 
-This example returns a table with the following fields: the proportion of the reporting unit zone comprised of forest edge, the proportion of the reporting unit zone comprised of forest core, and the ratio of forest edge to total forest area in the reporting unit zone. Edge width was defined as three grid cells. Calculations are then repeated for the All Natural Land Cover class and written to the output table. The options to retain the intermediate calculation products, to record the process steps in a log file, and to generate the quality assurance fields have also been selected.
+This example returns a table with the following fields: the proportion of the reporting unit zone comprised of forest edge, the proportion of the reporting unit zone comprised of forest core, and the ratio of forest edge to total forest area in the reporting unit zone. Edge width was defined as three grid cells. Calculations are then repeated for the All Natural Land Cover class and written to the output table. The options to retain the intermediate calculation products, to record the process steps into a log file, and to generate the quality assurance fields have also been selected.
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
 
@@ -201,12 +201,12 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
-Intermediates are stored in this directory: D:\pyexamples\results.gdb
+Intermediates are stored in this directory: workspace path
 [YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Watersheds_CAEM
 [YYYY-MM-DD hh:mm:ss] Reducing input Land cover grid to smallest recommended size
 [YYYY-MM-DD hh:mm:ss] Reduction complete
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
-Intermediates are stored in this directory: D:\pyexamples\results.gdb
+Intermediates are stored in this directory: workspace path
 [YYYY-MM-DD hh:mm:ss] Generating core and edge grid for Class: FOR
 [YYYY-MM-DD hh:mm:ss] Step 1 of 4: Reclassing land cover grid to Class = 3, Other = 2, and Excluded = 1
 [YYYY-MM-DD hh:mm:ss] Step 2 of 4: Setting Class areas to Null
@@ -215,7 +215,7 @@ Intermediates are stored in this directory: D:\pyexamples\results.gdb
 [YYYY-MM-DD hh:mm:ss] Class FOR core and edge grid complete. Intermediate: caem_RasterFOR3_0
 [YYYY-MM-DD hh:mm:ss] Generating a zonal tabulate area table
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
-Intermediates are stored in this directory: D:\pyexamples\results.gdb
+Intermediates are stored in this directory: workspace path
 [YYYY-MM-DD hh:mm:ss] Generating core and edge grid for Class: NI
 [YYYY-MM-DD hh:mm:ss] Step 1 of 4: Reclassing land cover grid to Class = 3, Other = 2, and Excluded = 1
 [YYYY-MM-DD hh:mm:ss] Step 2 of 4: Setting Class areas to Null
