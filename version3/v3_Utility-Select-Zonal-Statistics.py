@@ -25,6 +25,39 @@ SZS (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, In\_value\_raster, St
 | Field\_prefix | A character string used as the field name prefix for all output statistics. | String |  
 | Select\_options | Tool options available to provide additional information:<br><br> <ul> <li>Record Process Steps Taken During Metric Calculation - Saves a log file containing information on tool inputs, selections, and operations.</li> </ul> | Multiple Value |  
 
+
+## Code Samples  
+
+Select Zonal Statistics example 1 (Python window)
+
+This example returns a table with a SLOPE raster's MAX, MEAN, and MEDIAN value for each WATERSHED reporting unit zone. The option to record the process steps into a log file has also been selected.
+
+```PYTHON
+
+import arcpy
+from arcpy.sa import *
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
+
+Reporting_unit_feature = "D:\\pyexamples\\data.gdb\\Watersheds"
+Reporting_unit_ID_field = "HUC12"
+Input_value_raster = "D:\\pyexamples\\data.gdb\\Slope"
+Statistics_type = "MAX;MEAN;MEDIAN"
+Output_table = "D:\\pyexamples\\results.gdb\\Watersheds_SZS"
+Field_prefix = "SLOPE"
+Select_options = "'LOGFILE  -  Record Process Steps Taken During Metric Calculation'" 
+
+arcpy.ATtILA.SZS(
+                 Reporting_unit_feature,
+                 Reporting_unit_ID_field,
+                 Input_value_raster,
+                 Statistics_type,
+                 Output_table,
+                 Field_prefix,
+                 Select_options
+                 )
+ 
+ '''
+
 ## Credits
 
 ## Use limitations
@@ -36,6 +69,6 @@ There are no access and use limitations for this item.
 ***
 
 [Page Top]: #select-zonal-statistics
-[Previous]: <v3_Utility-Create-Walkability-Cost-Raster>
-[Next]: <v3_Utility-Process-NHD-for-EnviroAtlas-Analyses>
+[Previous]: <v3_Utility-Process-Roads-for-EnviroAtlas-Analyses>
+[Next]: <v3_Land-Cover-Classification>
  

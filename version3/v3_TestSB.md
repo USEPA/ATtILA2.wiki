@@ -31,6 +31,7 @@
   - [Identify Overlapping Polygons](<v3_Utility-Identify-Overlapping-Polygons>)    
   - [Process NHD for EnviroAtlas Analyses](<v3_Utility-Process-NHD-for-EnviroAtlas-Analyses>)  
   - [Process Roads for EnviroAtlas Analyses](<v3_Utility-Process-Roads-for-EnviroAtlas-Analyses>)
+  - [Select Zonal Statistics](<v3_Utility-Select-Zonal-Statistics>)
 - [**Land Cover Classification**](<v3_Land-Cover-Classification>)  
   - [ATtILA's LCC XML Document](<v3_LCC-XML-Document>)  
     - [XML Declaration](<v3_LCC-XML-Document-XML-Declaration>)  
