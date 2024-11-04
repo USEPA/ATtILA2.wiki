@@ -129,5 +129,5 @@ https://pro.arcgis.com/en/pro-app/2.8/help/mapping/properties/pdf/projected_coor
 ***
 
 [Page Top]: #conversion-factors  
-[Previous]: <v3_Appendix=Change-Log>
+[Previous]: <v3_Appendix-Change-Log>
 [Next]: <v3_Appendix-LCCSchema-XSD>
