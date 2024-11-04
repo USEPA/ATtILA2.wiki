@@ -34,5 +34,5 @@ There are no access and use limitations for this item.
 
 [Page Top]: #create-or-modify-land-cover-classification
 [Previous]: <v3_Utilities>
-[Next]: <v3_Utilitiy-Create-Walkability-Cost-Raster>
+[Next]: <v3_Utility-Create-Walkability-Cost-Raster>
 
