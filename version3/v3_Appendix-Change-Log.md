@@ -10,6 +10,14 @@ Added a new utility, Select Zonal Statistics, that will calculate select zonal s
 
 Added a new utility, Process Roads for EnviroAtlas Analyses, that processes a street geodatabase to optionally produced the three road feature classes used in the EnviroAtlas community-based metrics: Walkable Roads, Roads for Intersection Density Analysis, and Busy Roads - Interstates, Arterials, and Connectors. Supported street geodatabases include ESRI StreetMap, NAVTEQ circa 2019, and NAVTEQ circa 2011.
 
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Appendix][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") LCCSchema.xsd][Next]
+***
+
+[Page Top]: #change-log  
+[Previous]: <v3_Appendix>
+[Next]: <v3_Appendix-Conversion-Factors>
+
 Patch Metrics now calculates the median patch size.
 
 Adjusted Patch Metrics in order to record higher numbers for output metrics.
