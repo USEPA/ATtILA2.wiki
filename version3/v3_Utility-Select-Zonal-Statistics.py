@@ -1,8 +1,11 @@
 # Select Zonal Statistics
 
+Available with Spatial Analyst license.
+
 ## Summary
 
 Calculates select zonal statistics within reporting unit polygons and creates an output table.
+
 
 ## Usage
 
