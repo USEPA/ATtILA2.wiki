@@ -32,6 +32,6 @@ There are no access and use limitations for this item.
 ***
 
 [Page Top]: #identify-overlapping-polygons
-[Previous]: <v3_Utilitiy-Create-Walkability-Cost-Raster>
+[Previous]: <v3_Utility-Create-Walkability-Cost-Raster>
 [Next]: <v3_Utility-Process-NHD-for-EnviroAtlas-Analyses>
  
