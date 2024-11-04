@@ -125,9 +125,9 @@ https://pro.arcgis.com/en/pro-app/2.8/help/mapping/properties/pdf/projected_coor
 | *Yard\_US* | 0.914401828803658 |
 
 ***
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Appendix][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") LCCSchema.xsd][Next]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Change Log][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") LCCSchema.xsd][Next]
 ***
 
 [Page Top]: #conversion-factors  
-[Previous]: <v3_Appendix>
+[Previous]: <v3_Appendix=Change-Log>
 [Next]: <v3_Appendix-LCCSchema-XSD>
