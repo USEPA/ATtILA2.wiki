@@ -2,7 +2,7 @@
 
 The Appendix consists of the following pages:
 
-  - [**Change Log**](v3_Appendix-Change_Log>) A list of what's changed in the current version of ATtILA. 
+  - [**Change Log**](v3_Appendix-Change-Log>) A list of what's changed in the current version of ATtILA. 
 
   - [**Conversion Factors**](<v3_Appendix-Conversion-Factors>) Tables used by ATtILA to convert input dataset's distance and area units into meters and square meters.  
   
