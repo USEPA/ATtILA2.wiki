@@ -10,14 +10,6 @@ Added a new utility, Select Zonal Statistics, that will calculate select zonal s
 
 Added a new utility, Process Roads for EnviroAtlas Analyses, that processes a street geodatabase to optionally produced the three road feature classes used in the EnviroAtlas community-based metrics: Walkable Roads, Roads for Intersection Density Analysis, and Busy Roads - Interstates, Arterials, and Connectors. Supported street geodatabases include ESRI StreetMap, NAVTEQ circa 2019, and NAVTEQ circa 2011.
 
-***
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Appendix][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") LCCSchema.xsd][Next]
-***
-
-[Page Top]: #change-log  
-[Previous]: <v3_Appendix>
-[Next]: <v3_Appendix-Conversion-Factors>
-
 Patch Metrics now calculates the median patch size.
 
 Adjusted Patch Metrics in order to record higher numbers for output metrics.
@@ -45,3 +37,11 @@ Bug Fix. Placed a check in the scripts to see if ATtILA was running via ArcGISPr
 Bug Fix. Fixed bug where selecting QA Fields in the Additional Options caused the tool to crash for Riparian Land Cover Proportions, Sample Point Land Cover Proportions, and Floodplain Land Cover Proportions.
 
 Bug Fix. Corrected bug in Facility Land Cover Views tool that occurred when the metric output table was being created. Any field in the additionalFields list needs to have 5 parameters to define it. Integer fields do not need the last parameter, but some ATtILA scripts will error out when it is missing.
+
+***
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Appendix][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") LCCSchema.xsd][Next]
+***
+
+[Page Top]: #change-log  
+[Previous]: <v3_Appendix>
+[Next]: <v3_Appendix-Conversion-Factors>
