@@ -31,7 +31,7 @@ Calculates select zonal statistics within reporting unit polygons and creates an
 
 - An **AREA\_OVER** field is automatically generated and added to the **Output table** for quality assurance purposes. It measures the percent overlap between the **Reporting unit feature** and the **Input value raster** for each reporting unit.
 
-  - ***NOTE**: The area of the **Reporting unit feature** vector polygon and the zonal area calculated from the **Input value raster** are rarely the same even when there is complete overlap between the two. Because of this, values slightly above or below 100 in the **AREA\_OVER** field are to be expected. Values noticeably below 100 indicate a possible problem area where data from the **Input value raster** may not extend completely throughout the boundaries of a reporting unit feature.*
+  - ***NOTE**: The area of the **Reporting unit feature** vector polygon and the zonal area calculated from the **Input value raster** are rarely the same even when there is complete overlap between the two. Because of this, values slightly above or below 100 in the **AREA\_OVER** field are to be expected. Values noticeably below 100 indicate a possible problem area where data from the **Input value raster** may not extend throughout the reporting unit feature.*
 
 
 - In **Additional Options**, the user may elect to 'Record Process Steps Taken During Metric Calculation'.
