@@ -4,8 +4,9 @@ Available with Spatial Analyst license.
 
 ## Summary
 
-Insert Text
+Estimates the availability of parkland per person based on accessibility of parkland. Accessibility is determined using walkable routes along a cost surface raster and a user-specified maximum travel distance. The output is a raster. 
 
+Optionally, park polygons which abut or overlap each other can be dissolved into a single unit if no physical barrier to movement is known to exist before determining accessibility and availability.
 
 ## Usage
 
@@ -127,12 +128,12 @@ PAAA (Park\_feature, {Dissolve\_parks}, Cost\_surface\_raster, Population\_raste
 | Parameter | Explanation | Data Type |
 | --- | --- | --- |
 | Park\_feature | The vector polygon dataset that defines the reporting units. | Feature Layer |  
-| Dissolve\_parks (Optional) | Specifies whether park units that overlap or share a boundary are dissolved into a single unit (i.e., there are no barriers to movement between units).<br><br> <ul> <li>false - Park boundaries will not be dissolved. Barriers to movement exist. This is the default.</li> <li>true - Park boundaries will be dissolved.</li> </ul> | Boolean |
-| Cost\_surface\_raster | The raster dataset representing ...<br><br> The input must be an integer raster layer. |   | Raster Layer |  
+| Dissolve\_parks (Optional) | Specifies whether park features that overlap or share a boundary should be dissolved into a single feature before calculating accessibility and availability.<br><br> <ul> <li>false - Park features that overlap or share a boundary will not be dissolved. This is the default.</li> <li>true - Park features that overlap or share a boundary will be dissolved into a single feature before calculating accessibility and availability.</li> </ul> | Boolean |
+| Cost\_surface\_raster | A raster with weighted values that represent the relative walkability of each pixel. Users can provide their own cost surface raster or build one with the ATtILA Create Walkability Cost Raster Utility.<br><br> The input must be an integer raster layer. |   | Raster Layer |  
 | Population\_raster\_or\_polygon\_feature | The raster or vector polygon dataset that contains population data. | Feature Layer or Raster Layer |  
 | Population\_field (Optional) | The field in the Population raster or polygon feature layer that contains population data.<br><br> The behavior of this parameter is dependent on the input for the Population or polygon feature:<br><br>  <ul> <li>The field selection dropdown is available when the input is a polygon feature.</li> <li>The field selection will default to 'Value' when the input is an integer grid.</li> <li>The field selection will be empty when the input is a non-integer grid.</li> </ul> | Field |  
-| Maximum\_travel\_distance | The maximum | Long |  
-| Expand\_area\_served |  | Long |  
+| Maximum\_travel\_distance | The maximum accumulated distance along the cost surface raster that is within the user defined walking distance of the park feature.<br><br> The input must be an integer value. | Long |  
+| Expand\_area\_served | The number of pixels the resulting service area will be expanded to produce the final park service area. This is useful to fill in gaps in service areas and to account for possible underestimation of length when measured from a lower resolution raster.<br><br> The service area will be expanded in all directions by this value regardless of the corresponding cost surface raster values or maximum travel distance values.<br><br> This value must be an integer greater than or equal to zero. | Long |  
 | Output_raster | The output accessibility and availability raster.<br><br> It is always a floating point raster. | Raster Dataset |  
 | Processing\_cell\_size (Optional) | The Processing cell size for the Output raster.<br><br> The default Processing cell size is the cell size of the input Cost surface raster. Optionally, the user may select a different cell size. | Analysis cell size |  
 | Snap\_raster (Optional) | The raster that the cell alignment of the Output raster will be aligned to.<br><br> The default Snap raster is the Cost surface raster. | Raster Layer |  

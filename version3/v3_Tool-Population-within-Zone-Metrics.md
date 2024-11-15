@@ -4,7 +4,9 @@ Available with Spatial Analyst license.
 
 ## Summary
 
-Insert Text
+Calculates percentage of total population living within or near a zone for each reporting unit polygon and creates an output table.  
+
+Counts for the total population in the reporting unit and within the zone are also reported. 
 
 
 ## Usage
@@ -31,14 +33,6 @@ Insert Text
 
 - If a feature in the **Reporting unit feature** zone data does not overlap any cell centers in the secondary class rasters (e.g.,**Land cover grid**), those zones will not get converted to the internal zone raster. As a result, those zones will not be represented in the **Output table**. 
 
-- The **Land cover classification scheme** must correspond to the **Land cover grid**.
-  
-  - Schemes for common land cover datasets are included with ATtILA. Supplied schemes may be designated as either "ALL" or "LAND" (e.g. NLCD 2001 ALL vs. NLCD 2001 LAND). Schemes designated as "ALL" include all land cover classes in reporting unit area calculations, while those designated as "LAND" include only terrestrial land cover classes, with non-terrestrial land cover classes such as water and snow/ice excluded. More information about each of the classification schemes supplied with ATtILA may be found in [Supplied Land Cover Classification Schemas](<v3_Supplied-Land-Cover-Classification-Schemas>).
-  
-  - In addition to the common land cover schemes, the tool permits a user-defined land cover classification scheme to be used by specifying a **Land cover classification file**. Refer to [Land Cover Classification](<v3_Land-Cover-Classification>) for more information on how ATtILA may be customized for user-specific needs.
-  
-  - ***NOTE**: When a classification scheme with [excluded](<LCC-XML-Document-Values-Element#excluded-Attribute-optional>) land cover classes is selected, the areas of the excluded classes are disregarded in metric calculations. For example, when selecting a "LAND" classification scheme, the tool will process individual land cover classes and calculate metrics based on the total terrestrial area they occupy within the reporting unit, rather than the percent of the total area within the reporting unit. See [Values Element](<v3_LCC-XML-Document-Values-Element>) in [ATtILA's LCC XML Document](<v3_LCC-XML-Document>) and [Values Window](<v3_Editor-Values-Window>) in the [Land Cover Classification Editor](<v3_Editor>) for more information on excluded values.*
-
 - Final output is written to the location specified in the **Output table** parameter. The **Output table** may be saved as a File Geodatabase Table, or a dBASE Table.
   
   - ***NOTE**: For most consistent results, it is highly recommended that tool output be saved to a file geodatabase.*
@@ -61,41 +55,53 @@ Insert Text
 
     - ***NOTE**: The **Population field** will be empty when the **Population raster or polygon feature** is a non-integer grid.*
   
-- Field names in the **Output table** follow this naming scheme:  
+- Field names in the **Output table** are as follows:  
 
-  - **\[class lcpField\]** or **p\[class Id\]** - The percent of the non-excluded reporting unit occupied by the land cover class.
+  - **RU\_POP** - The population for the reporting unit.  
   
-    - **\[class lcpField\]** is used if an lcpField attribute is provided in the class's element in the selected **Land cover classification file**.
-	
-	  - (e.g., **NINDEX** for \<class Id="NI" Name="All Natural Land Use" filter="" lcpField="NINDEX"\>)  
-	
-    - **p\[class Id\]** - is used if an lcpField attribute is not provided. 
-	
-	  - (e.g., **pNI** for \<class Id="NI" Name="All Natural Land Use" filter=""\>)  
+  - **ZN\_POP\_C** - The population in a zone for the reporting unit.  
+  
+  - **ZN\_POP\_P** - The percentage of the reporting unit population in a zone.
 	  
-  - When the **PER CAPITA** option is selected:  
-	
-	  - **\[class lcpField\]\_PC** or **p\[class Id\]\_PC** - The area (m²) per person of the land cover class by reporting unit.  
-
-  - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** with the [Land Cover Classification Editor](<v3_Editor>) (Refer to [Classes Element](<v3_LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<v3_LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
-
-  - ***NOTE**: The output field name for each class is shown as the second item next to the class's check box in **Report metrics for these classes**.*
-
 - In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing', and/or 'Record Process Steps Taken During Metric Calculation'.  
 	
   - Retain Intermediate Layers Generated During Metric Calculation
   
     - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated:
     
-	  - **lcp\_TabArea\#** (table) - A table of areas corresponding to the values in the **Land cover grid** within each reporting unit. The name of the intermediate table has the prefix "lcpTabArea" followed by a number (e.g. lcpTabArea0, lcpTabArea1, lcpTabArea2, etc.). The number suffix is added when the table is saved in order to give each successive table a unique name when the tool is executed more than once and results saved to the same output location.
-	  
-	  - **lcp\_\[Population polygon feature\]\#** (vector) - A copy of the **Population raster or polygon feature** with all but its the **Population field** removed. A tmpClass field is added to the attribute table and populated with a value of 1 to facilitate reporting unit population calculations. This feature class is only produced when the optional **PER CAPITA** selection is checked and the **Population raster or polygon feature** is a polygon feature.
+	  - **pwzm\_\[Zone raster or vector feature\]\_Buffer_\#** (vector) - **Zone raster or vector feature** buffered to the **Buffer distance**. The attribute table will contain fields from **Zone raster or vector feature**, the buffer distance (**BUFF_DIST**), and a field named, 'ORIG_FID'. This feature class is only produced when the **Zone raster or vector feature** is a vector feature.
 	
-	  - **lcp\_populationCnt\#** (table) - A table with the population count within each reporting unit. It is produced only when the optional **PER CAPITA** selection is checked. 
+	  - **pwzm\_populationCnt\#** (table) - A table with the population count within each reporting unit.
 	  
 	    - If the **Population raster or polygon feature** is a polygon feature, the table is generated by performing a Tabulate Intersection operation using the **Reporting unit feature** as the Input Zone Feature, the **Reporting unit ID field** as the Zone Field, and the **lcp\_[Population polygon feature\]\#** as the Input Class Features. 
 		
 		- If the **Population raster or polygon feature** is a raster, the table is generated by performing a Zonal Statistics as Table operation using the **Reporting unit feature** as the Input raster or feature zone data, the **Reporting unit ID field** as the Zone field, and the **Population raster or polygon feature** as the Input value raster. The statistics type is "Sum" and the Ignore NoData in calculations is checked.
+	  
+	  - **pwzm\_\[Population raster or polygon feature\]\_Work\_\#** (vector) - A copy of the **Population raster or polygon feature** with the **Population field** retained and a **tmpClass** field added to assist in the population calculations via a Tabulate Intersection operation. This feature class is only produced when a polygon population feature is selected.
+	  
+	  - **pwzm\_\[Zone raster or vector feature\]\_Work\_\#** (vector) - A copy of the **Zone raster or vector feature** with a **tmpClass** field added to assist in the population calculations via a Tabulate Intersection operation. This feature class is only produced when both population and zone input features are vector datasets.
+	  
+	  - **pwzm\_\[Zone raster or vector feature\]\_Poly_\#** (vector) - A polygon feature class produced by setting 0-value areas in the input zone raster to NULL and then performing a raster to polygon conversion. A **tmpClass** field is added to assist in the population calculations via a Tabulate Intersection operation This feature class is only produced when the **Zone raster or vector feature** is a raster.
+	  
+	  - **pwzm\_[Zone raster or vector feature\]\_Dissolve\_\#** (vector) - A polygon feature class produced by dissolving **pwzm\_\[Zone raster or vector feature\]\_Poly_\#** on the **tmpClass** field. This feature class is only produced when the **Zone raster or vector feature** is a raster.  Produced only if the **Zone raster or vector feature** is a vector feature.
+	  
+	  - **pwzm\_[Zone raster or vector feature\]\_Identity\_\#** (vector) - A feature class of the zone areas by reporting unit. This feature class is produced when at least one input is a vector feature.
+	  
+		- if the Population input is a raster and the Zone input is a vector feature: This feature class is a copy of the **Zone raster or vector feature** with the overlying **Reporting unit feature**'s ID attached via Identity.
+	  
+		- if the Population input is a polygon feature and the Zone input is a raster: This feature class is a copy of the intermediate **pwzm\_\[Zone raster or vector feature\]\_Poly\#** with the overlying **Reporting unit feature**'s ID attached via Identity.
+
+        - if the Population input is a polygon feature and the Zone input is a vector feature: This feature is a copy of the intermediate **pwzm\_\[Zone raster or vector feature\]\_Work\#** with the overlying **Reporting unit feature**'s ID attached via Identity.  
+
+	  - **pwzm\_populationCnt\#+1** (table) - A table with the population count within the zonal areas in each reporting unit.
+	  
+	    1. Raster Population and Raster Zone: this table is produced using a Zonal Statistics as Table operation with the **Reporting unit feature** as the in_zone_data, the **Reporting unit ID field** as the zone_field, the intermediate **pwzm\_populationFP** as the in_value_raster, and 'Sum' as the statistics_type.
+		
+		1. Raster Population and Polygon Zone: this table is produced using a Zonal Statistics as Table operation with the intermediate **pifm\_\[Floodplain polygon feature\]\_Identity\#** as the in_zone_data, the **Reporting unit ID field** as the zone_field, the **Population raster** as the in_value_raster, and 'Sum' as the statistics_type.
+		
+		1. Polygon Population and Raster Zone: this table is produced using a Tabulate Intersection operation using **pifm\_\[Floodplain raster\]\_Identity\#** as the in_zone_features, **Reporting unit ID field** as the zone_field, **pifm\_\[Population polygon feature\]\_Work\#** as the in_class_features, **tmpClass** as the class-fields, and **Population field** as the sum_fields.
+		
+		1. Polygon Population and Polygon Zone: this table is produced using a Tabulate Intersection operation using **pifm\_\[Floodplain polygon feature\]\_Identity\#** as the in_zone_features, **Reporting unit ID field** as the zone_field, **pifm\_\[Population polygon feature\]\_Work\#** as the in_class_features, **tmpClass** as the class-fields, and **Population field** as the sum_fields.
 	  
 	  - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
 	  
@@ -132,25 +138,23 @@ PAAA (Park\_feature, {Dissolve\_parks}, Cost\_surface\_raster, Population\_raste
 
 | Parameter | Explanation | Data Type |
 | --- | --- | --- |
-| Park\_feature | The vector polygon dataset that defines the reporting units. | Feature Layer |  
-| Dissolve\_parks (Optional) | Specifies whether park units that overlap or share a boundary are dissolved into a single unit (i.e., there are no barriers to movement between units).<br><br> <ul> <li>false - Park boundaries will not be dissolved. Barriers to movement exist. This is the default.</li> <li>true - Park boundaries will be dissolved.</li> </ul> | Boolean |
-| Cost\_surface\_raster | The raster dataset representing ...<br><br> The input must be an integer raster layer. |   | Raster Layer |  
+| Reporting\_unit\_feature | The vector polygon dataset that defines the reporting units. | Feature Layer |  
+| Reporting\_unit\_ID\_field | The field in the Reporting unit feature layer that contains the unique ID for each reporting unit.<br><br> It may be an integer or a string data type. | Field |
 | Population\_raster\_or\_polygon\_feature | The raster or vector polygon dataset that contains population data. | Feature Layer or Raster Layer |  
 | Population\_field (Optional) | The field in the Population raster or polygon feature layer that contains population data.<br><br> The behavior of this parameter is dependent on the input for the Population or polygon feature:<br><br>  <ul> <li>The field selection dropdown is available when the input is a polygon feature.</li> <li>The field selection will default to 'Value' when the input is an integer grid.</li> <li>The field selection will be empty when the input is a non-integer grid.</li> </ul> | Field |  
-| Maximum\_travel\_distance | The maximum | Long |  
-| Expand\_area\_served |  | Long |  
-| Output_raster | The output accessibility and availability raster.<br><br> It is always a floating point raster. | Raster Dataset |  
-| Processing\_cell\_size (Optional) | The Processing cell size for the Output raster.<br><br> The default Processing cell size is the cell size of the input Cost surface raster. Optionally, the user may select a different cell size. | Analysis cell size |  
-| Snap\_raster (Optional) | The raster that the cell alignment of the Output raster will be aligned to.<br><br> The default Snap raster is the Cost surface raster. | Raster Layer |  
-| Select\_options | Tool options available to provide additional information:<br><br> <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output.</li> <li>Record Process Steps Taken During Metric Calculation - Saves a log file containing information on tool inputs, selections, and operations.</li> </ul> | Multiple Value |  
+| Zone_raster_or_vector_feature | The integer raster or vector dataset that defines the zone.<br><br>  <ul> <li>Integer Raster - raster where non-zero values define zone areas. Values of 0 represent areas outside of the zone.</li> <li>Vector Dataset - all polygon features are considered within the zone regardless of attributes.</li> </ul> | Feature Layer or Raster Layer |  
+| Buffer_distance | An additional distance around the zone vector features that population counts are returned for.<br><br> The value must be a positive integer.<br><br>  Buffers around raster zones are not permitted.  Enter a value of zero.<br><br> Buffers around polygon zones are not necessary. Enter a value of zero if no additional buffering is required.<br><br> If the distance linear units are not specified or are entered as Unknown, the linear unit of the input features' spatial reference is used. | Linear Unit |  
+| Group\_by\_zone (Optional) | Specifies whether population counts are returned for each unique intersection of reporting unit and one or more zone features.<br><br> <ul> <li>false – All input zone features are merged into a single feature. This can be considered as the population near or within *any* zone feature, but does not consider if there is population within multiple zones. This is the default.</li> <li>true – Population counts are returned for each unique intersection of reporting unit and one or more zone features. This can be considered as the population near or within *each* zone features. Because some areas can be in more than one overlapping zone the population counts for each zone can sum to more than the population for the reporting unit.</li> </ul> | Boolean |  
+| Zone\_ID\_field | The field in the Zone raster or vector feature layer that contains the unique ID for each zone. | Field |
+| Output\_table | The output reporting unit metrics table to be created.<br><br> It is recommended that the Output table be saved within a file geodatabase. | Table |   
+| Select\_options (Optional) | Tool options available to provide additional information:<br><br> <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output.</li> <li>Record Process Steps Taken During Metric Calculation - Saves a log file containing information on tool inputs, selections, and operations.</li> </ul> | Multiple Value |  
 
 
 ## Code Samples  
 
 Population Within Zone Metrics example 1 (Python window)
 
-
-
+This example returns a table with the population count in a reporting unit that is within 2000 meters of a daycare facility, the total population count within the reporting unit, and the percentage of the reporting unit's population that is in the 2000 meter buffer area. The options to retain the intermediate calculation products, and to record the process steps into a log file have also been selected.
 
 ```PYTHON
 
