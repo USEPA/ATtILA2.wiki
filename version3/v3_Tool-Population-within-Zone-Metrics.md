@@ -11,17 +11,21 @@ Counts for the total population in the reporting unit and within the zone are al
 
 ## Usage
 
-- This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit calculations to only selected reporting unit polygons is not supported in this release.
-
 - ***NOTE**: For the most accurate results and shortest processing times, it is highly recommended that all input layers be in the same spatial reference.*
 
+- ***NOTE**: It is highly recommended that the **Land cover grid** has an attribute table along with computed raster statistics before using it as an input to ATtILA. If the **Land cover grid** data source lacks these components, ATtILA will generate them automatically using the Build Raster Attribute Table tool and the Calculate Statistics tool using their default settings. This will alter the input data. If this is acceptable, no additional steps are necessary. If the default settings are not acceptable, it will be necessary for the user to build these components themselves before running the tool.*
+
 - ***NOTE**: Enabling the Parallel Processing Factor environment can improve computation time for several ATtILA tools, but we have detected, on rare occasions, doing so can lead to spurious results. As a precaution, ATtILA will disable the Parallel Processing Factor environment for this tool. We hope to return this choice to the user once the impact on operational speed and accuracy of swapping geoprocessing tools with their pairwise counterparts has been assessed.*
+
+- This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit calculations to only selected reporting unit polygons is not supported in this release.
+
+- This tool processes all zone features in the **Zone raster or vector feature** regardless of selections set. The ability to limit calculations to only selected features is not supported in this release.
 
 - The **Reporting unit feature** is a zone dataset.
 
   - A zone is defined as all areas in the input that have the same value. The areas do not have to be contiguous. The term "value" in this definition refers to the unique values in the **Reporting unit ID field**. Therefore, all polygons with the same reporting unit ID are treated as a single zone.
   
-  - When more than one polygon has the same reporting unit ID, the areas for each polygon are combined and metrics are reported as a single record in the **Output table**.
+  - When more than one polygon has the same reporting unit ID, the populations for each polygon are combined and metrics are reported as a single record in the **Output table**.
 
 - As the **Reporting unit feature** is a vector dataset, ArcGIS will perform a vector to raster conversion during processing.
   
@@ -41,9 +45,9 @@ Counts for the total population in the reporting unit and within the zone are al
   
   - When saving as a dBASE Table, include the .dbf extension in the **Output table** name. dBASE tables may not be saved in a file geodatabase.
   
-- When the optional **PER CAPITA** (square meters of land cover type per individual) selection is checked, the tool allows the user to select a **Population raster or polygon feature** and a corresponding **Population field**.  
+- When the optional **Group by zone** selection is checked, the tool allows the user to select a **Zone ID field**.  
 
-  - The **Population raster or polygon feature** will allow you to choose either a raster, or a polygon feature.
+  - The **Zone raster or vector feature** will allow you to choose either an integer raster, or a vector polygon, polyline, or point feature layer.
 
     - When choosing a raster, this tool assumes the grid cell value to be the population count for the grid cell.
 
@@ -59,7 +63,7 @@ Counts for the total population in the reporting unit and within the zone are al
 
   - **RU\_POP** - The population for the reporting unit.  
   
-  - **ZN\_POP\_C** - The population in a zone for the reporting unit.  
+  - **ZN\_POP\_C** - The population in a zone within the reporting unit.  
   
   - **ZN\_POP\_P** - The percentage of the reporting unit population in a zone.
 	  
@@ -69,7 +73,7 @@ Counts for the total population in the reporting unit and within the zone are al
   
     - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated:
     
-	  - **pwzm\_\[Zone raster or vector feature\]\_Buffer_\#** (vector) - **Zone raster or vector feature** buffered to the **Buffer distance**. The attribute table will contain fields from **Zone raster or vector feature**, the buffer distance (**BUFF_DIST**), and a field named, 'ORIG_FID'. This feature class is only produced when the **Zone raster or vector feature** is a vector feature.
+	  - **pwzm\_\[Zone raster or vector feature\]\_Buffer_\#** (vector) - **Zone raster or vector feature** buffered to the **Buffer distance**. The attribute table will contain fields from **Zone raster or vector feature**, the buffer distance (**BUFF_DIST**), and a field named, 'ORIG_FID'. This feature class is only produced when the **Zone raster or vector feature** is a vector feature and a **Buffer distance** greater than zero is specified.
 	
 	  - **pwzm\_populationCnt\#** (table) - A table with the population count within each reporting unit.
 	  
@@ -144,7 +148,7 @@ PAAA (Park\_feature, {Dissolve\_parks}, Cost\_surface\_raster, Population\_raste
 | Population\_field (Optional) | The field in the Population raster or polygon feature layer that contains population data.<br><br> The behavior of this parameter is dependent on the input for the Population or polygon feature:<br><br>  <ul> <li>The field selection dropdown is available when the input is a polygon feature.</li> <li>The field selection will default to 'Value' when the input is an integer grid.</li> <li>The field selection will be empty when the input is a non-integer grid.</li> </ul> | Field |  
 | Zone_raster_or_vector_feature | The integer raster or vector dataset that defines the zone.<br><br>  <ul> <li>Integer Raster - raster where non-zero values define zone areas. Values of 0 represent areas outside of the zone.</li> <li>Vector Dataset - all polygon features are considered within the zone regardless of attributes.</li> </ul> | Feature Layer or Raster Layer |  
 | Buffer_distance | An additional distance around the zone vector features that population counts are returned for.<br><br> A valid entry for this parameter is dependent on the input for the Zone raster or vector feature:<br><br>  <ul> <li>Buffers around raster zones are not permitted.  Enter a value of zero.</li> <li>Buffers around polygon zones are not necessary. Enter a value of zero if no additional buffering is required.</li> <li>A buffer around point or line features is required. Enter an integer value greater than zero.</li> </ul> <br>If the distance linear units are not specified or are entered as Unknown, the linear unit of the input features' spatial reference is used. | Linear Unit |  
-| Group\_by\_zone (Optional) | Specifies whether population counts are returned for each unique intersection of reporting unit and one or more zone features.<br><br> <ul> <li>false – All input zone features are merged into a single feature. This can be considered as the population near or within *any* zone feature, but does not consider if there is population within multiple zones. This is the default.</li> <li>true – Population counts are returned for each unique intersection of reporting unit and one or more zone features. This can be considered as the population near or within *each* zone features. Because some areas can be in more than one overlapping zone the population counts for each zone can sum to more than the population for the reporting unit.</li> </ul> | Boolean |  
+| Group\_by\_zone (Optional) | Specifies whether population counts are returned for each unique intersection of reporting unit and one or more zone features.<br><br> <ul> <li>false – All input zone features are merged into a single feature. This can be considered as the population near or within *any* zone feature, but does not consider if there is population within multiple zones. This is the default.</li> <li>true – Population counts are returned for each unique intersection of reporting unit and one or more zone features. This can be considered as the population near or within *each* zone features. Because some areas can be in more than one overlapping zone, the population counts for each zone can sum to more than the population for the reporting unit.</li> </ul> | Boolean |  
 | Zone\_ID\_field | The field in the Zone raster or vector feature layer that contains the unique ID for each zone. | Field |
 | Output\_table | The output reporting unit metrics table to be created.<br><br> It is recommended that the Output table be saved within a file geodatabase. | Table |   
 | Select\_options (Optional) | Tool options available to provide additional information:<br><br> <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output.</li> <li>Record Process Steps Taken During Metric Calculation - Saves a log file containing information on tool inputs, selections, and operations.</li> </ul> | Multiple Value |  

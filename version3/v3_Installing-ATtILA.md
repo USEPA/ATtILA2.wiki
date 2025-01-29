@@ -20,7 +20,6 @@ ATtILA requires ArcGIS Pro 2.9 or later and the Spatial Analyst extension. ATtIL
     ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaAddToolboxPro.png?raw=true> "Adding general toolbox")
 
 
-
 4. Navigate to ATtILA v{#}.tbx, select it and click OK.
 
     ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaOpenToolboxPro.png?raw=true> "Adding ATtILA Toolbox")

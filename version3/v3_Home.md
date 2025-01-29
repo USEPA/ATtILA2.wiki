@@ -25,7 +25,7 @@ https://ecomments.epa.gov/enviroatlas/
 
 ## Credits 
 
-Python code for ATtILA was written by Don Ebert (EPA), Michael Jackson (former EPA), Baohong Ji (former Woolpert), and Torrin Hultgren (GDIT), with special assistance from Ellen D'Amico (EPA), Doug Browning (former EPA Student Services Contractor), Allison Killea (former Student Services Contractor), and Jacob Tafrate (EPA ORISE Participant).
+Python code for ATtILA was written by Don Ebert (EPA), Michael Jackson (former EPA), Baohong Ji (former Woolpert), and Torrin Hultgren (GDIT), with special assistance from Ellen D'Amico (EPA), Doug Browning (former EPA Student Services Contractor), Allison Killea (former Student Services Contractor), and Jacob Tafrate (ORAU Student Services Contractor).
 
 David Gottlieb (former EPA Student Services Contractor) wrote the code for the Land Cover Coding Editor.
 

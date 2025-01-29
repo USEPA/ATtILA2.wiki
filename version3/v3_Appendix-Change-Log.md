@@ -8,7 +8,7 @@ Added a new utility, Create Walkability Cost Raster, that will generate a cost s
 
 Added a new utility, Select Zonal Statistics, that will calculate select zonal statistics within reporting unit polygons, creating an output table, and, optionally, a log file.
 
-Added a new utility, Process Roads for EnviroAtlas Analyses, that processes a street geodatabase to optionally produced the three road feature classes used in the EnviroAtlas community-based metrics: Walkable Roads, Roads for Intersection Density Analysis, and Busy Roads - Interstates, Arterials, and Connectors. Supported street geodatabases include ESRI StreetMap, NAVTEQ circa 2019, and NAVTEQ circa 2011.
+Added a new utility, Process Roads for EnviroAtlas Analyses, that processes a street geodatabase to optionally produced three road feature classes used in the EnviroAtlas community-based metrics: Walkable Roads, Roads for Intersection Density Analysis, and Busy Roads - Interstates, Arterials, and Connectors and one road feature class used in the Road Density metrics: All Roads. Supported street geodatabases include ESRI StreetMap, NAVTEQ circa 2019, and NAVTEQ circa 2011.
 
 Patch Metrics now calculates the median patch size.
 
@@ -17,6 +17,10 @@ Adjusted Patch Metrics in order to record higher numbers for output metrics.
 Cleaned up code. Removed unnecessary comments and/or old code.
 
 Changed default short field types to either double or long to allow larger numbers in count and sum type fields. Kept float default field type for percentage value fields.
+
+Added 'Launch editor' string parameter to the Create or Modify Land Cover Classification utility with the default setting of, 'Click Run to continue' to make it more clear to the user how to launch the LCC Editor.
+
+Placed checks in all tools that use a land cover grid to look for an attribute table and the presence of raster statistics for the land cover grid, and to automatically generate them if they are missing. This feature fixed an issue where the new release of NLCD rasters comes formatted as a tif files that lacks these components.
 
 Bug Fix. Needed to place a conditional operation in Patch Metrics to check for the existence of an ATtILA generated field index in the Reporting unit feature's attribute table before attempting to delete it. The index could sometimes persist between Patch Metrics runs. The temporary field index is used to speed up patch selections.
 
