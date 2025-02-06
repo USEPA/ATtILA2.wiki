@@ -19,7 +19,7 @@ For more information about these fields, please visit the individual tool page.
 | [Population Density Metrics](<v3_Tool-Population-Density-Metrics>) | AREAKM2 <br /> POPCNT <br /> POPCNT_T1 <br /> POPCNT_T2 <br /> POPDENS <br /> POPDENS_T1 <br /> POPDENS_T2 <br /> POPCHG | _T1 and _T2 are added if POPCHG is selected |
 | [Population in Floodplain Metrics](<v3_Tool-Population-In-Floodplain-Metrics>) | RU_POP <br /> FP_POP_C <br /> FP_POP_P |  |
 | [Population Land Cover Views](<v3_Tool-Population-Land-Cover-Views>) | RU_POP <br /> \[class Id\]\_PV_C <br /> \[class Id\]\_PV_P <br /> \[class Id\]\_MV_C <br /> \[class Id\]\_MV_P | agr_PV_C <br /> agr_PV_P |
-| [Population within Zone Metrics](<v3_Tool-Population-Within-Zones-Metrics>) | RU_POP <br /> FP_POP_C <br /> FP_POP_P |  |
+| [Population within Zone Metrics](<v3_Tool-Population-Within-Zone-Metrics>) | RU_POP <br /> FP_POP_C <br /> FP_POP_P |  |
 | [Riparian Land Cover Proportions](<v3_Tool-Riparian-Land-Cover-Proportions>) | r\[class Id\]\[buffer distance\] | ragr45 <br /> *--optional--* <br /> *ragr45_A* <br /> *rTOTA45* <br /> *rEFFA45* |
 | [Road Density Metrics](<v3_Tool-Road-Density-Metrics>) | AREAKM2 <br /> RDKM\[road class category\] <br /> RDDENS\[road class category\] <br /> XCNT\[road class category\] <br /> STXRD\[road class category\] <br /> RNS\[buffer distance\]\[road class category\] | RDKM <br /> *--optional--* <br /> *RDKMClass1* <br /> *RDKMClass2* <br /> *RNS100Class2* |
 | [Sample Point Land Cover Proportions](<v3_Tool-Sample-Point-Land-Cover-Proportions>) | s\[class Id\]\[buffer distance\] | sagr500 <br /> *--optional--* <br /> *sagr500_A* <br /> *sTOTA500* <br /> *sEFFA200* |
