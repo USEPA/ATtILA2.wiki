@@ -205,7 +205,7 @@ There are no access and use limitations for this item.
 ***
 
 [Page Top]: #create-walkability-cost-raster
-[Previous]: <v3_Utility-Create-or-Modify-Land-Cover-Classification>
-[Next]: <v3_Utility-Identify-Overlapping-Polygons>
+[Previous]: <Utility-Create-or-Modify-Land-Cover-Classification>
+[Next]: <Utility-Identify-Overlapping-Polygons>
 
 

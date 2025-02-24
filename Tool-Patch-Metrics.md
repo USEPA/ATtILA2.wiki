@@ -1,8 +1,10 @@
 # Patch Metrics
 
+Available with Spatial Analyst license.
+
 ## Summary
 
-Calculates the number of patches (NUM), largest patch size (LRG), average patch size (AVG), the number of patches per square kilometer (DENS), and proportion of largest patch area to total patch area (PLGP) within each reporting unit for selected land cover classes and creates an output table. Minimum patch size and maximum patch separation are provided by the user. 
+Calculates the number of patches (NUM), largest patch size (LRG), average patch size (AVG), median patch size (MDN), the number of patches per square kilometer (DENS), and proportion of largest patch area to total patch area (PLGP) within each reporting unit for selected land cover classes and creates an output table. Minimum patch size and maximum patch separation are provided by the user. 
 
 Optionally, Mean Distance to Closest Patch (MDCP) within each reporting unit for selected land cover classes may also be calculated.
 
@@ -14,6 +16,8 @@ Optionally, Mean Distance to Closest Patch (MDCP) within each reporting unit for
 - ***NOTE**: This tool is resource-intensive in terms of both processing time and disk space. Processing time varies depending on the extent and resolution of the input **Land cover grid**, the number of reporting units, and the number of classes selected for processing. To minimize processing time, consider creating a new **Reporting unit feature** layer that does not include unwanted reporting units. Also select only the land cover classes in the **Report metrics for these classes** parameter that are important for analysis. This tool creates multiple interim rasters and other data layers during processing which may consume considerable disk space in the Scratch Workspace. If the Scratch Workspace resides on a disk with limited disk space, the tool may fail during processing. To prevent this, consider changing the Scratch Workspace in Environments \> Workspace \> Scratch Workspace to a location with sufficient available disk space, or free up disk space on the disk in which the current Scratch Workspace resides to accommodate the interim datasets.*  
 
 - ***NOTE**: For the most accurate results and shortest processing times, it is highly recommended that all input layers be in the same spatial reference.*
+
+- ***NOTE**: It is highly recommended that the **Land cover grid** has an attribute table along with computed raster statistics before using it as an input to ATtILA. If the **Land cover grid** data source lacks these components, ATtILA will generate them automatically using the Build Raster Attribute Table tool and the Calculate Statistics tool using their default settings. This will alter the input data. If this is acceptable, no additional steps are necessary. If the default settings are not acceptable, it will be necessary for the user to build these components themselves before running the tool.*
 
 - ***NOTE**: Enabling the Parallel Processing Factor environment can improve computation time for several ATtILA tools, but we have detected, on rare occasions, doing so can lead to spurious results. As a precaution, ATtILA will disable the Parallel Processing Factor environment for this tool. We hope to return this choice to the user once the impact on operational speed and accuracy of swapping geoprocessing tools with their pairwise counterparts has been assessed.*
 
@@ -65,6 +69,8 @@ Optionally, Mean Distance to Closest Patch (MDCP) within each reporting unit for
 	
     - **\[class Id\]\_AVG** - The average size in squared map units of all of the selected class patches within the reporting unit (e.g. "shb\_AVG" is the name of the field for the average patch metric for the NLCD "Shrubland" class).  
 	
+	- **\[class Id\]\_MDN** - The median size in squared map units of all of the selected class patches within the reporting unit (e.g. "for\_MDN" is the name of the field for the median patch metric for the NLCD "Forest" class).
+	
     - **\[class Id\]\_DENS** - The density of the selected class patches within the reporting unit given as the number of patches per square kilometer (e.g. "wtl\_DENS" is the name of the field for the patch density metric for the NLCD "All wetland" class).   
 	
     - ***NOTE**: Output field names can be altered by editing the **Land cover classification file** with the [Land Cover Classification Editor](<Editor>) (Refer to [Classes Element](<LCC-XML-Document-Classes-Element>) in [ATtILA's LCC XML Document](<LCC-XML-Document>) for general information, or the individual **Land cover classification file** for details).*
@@ -79,7 +85,7 @@ Optionally, Mean Distance to Closest Patch (MDCP) within each reporting unit for
 	
     - ***NOTE**: The **\[class Id\]\_MDCP** field will populated with a value of -9999 when no patches of \[class Id\] are located in the reporting unit.*  
   
-- In **Additional Options**, the user may elect to 'Add Quality Assurance Fields', and/or 'Retain Intermediate Layers Generated During Metric Processing'.  
+- In **Additional Options**, the user may elect to 'Add Quality Assurance Fields', 'Retain Intermediate Layers Generated During Metric Processing', and/or 'Record Process Steps Taken During Metric Calculation'.  
 
   - Add Quality Assurance Fields
   
@@ -127,6 +133,22 @@ Optionally, Mean Distance to Closest Patch (MDCP) within each reporting unit for
 	  
 	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.*
 
+  - Record Process Steps Taken During Metric Calculation
+  
+    - Choosing **LOGFILE** will generate a text file containing information on system setup, tool inputs, parameter selections, script operations, and any encountered error or warning messages.
+	
+	- Log files will be named, **[Output table]\_[date\_time].txt**, with the date represented as YYYYMMDD and time as hh\_mm\_ss.
+
+    - Where the log file is saved is dependent on the Current Workspace environment setting:
+	
+	  - When the Current Workspace is a geodatabase, the log file will be located in the folder that contains that workspace.
+	  
+	  - When the Current Workspace is a folder, the log file will be located in that folder.
+	  
+	  - ***NOTE**: In ArcGIS Pro, the default value for the Current Workspace environments is the project default geodatabase.*
+	
+	  - ***NOTE**: ATtILA will report the name and location of the log file in the Tool Details' Messages section.*	
+
 
 ## Syntax
 
@@ -146,54 +168,60 @@ PM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, Lan
 | MDCP (Optional) | Specifies whether the mean distance to closest patch (MDCP) metric will be included in the output table.<br><br> <ul> <li>false - MDCP metric will not be included. This is the default</li> <li>true - MDCP metric will be included.</li> </ul> | Boolean |
 | Processing\_cell\_size (Optional) | The Processing cell size for the zonal operation.<br><br> The default Processing cell size is the cell size of the input raster land cover data. Optionally, the user may select a different cell size. | Analysis cell size |
 | Snap\_raster (Optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing.<br><br> The default Snap raster is the Land cover grid. | Raster Layer |  
-| Select\_options | Two tool options are available to provide additional information:<br><br> <ul> <li>Add Quality Assurance Fields - Adds area fields to the Output table to facilitate quality assurance checking.</li> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |  
+| Select\_options | Tool options available to provide additional information:<br><br> <ul> <li>Add Quality Assurance Fields - Adds area fields to the Output table to facilitate quality assurance checking.</li> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output.</li> <li>Record Process Steps Taken During Metric Calculation - Saves a log file containing information on tool inputs, selections, and operations.</li> </ul> | Multiple Value |  
 | Reduce\_land\_cover\_grid\_to\_smallest\_recommended\_size (Optional) | Specifies whether the Land cover grid extent will be clipped to that of the Reporting unit feature layer during processing.<br><br> <ul> <li>false - The Land cover grid will not be clipped. This is the default.</li> <li>true - The Land cover grid will be clipped. This option may save processing time if the Land cover grid extent is larger than the extent of the Reporting unit feature layer.</li> </ul> | Boolean |  
 
 
 ## Code Samples  
 
-Patch Metrics Views example 1 (Python window)
+Patch Metrics example 1 (Python window)
 
-This example creates a table with the number of patches (NUM), largest patch size (LRG), average patch size (AVG), the number of patches per square kilometer (DENS), and proportion of largest patch area to total patch area (PLGP) within each reporting unit for the forest land cover class as defined in the 'NLCD LAND' land cover classification file. Patches needed to be clumps of four or more connected cells, but adjacent patches would be considered connected if they were within the maximum patch separation distance. The option to include the quality assurance fields and to retain the intermediate calculation files was selected.
+This example creates a table with the number of patches (NUM), largest patch size (LRG), average patch size (AVG), the number of patches per square kilometer (DENS), and proportion of largest patch area to total patch area (PLGP) within each reporting unit for the forest land cover class as defined in the 'NLCD LAND' land cover classification file. Patches needed to be clumps of four or more connected cells, but adjacent patches would be considered connected if they were within the maximum patch separation distance. The options to retain the intermediate calculation products, to record the process steps into a log file, and to generate the quality assurance fields have also been selected.
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
+
+***NOTE**: By running scripts which launch an ATtILA tool via 'metric.run' within ArcGIS Pro's Python Window, all geoprocessing functions run by that tool can be viewed in the History Pane.*
 
 ```PYTHON
 
 import arcpy
 from arcpy.sa import *
-arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 from ATtILA2 import metric
 
-Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+toolPath = "D:\\Destination Folder\\ToolboxSource\\ATtILA2\\scripts\\PatchMetrics_ArcGIS.py"
+Reporting_unit_feature = "D:\\pyexamples\\data.gdb\\Watersheds"
 Reporting_unit_ID_field = "HUC_12"
-Land_cover_grid = r"D:\pyexamples\data.gdb\NLCD_2016"
+Land_cover_grid = "D:\\pyexamples\\data.gdb\\NLCD_2016"
 Land_cover_classification_scheme = "NLCD LAND"
-Land_cover_classification_file = r"D:\Destination Folder\ToolboxSource\LandCoverClassifications\NLCD LAND.xml"
-Report_metrics_for_these_classes = "'for  -  [for_PLGP]  Forest'"
-Minimum_Patch_Size = "4"
-Maximum_Separation = "2"
-Output_table = r"D:\pyexamples\results.gdb\Watersheds_PM"
+Land_cover_classification_file = "D:\\Destination Folder\\ToolboxSource\\LandCoverClassifications\\NLCD LAND.xml"
+Report_metrics_for_these_classes = "for  -  [for_PLGP]  Forest"
+Minimum_patch_size = "4"
+Maximum_separation = "2"
+Output_table = "D:\\pyexamples\\results.gdb\\Watersheds_PM"
 MDCP = "true"
 Processing_cell_size = "30"
-Snap_raster = r"D:\pyexamples\data.gdb\NLCD_2016"
-Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'QAFIELDS  -  Add Quality Assurance Fields'"
-Reduce_land_cover_grid_to_smallest_recommended_size = "false"
+Snap_raster = "D:\\pyexamples\\data.gdb\\NLCD_2016"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'LOGFILE  -  Record Process Steps Taken During Metric Calculation';'QAFIELDS  -  Add Quality Assurance Fields'"
+Reduce_land_cover_grid_to_smallest_recommended_size = "" 
 
-metric.runPatchMetrics(Reporting_unit_feature,
+metric.runPatchMetrics(
+                       toolPath,
+                       Reporting_unit_feature,
                        Reporting_unit_ID_field,
                        Land_cover_grid,
                        Land_cover_classification_scheme,
                        Land_cover_classification_file,
                        Report_metrics_for_these_classes,
-                       Minimum_Patch_Size,
-                       Maximum_Separation,
+                       Minimum_patch_size,
+                       Maximum_separation,
                        Output_table,
                        MDCP,
                        Processing_cell_size,
                        Snap_raster,
                        Select_options,
-                       Reduce_land_cover_grid_to_smallest_recommended_size)
+                       Reduce_land_cover_grid_to_smallest_recommended_size
+                       )
 
 ```
 
@@ -203,35 +231,39 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
+Started: YYYY-MM-DD hh:mm:ss Setting up initial environment variables
 Intermediates are stored in this directory: workspace path
-Time: yyyy-mm-dd hh:mm:ss Creating output table
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
-Intermediates are stored in this directory: D:\pyexamples\results.gdb
-Time: yyyy-mm-dd hh:mm:ss Creating Patch Grid for Class:for
-Time: yyyy-mm-dd hh:mm:ss Reclassing land cover to Class:for = 3, Other = 0, and Excluded = -9999...
-Time: yyyy-mm-dd hh:mm:ss Connecting clusters of Class:for within maximum separation distance...
-Time: yyyy-mm-dd hh:mm:ss Assigning unique numbers to each unconnected cluster of Class:for...
-Time: yyyy-mm-dd hh:mm:ss Eliminating clusters below minimum patch size...
-Time: yyyy-mm-dd hh:mm:ss Patch Grid Completed for Class:for
-Time: yyyy-mm-dd hh:mm:ss Calculating Patch Numbers by Reporting Unit for Class:for
-1 out of 4 loops, 25.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-2 out of 4 loops, 50.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-3 out of 4 loops, 75.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-4 out of 4 loops, 100.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-Time: yyyy-mm-dd hh:mm:ss Patch analysis has been run for Class:for
-Time: yyyy-mm-dd hh:mm:ss Calculating MDCP for Class:for
-Time: yyyy-mm-dd hh:mm:ss Converting raster patches to polygons...
-Time: yyyy-mm-dd hh:mm:ss Dissolving patch polygons by value field...
-Time: yyyy-mm-dd hh:mm:ss Converting raster patch cells to centroid points...
-Time: yyyy-mm-dd hh:mm:ss Analyzing MDCP by reporting unit...
-1 out of 4 loops, 25.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-2 out of 4 loops, 50.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-3 out of 4 loops, 75.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-4 out of 4 loops, 100.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
-Time: yyyy-mm-dd hh:mm:ss MDCP analysis has been run for Class:for
-Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+[YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Watersheds_PM
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
+Intermediates are stored in this directory: workspace path
+[YYYY-MM-DD hh:mm:ss] Creating Patch Grid for Class:for
+[YYYY-MM-DD hh:mm:ss] Reclassing land cover to Class:for = 3, Other = 0, and Excluded = -9999...
+[YYYY-MM-DD hh:mm:ss] Connecting clusters of Class:for within maximum separation distance...
+[YYYY-MM-DD hh:mm:ss] Assigning unique numbers to each unconnected cluster of Class:for...
+[YYYY-MM-DD hh:mm:ss] Eliminating clusters below minimum patch size...
+[YYYY-MM-DD hh:mm:ss] Patch Grid Completed for Class:for
+[YYYY-MM-DD hh:mm:ss] Calculating Patch Numbers by Reporting Unit for Class:for
+1 out of 4 loops, 25.0% complete, 0:00:05 elapsed, est. 0:00:15 remaining, average time per loop: 0:00:05
+2 out of 4 loops, 50.0% complete, 0:00:10 elapsed, est. 0:00:10 remaining, average time per loop: 0:00:05
+3 out of 4 loops, 75.0% complete, 0:00:15 elapsed, est. 0:00:05 remaining, average time per loop: 0:00:05
+4 out of 4 loops, 100.0% complete, 0:00:20 elapsed, est. 0:00:00 remaining, average time per loop: 0:00:05
+[YYYY-MM-DD hh:mm:ss] Patch analysis has been run for Class:for
+[YYYY-MM-DD hh:mm:ss] Calculating MDCP for Class:for
+[YYYY-MM-DD hh:mm:ss] Converting raster patches to polygons...
+[YYYY-MM-DD hh:mm:ss] Dissolving patch polygons by value field...
+[YYYY-MM-DD hh:mm:ss] Converting raster patch cells to centroid points...
+[YYYY-MM-DD hh:mm:ss] Analyzing MDCP by reporting unit...
+1 out of 4 loops, 25.0% complete, 0:00:05 elapsed, est. 0:00:15 remaining, average time per loop: 0:00:05
+2 out of 4 loops, 50.0% complete, 0:00:10 elapsed, est. 0:00:10 remaining, average time per loop: 0:00:05
+3 out of 4 loops, 75.0% complete, 0:00:16 elapsed, est. 0:00:05 remaining, average time per loop: 0:00:05
+4 out of 4 loops, 100.0% complete, 0:00:21 elapsed, est. 0:00:00 remaining, average time per loop: 0:00:05
+[YYYY-MM-DD hh:mm:ss] MDCP analysis has been run for Class:for
+Summarizing the ATtILA metric output table to log file
+Summary complete
+Log file closed
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

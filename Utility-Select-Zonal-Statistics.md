@@ -108,6 +108,6 @@ There are no access and use limitations for this item.
 ***
 
 [Page Top]: #select-zonal-statistics
-[Previous]: <v3_Utility-Process-Roads-for-EnviroAtlas-Analyses>
-[Next]: <v3_Land-Cover-Classification>
+[Previous]: <Utility-Process-Roads-for-EnviroAtlas-Analyses>
+[Next]: <Land-Cover-Classification>
  

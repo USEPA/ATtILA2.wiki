@@ -235,7 +235,7 @@ There are no access and use limitations for this item.
 ***
 
 [Page Top]: #population-within-zone-metrics
-[Previous]: <v3_Tool-Population-Land-Cover-Views>
-[Next]: <v3_Tool-Road-Density-Metrics>
+[Previous]: <Tool-Population-Land-Cover-Views>
+[Next]: <Tool-Road-Density-Metrics>
 
 

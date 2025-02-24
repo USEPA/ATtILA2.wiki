@@ -1,5 +1,7 @@
 # Population Land Cover Views  
 
+Available with Spatial Analyst license.
+
 ## Summary  
 
 Estimates the percentage of the population in each reporting unit that have potential views of selected land cover classes within a given distance from their location and creates an output table. A land cover class is visible if it is found within the neighborhood defined by the View radius and in a group of cells larger than or equal to the Minimum visible patch size. The Minimum visible patch size and View radius are provided by the user. The neighborhood is circular in shape.  
@@ -11,6 +13,8 @@ Additional fields for total population count within the reporting unit, the tota
 - This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit calculations to only selected reporting unit polygons is not supported in this release.
 
 - ***NOTE**: For the most accurate results and shortest processing times, it is highly recommended that all input layers be in the same spatial reference.*
+
+- ***NOTE**: It is highly recommended that the **Land cover grid** has an attribute table along with computed raster statistics before using it as an input to ATtILA. If the **Land cover grid** data source lacks these components, ATtILA will generate them automatically using the Build Raster Attribute Table tool and the Calculate Statistics tool using their default settings. This will alter the input data. If this is acceptable, no additional steps are necessary. If the default settings are not acceptable, it will be necessary for the user to build these components themselves before running the tool.*
 
 - ***NOTE**: Enabling the Parallel Processing Factor environment can improve computation time for several ATtILA tools, but we have detected, on rare occasions, doing so can lead to spurious results. As a precaution, ATtILA will disable the Parallel Processing Factor environment for this tool. We hope to return this choice to the user once the impact on operational speed and accuracy of swapping geoprocessing tools with their pairwise counterparts has been assessed.*
 
@@ -62,7 +66,7 @@ Additional fields for total population count within the reporting unit, the tota
 	
   - ***NOTE**: Only the **\[class Id\]\_PV\_C** field name is presented in the **Report metrics for these classes**.* 
 
-- In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing'.
+- In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing', and/or 'Record Process Steps Taken During Metric Calculation'.
 
   - Retain Intermediate Layers Generated During Metric Calculation
   
@@ -91,6 +95,22 @@ Additional fields for total population count within the reporting unit, the tota
 	  - When the **Output table** is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
 	  
 	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.* 
+
+  - Record Process Steps Taken During Metric Calculation
+  
+    - Choosing **LOGFILE** will generate a text file containing information on system setup, tool inputs, parameter selections, script operations, and any encountered error or warning messages.
+	
+	- Log files will be named, **[Output table]\_[date\_time].txt**, with the date represented as YYYYMMDD and time as hh\_mm\_ss.
+
+    - Where the log file is saved is dependent on the Current Workspace environment setting:
+	
+	  - When the Current Workspace is a geodatabase, the log file will be located in the folder that contains that workspace.
+	  
+	  - When the Current Workspace is a folder, the log file will be located in that folder.
+	  
+	  - ***NOTE**: In ArcGIS Pro, the default value for the Current Workspace environments is the project default geodatabase.*
+	
+	  - ***NOTE**: ATtILA will report the name and location of the log file in the Tool Details' Messages section.*	
   
 
 ## Syntax  
@@ -109,39 +129,44 @@ PLCV (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 | Minimum\_visible\_patch\_size | The minimum patch size, measured in number of grid cells, necessary to be considered a visible patch.<br><br> Connectivity is defined within the immediate eight-cell neighborhood. Cells of the same class to the right, left, above, below, or diagonal to each other are considered as part of the same patch.<br><br> The input must be an integer value. | Long |  
 | Population\_raster | The raster dataset that contains population data.<br><br> The grid input can be either an integer or floating-point raster layer. | Raster Layer |  
 | Output\_table | The output reporting unit metrics table to be created.<br><br> It is recommended that the Output table be saved within a file geodatabase. | Table |  
-| Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li> </ul> | Multiple Value |  
+| Select\_options (Optional) | Tool options available to provide additional information:<br><br> <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output.</li> <li>Record Process Steps Taken During Metric Calculation - Saves a log file containing information on tool inputs, selections, and operations.</li> </ul> | Multiple Value |  
 
 
 ## Code Samples  
 
 Population Land Cover Views example 1 (Python window)
 
-This example returns a table with the percentage of the population in each reporting unit that have potential views of forest land cover within 50 meters from their location. The forest class is visible if it is in a group of cells larger than or equal to one cell.  Additional fields for total population count within the reporting unit, the total population count in the reporting unit with potential views, the total population count in the reporting unit without potential views, and the percentage of the total population in the reporting unit without potential views are also output.
+This example returns a table with the percentage of the population in each reporting unit that have potential views of forest land cover within 50 meters from their location. The forest class is visible if it is in a group of cells larger than or equal to one cell.  Additional fields for total population count within the reporting unit, the total population count in the reporting unit with potential views, the total population count in the reporting unit without potential views, and the percentage of the total population in the reporting unit without potential views are also output. The options to retain the intermediate calculation products, and to record the process steps into a log file have also been selected.
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
+
+***NOTE**: By running scripts which launch an ATtILA tool via 'metric.run' within ArcGIS Pro's Python Window, all geoprocessing functions run by that tool can be viewed in the History Pane.*
 
 ```PYTHON
 
 import arcpy
 from arcpy.sa import *
-arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 from ATtILA2 import metric
 
-Reporting_unit_feature = r"D:\pyexamples\data.gdb\Blockgroups"
+toolPath = "D:\\Destination Folder\\ToolboxSource\\ATtILA2\\scripts\\PopulationLandCoverViews_ArcGIS.py"
+Reporting_unit_feature = "D:\\pyexamples\\data.gdb\\Blockgroups"
 Reporting_unit_ID_field = "bgrp"
-Land_cover_grid = r"D:\pyexamples\data.gdb\MULC_2017"
+Land_cover_grid = "D:\\pyexamples\\data.gdb\\MULC_2017"
 Land_cover_classification_scheme = "MULC Blended Levels ALL"
-Land_cover_classification_file = r"D:\Destination Folder\ToolboxSource\LandCoverClassifications\MULC Blended Levels ALL.xml"
-Report_metrics_for_these_classes = "'for  -  [for_PV_C]  Trees/Forest, and Woody Wetlands'"
+Land_cover_classification_file = "D:\\Destination Folder\\ToolboxSource\\LandCoverClassifications\\MULC Blended Levels ALL.xml"
+Report_metrics_for_these_classes = "for  -  [for_PV_C]  Trees/Forest, and Woody Wetlands"
 View_radius = "50"
 Minimum_visible_patch_size = "1"
-Population_raster = r"D:\pyexamples\data.gdb\DASY_Population"
-Output_table = r"D:\pyexamples\results.gdb\Blockgroup_PLCV"
+Population_raster = "D:\\pyexamples\\data.gdb\\DASY_Population"
+Output_table = "D:\\pyexamples\\results.gdb\\Blockgroups_PLCV"
 Processing_cell_size = "1"
-Snap_raster = r"D:\pyexamples\data.gdb\MULC_2017"
-Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation'"
+Snap_raster = "D:\\pyexamples\\data.gdb\\MULC_2017"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'LOGFILE  -  Record Process Steps Taken During Metric Calculation'" 
 
-metric.runPopulationLandCoverViews(Reporting_unit_feature,
+metric.runPopulationLandCoverViews(
+                                   toolPath,
+                                   Reporting_unit_feature,
                                    Reporting_unit_ID_field,
                                    Land_cover_grid,
                                    Land_cover_classification_scheme,
@@ -153,7 +178,8 @@ metric.runPopulationLandCoverViews(Reporting_unit_feature,
                                    Output_table,
                                    Processing_cell_size,
                                    Snap_raster,
-                                   Select_options)
+                                   Select_options
+                                   )
 
 ```
 
@@ -163,24 +189,30 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-Time: yyyy-mm-dd hh:mm:ss Calculating population within each reporting unit
-Time: yyyy-mm-dd hh:mm:ss Reclassifying selected land cover class, FOR, to 1. All other values = 0...
-Time: yyyy-mm-dd hh:mm:ss Save intermediate grid complete: plcv_FOR_ViewPatch_0
-Time: yyyy-mm-dd hh:mm:ss Performing focal SUM on patches of FOR using 50 cell radius neighborhood...
-Time: yyyy-mm-dd hh:mm:ss Reclassifying focal SUM results into a single-value raster where 1 = potential view area...
-Time: yyyy-mm-dd hh:mm:ss Save intermediate grid complete: plcv_FOR_ViewArea_0
-Time: yyyy-mm-dd hh:mm:ss Converting view raster to a polygon feature
-Setting geoprocessing environmental parameters for snap raster and cell size to match population raster
-Time: yyyy-mm-dd hh:mm:ss Extracting population pixels within the potential view area...
-Time: yyyy-mm-dd hh:mm:ss Save intermediate grid complete: plcv_FOR_ViewPopulation_0
-Time: yyyy-mm-dd hh:mm:ss Calculating population within minimal-view areas for each reporting unit
-Restoring snap raster geoprocessing environmental parameter to original setting
-Restoring cell size geoprocessing environmental parameter to original setting
-Time: yyyy-mm-dd hh:mm:ss Calculation complete
-Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+[YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Blockgroups_PLCV
+[YYYY-MM-DD hh:mm:ss] Calculating population within each reporting unit
+[YYYY-MM-DD hh:mm:ss] Reclassifying selected FOR land cover class to 1. All other values = 0...
+[YYYY-MM-DD hh:mm:ss] Performing focal SUM on patches of FOR using 50 cell radius neighborhood...
+[YYYY-MM-DD hh:mm:ss] Reclassifying focal SUM results into a single-value raster where 1 = potential view area...
+[YYYY-MM-DD hh:mm:ss] Save intermediate grid complete: plcv_FOR_ViewPatch_1
+[YYYY-MM-DD hh:mm:ss] Save intermediate grid complete: plcv_FOR_ViewArea_1
+[YYYY-MM-DD hh:mm:ss] Converting view raster to a polygon feature
+[YYYY-MM-DD hh:mm:ss] Setting geoprocessing environmental parameters for snap raster and cell size to match DASY_Population_Fresno
+[YYYY-MM-DD hh:mm:ss] Extracting population pixels within the potential view area...
+[YYYY-MM-DD hh:mm:ss] Save intermediate grid complete: plcv_FOR_ViewPopulation_0
+[YYYY-MM-DD hh:mm:ss] Calculating population within minimal-view areas for each reporting unit
+[YYYY-MM-DD hh:mm:ss] Restoring snap raster geoprocessing environmental parameter to MULC_2017
+[YYYY-MM-DD hh:mm:ss] Restoring cell size geoprocessing environmental parameter to 1
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+[YYYY-MM-DD hh:mm:ss] Calculation complete
+Summarizing the ATtILA metric output table to log file
+Summary complete
+Log file closed
 
 ```
 
@@ -200,10 +232,10 @@ There are no credits for this item.
 There are no access and use limitations for this item.
 
 ***
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Population in Floodplain Metrics][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Road Density Metrics][Next]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Population in Floodplain Metrics][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Population within Zone Metrics][Next]
 ***
 
 [Page Top]: #population-land-cover-views
 [Previous]: <Tool-Population-In-Floodplain-Metrics>
-[Next]: <Tool-Road-Density-Metrics>  
+[Next]: <Tool-Population-Within-Zone-Metrics>  
   

@@ -1,5 +1,7 @@
 # Land Cover Coefficient Calculator
 
+Available with Spatial Analyst license.
+
 ## Summary
 
 Calculates metrics based on coefficient values (multipliers) associated with specific land cover classes within each reporting unit polygon and creates an output table.
@@ -14,6 +16,8 @@ In this version of ATtILA, this tool produces three metrics: percent impervious 
 - This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit calculations to only selected reporting unit polygons is not supported in this release.  
 
 - ***NOTE**: For the most accurate results and shortest processing times, it is highly recommended that all input layers be in the same spatial reference.*
+
+- ***NOTE**: It is highly recommended that the **Land cover grid** has an attribute table along with computed raster statistics before using it as an input to ATtILA. If the **Land cover grid** data source lacks these components, ATtILA will generate them automatically using the Build Raster Attribute Table tool and the Calculate Statistics tool using their default settings. This will alter the input data. If this is acceptable, no additional steps are necessary. If the default settings are not acceptable, it will be necessary for the user to build these components themselves before running the tool.*
 
 - ***NOTE**: Enabling the Parallel Processing Factor environment can improve computation time for several ATtILA tools, but we have detected, on rare occasions, doing so can lead to spurious results. As a precaution, ATtILA will disable the Parallel Processing Factor environment for this tool. We hope to return this choice to the user once the impact on operational speed and accuracy of swapping geoprocessing tools with their pairwise counterparts has been assessed.* 
 
@@ -83,7 +87,7 @@ In this version of ATtILA, this tool produces three metrics: percent impervious 
 
   - ***NOTE**: The output field name for each coefficient is shown as the second item next to the coefficient's check box in **Report metrics for these coefficients**.*
 
-- In **Additional Options**, the user may elect to 'Add Quality Assurance Fields', and/or 'Retain Intermediate Layers Generated During Metric Processing'.  
+- In **Additional Options**, the user may elect to 'Add Quality Assurance Fields', 'Retain Intermediate Layers Generated During Metric Processing', and/or 'Record Process Steps Taken During Metric Calculation'.  
 
   - Add Quality Assurance Fields
   
@@ -109,6 +113,22 @@ In this version of ATtILA, this tool produces three metrics: percent impervious 
 	  
 	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.*
 
+  - Record Process Steps Taken During Metric Calculation
+  
+    - Choosing **LOGFILE** will generate a text file containing information on system setup, tool inputs, parameter selections, script operations, and any encountered error or warning messages.
+	
+	- Log files will be named, **[Output table]\_[date\_time].txt**, with the date represented as YYYYMMDD and time as hh\_mm\_ss.
+
+    - Where the log file is saved is dependent on the Current Workspace environment setting:
+	
+	  - When the Current Workspace is a geodatabase, the log file will be located in the folder that contains that workspace.
+	  
+	  - When the Current Workspace is a folder, the log file will be located in that folder.
+	  
+	  - ***NOTE**: In ArcGIS Pro, the default value for the Current Workspace environments is the project default geodatabase.*
+	
+	  - ***NOTE**: ATtILA will report the name and location of the log file in the Tool Details' Messages section.*	
+
 
 ## Syntax
 
@@ -125,45 +145,51 @@ LCCC (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 | Output\_table | The output reporting unit metrics table to be created.<br><br> It is recommended that the Output table be saved within a file geodatabase. | Table |
 | Processing\_cell\_size (Optional) | The Processing cell size for the zonal operation.<br><br> The default Processing cell size is the cell size of the input raster land cover data. Optionally, the user may select a different cell size. | Analysis cell size |
 | Snap\_raster (Optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing.<br><br> The default Snap raster is the Land cover grid. | Raster Layer |  
-| Select\_options | Two tool options are available to provide additional information:<br><br> <ul> <li>Add Quality Assurance Fields - Adds area fields to the Output table to facilitate quality assurance checking.</li> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |     
+| Select\_options | Tool options available to provide additional information:<br><br> <ul> <li>Add Quality Assurance Fields - Adds area fields to the Output table to facilitate quality assurance checking.</li> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output.</li> <li>Record Process Steps Taken During Metric Calculation - Saves a log file containing information on tool inputs, selections, and operations.</li> </ul> | Multiple Value |     
 
 
 ## Code Samples  
 
 Land Cover Coefficient Calculator example 1 (Python window)
 
-This example returns a table with an estimate of the amount of nitrogen output (stream loading) in kilograms per hectare per year and an estimate of the percent impervious area for each reporting unit zone. The options to retain the intermediate calculation products, and to generate the quality assurance fields have also been selected.
+This example returns a table with an estimate of the amount of nitrogen output (stream loading) in kilograms per hectare per year and an estimate of the percent impervious area for each reporting unit zone. The options to retain the intermediate calculation products, to record the process steps into a log file, and to generate the quality assurance fields have also been selected.
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
+
+***NOTE**: By running scripts which launch an ATtILA tool via 'metric.run' within ArcGIS Pro's Python Window, all geoprocessing functions run by that tool can be viewed in the History Pane.*
 
 ```PYTHON
 
 import arcpy
 from arcpy.sa import *
-arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 from ATtILA2 import metric
 
-Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+toolPath = "D:\\Destination Folder\\ToolboxSource\\ATtILA2\\scripts\\LandCoverCoefficientCalculator_ArcGIS.py"
+Reporting_unit_feature = "D:\\pyexamples\\data.gdb\\Watersheds"
 Reporting_unit_ID_field = "HUC_12"
-Land_cover_grid = r"D:\pyexamples\data.gdb\NLCD_2016"
-Land_cover_classification_scheme = "NLCD ALL" 
-Land_cover_classification_file = r"D:\Destination Folder\ToolboxSource\LandCoverClassifications\NLCD LAND.xml"
-Report_metrics_for_these_coefficients = "'IMPERVIOUS  -  [PCTIA]  Percent Cover Total Impervious Area';'NITROGEN  -  [N_Load]  Estimated Nitrogen Loading Based on Land Cover'"
-Output_table = r"D:\pyexamples\results.gdb\Watersheds_LCCC"
+Land_cover_grid = "D:\\pyexamples\\data.gdb\\NLCD_2016"
+Land_cover_classification_scheme = "NLCD ALL"
+Land_cover_classification_file = "D:\\Destination Folder\\ToolboxSource\\LandCoverClassifications\\NLCD ALL.xml"
+Report_metrics_for_these_classes = "IMPERVIOUS  -  [PCTIA]  Percent Cover Total Impervious Area';'NITROGEN  -  [N_Load]  Estimated Nitrogen Loading Based on Land Cover';'PHOSPHORUS  -  [P_Load]  Estimated Phosphorus Loading Based on Land Cover"
+Output_table = "D:\\pyexamples\\results.gdb\\Watersheds_LCCC"
 Processing_cell_size = "30"
-Snap_raster = r"D:\pyexamples\data.gdb\NLCD_2016"
-Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'QAFIELDS  -  Add Quality Assurance Fields'"
+Snap_raster = "D:\\pyexamples\\data.gdb\\NLCD_2016"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'LOGFILE  -  Record Process Steps Taken During Metric Calculation';'QAFIELDS  -  Add Quality Assurance Fields'" 
 
-metric.runLandCoverCoefficientCalculator(Reporting_unit_feature,
+metric.runLandCoverCoefficientCalculator(
+                                         toolPath,
+                                         Reporting_unit_feature,
                                          Reporting_unit_ID_field,
                                          Land_cover_grid,
                                          Land_cover_classification_scheme,
                                          Land_cover_classification_file,
-                                         Report_metrics_for_these_coefficients,
+                                         Report_metrics_for_these_classes,
                                          Output_table,
                                          Processing_cell_size,
                                          Snap_raster,
-                                         Select_options)
+                                         Select_options
+                                         )
 
 ```
 
@@ -173,11 +199,15 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
-Intermediates are stored in this directory: D:\pyexamples\results.gdb
-Time: yyyy-mm-dd hh:mm:ss Generating a zonal tabulate area table
-Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
+Intermediates are stored in this directory: workspace path
+[YYYY-MM-DD hh:mm:ss] Generating a zonal tabulate area table
+Summarizing the ATtILA metric output table to log file
+Summary complete
+Log file closed
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 
@@ -197,9 +227,9 @@ There are no credits for this item.
 There are no access and use limitations for this item.
 
 ***
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Intersection Density][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Population Density Metrics][Next]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Intersection Density][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Pedestrian Access and Availability][Next]
 ***
 
 [Page Top]: #land-cover-coefficient-calculator
 [Previous]: <Tool-Intersection-Density>
-[Next]: <Tool-Population-Density-Metrics>
+[Next]: <Tool-Pedestrian-Access-And-Availability>

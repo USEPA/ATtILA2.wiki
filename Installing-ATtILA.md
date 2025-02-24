@@ -4,7 +4,7 @@ This section provides basic information on installing ATtILA using the downloada
 
 **Requirements**
 
-ATtILA requires ArcGIS Pro 2.9 or later and the Spatial Analyst extension. ATtILA has been tested on ArcGIS Pro through version 3.1.
+ATtILA requires ArcGIS Pro 2.9 or later and the Spatial Analyst extension. ATtILA has been tested on ArcGIS Pro through version 3.2.
 
 **Installation**
 
@@ -20,14 +20,13 @@ ATtILA requires ArcGIS Pro 2.9 or later and the Spatial Analyst extension. ATtIL
     ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaAddToolboxPro.png?raw=true> "Adding general toolbox")
 
 
-
-4. Navigate to ATtILA v2.tbx, select it and click OK.
+4. Navigate to ATtILA v{#}.tbx, select it and click OK.
 
     ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaOpenToolboxPro.png?raw=true> "Adding ATtILA Toolbox")
 
 5. Check to see if the toolbox installed correctly, i.e., open Toolbox to see tools contained within.
 
-    ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaToolsetsPro.png?raw=true> "ATtILA Toolbox with expanded toolsets view")
+    ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaToolsetsPro3.png?raw=true> "ATtILA Toolbox with expanded toolsets view")
 
 
 ***NOTE**: To make the ATtILA toolbox available to all new projects, right-click on the toolbox and select 'Add to New Projects'. This will add a link to ATtILA toolbox in project favorites. For more details on accessing ATtILA this way, see ['Project favorites'](https://pro.arcgis.com/en/pro-app/latest/help/projects/project-favorites.htm), in ArcGIS Pro's Online Help.*
@@ -37,6 +36,6 @@ ATtILA requires ArcGIS Pro 2.9 or later and the Spatial Analyst extension. ATtIL
 ***
 
 [Page Top]: #installing-attila
-[Previous]: <home>
+[Previous]: <Home>
 [Next]: <ATtILA-Metrics>
    

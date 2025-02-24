@@ -1,5 +1,7 @@
 # Neighborhood Proportions
 
+Available with Spatial Analyst license.
+
 ## Summary
 
 Calculates the area percentage of selected land cover classes within a given neighborhood. The neighborhood is square in shape. Its size is provided by the user.  
@@ -8,6 +10,8 @@ An optional secondary raster can be created which reclassifies those values into
 
 
 ## Usage
+
+- ***NOTE**: It is highly recommended that the **Land cover grid** has an attribute table along with computed raster statistics before using it as an input to ATtILA. If the **Land cover grid** data source lacks these components, ATtILA will generate them automatically using the Build Raster Attribute Table tool and the Calculate Statistics tool using their default settings. This will alter the input data. If this is acceptable, no additional steps are necessary. If the default settings are not acceptable, it will be necessary for the user to build these components themselves before running the tool.*
 
 - ***NOTE**: Enabling the Parallel Processing Factor environment can improve computation time for several ATtILA tools, but we have detected, on rare occasions, doing so can lead to spurious results. As a precaution, ATtILA will disable the Parallel Processing Factor environment for this tool. We hope to return this choice to the user once the impact on operational speed and accuracy of swapping geoprocessing tools with their pairwise counterparts has been assessed.*
 
@@ -39,7 +43,7 @@ An optional secondary raster can be created which reclassifies those values into
 	
 	- ***NOTE**: To ensure unique filenames, output filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the tool product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
 
-- In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing'.
+- In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing', and/or 'Record Process Steps Taken During Metric Calculation'.
 
   - Retain Intermediate Layers Generated During Metric Calculation
   
@@ -73,6 +77,22 @@ An optional secondary raster can be created which reclassifies those values into
 	  
 	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.*
 
+  - Record Process Steps Taken During Metric Calculation
+  
+    - Choosing **LOGFILE** will generate a text file containing information on system setup, tool inputs, parameter selections, script operations, and any encountered error or warning messages.
+	
+	- Log files will be named, **[Output table]\_[date\_time].txt**, with the date represented as YYYYMMDD and time as hh\_mm\_ss.
+
+    - Where the log file is saved is dependent on the Current Workspace environment setting:
+	
+	  - When the Current Workspace is a geodatabase, the log file will be located in the folder that contains that workspace.
+	  
+	  - When the Current Workspace is a folder, the log file will be located in that folder.
+	  
+	  - ***NOTE**: In ArcGIS Pro, the default value for the Current Workspace environments is the project default geodatabase.*
+	
+	  - ***NOTE**: ATtILA will report the name and location of the log file in the Tool Details' Messages section.*	
+
 
 ## Syntax
 
@@ -92,18 +112,18 @@ NP (Land\_cover\_grid, Land\_cover\_classification\_scheme, Land\_cover\_classif
 | Zone\_proportion\_bins | The size of the percentage bins to define output zones. Neighborhood analyses will be reclassed into these zones.<br><br> For example, if a Zone percentage bin of 20 is selected, the output raster will contain a minimum of five values: 20, 40, 60, 80, and 100. If the burn in option is selected, the supplied burn in value will also be included. | Long |  
 | Overwrite\_existing\_outputs (Optional) | Controls whether this tool can overwrite existing files when run.<br><br> <ul> <li>false - Existing files will not be overwritten. This is the default.</li> <li>true - Existing files will be overwritten.</li> </ul> <br><br> CAUTION: Selecting to overwrite existing outputs will ignore existing settings in the project's geoprocessing options. If the project currently does not allow overwriting existing files, the 'Geoprocessing > Allow geoprocessing tools to overwrite existing datasets option' will be set to TRUE while the tool is running. Upon completion, the user is urged to confirm that the original setting has been restored in the geoprocessing options.<br><br> Overwrite existing outputs will name output rasters using preset ATtILA defaults.<br><br> If Overwrite existing outputs is not selected, a number will be appended to the preset default filename to make it unique in the workspace. The number starts at 0 and is incremented until it is unique. | Boolean |  
 | Output\_workspace | The path to the geodatabase. | Workspace |  
-| Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li> </ul> | Multiple Value |  
+| Select\_options (Optional) | Tool options available to provide additional information:<br><br> <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output.</li> <li>Record Process Steps Taken During Metric Calculation - Saves a log file containing information on tool inputs, selections, and operations.</li> </ul> | Multiple Value |  
 
 
 ## Code Samples  
 
 Neighborhood Proportions example 1 (Python window)
 
-This example returns a raster with the area percentage of the 'All Natural Land Use' land cover class within a nine cell x nine cell neighborhood around each grid cell. Patches of excluded values designated in the 'NLCD LAND' land cover classification file which were larger than or equal to ten cells in size were given a value of -99999 in the output raster. The options to retain the intermediate calculation products, and to record the process steps in a log file were also selected.
+This example returns a raster with the area percentage of the 'All Natural Land Use' land cover class within a nine cell x nine cell neighborhood around each grid cell. Patches of excluded values designated in the 'NLCD LAND' land cover classification file which were larger than or equal to ten cells in size were given a value of -99999 in the output raster. The options to retain the intermediate calculation products, and to record the process steps into a log file were also selected.
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
 
-***NOTE**: By running this script with local data in ArcGIS Pro's Python Window, all geoprocessing operations performed by this tool can be viewed in the History Pane.*
+***NOTE**: By running scripts which launch an ATtILA tool via 'metric.run' within ArcGIS Pro's Python Window, all geoprocessing functions run by that tool can be viewed in the History Pane.*
 
 ```PYTHON
 
@@ -155,7 +175,7 @@ This is a sample capture of the geoprocessing messages generated during a typica
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
-Intermediates are stored in this directory: D:\pyexamples\results.gdb
+Intermediates are stored in this directory: workspace path
 [YYYY-MM-DD hh:mm:ss] Processing BURN IN areas
 [YYYY-MM-DD hh:mm:ss] Reclassing excluded values in land cover to 1. All other values = 0
 [YYYY-MM-DD hh:mm:ss] Calculating size of excluded area patches

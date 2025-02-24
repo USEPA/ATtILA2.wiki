@@ -1,5 +1,7 @@
 # Facility Land Cover Views  
 
+Available with Spatial Analyst license.
+
 ## Summary  
 
 Counts the number of facilities in each reporting unit polygon that have less than or equal to a threshold percentage of selected land cover classes within a given distance and creates an output table. The percentage threshold value and buffer distance are provided by the user.  
@@ -10,6 +12,8 @@ Counts the number of facilities in each reporting unit polygon that have less th
 - This tool processes all polygons in the **Reporting unit feature** regardless of selections set. The ability to limit calculations to only selected reporting unit polygons is not supported in this release. 
 
 - ***NOTE**: For the most accurate results and shortest processing times, it is highly recommended that all input layers be in the same spatial reference.*
+
+- ***NOTE**: It is highly recommended that the **Land cover grid** has an attribute table along with computed raster statistics before using it as an input to ATtILA. If the **Land cover grid** data source lacks these components, ATtILA will generate them automatically using the Build Raster Attribute Table tool and the Calculate Statistics tool using their default settings. This will alter the input data. If this is acceptable, no additional steps are necessary. If the default settings are not acceptable, it will be necessary for the user to build these components themselves before running the tool.*
 
 - ***NOTE**: Enabling the Parallel Processing Factor environment can improve computation time for several ATtILA tools, but we have detected, on rare occasions, doing so can lead to spurious results. As a precaution, ATtILA will disable the Parallel Processing Factor environment for this tool. We hope to return this choice to the user once the impact on operational speed and accuracy of swapping geoprocessing tools with their pairwise counterparts has been assessed.*
 
@@ -71,7 +75,7 @@ Counts the number of facilities in each reporting unit polygon that have less th
   
   - ***NOTE**: The calculated number of facilities above and below the **View threshold** should add up to the total number of facilities located within a reporting unit.*
 
-- In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing'.
+- In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing', and/or 'Record Process Steps Taken During Metric Calculation'.
 
   - Retain Intermediate Layers Generated During Metric Calculation
   
@@ -113,6 +117,22 @@ Counts the number of facilities in each reporting unit polygon that have less th
 	  
 	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.*
 
+  - Record Process Steps Taken During Metric Calculation
+  
+    - Choosing **LOGFILE** will generate a text file containing information on system setup, tool inputs, parameter selections, script operations, and any encountered error or warning messages.
+	
+	- Log files will be named, **[Output table]\_[date\_time].txt**, with the date represented as YYYYMMDD and time as hh\_mm\_ss.
+
+    - Where the log file is saved is dependent on the Current Workspace environment setting:
+	
+	  - When the Current Workspace is a geodatabase, the log file will be located in the folder that contains that workspace.
+	  
+	  - When the Current Workspace is a folder, the log file will be located in that folder.
+	  
+	  - ***NOTE**: In ArcGIS Pro, the default value for the Current Workspace environments is the project default geodatabase.*
+	
+	  - ***NOTE**: ATtILA will report the name and location of the log file in the Tool Details' Messages section.*	
+
 
 ## Syntax  
 
@@ -132,39 +152,44 @@ FLCV (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 | Output\_table | The output reporting unit metrics table to be created.<br><br> It is recommended that the Output table be saved within a file geodatabase. | Table |  
 | Processing\_cell\_size (Optional) | The Processing cell size for the zonal operation.<br><br> The default Processing cell size is the cell size of the input raster land cover data. Optionally, the user may select a different cell size. | Analysis Cell Size |  
 | Snap\_raster (Optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing.<br><br> The default Snap raster is the Land cover grid. | Raster Layer |  
-| Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li> </ul> | Multiple Value |  
+| Select\_options (Optional) | Tool options available to provide additional information:<br><br> <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output.</li> <li>Record Process Steps Taken During Metric Calculation - Saves a log file containing information on tool inputs, selections, and operations.</li> </ul> | Multiple Value |  
 
 
 ## Code Samples  
 
 Facility Land Cover Views example 1 (Python window)
 
-This example returns a table with number of daycares in the reporting unit and the number of daycares in the reporting unit with less than 10 percent coverage of natural land cover within 250 meters of the facility. No **Additional options** were selected.
+This example returns a table with number of daycares in the reporting unit and the number of daycares in the reporting unit with less than 10 percent coverage of natural land cover within 250 meters of the facility. The options to retain the intermediate calculation products, and to record the process steps into a log file have also been selected.
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
+
+***NOTE**: By running scripts which launch an ATtILA tool via 'metric.run' within ArcGIS Pro's Python Window, all geoprocessing functions run by that tool can be viewed in the History Pane.*
 
 ```PYTHON
 
 import arcpy
 from arcpy.sa import *
-arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 from ATtILA2 import metric
 
-Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+toolPath = "D:\\Destination Folder\\ToolboxSource\\ATtILA2\\scripts\\FacilityLandCoverViews_ArcGIS.py"
+Reporting_unit_feature = "D:\\pyexamples\\data.gdb\\Watersheds"
 Reporting_unit_ID_field = "HUC_12"
-Land_cover_grid = r"D:\pyexamples\data.gdb\NLCD_2016"
+Land_cover_grid = "D:\\pyexamples\\data.gdb\\NLCD_2016"
 Land_cover_classification_scheme = "NLCD LAND"
-Land_cover_classification_file = r"D:\Destination Folder\ToolboxSource\LandCoverClassifications\NLCD LAND.xml"
-Report_metrics_for_these_classes = "'NI  -  [NI_Low]  All Natural Land Use'"
-Facility_feature = r"D:\pyexamples\data.gdb\Daycares"
+Land_cover_classification_file = "D:\\Destination Folder\\ToolboxSource\\LandCoverClassifications\\NLCD LAND.xml"
+Report_metrics_for_these_classes = "NI  -  [NI_Low]  All Natural Land Use"
+Facility_feature = "D:\\pyexamples\\data.gdb\\Daycares"
 View_radius = "250 Meters"
 View_threshold = "10"
-Output_table = r"D:\pyexamples\results.gdb\Watersheds_FLCV"
+Output_table = "D:\\pyexamples\\results.gdb\\Watersheds_FLCV"
 Processing_cell_size = "30"
-Snap_raster = r"D:\pyexamples\data.gdb\NLCD_2016"
-Select_options = ""
+Snap_raster = "D:\\pyexamples\\data.gdb\\NLCD_2016"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'LOGFILE  -  Record Process Steps Taken During Metric Calculation'" 
 
-metric.runFacilityLandCoverViews(Reporting_unit_feature,
+metric.runFacilityLandCoverViews(
+                                 toolPath,
+                                 Reporting_unit_feature,
                                  Reporting_unit_ID_field,
                                  Land_cover_grid,
                                  Land_cover_classification_scheme,
@@ -176,7 +201,8 @@ metric.runFacilityLandCoverViews(Reporting_unit_feature,
                                  Output_table,
                                  Processing_cell_size,
                                  Snap_raster,
-                                 Select_options)
+                                 Select_options
+                                 ) 
 
 ```
 
@@ -186,21 +212,25 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-Time: yyyy-mm-dd hh:mm:ss Creating a copy of the Facility feature. Intermediate: filename
-Time: yyyy-mm-dd hh:mm:ss Deleting unnecessary fields from filename
-Time: yyyy-mm-dd hh:mm:ss Assigning reporting unit ID to filename. Intermediate: filename
-Time: yyyy-mm-dd hh:mm:ss Buffering filename to view radius. Intermediate: filename
-Time: yyyy-mm-dd hh:mm:ss Constructing facility buffer land cover proportions table. Intermediate: filename
-Time: yyyy-mm-dd hh:mm:ss Constructing the ATtILA metric output table: filename
-Time: yyyy-mm-dd hh:mm:ss Generating a zonal tabulate area table for view buffer areas
-Time: yyyy-mm-dd hh:mm:ss Completed zonal tabulate area table. Intermediate: filename
-Time: yyyy-mm-dd hh:mm:ss Processing the tabulate area table and computing metric values
-Time: yyyy-mm-dd hh:mm:ss Finding facilities with views below threshold limit for selected class(es)...
-Time: yyyy-mm-dd hh:mm:ss Summarizing facilities with low views by Reporting Unit...
-Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+[YYYY-MM-DD hh:mm:ss] Creating a copy of the Facility feature. Intermediate: flcv_Facility250_0
+[YYYY-MM-DD hh:mm:ss] Deleting unnecessary fields from flcv_Facility250_0
+[YYYY-MM-DD hh:mm:ss] Assigning reporting unit ID to flcv_Facility250_0. Intermediate: flcv_FacilityRUID250_0
+[YYYY-MM-DD hh:mm:ss] Buffering flcv_FacilityRUID250_0 to 250 Meters. Intermediate: flcv_ViewBuffer250_0
+[YYYY-MM-DD hh:mm:ss] Constructing facility buffer land cover proportions table. Intermediate: flcv_ViewLCP250_0
+[YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Watersheds_FLCV
+[YYYY-MM-DD hh:mm:ss] Generating a zonal tabulate area table for view buffer areas
+[YYYY-MM-DD hh:mm:ss] Completed zonal tabulate area table. Intermediate: flcv_TabArea0
+[YYYY-MM-DD hh:mm:ss] Processing the tabulate area table and computing metric values
+[YYYY-MM-DD hh:mm:ss] Finding facilities with views below threshold limit for selected class(es)...
+[YYYY-MM-DD hh:mm:ss] Summarizing facilities with low views by Reporting Unit...
+Summarizing the ATtILA metric output table to log file
+Summary complete
+Log file closed
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

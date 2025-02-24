@@ -47,5 +47,5 @@ Bug Fix. Corrected bug in Facility Land Cover Views tool that occurred when the 
 ***
 
 [Page Top]: #change-log  
-[Previous]: <v3_Appendix>
-[Next]: <v3_Appendix-Conversion-Factors>
+[Previous]: <Appendix>
+[Next]: <Appendix-Conversion-Factors>

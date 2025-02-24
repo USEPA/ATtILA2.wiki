@@ -1,5 +1,7 @@
 # Core and Edge Metrics
 
+Available with Spatial Analyst license.
+
 ## Summary
 
 Calculates the edge-to-area ratio within each reporting unit for selected land cover classes and creates an output table. Edge width is provided by the user.
@@ -12,6 +14,8 @@ Calculates the edge-to-area ratio within each reporting unit for selected land c
 - ***NOTE**: This tool is resource-intensive in terms of both processing time and disk space. Processing time varies depending on the extent and resolution of the input **Land cover grid**, the number of reporting units, and the number of classes selected for processing. To minimize processing time, consider creating a new **Reporting unit feature** layer that does not include unwanted reporting units. Also select only the land cover classes in the **Report metrics for these classes** parameter that are important for analysis. This tool creates multiple interim rasters during processing which may consume considerable disk space in the Scratch Workspace. If the Scratch Workspace resides on a disk with limited disk space, the tool may fail during processing. To prevent this, consider changing the Scratch Workspace in Environments \> Workspace \> Scratch Workspace to a location with sufficient available disk space, or free up disk space on the disk in which the current Scratch Workspace resides to accommodate the interim rasters.*  
 
 - ***NOTE**: For the most accurate results and shortest processing times, it is highly recommended that all input layers be in the same spatial reference.*
+
+- ***NOTE**: It is highly recommended that the **Land cover grid** has an attribute table along with computed raster statistics before using it as an input to ATtILA. If the **Land cover grid** data source lacks these components, ATtILA will generate them automatically using the Build Raster Attribute Table tool and the Calculate Statistics tool using their default settings. This will alter the input data. If this is acceptable, no additional steps are necessary. If the default settings are not acceptable, it will be necessary for the user to build these components themselves before running the tool.*
 
 - ***NOTE**: Enabling the Parallel Processing Factor environment can improve computation time for several ATtILA tools, but we have detected, on rare occasions, doing so can lead to spurious results. As a precaution, ATtILA will disable the Parallel Processing Factor environment for this tool. We hope to return this choice to the user once the impact on operational speed and accuracy of swapping geoprocessing tools with their pairwise counterparts has been assessed.*
 
@@ -71,7 +75,7 @@ Calculates the edge-to-area ratio within each reporting unit for selected land c
 
   - **\[class caemField\]\_EDG\[edge width\]** or **\[class Id\]\_EDG\[edge width\]** - The percent of the reporting unit comprised of edge cells for the land cover class.  
 
-- In **Additional Options**, the user may elect to 'Add Quality Assurance Fields', and/or 'Retain Intermediate Layers Generated During Metric Processing'.  
+- In **Additional Options**, the user may elect to 'Add Quality Assurance Fields', 'Retain Intermediate Layers Generated During Metric Processing', and/or 'Record Process Steps Taken During Metric Calculation'.  
 
   - Add Quality Assurance Fields
   
@@ -104,6 +108,22 @@ Calculates the edge-to-area ratio within each reporting unit for selected land c
 	  - When the **Output table** is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
 	  
 	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.*
+	  
+  - Record Process Steps Taken During Metric Calculation
+  
+    - Choosing **LOGFILE** will generate a text file containing information on system setup, tool inputs, parameter selections, script operations, and any encountered error or warning messages.
+	
+	- Log files will be named, **[Output table]\_[date\_time].txt**, with the date represented as YYYYMMDD and time as hh\_mm\_ss.
+
+    - Where the log file is saved is dependent on the Current Workspace environment setting:
+	
+	  - When the Current Workspace is a geodatabase, the log file will be located in the folder that contains that workspace.
+	  
+	  - When the Current Workspace is a folder, the log file will be located in that folder.
+	  
+	  - ***NOTE**: In ArcGIS Pro, the default value for the Current Workspace environments is the project default geodatabase.*
+	
+	  - ***NOTE**: ATtILA will report the name and location of the log file in the Tool Details' Messages section.*	
 
 
 ## Syntax
@@ -122,7 +142,7 @@ CAEM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 | Output\_table | The output reporting unit metrics table to be created.<br><br> It is recommended that the Output table be saved within a file geodatabase. | Table |
 | Processing\_cell\_size (Optional) | The Processing cell size for the zonal operation.<br><br> The default Processing cell size is the cell size of the input raster land cover data. Optionally, the user may select a different cell size. | Analysis cell size |
 | Snap\_raster (Optional) | The raster that the cell alignment of the Land cover grid and rasterized Reporting unit feature layer will be matched to during processing.<br><br> The default Snap raster is the Land cover grid. | Raster Layer |  
-| Select\_options | Three tool options are available to provide additional information:<br><br> <ul> <li>Add Quality Assurance Fields - Adds area fields to the Output table to facilitate quality assurance checking.</li> <li>Add Area Fields for All Land Cover Classes - Adds fields to the Output table that includes the areas of each land cover class and combination class selected.</li> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |  
+| Select\_options | Tool options available to provide additional information:<br><br> <ul> <li>Add Quality Assurance Fields - Adds area fields to the Output table to facilitate quality assurance checking.</li> <li>Add Area Fields for All Land Cover Classes - Adds fields to the Output table that includes the areas of each land cover class and combination class selected.</li> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output.</li> <li>Record Process Steps Taken During Metric Calculation - Saves a log file containing information on tool inputs, selections, and operations.</li> </ul> | Multiple Value |  
 | Reduce\_land\_cover\_grid\_to\_smallest\_recommended\_size (Optional) | Specifies whether the Land cover grid extent will be clipped to that of the Reporting unit feature layer during processing.<br><br> <ul> <li>false - The Land cover grid will not be clipped. This is the default.</li> <li>true - The Land cover grid will be clipped. This option may save processing time if the Land cover grid extent is larger than the extent of the Reporting unit feature layer.</li> </ul> | Boolean |  
 
 
@@ -130,31 +150,36 @@ CAEM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 
 Core and Edge Metrics example 1 (Python window)
 
-This example returns a table with the following fields: the proportion of the reporting unit zone comprised of forest edge, the proportion of the reporting unit zone comprised of forest core, and the ratio of forest edge to total forest area in the reporting unit zone. Edge width was defined as three grid cells. Calculations are then repeated for the All Natural Land Cover class and written to the output table. The options to retain the intermediate calculation products and to generate the quality assurance fields have also been selected.
+This example returns a table with the following fields: the proportion of the reporting unit zone comprised of forest edge, the proportion of the reporting unit zone comprised of forest core, and the ratio of forest edge to total forest area in the reporting unit zone. Edge width was defined as three grid cells. Calculations are then repeated for the All Natural Land Cover class and written to the output table. The options to retain the intermediate calculation products, to record the process steps into a log file, and to generate the quality assurance fields have also been selected.
 
 ***NOTE**: ATtILA tools that utilize the **Report metrics for these classes** parameter will clear all class selections when the tool is opened. This results in setting any variable set for that parameter to **None** when calling the tool from a script. Because of this, the standard scripting syntax (e.g. arcpy.ATtILA.LCP(variable 1, variable 2, variable 3, etc.) will fail. To overcome this idiosyncrasy, use the scripting example provided below. When using this technique, all variables are passed in as strings.*
+
+***NOTE**: By running scripts which launch an ATtILA tool via 'metric.run' within ArcGIS Pro's Python Window, all geoprocessing functions run by that tool can be viewed in the History Pane.*
 
 ```PYTHON
 
 import arcpy
 from arcpy.sa import *
-arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 from ATtILA2 import metric
 
-Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+toolPath = "D:\\Destination Folder\\ToolboxSource\\ATtILA2\\scripts\\CoreAndEdgeMetrics_ArcGIS.py"
+Reporting_unit_feature = "D:\\pyexamples\\data.gdb\\Watersheds"
 Reporting_unit_ID_field = "HUC_12"
-Land_cover_grid = r"D:\pyexamples\data.gdb\NLCD_2016"
+Land_cover_grid = "D:\\pyexamples\\data.gdb\\NLCD_2016"
 Land_cover_classification_scheme = "NLCD LAND"
-Land_cover_classification_file = r"D:\Destination Folder\ToolboxSource\LandCoverClassifications\NLCD LAND.xml"
-Report_metrics_for_these_classes = "'for  -  [for_E2A]  Forest';'NI  -  [NI_E2A]  All Natural Land Use'"
+Land_cover_classification_file = "D:\\Destination Folder\\ToolboxSource\\LandCoverClassifications\\NLCD LAND.xml"
+Report_metrics_for_these_classes = "for  -  [for_E2A]  Forest';'NI  -  [NI_E2A]  All Natural Land Use"
 Edge_width = "3"
-Output_table = r"D:\pyexamples\results.gdb\Watersheds_CAEM"
+Output_table = "D:\\pyexamples\\results.gdb\\Watersheds_CAEM"
 Processing_cell_size = "30"
-Snap_raster = r"D:\pyexamples\data.gdb\NLCD_2016"
-Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'QAFIELDS  -  Add Quality Assurance Fields'"
-Reduce_land_cover_grid_to_smallest_recommended_size = "true"
+Snap_raster = "D:\\pyexamples\\data.gdb\\NLCD_2016"
+Select_options = "'LOGFILE  -  Record Process Steps Taken During Metric Calculation';'QAFIELDS  -  Add Quality Assurance Fields';'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation'"
+Reduce_land_cover_grid_to_smallest_recommended_size = "true" 
 
-metric.runCoreAndEdgeMetrics(Reporting_unit_feature,
+metric.runCoreAndEdgeMetrics(
+                             toolPath,
+                             Reporting_unit_feature,
                              Reporting_unit_ID_field,
                              Land_cover_grid,
                              Land_cover_classification_scheme,
@@ -164,42 +189,46 @@ metric.runCoreAndEdgeMetrics(Reporting_unit_feature,
                              Output_table,
                              Processing_cell_size,
                              Snap_raster,
-                             Select_options, 
-                             Reduce_land_cover_grid_to_smallest_recommended_size)
+                             Select_options,
+                             Reduce_land_cover_grid_to_smallest_recommended_size
+                             )
 
 ```
 
-Land Cover Proportions example 2 (Tool Details Messages)
+Core and Edge Metrics example 2 (Tool Details Messages)
 
 This is a sample capture of the geoprocessing messages generated during a typical tool run. It is provided here to assist in the understanding of the tool's processing steps.
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Intermediates are stored in this directory: workspace path
-Time: yyyy-mm-dd hh:mm:ss Reducing input Land cover grid to smallest recommended size...
-Time: yyyy-mm-dd hh:mm:ss Reduction complete
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+[YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Watersheds_CAEM
+[YYYY-MM-DD hh:mm:ss] Reducing input Land cover grid to smallest recommended size
+[YYYY-MM-DD hh:mm:ss] Reduction complete
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-Time: yyyy-mm-dd hh:mm:ss Generating core and edge grid for Class: FOR
-Time: yyyy-mm-dd hh:mm:ss Step 1 of 4: Reclassing land cover grid to Class = 3, Other = 2, and Excluded = 1...
-Time: yyyy-mm-dd hh:mm:ss Step 2 of 4: Setting Class areas to Null...
-Time: yyyy-mm-dd hh:mm:ss Step 3 of 4: Finding distance from Other...
-Time: yyyy-mm-dd hh:mm:ss Step 4 of 4: Delimiting Class areas to Edge = 3 and Core = 4...
-Time: yyyy-mm-dd hh:mm:ss Core and edge grid complete for Class: FOR
-Time: yyyy-mm-dd hh:mm:ss Generating a zonal tabulate area table
-Time: yyyy-mm-dd hh:mm:ss Core/Edge Ratio calculations are complete for class: FOR
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+[YYYY-MM-DD hh:mm:ss] Generating core and edge grid for Class: FOR
+[YYYY-MM-DD hh:mm:ss] Step 1 of 4: Reclassing land cover grid to Class = 3, Other = 2, and Excluded = 1
+[YYYY-MM-DD hh:mm:ss] Step 2 of 4: Setting Class areas to Null
+[YYYY-MM-DD hh:mm:ss] Step 3 of 4: Finding distance from Other
+[YYYY-MM-DD hh:mm:ss] Step 4 of 4: Delimiting Class areas to Edge = 3 and Core = 4
+[YYYY-MM-DD hh:mm:ss] Class FOR core and edge grid complete. Intermediate: caem_RasterFOR3_0
+[YYYY-MM-DD hh:mm:ss] Generating a zonal tabulate area table
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-Time: yyyy-mm-dd hh:mm:ss Generating core and edge grid for Class: NI
-Time: yyyy-mm-dd hh:mm:ss Step 1 of 4: Reclassing land cover grid to Class = 3, Other = 2, and Excluded = 1...
-Time: yyyy-mm-dd hh:mm:ss Step 2 of 4: Setting Class areas to Null...
-Time: yyyy-mm-dd hh:mm:ss Step 3 of 4: Finding distance from Other...
-Time: yyyy-mm-dd hh:mm:ss Step 4 of 4: Delimiting Class areas to Edge = 3 and Core = 4...
-Time: yyyy-mm-dd hh:mm:ss Core and edge grid complete for Class: NI
-Time: yyyy-mm-dd hh:mm:ss Generating a zonal tabulate area table
-Time: yyyy-mm-dd hh:mm:ss Core/Edge Ratio calculations are complete for class: NI
-Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+[YYYY-MM-DD hh:mm:ss] Generating core and edge grid for Class: NI
+[YYYY-MM-DD hh:mm:ss] Step 1 of 4: Reclassing land cover grid to Class = 3, Other = 2, and Excluded = 1
+[YYYY-MM-DD hh:mm:ss] Step 2 of 4: Setting Class areas to Null
+[YYYY-MM-DD hh:mm:ss] Step 3 of 4: Finding distance from Other
+[YYYY-MM-DD hh:mm:ss] Step 4 of 4: Delimiting Class areas to Edge = 3 and Core = 4
+[YYYY-MM-DD hh:mm:ss] Class NI core and edge grid complete. Intermediate: caem_RasterNI3_0
+[YYYY-MM-DD hh:mm:ss] Generating a zonal tabulate area table
+Summarizing the ATtILA metric output table to log file
+Summary complete
+Log file closed
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

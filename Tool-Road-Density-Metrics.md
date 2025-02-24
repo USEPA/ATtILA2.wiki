@@ -81,7 +81,7 @@ In addition to the default metrics, the tool allows for several optional metrics
 	
   - When the option to report metrics by **Road class field** is selected, separate fields are generated for each metric/class combination. The metric/class field naming convention is described above.
 
-- In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing'.
+- In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing', and/or 'Record Process Steps Taken During Metric Calculation'.
 
   - Retain Intermediate Layers Generated During Metric Calculation
   
@@ -118,6 +118,22 @@ In addition to the default metrics, the tool allows for several optional metrics
 	  - When the **Output table** is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
 	  
 	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.* 
+
+  - Record Process Steps Taken During Metric Calculation
+  
+    - Choosing **LOGFILE** will generate a text file containing information on system setup, tool inputs, parameter selections, script operations, and any encountered error or warning messages.
+	
+	- Log files will be named, **[Output table]\_[date\_time].txt**, with the date represented as YYYYMMDD and time as hh\_mm\_ss.
+
+    - Where the log file is saved is dependent on the Current Workspace environment setting:
+	
+	  - When the Current Workspace is a geodatabase, the log file will be located in the folder that contains that workspace.
+	  
+	  - When the Current Workspace is a folder, the log file will be located in that folder.
+	  
+	  - ***NOTE**: In ArcGIS Pro, the default value for the Current Workspace environments is the project default geodatabase.*
+	
+	  - ***NOTE**: ATtILA will report the name and location of the log file in the Tool Details' Messages section.*	
 	
 
 ## Syntax
@@ -135,32 +151,33 @@ RDM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Road\_feature, Output
 | RNS (Optional) | Specifies whether the roads near streams (RNS) metric will be included in the output table.<br><br> <ul> <li>false - RNS metric will not be included. This is the default.</li> <li>true - RNS metric will be included. This metric is a measurement of the total length of roads within the buffer distance divided by the total length of stream in the reporting unit.</li> </ul> | Boolean |
 | Stream\_feature | The vector line dataset representing streams that is used to calculate the STXRD and/or RNS metrics.<br><br> This dataset is required when the STXRD and/or RNS options are checked. | Feature Layer |
 | Buffer\_distance | The distance around the Stream features in which buffer zones are created.<br><br> The value must be an integer.<br><br> If the distance linear units are not specified or are entered as Unknown, the linear unit of the input features' spatial reference is used.<br><br> This parameter is required when the RNS option is checked. | Linear unit |
-| Select\_options | One tool option is available to provide additional information:<br><br> <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value | 
+| Select\_options | Tool options available to provide additional information:<br><br> <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output.</li> <li>Record Process Steps Taken During Metric Calculation - Saves a log file containing information on tool inputs, selections, and operations.</li> </ul> | Multiple Value | 
 
 
 ## Code Samples  
 
 Road Density Metrics example 1 (Python window)
 
-This example returns a table with the following fields: the area of the reporting unit in square kilometers, the length of roads within the reporting unit in kilometers, the density of roads within the reporting unit in km/km², the length of streams within the reporting unit in kilometers, the density of streams within the reporting unit in km/km², the count of road and stream crossings, the average number of road and stream crossings per kilometer of stream, and the amount of roads in kilometers within 50 meters of a stream.
+This example returns a table with the following fields: the area of the reporting unit in square kilometers, the length of roads within the reporting unit in kilometers, the density of roads within the reporting unit in km/km², the length of streams within the reporting unit in kilometers, the density of streams within the reporting unit in km/km², the count of road and stream crossings, the average number of road and stream crossings per kilometer of stream, and the amount of roads in kilometers within 50 meters of a stream. The options to retain the intermediate calculation products, and to record the process steps into a log file have also been selected.
 
 ```PYTHON
 
 import arcpy
-arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 
-Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+Reporting_unit_feature = "D:\\pyexamples\\data.gdb\\Watersheds"
 Reporting_unit_ID_field = "HUC_12"
-Road_feature = r"D:\pyexamples\data.gdb\Roads"
-Output_table = r"D:\pyexamples\results.gdb\Watersheds_RDM"
+Road_feature = "D:\\pyexamples\\data.gdb\\Roads"
+Output_table = "D:\\pyexamples\\results.gdb\\Watersheds_RDM"
 Road_class_field = ""
 STXRD = "true"
 RNS = "true"
-Stream_feature = r"D:\pyexamples\data.gdb\Stream_Lines"
+Stream_feature = "D:\\pyexamples\\data.gdb\\Stream_Lines"
 Buffer_distance = "50 Meters"
-Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation'"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'LOGFILE  -  Record Process Steps Taken During Metric Calculation'" 
 
-arcpy.ATtILA.RDM(Reporting_unit_feature,
+arcpy.ATtILA.RDM(
+                 Reporting_unit_feature,
                  Reporting_unit_ID_field,
                  Road_feature,
                  Output_table,
@@ -169,7 +186,8 @@ arcpy.ATtILA.RDM(Reporting_unit_feature,
                  RNS,
                  Stream_feature,
                  Buffer_distance,
-                 Select_options)
+                 Select_options
+                 )
 
 ```
 
@@ -179,22 +197,49 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-Time: yyyy-mm-dd hh:mm:ss Creating temporary copy of reporting unit layer
-Time: yyyy-mm-dd hh:mm:ss Calculating reporting unit area
-Time: yyyy-mm-dd hh:mm:ss Calculating road density
-Time: yyyy-mm-dd hh:mm:ss Compiling calculated values into output table
-Time: yyyy-mm-dd hh:mm:ss Calculating Stream and Road Crossings (STXRD)
-Time: yyyy-mm-dd hh:mm:ss Compiling calculated values into output table
-Time: yyyy-mm-dd hh:mm:ss Calculating Roads Near Streams (RNS)
-Buffering stream features...
-Intersecting road features with stream buffers...
-Assigning reporting unit feature ID values to road segments...
-Dissolving intersection result and calculating values...
-Time: yyyy-mm-dd hh:mm:ss Compiling calculated values into output table
-Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+[YYYY-MM-DD hh:mm:ss] Creating temporary copy of Watersheds
+[YYYY-MM-DD hh:mm:ss] Calculating reporting unit area
+[YYYY-MM-DD hh:mm:ss] Calculating road density
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+[YYYY-MM-DD hh:mm:ss] Compiling calculated values into output table
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+[YYYY-MM-DD hh:mm:ss] Calculating Stream and Road Crossings (STXRD)
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+[YYYY-MM-DD hh:mm:ss] Compiling calculated values into output table
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+[YYYY-MM-DD hh:mm:ss] Calculating Roads Near Streams (RNS)
+[YYYY-MM-DD hh:mm:ss] Buffering stream features...
+[YYYY-MM-DD hh:mm:ss] Intersecting road features with stream buffers...
+[YYYY-MM-DD hh:mm:ss] Assigning reporting unit feature ID values to road segments...
+[YYYY-MM-DD hh:mm:ss] Dissolving intersection result and calculating values...
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+[YYYY-MM-DD hh:mm:ss] Compiling calculated values into output table
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Summarizing the ATtILA metric output table to log file
+Summary complete
+Log file closed
 
 ```
 
@@ -214,9 +259,9 @@ May, C.W., Horner, R.R., Karr, J.R., Mar B.W., Welch, E.B. 1997. *Effects of urb
 There are no access and use limitations for this item.
 
 ***
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Population Land Cover Views][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Riparian Characteristics][Next]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Population within Zone Metrics][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Riparian Characteristics][Next]
 ***
 
 [Page Top]: #road-density-metrics
-[Previous]: <Tool-Population-Land-Cover-Views>
+[Previous]: <Tool-Population-Within-Zone-Metrics>
 [Next]: <Riparian-Characteristics> 

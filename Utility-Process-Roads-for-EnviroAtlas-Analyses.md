@@ -50,7 +50,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 	
     - **\[Filename\_prefix\]\_RdsWalkable** - Polyline feature class of walkable roads using procedures and selections as described below.
 	
-	- **\[Filename\_prefix\]\_RdsIntDens** - Polyline feature class roads suitable for the [**Intersection Density**](<v3_Tool-Intersection-Density>) tool using procedures and selections as described below.
+	- **\[Filename\_prefix\]\_RdsIntDens** - Polyline feature class roads suitable for the [**Intersection Density**](<Tool-Intersection-Density>) tool using procedures and selections as described below.
 	
 	- **\[Filename\_prefix\]\_RdsIAC** - Polyline feature class of interstates, arterials, and collectors (i.e., busy roads) using procedures and selections as described below.
 	
@@ -317,5 +317,5 @@ There are no access and use limitations for this item.
 ***
 
 [Page Top]: #process-roads-for-enviroatlas-analyses
-[Previous]: <v3_Utility-Process-NHD-for-EnviroAtlas-Analyses>
-[Next]: <v3_Utility-Select-Zonal-Statistics>
+[Previous]: <Utility-Process-NHD-for-EnviroAtlas-Analyses>
+[Next]: <Utility-Select-Zonal-Statistics>

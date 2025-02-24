@@ -61,7 +61,7 @@ In addition to the default metrics, length and density metrics can be calculated
 
   - When the option to report metrics by **Stream order field** is selected, separate fields are generated for each metric/order combination. The metric/order field naming convention is described above.
 	
-- In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing'.
+- In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing', and/or 'Record Process Steps Taken During Metric Calculation'.
 
   - Retain Intermediate Layers Generated During Metric Calculation
   
@@ -83,6 +83,22 @@ In addition to the default metrics, length and density metrics can be calculated
 	  
 	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.* 
 
+  - Record Process Steps Taken During Metric Calculation
+  
+    - Choosing **LOGFILE** will generate a text file containing information on system setup, tool inputs, parameter selections, script operations, and any encountered error or warning messages.
+	
+	- Log files will be named, **[Output table]\_[date\_time].txt**, with the date represented as YYYYMMDD and time as hh\_mm\_ss.
+
+    - Where the log file is saved is dependent on the Current Workspace environment setting:
+	
+	  - When the Current Workspace is a geodatabase, the log file will be located in the folder that contains that workspace.
+	  
+	  - When the Current Workspace is a folder, the log file will be located in that folder.
+	  
+	  - ***NOTE**: In ArcGIS Pro, the default value for the Current Workspace environments is the project default geodatabase.*
+	
+	  - ***NOTE**: ATtILA will report the name and location of the log file in the Tool Details' Messages section.*	
+
 
 ## Syntax
 
@@ -95,34 +111,35 @@ SDM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Stream\_feature, Outp
 | Stream\_feature | The vector line dataset representing streams. | Feature Layer |
 | Output\_table | The output reporting unit metrics table to be created.<br><br> It is recommended that the Output table be saved either within a file geodatabase. | Table |
 | Stream\_order\_field (Optional) | The field in the Stream feature layer that contains the stream order for each feature.<br><br> It may be an integer or a string data type.<br><br> The values in this field must not contain spaces or special characters.<br><br> As order code values are appended to output field names, care should be taken not to exceed the limit for field name size set by output table type. | Field |
-| Select\_options (Optional) | One tool option is available to provide additional information:<br><br> <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate table and/or raster that is normally deleted after processing is complete.</li> </ul> | Multiple Value |
+| Select\_options (Optional) | Tool options available to provide additional information:<br><br> <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output.</li> <li>Record Process Steps Taken During Metric Calculation - Saves a log file containing information on tool inputs, selections, and operations.</li> </ul> | Multiple Value |
 
 
 ## Code Samples  
 
 Stream Density Metrics example 1 (Python window)
 
-This example returns a table with the following fields: the area of the reporting unit in square kilometers, the length of streams by stream order within the reporting unit in kilometers, and the density of streams by stream order within the reporting unit in km/km².
+This example returns a table with the following fields: the area of the reporting unit in square kilometers, the length of streams by stream order within the reporting unit in kilometers, and the density of streams by stream order within the reporting unit in km/km². The options to retain the intermediate calculation products, and to record the process steps into a log file have also been selected.
 
 ```PYTHON
 
 import arcpy
-arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 
-Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
-Reporting_unit_ID_Field = "HUC_12"
-Stream_feature = r"D:\pyexamples\data.gdb\Stream_Lines"
-Output_table = r"D:\pyexamples\results.gdb\Watersheds_SDM"
+Reporting_unit_feature = "D:\\pyexamples\\data.gdb\\Watersheds"
+Reporting_unit_ID_field = "HUC_12"
+Road_feature = "D:\\pyexamples\\data.gdb\\Stream_Lines"
+Output_table = "D:\\pyexamples\\results.gdb\\Watersheds_SDM"
 Stream_order_field = "StreamOrde"
-Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation'"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'LOGFILE  -  Record Process Steps Taken During Metric Calculation'" 
 
-
-arcpy.ATtILA.SDM(Reporting_unit_feature,
-                 Reporting_unit_ID_Field,
-                 Stream_feature,
+arcpy.ATtILA.SDM(
+                 Reporting_unit_feature,
+                 Reporting_unit_ID_field,
+                 Road_feature,
                  Output_table,
                  Stream_order_field,
-                 Select_options)
+                 Select_options
+                 )
 
 ```
 
@@ -132,14 +149,19 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-Time: yyyy-mm-dd hh:mm:ss Creating temporary copy of Watersheds
-Time: yyyy-mm-dd hh:mm:ss Calculating reporting unit area
-Time: yyyy-mm-dd hh:mm:ss Calculating feature density
-Time: yyyy-mm-dd hh:mm:ss Compiling calculated values into output table
-Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+[YYYY-MM-DD hh:mm:ss] Creating temporary copy of Watersheds
+[YYYY-MM-DD hh:mm:ss] Calculating reporting unit area
+[YYYY-MM-DD hh:mm:ss] Calculating feature density
+Start Time: Friday, November 1, 2024 6:44:03 AM
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+[YYYY-MM-DD hh:mm:ss] Compiling calculated values into output table
+Summarizing the ATtILA metric output table to log file
+Summary complete
+Log file closed
 
 ```
 

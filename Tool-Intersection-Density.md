@@ -1,5 +1,7 @@
 # Intersection Density  
 
+Available with Spatial Analyst license.
+
 ## Summary  
 
 Estimates the intersection density of roads within a given search radius for any pixel in the output raster. Intersections are defined as any point where three or more roads meet and density is calculated using kernel density, where closer intersections are weighted higher than further intersections.  
@@ -47,7 +49,7 @@ Optionally, divided roads (i.e., roads of the same classification that run paral
   
     - No extension for Esri Grid
 
-- In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing'.
+- In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing', and/or 'Record Process Steps Taken During Metric Calculation'.
 
   - Retain Intermediate Layers Generated During Metric Calculation
   
@@ -75,6 +77,22 @@ Optionally, divided roads (i.e., roads of the same classification that run paral
 	  
 	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.*
 
+  - Record Process Steps Taken During Metric Calculation
+  
+    - Choosing **LOGFILE** will generate a text file containing information on system setup, tool inputs, parameter selections, script operations, and any encountered error or warning messages.
+	
+	- Log files will be named, **[Output table]\_[date\_time].txt**, with the date represented as YYYYMMDD and time as hh\_mm\_ss.
+
+    - Where the log file is saved is dependent on the Current Workspace environment setting:
+	
+	  - When the Current Workspace is a geodatabase, the log file will be located in the folder that contains that workspace.
+	  
+	  - When the Current Workspace is a folder, the log file will be located in that folder.
+	  
+	  - ***NOTE**: In ArcGIS Pro, the default value for the Current Workspace environments is the project default geodatabase.*
+	
+	  - ***NOTE**: ATtILA will report the name and location of the log file in the Tool Details' Messages section.*	
+
 
 ## Syntax  
 
@@ -91,32 +109,34 @@ ID (Road\_feature, \{Merge\_divided\_roads\}, \{Merge\_field\}, Merge\_distance,
 | Density\_raster\_search\_radius | The search radius within which to calculate density. Units are based on the linear unit of the projection of the output spatial reference.<br><br> For example, if the units are meters—to include all features within a one-mile neighborhood—set the search radius equal to 1609.344 (1 mile = 1609.344 meters).<br><br> The default search radius is computed specifically for the input dataset using a spatial variant of Silverman's Rule of Thumb (Silverman, 1986) that is robust enough for spatial outliers (points that are far away from the rest of the points). See the usage tips for a description of the algorithm. | Double |  
 | Density\_raster\_area\_units | The area units of the output density values. | String |  
 | Output\_raster | The output intersection density raster.<br><br> It is always a floating point raster. | Raster Dataset |  
-| Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li> </ul> | Multiple Value |    
+| Select\_options (Optional) | Tool options available to provide additional information:<br><br> <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output.</li> <li>Record Process Steps Taken During Metric Calculation - Saves a log file containing information on tool inputs, selections, and operations.</li> </ul> | Multiple Value |    
 
 
 ## Code Samples  
 
 Intersection Density example 1 (Python window)
 
-This example returns a raster with an estimate of the number of road intersections per square kilometer for every cell in the output raster. The option to merge roads of the same class in close proximity to each other was not selected. The option to retain the intermediate calculation products was selected.
+This example returns a raster with an estimate of the number of road intersections per square kilometer for every cell in the output raster. The option to merge roads of the same class in close proximity to each other was not selected. The options to retain the intermediate calculation products, and to record the process steps into a log file have also been selected.
 
 ```PYTHON
 
 import arcpy
-arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+from arcpy.sa import *
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 
-Road_feature = r"D:\pyexamples\data.gdb\Roads"
-Merge_divided_roads = False
-Merge_field = None
-Merge_distance = None
-Output_Coordinate_System =  'PROJCS["Albers_Conical_Equal_Area",GEOGCS["GCS_North_American_1983",DATUM["D_North_American_1983",SPHEROID["GRS_1980",6378137.0,298.257222101]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]],PROJECTION["Albers"],PARAMETER["false_easting",0.0],PARAMETER["false_northing",0.0],PARAMETER["central_meridian",-96.0],PARAMETER["standard_parallel_1",29.5],PARAMETER["standard_parallel_2",45.5],PARAMETER["latitude_of_origin",23.0],UNIT["Meter",1.0]]'
-Density_raster_cell_size = 10
-Density_raster_search_radius = 750
+Road_feature = "D:\\pyexamples\\data.gdb\\Roads"
+Merge_divided_roads = ""
+Merge_field = ""
+Merge_distance = ""
+Output_Coordinate_System = "PROJCS['Albers_Conical_Equal_Area',GEOGCS['GCS_North_American_1983',DATUM['D_North_American_1983',SPHEROID['GRS_1980',6378137.0,298.257222101]],PRIMEM['Greenwich',0.0],UNIT['Degree',0.0174532925199433]],PROJECTION['Albers'],PARAMETER['false_easting',0.0],PARAMETER['false_northing',0.0],PARAMETER['central_meridian',-96.0],PARAMETER['standard_parallel_1',29.5],PARAMETER['standard_parallel_2',45.5],PARAMETER['latitude_of_origin',23.0],UNIT['Meter',1.0]]"
+Density_raster_cell_size = "10"
+Density_raster_search_radius = "750"
 Density_raster_area_units = "SQUARE KILOMETERS"
-Output_raster = r"D:\pyexamples\results.gdb\Road_Intersection_Hotspots2"
-Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation'"
+Output_raster = "D:\\pyexamples\\results.gdb\\Road_Intersection_Hotspots"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'LOGFILE  -  Record Process Steps Taken During Metric Calculation'" 
 
-arcpy.ATtILA.ID(Road_feature,
+arcpy.ATtILA.ID(
+                Road_feature,
                 Merge_divided_roads,
                 Merge_field,
                 Merge_distance,
@@ -125,7 +145,8 @@ arcpy.ATtILA.ID(Road_feature,
                 Density_raster_search_radius,
                 Density_raster_area_units,
                 Output_raster,
-                Select_options)
+                Select_options
+                ) 
 
 ```
 
@@ -135,19 +156,18 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
-Using Roads's extent for geoprocessing steps.
-Time: yyyy-mm-dd hh:mm:ss Projecting Roads to Albers_Conical_Equal_Area. Intermediate: id_Roads_Prj_0
-Time: yyyy-mm-dd hh:mm:ss Converting Multipart features to Singlepart. Intermediary output: id_Roads_SglPrt_0
-Time: yyyy-mm-dd hh:mm:ss Merging divided road features. Intermediary output: id_Roads_Merged_0
-Time: yyyy-mm-dd hh:mm:ss Unsplitting id_Roads_Merged_0. Intermediate: id_Roads_UnSplit_0
-Time: yyyy-mm-dd hh:mm:ss Finding intersections. Intermediate: id_Roads_Intersections_0.
-Time: yyyy-mm-dd hh:mm:ss Deleting identical intersections...
-Time: yyyy-mm-dd hh:mm:ss Performing kernel density: Result saved as Road_Intersection_Hotspots2.
-Adding output raster to Map view
-Cleaning up intermediate datasets
-Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
+Intermediates are stored in this directory: workspace path
+[YYYY-MM-DD hh:mm:ss] Using Roads's extent for geoprocessing steps.
+[YYYY-MM-DD hh:mm:ss] Unsplitting Roads. Intermediate: id_Roads_UnSplit_0
+[YYYY-MM-DD hh:mm:ss] Finding intersections. Intermediate: id_Roads_Intersections_0.
+[YYYY-MM-DD hh:mm:ss] Deleting identical intersections...
+[YYYY-MM-DD hh:mm:ss] Performing kernel density: Result saved as Road_Intersection_Hotspots.
+Adding Road_Intersection_Hotspots to Map view
+Log file closed
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 
 ```
 

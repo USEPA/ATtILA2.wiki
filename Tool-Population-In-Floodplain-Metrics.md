@@ -1,5 +1,7 @@
 # Population in Floodplain Metrics  
 
+Available with Spatial Analyst license.
+
 ## Summary  
 
 Calculates percentage of total population living in floodplain areas for each reporting unit polygon and creates an output table. 
@@ -65,7 +67,7 @@ Counts for the total population in the reporting unit and within the floodplain 
   
   - **FP\_POP\_P** - The percentage of the reporting unit population in a floodplain.
 
-- In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing'.
+- In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing', and/or 'Record Process Steps Taken During Metric Calculation'.
 
   - Retain Intermediate Layers Generated During Metric Calculation
   
@@ -115,6 +117,22 @@ Counts for the total population in the reporting unit and within the floodplain 
 	  
 	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.* 
 
+  - Record Process Steps Taken During Metric Calculation
+  
+    - Choosing **LOGFILE** will generate a text file containing information on system setup, tool inputs, parameter selections, script operations, and any encountered error or warning messages.
+	
+	- Log files will be named, **[Output table]\_[date\_time].txt**, with the date represented as YYYYMMDD and time as hh\_mm\_ss.
+
+    - Where the log file is saved is dependent on the Current Workspace environment setting:
+	
+	  - When the Current Workspace is a geodatabase, the log file will be located in the folder that contains that workspace.
+	  
+	  - When the Current Workspace is a folder, the log file will be located in that folder.
+	  
+	  - ***NOTE**: In ArcGIS Pro, the default value for the Current Workspace environments is the project default geodatabase.*
+	
+	  - ***NOTE**: ATtILA will report the name and location of the log file in the Tool Details' Messages section.*	
+
 
 ## Syntax  
 
@@ -128,7 +146,7 @@ PIFM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Population\_raster\_
 | Population\_field (Optional) | The field in the Population raster or polygon feature layer that contains population data.<br><br> The behavior of this parameter is dependent on the input for the Population or polygon feature:<br><br>  <ul> <li>The field selection dropdown is available when the input is a polygon feature.</li> <li>The field selection will default to 'Value' when the input is an integer grid.</li> <li>The field selection will be empty when the input is a non-integer grid.</li> </ul> | Field |  
 | Floodplain\_raster\_or\_polygon\_feature | The integer raster or vector polygon dataset that defines the floodplains.<br><br> <ul> <li>Integer Raster - raster where non-zero values define floodplain areas. Values of 0 represent non-floodplains.</li> <li>Polygon Feature - all polygon features are considered floodplain areas regardless of attributes.</li> </ul> | Feature Layer or Raster Layer |  
 | Output\_table | The output reporting unit metrics table to be created.<br><br> It is recommended that the Output table be saved within a file geodatabase. | Table |  
-| Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li> </ul> | Multiple Value |   
+| Select\_options (Optional) | Tool options available to provide additional information:<br><br> <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output.</li> <li>Record Process Steps Taken During Metric Calculation - Saves a log file containing information on tool inputs, selections, and operations.</li> </ul> | Multiple Value |   
 
 
 ## Code Samples  
@@ -141,24 +159,26 @@ This example returns a table with the population count within the reporting unit
 ```PYTHON
 
 import arcpy
-arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v2.tbx")
+from arcpy.sa import *
+arcpy.ImportToolbox(r"D:\Destination Folder\ATtILA v{#}.tbx")
 
-Reporting_unit_feature = r"D:\pyexamples\data.gdb\Watersheds"
+Reporting_unit_feature = "D:\\pyexamples\\data.gdb\\Watersheds"
 Reporting_unit_ID_field = "HUC_12"
-Population_raster_or_polygon_feature = r"D:\pyexamples\data.gdb\Census2010"
+Population_raster_or_polygon_feature = "D:\\pyexamples\\data.gdb\\Census2010"
 Population_field = "TOTALPOP"
-Floodplain_raster_or_polygon_feature = r"D:\pyexamples\data.gdb\Floodplain_Raster"
-Output_table = r"D:\pyexamples\results.gdb\Watersheds_PIFM"
-Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation'"
+Floodplain_raster_or_polygon_feature = "D:\\pyexamples\\data.gdb\\Floodplain_Raster"
+Output_table = "D:\\pyexamples\\results.gdb\\Watersheds_PIFM"
+Select_options = "'INTERMEDIATES  -  Retain Intermediate Layers Generated During Metric Calculation';'LOGFILE  -  Record Process Steps Taken During Metric Calculation'" 
 
-
-arcpy.ATtILA.PIFM(Reporting_unit_feature,
+arcpy.ATtILA.PIFM(
+                  Reporting_unit_feature,
                   Reporting_unit_ID_field,
                   Population_raster_or_polygon_feature,
                   Population_field,
                   Floodplain_raster_or_polygon_feature,
                   Output_table,
-                  Select_options)
+                  Select_options
+                  )
 
 ```
 
@@ -168,16 +188,21 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 ```
 
-Start Time: Day, Month dd, yyyy hh:mm:ss AM/PM
-Started: yyyy-mm-dd hh:mm:ss Setting up environment variables
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
+Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-Time: yyyy-mm-dd hh:mm:ss Calculating population within each reporting unit
-Time: yyyy-mm-dd hh:mm:ss Converting floodplain raster to a polygon feature
-Time: yyyy-mm-dd hh:mm:ss Assigning reporting unit IDs to flood plain features
-Time: yyyy-mm-dd hh:mm:ss Calculating population within floodplain areas for each reporting unit
-Time: yyyy-mm-dd hh:mm:ss Calculating the percent of the population that is within a flood plain
-Time: yyyy-mm-dd hh:mm:ss Calculation complete
-Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+[YYYY-MM-DD hh:mm:ss] Calculating population within each reporting unit
+[YYYY-MM-DD hh:mm:ss] Converting floodplain raster to a polygon feature
+[YYYY-MM-DD hh:mm:ss] Assigning reporting unit IDs to floodplain features
+[YYYY-MM-DD hh:mm:ss] Calculating population within floodplain areas for each reporting unit
+[YYYY-MM-DD hh:mm:ss] Calculating the percent of the population that is within a floodplain
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+[YYYY-MM-DD hh:mm:ss] Calculation complete
+Summarizing the ATtILA metric output table to log file
+Summary complete
+Log file closed
 
 ```
 

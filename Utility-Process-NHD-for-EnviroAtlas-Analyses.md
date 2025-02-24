@@ -90,7 +90,7 @@ PNHD (Single\_or\_multiple\_files, Geodatabase\_file, Geodatabase\_folder, Geoda
 | Multiple\_shapefiles\_folder | The path to the folder containing one or more NHD shapefile folders.<br><br> Folders within this folder that contain the files: NHDFlowline.shp, NHDWaterbody.shp, and NHDArea.shp, directly or in one of their subfolders, will be identified as NHD workspaces and their names will be used as output filename bases.<br><br> The optional wildcard expression in the Shapefile folder filter parameter can be used to limit the subfolders searched in the Multiple shapefiles folder. | Workspace |  
 | Shapefile\_folder\_filter | Wildcard expression used to limit searched subfolders within the Multiple shapefiles folder for NHD workspaces.<br><br> Use a single asterisk character (*) to search all subfolders. | String |  
 | Output\_workspace | The path to the Output workspace.<br><br> If the Output workspace is a file folder, new layers will be saved as shapefiles. If the Output workspace is a geodatabase, new layers will be saved as geodatabase feature classes. | Workspace |  
-| Select\_options (Optional) | One tool option is available to provide additional information:<br><br>  <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves the intermediate data layers that are normally deleted after processing is complete.</li> </ul> | Multiple Value |  
+| Select\_options (Optional) | Tool options available to provide additional information:<br><br> <ul> <li>Retain Intermediate Layers Generated During Metric Calculation - Saves key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output.</li> </ul> | Multiple Value |  
 
 ## Credits
 
@@ -99,10 +99,10 @@ PNHD (Single\_or\_multiple\_files, Geodatabase\_file, Geodatabase\_folder, Geoda
 There are no access and use limitations for this item.  
 
 ***
-[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Process NAVTEQ for EnviroAtlas Analyses][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Land Cover Classification][Next]
+[![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Identify Overlapping Polygons][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Process Roads for EnviroAtlas Analyses][Next]
 ***
 
 [Page Top]: #process-nhd-for-enviroatlas-analysis
-[Previous]: <Utility-Process-NAVTEQ-for-EnviroAtlas-Analyses>
-[Next]: <Land-Cover-Classification>
+[Previous]: <Utility-Identify-Overlapping-Polygons>
+[Next]: <Utility-Process-Roads-for-EnviroAtlas-Analyses>
   

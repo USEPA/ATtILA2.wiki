@@ -251,7 +251,7 @@ There are no access and use limitations for this item.
 ***
 
 [Page Top]: #Pedestrian-Access-and-Availability
-[Previous]: <v3_Tool-Land-Cover-Coefficient-Calculator>
-[Next]: <v3_Tool-Population-Density-Metrics>
+[Previous]: <Tool-Land-Cover-Coefficient-Calculator>
+[Next]: <Tool-Population-Density-Metrics>
 
 
