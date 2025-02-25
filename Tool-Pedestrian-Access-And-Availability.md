@@ -10,7 +10,95 @@ Optionally, park polygons which abut or overlap each other can be dissolved into
 
 ## Usage
 
-Under development
+- This tool processes all parks in the **Park feature** regardless of selections set. The ability to limit calculations to only selected park polygons is not supported in this release.
+
+- ***NOTE**: For the most accurate results and shortest processing times, it is highly recommended that all input layers be in the same spatial reference.*
+
+- ***NOTE**: Enabling the Parallel Processing Factor environment can improve computation time for several ATtILA tools, but we have detected, on rare occasions, doing so can lead to spurious results. As a precaution, ATtILA will disable the Parallel Processing Factor environment for this tool. We hope to return this choice to the user once the impact on operational speed and accuracy of swapping geoprocessing tools with their pairwise counterparts has been assessed.*
+
+- This tool performs the following steps for each individual park:
+
+  - Select park by its id value and create a feature layer
+  - Create a buffer around the park extending 5% beyond the maximum travel distance
+  - Create Cost Distance raster to the Maximum travel distance with the buffer area as the processing extent
+  - Designate the accessible area by setting all cell values to 1 for any cell in the Cost Distance raster with a value >= 0
+  - Expand the accessible area if indicated by the Expand area served parameter
+  - Determine Population within accessible area
+    - if Population parameter is a raster:
+	  1. Set the geoprocessing snap raster and processing cell size environments to match the population raster 
+	  2. Zonal Statistics As Table with the SUM option is used to calculate the surrounding population
+	- if Population parameter is a polygon feature:
+      1. the accessible area raster is converted to a polygon
+      2. Tabulate Intersection is used with this polygon and the Population polygon feature to get an area-weighted estimate of the surrounding population
+  - Determine Availability (Park area in square meters divided by population in the accessible area)
+
+- The **Population raster or polygon feature** will allow you to choose either a raster, or a polygon feature.
+
+	- When choosing a raster, this tool assumes the grid cell value to be the population count for the grid cell.
+
+	- When choosing a polygon feature, this tool assumes that population is distributed evenly throughout each feature polygon. The tool apportions population by area weighting. For example, if 50% of a population polygon is within a reporting unit, the tool will assign 50% of the value in the polygon's **Population field** to that reporting unit. Caution should be exercised when population polygons do not have even population distributions as this could result in an overweighting or underweighting of population when the tool performs the apportionment. Generally, greater accuracy will be achieved if the population polygons are smaller than the smallest **Reporting unit feature** polygons.
+
+	- ***NOTE**: The **Population field** dropdown is only available when the **Population raster or polygon feature** is a polygon feature.*
+
+	- ***NOTE**: The **Population field** will default to 'Value' when the **Population raster or polygon feature** is an integer grid.* 
+
+	- ***NOTE**: The **Population field** will be empty when the **Population raster or polygon feature** is a non-integer grid.*
+
+- Final output is written to the location specified in the **Output raster** parameter. The **Output raster** may be saved in a file folder or a geodatabase.  
+
+  - ***NOTE**: For most consistent results, It is highly recommended that tool output be saved to a file geodatabase.*
+
+  - When saving in a File Geodatabase, no extension is permitted for the **Output raster** name.
+
+  - When saving in a file folder, the following extensions are allowed for the **Output raster** name:
+  
+    - .img for ERDAS IMAGINE
+
+    - .tif for TIFF
+  
+    - No extension for Esri Grid
+
+- In **Additional Options**, the user may elect to 'Retain Intermediate Layers Generated During Metric Processing', and/or 'Record Process Steps Taken During Metric Calculation'.  
+	
+  - Retain Intermediate Layers Generated During Metric Calculation
+  
+    - Choosing **INTERMEDIATES** retains several of the key intermediate products (e.g., rasters, feature classes, tables) used to generate the final tool output. By examining the intermediate products, the user can gain a better understanding how the metric is calculated. The following intermediate products are listed in the general order they are generated:
+    
+	  - **paaa\_Parks\_#** (vector) - A copy of the **Park feature** with three additional fields: **CalcAreaM2**, **Pop_Access**, and **SQM_Avail**.
+	  
+	    - **CalcAreaM2** - The park area in square meters. Area calculations will use the geoprocessing environment outputCoordinateSystem if one is set. If an outputCoordinateSystem is not specified, the area calculations will use the spatial coordinate system of the **Cost surface raster**.
+		
+		- **Pop_Access** - Population within the accessible area of the park.
+		
+		- **SQM_Avail** - Park area in square meters divided by the population within the accessible area of the park.
+		  
+	  - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
+	  
+	  - ***NOTE**: The appended number may not be the same for all intermediate products saved during a tool run. Running a tool with different input options can result in different intermediate products being produced. If a tool is run more than once using the same output workspace, different number suffixes may be generated depending on the files already present in the output workspace.*
+  
+    - Intermediate products are saved to one of the following locations:
+    
+	  - When the **Output table** is saved as a File Geodatabase Table, intermediate products are placed in the same file geodatabase.
+    
+	  - When the **Output table** is saved as a dBASE Table, a file geodatabase named "attilaScratchWorkspace" is automatically generated in the same output location specified for the **Output table.** Intermediate products are placed in the attilaScratchWorkspace file geodatabase.
+	  
+	  - ***NOTE**: ATtILA will report the location of the saved intermediate products in the Tool Details' Messages section.*
+
+  - Record Process Steps Taken During Metric Calculation
+  
+    - Choosing **LOGFILE** will generate a text file containing information on system setup, tool inputs, parameter selections, script operations, and any encountered error or warning messages.
+	
+	- Log files will be named, **[Output table]\_[date\_time].txt**, with the date represented as YYYYMMDD and time as hh\_mm\_ss.
+
+    - Where the log file is saved is dependent on the Current Workspace environment setting:
+	
+	  - When the Current Workspace is a geodatabase, the log file will be located in the folder that contains that workspace.
+	  
+	  - When the Current Workspace is a folder, the log file will be located in that folder.
+	  
+	  - ***NOTE**: In ArcGIS Pro, the default value for the Current Workspace environments is the project default geodatabase.*
+	
+	  - ***NOTE**: ATtILA will report the name and location of the log file in the Tool Details' Messages section.*	
 
 
 ## Syntax
