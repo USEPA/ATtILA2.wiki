@@ -18,7 +18,7 @@
     - [Population Density Metrics](<Tool-Population-Density-Metrics>)  
     - [Population in Floodplain Metrics](<Tool-Population-In-Floodplain-Metrics>)  
     - [Population Land Cover Views](<Tool-Population-Land-Cover-Views>)  
-    - [Population within Zone Metrics](<Tool_Population-Within-Zone-Metrics>)  
+    - [Population within Zone Metrics](<Tool-Population-Within-Zone-Metrics>)  
     - [Road Density Metrics](<Tool-Road-Density-Metrics>)  
   - [Riparian Characteristics](<Riparian-Characteristics>)  
     - [Floodplain Land Cover Proportions](<Tool-Floodplain-Land-Cover-Proportions>)  
