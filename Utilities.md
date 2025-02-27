@@ -10,7 +10,7 @@ The Utilities toolset consists of the following tools:
   
   - [**Process NHD for EnviroAtlas Analyses**](<Utility-Process-NHD-for-EnviroAtlas-Analyses>) Processes the National Hydrography Dataset's (NHD) Flowline, Waterbody, and Area features to produced the linear and areal stream features used in producing EnviroAtlas metrics such as the *Percent Forest and Woody Wetlands in Stream Buffer metric* ([Fact Sheet](https://enviroatlas.epa.gov/enviroatlas/DataFactSheets/pdf/ESN/Percentforestandwoodywetlandsinstreambuffer.pdf)). This tool allows you to process either a single or multiple geodatabases, as well as a single or multiple folders of shapefiles.  
   
-  - [**Process Roads for EnviroAtlas Analyses**](<Utility-Process-Roads-for-EnviroAtlas-Analyses>) Processes streets data from NAVTEQ geodatabases to optionally produced the three road feature classes used in the EnviroAtlas community-based metrics: *Walkable Roads*, *Roads for Intersection Density Analysis*, and *Busy Roads - Interstates, Arterials, and Connectors*.  
+  - [**Process Roads for EnviroAtlas Analyses**](<Utility-Process-Roads-for-EnviroAtlas-Analyses>) Processes streets data from ESRI StreetMap and NAVTEQ geodatabases to optionally produced road feature classes used in the EnviroAtlas community-based metrics: *Walkable Roads*, *Roads for Intersection Density Analysis*, *Busy Roads - Interstates, Arterials, and Connectors*, and **All Roads - Pedestrian only and ferry routes removed**.  
   
   - [**Select Zonal Statistics**](<Select-Zonal-Statistics>) Calculates select zonal statistics within reporting unit polygons and creates an output table.  
 

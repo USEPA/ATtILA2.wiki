@@ -2,13 +2,15 @@
 
 ## Summary
 
-Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011** structured geodatabases to produce three road feature classes used in the EnviroAtlas community-based metrics:  
+Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011** structured geodatabases to produce road feature classes used in the EnviroAtlas community-based metrics:  
 
 - Walkable Roads  
 
 - Roads for Intersection Density Analysis  
 
 - Busy Roads - Interstates, Arterials, and Connectors 
+
+- All Roads - Pedestrian only and ferry routes removed
 
 ## Usage
 
