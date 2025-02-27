@@ -56,6 +56,8 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 	
 	- **\[Filename\_prefix\]\_RdsIAC** - Polyline feature class of interstates, arterials, and collectors (i.e., busy roads) using procedures and selections as described below.
 	
+	- **\[Filename\_prefix\]\_AllRds** - Polyline feature class where pedestrian only and ferry routes have been removed using procedures and selections as described below.
+	
 	- ***WARNING:** This tool will ignore the geoprocessing's 'Allow geoprocessing tools to overwrite existing datasets' setting and overwrite generated outputs.*
 
     - ***NOTE**: The filename prefix for the standard outputs is obtained from the **Filename prefix** parameter.*
@@ -222,6 +224,21 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 
     - replace LANES field value to 2 for features where LANES field = 0  
 
+- Processing steps for **All roads**: 
+
+  - Process {**ESRI StreetMap**}.gdb\\Streets  
+  
+    - select and remove features where RestrictCars = Y And RestrictBuses = Y And RestrictTaxis = Y And RestrictDeliveries = Y And RestrictTrucks = Y And RestrictCarpools = Y And RestrictEmergencies = Y And RestrictMotorcycles = Y And FerryType <> H
+ 
+  - Process {**NAVTEQ 2019**}.gdb\\RoutingApplication\\Streets 
+  
+    - select and remove features where RestrictCars = Y And RestrictBuses = Y And RestrictTaxis = Y And RestrictDeliveries = Y And RestrictTrucks = Y And RestrictCarpools = Y And RestrictEmergencies = Y And RestrictMotorcycles = Y And FerryType <> H
+  
+  - Process {**NAVTEQ 2011**}.gdb\\Streets 
+  
+    - select and remove features where AR_AUTO = N And AR_BUS = N And AR_TAXIS = N And AR_DELIV = N And AR_TRUCKS = N And AR_CARPOOL = N And AR_EMERVEH = N And AR_MOTOR = N Or FERRY_TYPE <> H
+
+
 ## Syntax  
  
 PRFEA (Version, Roads\_geodatabase, \{Walkable\_roads\}, \{Intersection\_density\_roads\}, \{Interstates\_arterials\_and\_collectors\}, Output\_workspace, Filename\_prefix, \{Select\_options\})
@@ -233,6 +250,7 @@ PRFEA (Version, Roads\_geodatabase, \{Walkable\_roads\}, \{Intersection\_density
 | Walkable\_roads (Optional) | Specifies whether the Walkable Roads feature class will be generated.<br>  <ul> <li>false - Walkable Roads feature class will not be output. This is the default.</li> <li>true - Walkable Roads feature class will be output. | Boolean |  
 | Intersection\_density\_roads (Optional) | Specifies whether the Intersection Density Roads feature class will be generated.<br><br>  <ul> <li>false - Intersection Density Roads feature class will not be output. This is the default.<br>  </li> <li>true - Intersection Density Roads feature class will be output.</li> </ul> <br><br>**NOTE**: This option requires all needed feature classes to be in a projected coordinate system.| Boolean |  
 | Interstates,\_arterials,\_and\_collectors (Optional) | Specifies whether the Interstate, Arterial, and Collector Roads feature class will be generated.<br><br>  <ul> <li>false - Interstate, Arterial, and Collector Roads feature class will not be output. This is the default.</li> <li>true - Interstate, Arterial, and Collector Roads feature class will be output.</li> </ul> | Boolean |  
+| All\_roads (Optional) | Specifies whether an All Roads feature class will be generated where all pedestrian only or ferry routes have been removed.<br><br>  <ul> <li>false - All Roads feature class will not be output. This is the default.</li> <li>true - All Roads feature class will be output.</li> </ul> | Boolean |  
 | Output\_workspace | The path to the Output workspace.<br><br> If the Output workspace is a file folder, new layers will be saved as shapefiles. If the Output workspace is a geodatabase, new layers will be saved as geodatabase feature classes. | Workspace |  
 | Filename\_prefix | A character string used as the file name prefix for all output feature classes. | String |  
 | Select\_options (Optional) | Tool options available to provide additional information:<br><br> <ul> <li>Record Process Steps Taken During Metric Calculation - Saves a log file containing information on tool inputs, selections, and operations.</li> </ul> | Multiple Value |  
@@ -263,6 +281,7 @@ arcpy.ATtILA.PRFEA(Version="NAVTEQ 2019",
                    Walkable_roads=True,
                    Intersection_density_roads=True,
                    Interstates_arterials_and_collectors=False,
+				   All_roads=False,
                    Output_workspace=r"D:\pyexamples\results.gdb",
                    Filename_prefix="NAVTEQ_2019",
                    Select_options="'LOGFILE  -  Record Process Steps Taken During Metric Calculation'")
