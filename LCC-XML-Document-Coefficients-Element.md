@@ -38,7 +38,7 @@ Each coefficient represented by a \<coefficient\> element in the LCC XML documen
 **Name** is a text string of any length used to supply a more detailed description of the coefficient and/or provide additional details regarding the metrics that result from tool calculations using the coefficient. It can also be an empty string (e.g., Name="").
 
 ## fieldName Attribute  
-**fieldName** is a text string used to customize the name of the coefficient in the output table field. The length of the text string is dependent on the output table type selected in the [Land Cover Coefficient Calculator](<Tool-Land-Cover-Coefficients-Calculator>) tool as follows:
+**fieldName** is a text string used to customize the name of the coefficient in the output table field. The length of the text string is dependent on the output table type selected in the [Land Cover Coefficient Calculator](<Tool-Land-Cover-Coefficient-Calculator>) tool as follows:
 
   - dBase table - field names are restricted to 10 characters in length.
   - geodatabase table - field names are restricted to 64 characters in length.
@@ -50,12 +50,12 @@ In addition to size limitations, the **fieldName** attribute string must conform
 ## method Attribute  
 ***CAUTION:** In this version of ATtILA, the **method** attribute is dummy attribute, and exists only as a placeholder.*
 
-In future releases, the **method** attribute will be used to pass an appropriate calculation routine for the coefficent to the [Land Cover Coefficient Calculator](<Tool-Land-Cover-Coefficients-Calculator>) tool. When implemented, the method element will be restricted to two choices:
+In future releases, the **method** attribute will be used to pass an appropriate calculation routine for the coefficent to the [Land Cover Coefficient Calculator](<Tool-Land-Cover-Coefficient-Calculator>) tool. When implemented, the method element will be restricted to two choices:
 
   - "A" - the tool will use a "Per Unit Area" calculation routine to calculate metrics associated with the coefficient.
   - "P" - the tool will use a "Percent Area" calculation routine to calculate metrics associated with the coefficient.
 
-More information on the different calculation routines can be found on the [Land Cover Coefficient Calculator](<Tool-Land-Cover-Coefficients-Calculator>) page.
+More information on the different calculation routines can be found on the [Land Cover Coefficient Calculator](<Tool-Land-Cover-Coefficient-Calculator>) page.
 
 >***XML Note***  
 > - *XML is case-sensitive and care should be used when editing the LCC XML documents using a text editor. Wherever possible, element and attribute names for the document have been defined using lowercase characters. The only current exceptions are the attributes "**Id**" and "**Name**" in the Coefficients, Values, and Classes elements. If editing an LCC XML document outside of the [Land Cover Classification Editor](<Editor>), these attributes should be capitalized wherever they appear.*
