@@ -9,7 +9,7 @@
 The Coefficients element is used to identify and to parameterize the coefficient-based metrics available in the [Land Cover Coefficient Calculator](<Tool-Land-Cover-Coefficients-Calculator>) tool. This element is required by ATtILA to parse the LCC XML document, but it can be empty (i.e., it does not have to contain any \<coefficient\> elements).
 
 
-***NOTE**: If no \<coefficient\> element is in the XML document when the user attempts to use the [Land Cover Coefficient Calculator](<Tool-Land-Cover-Coefficients-Calculator>) tool, the tool dialog will not populate the "Report metrics for these coefficients" input box when a "Land cover classification scheme" is selected. Despite the missing information, the user is still able to click the OK button to begin the calculation run, but the run will result in an error.*
+***NOTE**: If no \<coefficient\> element is in the XML document when the user attempts to use the [Land Cover Coefficient Calculator](<Tool-Land-Cover-Coefficient-Calculator>) tool, the tool dialog will not populate the "Report metrics for these coefficients" input box when a "Land cover classification scheme" is selected. Despite the missing information, the user is still able to click the OK button to begin the calculation run, but the run will result in an error.*
 
 If any \<coefficient\> element is provided, it needs to contain the following attributes:
 
