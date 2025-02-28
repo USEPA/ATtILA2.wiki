@@ -8,7 +8,7 @@ The tool allows you to process either a single or multiple geodatabases, as well
 
 **NOTE**: The NHD High Resolution (NHD), NHDPlus High Resolution (NHDPlus HR) datasets are available from https://www.usgs.gov/national-hydrography/access-national-hydrography-products.
 
-**NOTE**: The NHDPlus Version 2 datasets are available at https://nhdplus.com/NHDPlus/NHDPlusV2\_home.php.
+**NOTE**: The NHDPlus Version 2 datasets are available at [https://nhdplus.com/NHDPlus/NHDPlusV2\_home.php](https://nhdplus.com/NHDPlus/NHDPlusV2_home.php).
 
 ## Usage  
 
