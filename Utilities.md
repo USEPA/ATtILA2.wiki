@@ -12,7 +12,7 @@ The Utilities toolset consists of the following tools:
   
   - [**Process Roads for EnviroAtlas Analyses**](<Utility-Process-Roads-for-EnviroAtlas-Analyses>) Processes streets data from ESRI StreetMap and NAVTEQ geodatabases to optionally produced road feature classes used in the EnviroAtlas community-based metrics: *Walkable Roads*, *Roads for Intersection Density Analysis*, *Busy Roads - Interstates, Arterials, and Connectors*, and **All Roads - Pedestrian only and ferry routes removed**.  
   
-  - [**Select Zonal Statistics**](<Select-Zonal-Statistics>) Calculates select zonal statistics within reporting unit polygons and creates an output table.  
+  - [**Select Zonal Statistics**](<Utility-Select-Zonal-Statistics>) Calculates select zonal statistics within reporting unit polygons and creates an output table.  
 
 ***
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Stream Density Metrics][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") Create or Modify Land Cover Classification][Next]
