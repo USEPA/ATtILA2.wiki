@@ -27,7 +27,7 @@ Example Coefficients element with three \<coefficient\> elements:
 </coefficients>
 ```
 
-Each coefficient represented by a \<coefficient\> element in the LCC XML document appears in the "Report metrics for these coefficients" parameter in the [Land Cover Coefficient Calculator](<Tool-Land-Cover-Coefficients-Calculator>) tool dialog and is individually selectable (see below). The element's attributes are listed next to the check box as follows: **Id** - \[**fieldName**\] **Name**  
+Each coefficient represented by a \<coefficient\> element in the LCC XML document appears in the "Report metrics for these coefficients" parameter in the [Land Cover Coefficient Calculator](<Tool-Land-Cover-Coefficient-Calculator>) tool dialog and is individually selectable (see below). The element's attributes are listed next to the check box as follows: **Id** - \[**fieldName**\] **Name**  
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/AttilaLcccDialog.png?raw=true> "ATtILA Land Cover Coefficient Calculator metric selection dropdown menu")
 
