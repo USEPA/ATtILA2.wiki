@@ -8,7 +8,7 @@ The [Land Cover Classification Editor](<Editor>) will be launched separately fro
 
 ## Illustration
 
-  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ModifyLCC2Pro.png?raw=true> "Run Create or Modify Land Cover Classification utility")
+  ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/ModifyLCC3Pro.png?raw=true> "Run Create or Modify Land Cover Classification utility")
 
 ## Usage
 
