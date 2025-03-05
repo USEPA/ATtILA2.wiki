@@ -194,11 +194,11 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 
     - copy remaining selected features to [prefix]\_RdsIAC  
 
-    - add field, LANES, to [prefix]\_RdsIAC. Calculating its value as TO\_LANES + FROM\_LANES  
+    - add field, LANES, to [prefix]\_RdsIAC. Calculating its value as TO\_REF\_NUM\_LANES + FROM\_REF\_NUM\_LANES  
 
     - replace LANES field value to 2 for features where LANES field = 0  
 
-    - ***NOTE**: The user can locate and change these records with the following query: TO\_LANES = 0 And FROM\_LANES = 0*  
+    - ***NOTE**: The user can locate and change these records with the following query: TO\_REF\_NUM\_LANES = 0 And FROM\_REF\_NUM\_LANES = 0*  
 
   - Process {**NAVTEQ 2019**}.gdb\\RoutingApplication\\Streets  
 
@@ -208,7 +208,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 
     - copy remaining selected features to [prefix]\_RdsIAC  
 
-    - add field, LANES, to [prefix]\_RdsIAC. Calculating its value as TO\_LANES + FROM\_LANES  
+    - add field, LANES, to [prefix]\_RdsIAC. Calculating its value as TO\_REF\_NUM\_LANES + FROM\_REF\_NUM\_LANES  
 
     - replace LANES field value to 2 for features where LANES field = 0  
 
