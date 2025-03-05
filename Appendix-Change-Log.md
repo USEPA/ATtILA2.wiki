@@ -42,6 +42,11 @@ Bug Fix. Fixed bug where selecting QA Fields in the Additional Options caused th
 
 Bug Fix. Corrected bug in Facility Land Cover Views tool that occurred when the metric output table was being created. Any field in the additionalFields list needs to have 5 parameters to define it. Integer fields do not need the last parameter, but some ATtILA scripts will error out when it is missing.
 
+Bug Fix. Removed OID as a field choice for the Reporting unit ID field parameter for all applicable tools. Selecting an OID field as a **Reporting unit ID field** created a fatal error in the **Riparian Land Cover Proportions** tool. To address this and possibly other problems, it was decided to remove OID as a selectable field type for any field parameter for all tools.
+
+Bug Fix. Altered the behavior of the Population Land Cover Views tool when determining potential view areas. In earlier versions of the tool, if any cell within a cell's potential viewable area contained a NODATA value, that cell was categorized as 'not visible'. This became problematic when the view radius became large enough to extend beyond the extent of the input land cover grid. As a result, the potential view area for a reporting unit would be underrepresented if they contained cells whose distance from the edge was within the view radius.
+
+
 ***
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Appendix][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") LCCSchema.xsd][Next]
 ***
