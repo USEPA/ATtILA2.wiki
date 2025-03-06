@@ -8,7 +8,7 @@ This problem appears to occur when the **Overwrite existing outputs option** is 
 
 This is an inconsistent error. Sometimes when the metric run is reattempted, using the exact same inputs, the metric run will finish. Another option is to select a new geodatabase as the output workspace. 
 
-Finally, another option is to compact the geodatabase. For more information about compacting geodatabases, please see, ['Compact file geodatabases'](https://pro.arcgis.com/en/pro-app/2.9/help/data/geodatabases/manage-file-gdb/compact-file-and-personal-geodatabases.htm), in ArcGIS Pro's Online Help.
+Finally, another option is to compact the geodatabase. For more information about compacting geodatabases, please see, ['Compact file geodatabases'](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/manage-file-gdb/compact-file-and-personal-geodatabases.htm), in ArcGIS Pro's Online Help.
 
 ***
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Failed to execute (TabulateArea)][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") {FIELD} already exists error][Next]
