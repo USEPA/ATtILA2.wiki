@@ -199,7 +199,7 @@ Core and Edge Metrics example 2 (Tool Details Messages)
 
 This is a sample capture of the geoprocessing messages generated during a typical tool run. It is provided here to assist in the understanding of the tool's processing steps.
 
-```text
+```
 
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
