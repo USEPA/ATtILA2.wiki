@@ -258,25 +258,25 @@ Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-[YYYY-MM-DD hh:mm:ss] Excluded values found in the land cover grid. Calculating effective areas for each reporting unit...
-[YYYY-MM-DD hh:mm:ss] Intersecting Stream_Lines and reporting units: rlcp_Stream_Lines_intersect_0
-[YYYY-MM-DD hh:mm:ss] Buffering intersected features: rlcp_Stream_Lines_buffer_0
-[YYYY-MM-DD hh:mm:ss] Repairing buffer areas for input linear features...
-[YYYY-MM-DD hh:mm:ss] Intersecting buffer features and reporting units: rlcp_Stream_Lines_2ndintersect_0
-[YYYY-MM-DD hh:mm:ss] Trimming buffer zones to reporting unit boundaries
-[YYYY-MM-DD hh:mm:ss] Dissolving second intersection by reporting unit: rlcp_Stream_Lines_final_0
-[YYYY-MM-DD hh:mm:ss] Intersecting Stream_Polygons and reporting units: rlcp_Stream_Polygons_intersect_0
-[YYYY-MM-DD hh:mm:ss] Buffering intersected features: rlcp_Stream_Polygons_buffer_0
-[YYYY-MM-DD hh:mm:ss] Repairing buffer areas for input areal features...
-[YYYY-MM-DD hh:mm:ss] Intersecting buffer features and reporting units: rlcp_Stream_Polygons_2ndintersect_0
-[YYYY-MM-DD hh:mm:ss] Trimming buffer zones to reporting unit boundaries
-[YYYY-MM-DD hh:mm:ss] Dissolving second intersection by reporting unit: rlcp_Stream_Polygons_final_0
-[YYYY-MM-DD hh:mm:ss] Merging buffer zones from all input Stream features: rlcp_merge_0
-[YYYY-MM-DD hh:mm:ss] Dissolving merged buffer zones: rlcp_Buffer45Meters_0
-[YYYY-MM-DD hh:mm:ss] Removing interior waterbody areas from dissolve result...
-[YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Watersheds_RLCP
-[YYYY-MM-DD hh:mm:ss] Generating a zonal tabulate area table
-[YYYY-MM-DD hh:mm:ss] Processing the tabulate area table and computing metric values
+|YYYY-MM-DD hh:mm:ss| Excluded values found in the land cover grid. Calculating effective areas for each reporting unit...
+|YYYY-MM-DD hh:mm:ss| Intersecting Stream_Lines and reporting units: rlcp_Stream_Lines_intersect_0
+|YYYY-MM-DD hh:mm:ss| Buffering intersected features: rlcp_Stream_Lines_buffer_0
+|YYYY-MM-DD hh:mm:ss| Repairing buffer areas for input linear features...
+|YYYY-MM-DD hh:mm:ss| Intersecting buffer features and reporting units: rlcp_Stream_Lines_2ndintersect_0
+|YYYY-MM-DD hh:mm:ss| Trimming buffer zones to reporting unit boundaries
+|YYYY-MM-DD hh:mm:ss| Dissolving second intersection by reporting unit: rlcp_Stream_Lines_final_0
+|YYYY-MM-DD hh:mm:ss| Intersecting Stream_Polygons and reporting units: rlcp_Stream_Polygons_intersect_0
+|YYYY-MM-DD hh:mm:ss| Buffering intersected features: rlcp_Stream_Polygons_buffer_0
+|YYYY-MM-DD hh:mm:ss| Repairing buffer areas for input areal features...
+|YYYY-MM-DD hh:mm:ss| Intersecting buffer features and reporting units: rlcp_Stream_Polygons_2ndintersect_0
+|YYYY-MM-DD hh:mm:ss| Trimming buffer zones to reporting unit boundaries
+|YYYY-MM-DD hh:mm:ss| Dissolving second intersection by reporting unit: rlcp_Stream_Polygons_final_0
+|YYYY-MM-DD hh:mm:ss| Merging buffer zones from all input Stream features: rlcp_merge_0
+|YYYY-MM-DD hh:mm:ss| Dissolving merged buffer zones: rlcp_Buffer45Meters_0
+|YYYY-MM-DD hh:mm:ss| Removing interior waterbody areas from dissolve result...
+|YYYY-MM-DD hh:mm:ss| Constructing the ATtILA metric output table: Watersheds_RLCP
+|YYYY-MM-DD hh:mm:ss| Generating a zonal tabulate area table
+|YYYY-MM-DD hh:mm:ss| Processing the tabulate area table and computing metric values
 Summarizing the ATtILA metric output table to log file
 Summary complete
 Log file closed

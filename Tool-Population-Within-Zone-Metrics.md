@@ -198,17 +198,17 @@ Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\\filename
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-[YYYY-MM-DD hh:mm:ss] Adding 2000 Meters buffer to Daycares. Intermediate: pwzm_Daycares_Buffer_0
-[YYYY-MM-DD hh:mm:ss] Calculating population within each reporting unit. Intermediate: pwzm_populationCnt_0
-[YYYY-MM-DD hh:mm:ss] Making a working copy of Census2010. Intermediate: pwzm_Census2010_Work_0
-[YYYY-MM-DD hh:mm:ss] Making a working copy of Daycares. Intermediate: pwzm_Daycares_Work_0
-[YYYY-MM-DD hh:mm:ss] Dissolving pwzm_Daycares_Work_1. Intermediate: pwzm_Daycares_Dissolve_0
-[YYYY-MM-DD hh:mm:ss] Assigning reporting unit IDs to Daycares. Intermediate: pwzm_Daycares_Identity_0
-[YYYY-MM-DD hh:mm:ss] Calculating population within zone areas for each reporting unit. Intermediate: pwzm_populationCnt_0
-[YYYY-MM-DD hh:mm:ss] Calculating the percent of the population that is within a zone for each reporting unit
+|YYYY-MM-DD hh:mm:ss| Adding 2000 Meters buffer to Daycares. Intermediate: pwzm_Daycares_Buffer_0
+|YYYY-MM-DD hh:mm:ss| Calculating population within each reporting unit. Intermediate: pwzm_populationCnt_0
+|YYYY-MM-DD hh:mm:ss| Making a working copy of Census2010. Intermediate: pwzm_Census2010_Work_0
+|YYYY-MM-DD hh:mm:ss| Making a working copy of Daycares. Intermediate: pwzm_Daycares_Work_0
+|YYYY-MM-DD hh:mm:ss| Dissolving pwzm_Daycares_Work_1. Intermediate: pwzm_Daycares_Dissolve_0
+|YYYY-MM-DD hh:mm:ss| Assigning reporting unit IDs to Daycares. Intermediate: pwzm_Daycares_Identity_0
+|YYYY-MM-DD hh:mm:ss| Calculating population within zone areas for each reporting unit. Intermediate: pwzm_populationCnt_0
+|YYYY-MM-DD hh:mm:ss| Calculating the percent of the population that is within a zone for each reporting unit
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
-[YYYY-MM-DD hh:mm:ss] Calculation complete
+|YYYY-MM-DD hh:mm:ss| Calculation complete
 Summarizing the ATtILA metric output table to log file
 Summary complete
 Log file closed

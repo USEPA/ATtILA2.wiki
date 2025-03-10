@@ -193,23 +193,23 @@ Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-[YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Blockgroups_PLCV
-[YYYY-MM-DD hh:mm:ss] Calculating population within each reporting unit
-[YYYY-MM-DD hh:mm:ss] Reclassifying selected FOR land cover class to 1. All other values = 0...
-[YYYY-MM-DD hh:mm:ss] Performing focal SUM on patches of FOR using 50 cell radius neighborhood...
-[YYYY-MM-DD hh:mm:ss] Reclassifying focal SUM results into a single-value raster where 1 = potential view area...
-[YYYY-MM-DD hh:mm:ss] Save intermediate grid complete: plcv_FOR_ViewPatch_1
-[YYYY-MM-DD hh:mm:ss] Save intermediate grid complete: plcv_FOR_ViewArea_1
-[YYYY-MM-DD hh:mm:ss] Converting view raster to a polygon feature
-[YYYY-MM-DD hh:mm:ss] Setting geoprocessing environmental parameters for snap raster and cell size to match DASY_Population_Fresno
-[YYYY-MM-DD hh:mm:ss] Extracting population pixels within the potential view area...
-[YYYY-MM-DD hh:mm:ss] Save intermediate grid complete: plcv_FOR_ViewPopulation_0
-[YYYY-MM-DD hh:mm:ss] Calculating population within minimal-view areas for each reporting unit
-[YYYY-MM-DD hh:mm:ss] Restoring snap raster geoprocessing environmental parameter to MULC_2017
-[YYYY-MM-DD hh:mm:ss] Restoring cell size geoprocessing environmental parameter to 1
+|YYYY-MM-DD hh:mm:ss| Constructing the ATtILA metric output table: Blockgroups_PLCV
+|YYYY-MM-DD hh:mm:ss| Calculating population within each reporting unit
+|YYYY-MM-DD hh:mm:ss| Reclassifying selected FOR land cover class to 1. All other values = 0...
+|YYYY-MM-DD hh:mm:ss| Performing focal SUM on patches of FOR using 50 cell radius neighborhood...
+|YYYY-MM-DD hh:mm:ss| Reclassifying focal SUM results into a single-value raster where 1 = potential view area...
+|YYYY-MM-DD hh:mm:ss| Save intermediate grid complete: plcv_FOR_ViewPatch_1
+|YYYY-MM-DD hh:mm:ss| Save intermediate grid complete: plcv_FOR_ViewArea_1
+|YYYY-MM-DD hh:mm:ss| Converting view raster to a polygon feature
+|YYYY-MM-DD hh:mm:ss| Setting geoprocessing environmental parameters for snap raster and cell size to match DASY_Population_Fresno
+|YYYY-MM-DD hh:mm:ss| Extracting population pixels within the potential view area...
+|YYYY-MM-DD hh:mm:ss| Save intermediate grid complete: plcv_FOR_ViewPopulation_0
+|YYYY-MM-DD hh:mm:ss| Calculating population within minimal-view areas for each reporting unit
+|YYYY-MM-DD hh:mm:ss| Restoring snap raster geoprocessing environmental parameter to MULC_2017
+|YYYY-MM-DD hh:mm:ss| Restoring cell size geoprocessing environmental parameter to 1
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
-[YYYY-MM-DD hh:mm:ss] Calculation complete
+|YYYY-MM-DD hh:mm:ss| Calculation complete
 Summarizing the ATtILA metric output table to log file
 Summary complete
 Log file closed

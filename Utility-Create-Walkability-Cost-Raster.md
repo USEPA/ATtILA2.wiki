@@ -167,19 +167,19 @@ Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\\filename
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-[YYYY-MM-DD hh:mm:ss] Using DASY_Population's extent for geoprocessing steps.
-[YYYY-MM-DD hh:mm:ss] Using DASY_Population's spatial reference for geoprocessing steps: Albers_Conical_Equal_Area
-[YYYY-MM-DD hh:mm:ss] Processing Walkability features
-[YYYY-MM-DD hh:mm:ss] Converting Roads_Walkable to raster. Intermediate: cwcr_Walk_Raster_Line_0
-[YYYY-MM-DD hh:mm:ss] Setting converted raster cell values to 1 where features exist. Everywhere else will be set to 10. Intermediate: cwcr_Walk_Raster_0
-[YYYY-MM-DD hh:mm:ss] Impass Value = 80. Calculated as (Maximum walking distance / Cost raster cell size) rounded up to the nearest integer
-[YYYY-MM-DD hh:mm:ss] Processing Impassable features
-[YYYY-MM-DD hh:mm:ss] Merging 2 line features from input features. Intermediate: cwcr_Impass_Line_Merge_0
-[YYYY-MM-DD hh:mm:ss] Converting cwcr_Impass_Line_Merge_0 to raster. Intermediate: cwcr_Impass_Raster_Line_0
-[YYYY-MM-DD hh:mm:ss] Converting Water_Polygons to raster. Intermediate: cwcr_Impass_Raster_Polygon_0
-[YYYY-MM-DD hh:mm:ss] Combining converted rasters and setting output cell values to 80 where features exist. Everywhere else will be set to 10. Intermediate: cwcr_Impass_Raster_0
-[YYYY-MM-DD hh:mm:ss] Combining the Walkable raster with the Impassable raster for final output
-[YYYY-MM-DD hh:mm:ss] Finalizing WalkCostSurface by adding labels
+|YYYY-MM-DD hh:mm:ss| Using DASY_Population's extent for geoprocessing steps.
+|YYYY-MM-DD hh:mm:ss| Using DASY_Population's spatial reference for geoprocessing steps: Albers_Conical_Equal_Area
+|YYYY-MM-DD hh:mm:ss| Processing Walkability features
+|YYYY-MM-DD hh:mm:ss| Converting Roads_Walkable to raster. Intermediate: cwcr_Walk_Raster_Line_0
+|YYYY-MM-DD hh:mm:ss| Setting converted raster cell values to 1 where features exist. Everywhere else will be set to 10. Intermediate: cwcr_Walk_Raster_0
+|YYYY-MM-DD hh:mm:ss| Impass Value = 80. Calculated as (Maximum walking distance / Cost raster cell size) rounded up to the nearest integer
+|YYYY-MM-DD hh:mm:ss| Processing Impassable features
+|YYYY-MM-DD hh:mm:ss| Merging 2 line features from input features. Intermediate: cwcr_Impass_Line_Merge_0
+|YYYY-MM-DD hh:mm:ss| Converting cwcr_Impass_Line_Merge_0 to raster. Intermediate: cwcr_Impass_Raster_Line_0
+|YYYY-MM-DD hh:mm:ss| Converting Water_Polygons to raster. Intermediate: cwcr_Impass_Raster_Polygon_0
+|YYYY-MM-DD hh:mm:ss| Combining converted rasters and setting output cell values to 80 where features exist. Everywhere else will be set to 10. Intermediate: cwcr_Impass_Raster_0
+|YYYY-MM-DD hh:mm:ss| Combining the Walkable raster with the Impassable raster for final output
+|YYYY-MM-DD hh:mm:ss| Finalizing WalkCostSurface by adding labels
 Log file closed
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 

@@ -168,31 +168,31 @@ This is a sample capture of the geoprocessing messages generated during a typica
 
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\\filename
-[YYYY-MM-DD hh:mm:ss] Setting up environment variables
+|YYYY-MM-DD hh:mm:ss| Setting up environment variables
 Intermediates are stored in this directory: D:\pyexamples\results.gdb
-[YYYY-MM-DD hh:mm:ss] Using Walkable_Cost_Surface's extent for geoprocessing steps.
-[YYYY-MM-DD hh:mm:ss] Using Walkable_Cost_Surface's spatial reference for geoprocessing steps: Albers_Conical_Equal_Area
-[YYYY-MM-DD hh:mm:ss] Creating temporary copy of Parks. Intermediate: paaa_Parks_0
-[YYYY-MM-DD hh:mm:ss] Collecting id values from OBJECTID_1 for each park.
-[YYYY-MM-DD hh:mm:ss] Calculating park area in square meters
-[YYYY-MM-DD hh:mm:ss] Calculating access and availability for 20 areas.
-[YYYY-MM-DD hh:mm:ss] The following steps will be performed for each park:
+|YYYY-MM-DD hh:mm:ss| Using Walkable_Cost_Surface's extent for geoprocessing steps.
+|YYYY-MM-DD hh:mm:ss| Using Walkable_Cost_Surface's spatial reference for geoprocessing steps: Albers_Conical_Equal_Area
+|YYYY-MM-DD hh:mm:ss| Creating temporary copy of Parks. Intermediate: paaa_Parks_0
+|YYYY-MM-DD hh:mm:ss| Collecting id values from OBJECTID_1 for each park.
+|YYYY-MM-DD hh:mm:ss| Calculating park area in square meters
+|YYYY-MM-DD hh:mm:ss| Calculating access and availability for 20 areas.
+|YYYY-MM-DD hh:mm:ss| The following steps will be performed for each park:
 ---
-[YYYY-MM-DD hh:mm:ss] [PER UNIT] 1) Select park by its ID value and create a feature layer.
-[YYYY-MM-DD hh:mm:ss] [PER UNIT] 2) Create a buffer around the park extending 5% beyond the maximum travel distance.
-[YYYY-MM-DD hh:mm:ss] [PER UNIT] 3) Create Cost Distance raster to the Maximum travel distance with the buffer extent as the processing extent.
-[YYYY-MM-DD hh:mm:ss] [PER UNIT] 4) Designate the accessibility area by setting all cells to 1 for any cell in the Cost Distance raster >= 0.
-[YYYY-MM-DD hh:mm:ss] [PER UNIT] 5) Expand the accessibility area if indicated by the Expand area served parameter.
-[YYYY-MM-DD hh:mm:ss] [PER UNIT] 6) Determine Population within accessibility area.
-[YYYY-MM-DD hh:mm:ss] [PER UNIT]   6a) If Population parameter input is a raster:
-[YYYY-MM-DD hh:mm:ss] [PER UNIT]     a1) Set the geoprocessing snap raster and processing cell size environments to the population raster.
-[YYYY-MM-DD hh:mm:ss] [PER UNIT]     a2) Use Zonal Statistics As Table with the SUM option to calculate the accessibility area population.
-[YYYY-MM-DD hh:mm:ss] [PER UNIT]   6b) If Population parameter input is a polygon feature:
-[YYYY-MM-DD hh:mm:ss] [PER UNIT]     b1) Convert the accessibility area raster to a polygon.
-[YYYY-MM-DD hh:mm:ss] [PER UNIT]     b2) Use Tabulate Intersection with this polygon and the Population polygons to calculate the accessibility area population.
-[YYYY-MM-DD hh:mm:ss] [PER UNIT] 7) Determine Availability (Cost distance value to park area divided by surrounding population)
+|YYYY-MM-DD hh:mm:ss| |PER UNIT| 1) Select park by its ID value and create a feature layer.
+|YYYY-MM-DD hh:mm:ss| |PER UNIT| 2) Create a buffer around the park extending 5% beyond the maximum travel distance.
+|YYYY-MM-DD hh:mm:ss| |PER UNIT| 3) Create Cost Distance raster to the Maximum travel distance with the buffer extent as the processing extent.
+|YYYY-MM-DD hh:mm:ss| |PER UNIT| 4) Designate the accessibility area by setting all cells to 1 for any cell in the Cost Distance raster >= 0.
+|YYYY-MM-DD hh:mm:ss| |PER UNIT| 5) Expand the accessibility area if indicated by the Expand area served parameter.
+|YYYY-MM-DD hh:mm:ss| |PER UNIT| 6) Determine Population within accessibility area.
+|YYYY-MM-DD hh:mm:ss| |PER UNIT|   6a) If Population parameter input is a raster:
+|YYYY-MM-DD hh:mm:ss| |PER UNIT|     a1) Set the geoprocessing snap raster and processing cell size environments to the population raster.
+|YYYY-MM-DD hh:mm:ss| |PER UNIT|     a2) Use Zonal Statistics As Table with the SUM option to calculate the accessibility area population.
+|YYYY-MM-DD hh:mm:ss| |PER UNIT|   6b) If Population parameter input is a polygon feature:
+|YYYY-MM-DD hh:mm:ss| |PER UNIT|     b1) Convert the accessibility area raster to a polygon.
+|YYYY-MM-DD hh:mm:ss| |PER UNIT|     b2) Use Tabulate Intersection with this polygon and the Population polygons to calculate the accessibility area population.
+|YYYY-MM-DD hh:mm:ss| |PER UNIT| 7) Determine Availability (Cost distance value to park area divided by surrounding population)
 ---
-[YYYY-MM-DD hh:mm:ss] Starting calculations per park...
+|YYYY-MM-DD hh:mm:ss| Starting calculations per park...
 2 out of 20 loops, 10.0% complete, 0:00:32 elapsed, est. 0:04:48 remaining, average time per loop: 0:00:16
 4 out of 20 loops, 20.0% complete, 0:01:22 elapsed, est. 0:05:28 remaining, average time per loop: 0:00:20
 6 out of 20 loops, 30.0% complete, 0:02:12 elapsed, est. 0:05:08 remaining, average time per loop: 0:00:22
@@ -203,10 +203,10 @@ Intermediates are stored in this directory: D:\pyexamples\results.gdb
 16 out of 20 loops, 80.0% complete, 0:06:32 elapsed, est. 0:01:38 remaining, average time per loop: 0:00:24
 18 out of 20 loops, 90.0% complete, 0:07:23 elapsed, est. 0:00:49 remaining, average time per loop: 0:00:24
 20 out of 20 loops, 100.0% complete, 0:08:15 elapsed, est. 0:00:00 remaining, average time per loop: 0:00:24
-[YYYY-MM-DD hh:mm:ss] Finished calculations for last park.
-[YYYY-MM-DD hh:mm:ss] Merging 20 calculated park/population rasters. Output: ParksEval_PAAA.
-[YYYY-MM-DD hh:mm:ss] Deleting 20 individual park rasters.
-[YYYY-MM-DD hh:mm:ss] Individual park rasters deletion complete
+|YYYY-MM-DD hh:mm:ss| Finished calculations for last park.
+|YYYY-MM-DD hh:mm:ss| Merging 20 calculated park/population rasters. Output: ParksEval_PAAA.
+|YYYY-MM-DD hh:mm:ss| Deleting 20 individual park rasters.
+|YYYY-MM-DD hh:mm:ss| Individual park rasters deletion complete
 Log file closed
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 

@@ -204,27 +204,27 @@ This is a sample capture of the geoprocessing messages generated during a typica
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Intermediates are stored in this directory: workspace path
-[YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Watersheds_CAEM
-[YYYY-MM-DD hh:mm:ss] Reducing input Land cover grid to smallest recommended size
-[YYYY-MM-DD hh:mm:ss] Reduction complete
+|YYYY-MM-DD hh:mm:ss| Constructing the ATtILA metric output table: Watersheds_CAEM
+|YYYY-MM-DD hh:mm:ss| Reducing input Land cover grid to smallest recommended size
+|YYYY-MM-DD hh:mm:ss| Reduction complete
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-[YYYY-MM-DD hh:mm:ss] Generating core and edge grid for Class: FOR
-[YYYY-MM-DD hh:mm:ss] Step 1 of 4: Reclassing land cover grid to Class = 3, Other = 2, and Excluded = 1
-[YYYY-MM-DD hh:mm:ss] Step 2 of 4: Setting Class areas to Null
-[YYYY-MM-DD hh:mm:ss] Step 3 of 4: Finding distance from Other
-[YYYY-MM-DD hh:mm:ss] Step 4 of 4: Delimiting Class areas to Edge = 3 and Core = 4
-[YYYY-MM-DD hh:mm:ss] Class FOR core and edge grid complete. Intermediate: caem_RasterFOR3_0
-[YYYY-MM-DD hh:mm:ss] Generating a zonal tabulate area table
+|YYYY-MM-DD hh:mm:ss| Generating core and edge grid for Class: FOR
+|YYYY-MM-DD hh:mm:ss| Step 1 of 4: Reclassing land cover grid to Class = 3, Other = 2, and Excluded = 1
+|YYYY-MM-DD hh:mm:ss| Step 2 of 4: Setting Class areas to Null
+|YYYY-MM-DD hh:mm:ss| Step 3 of 4: Finding distance from Other
+|YYYY-MM-DD hh:mm:ss| Step 4 of 4: Delimiting Class areas to Edge = 3 and Core = 4
+|YYYY-MM-DD hh:mm:ss| Class FOR core and edge grid complete. Intermediate: caem_RasterFOR3_0
+|YYYY-MM-DD hh:mm:ss| Generating a zonal tabulate area table
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-[YYYY-MM-DD hh:mm:ss] Generating core and edge grid for Class: NI
-[YYYY-MM-DD hh:mm:ss] Step 1 of 4: Reclassing land cover grid to Class = 3, Other = 2, and Excluded = 1
-[YYYY-MM-DD hh:mm:ss] Step 2 of 4: Setting Class areas to Null
-[YYYY-MM-DD hh:mm:ss] Step 3 of 4: Finding distance from Other
-[YYYY-MM-DD hh:mm:ss] Step 4 of 4: Delimiting Class areas to Edge = 3 and Core = 4
-[YYYY-MM-DD hh:mm:ss] Class NI core and edge grid complete. Intermediate: caem_RasterNI3_0
-[YYYY-MM-DD hh:mm:ss] Generating a zonal tabulate area table
+|YYYY-MM-DD hh:mm:ss| Generating core and edge grid for Class: NI
+|YYYY-MM-DD hh:mm:ss| Step 1 of 4: Reclassing land cover grid to Class = 3, Other = 2, and Excluded = 1
+|YYYY-MM-DD hh:mm:ss| Step 2 of 4: Setting Class areas to Null
+|YYYY-MM-DD hh:mm:ss| Step 3 of 4: Finding distance from Other
+|YYYY-MM-DD hh:mm:ss| Step 4 of 4: Delimiting Class areas to Edge = 3 and Core = 4
+|YYYY-MM-DD hh:mm:ss| Class NI core and edge grid complete. Intermediate: caem_RasterNI3_0
+|YYYY-MM-DD hh:mm:ss| Generating a zonal tabulate area table
 Summarizing the ATtILA metric output table to log file
 Summary complete
 Log file closed

@@ -214,13 +214,13 @@ Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-[YYYY-MM-DD hh:mm:ss] Excluded values found in the land cover grid. Calculating effective areas for each reporting unit
-[YYYY-MM-DD hh:mm:ss] Generating land cover in floodplain grid
-[YYYY-MM-DD hh:mm:ss] Save intermediate grid complete: flcp_Landcover_0
-[YYYY-MM-DD hh:mm:ss] Tabulating the area of the floodplains within each reporting unit
-[YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Watersheds_FLCP
-[YYYY-MM-DD hh:mm:ss] Generating a zonal tabulate area table
-[YYYY-MM-DD hh:mm:ss] Processing the tabulate area table and computing metric values
+|YYYY-MM-DD hh:mm:ss| Excluded values found in the land cover grid. Calculating effective areas for each reporting unit
+|YYYY-MM-DD hh:mm:ss| Generating land cover in floodplain grid
+|YYYY-MM-DD hh:mm:ss| Save intermediate grid complete: flcp_Landcover_0
+|YYYY-MM-DD hh:mm:ss| Tabulating the area of the floodplains within each reporting unit
+|YYYY-MM-DD hh:mm:ss| Constructing the ATtILA metric output table: Watersheds_FLCP
+|YYYY-MM-DD hh:mm:ss| Generating a zonal tabulate area table
+|YYYY-MM-DD hh:mm:ss| Processing the tabulate area table and computing metric values
 Summarizing the ATtILA metric output table to log file
 Summary complete
 Log file closed

@@ -211,11 +211,11 @@ This is a sample capture of the geoprocessing messages generated during a typica
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
-[YYYY-MM-DD hh:mm:ss] Generating land cover above slope threshold grid
-[YYYY-MM-DD hh:mm:ss] Inserting EXCLUDED values into areas below slope threshold
-[YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Watersheds_LCOSP
-[YYYY-MM-DD hh:mm:ss] Generating a zonal tabulate area table
-[YYYY-MM-DD hh:mm:ss] Processing the tabulate area table and computing metric values
+|YYYY-MM-DD hh:mm:ss| Generating land cover above slope threshold grid
+|YYYY-MM-DD hh:mm:ss| Inserting EXCLUDED values into areas below slope threshold
+|YYYY-MM-DD hh:mm:ss| Constructing the ATtILA metric output table: Watersheds_LCOSP
+|YYYY-MM-DD hh:mm:ss| Generating a zonal tabulate area table
+|YYYY-MM-DD hh:mm:ss| Processing the tabulate area table and computing metric values
 Summarizing the ATtILA metric output table to log file
 Summary complete
 Log file closed

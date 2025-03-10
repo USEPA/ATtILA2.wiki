@@ -160,11 +160,11 @@ Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-[YYYY-MM-DD hh:mm:ss] Using Roads's extent for geoprocessing steps.
-[YYYY-MM-DD hh:mm:ss] Unsplitting Roads. Intermediate: id_Roads_UnSplit_0
-[YYYY-MM-DD hh:mm:ss] Finding intersections. Intermediate: id_Roads_Intersections_0.
-[YYYY-MM-DD hh:mm:ss] Deleting identical intersections...
-[YYYY-MM-DD hh:mm:ss] Performing kernel density: Result saved as Road_Intersection_Hotspots.
+|YYYY-MM-DD hh:mm:ss| Using Roads's extent for geoprocessing steps.
+|YYYY-MM-DD hh:mm:ss| Unsplitting Roads. Intermediate: id_Roads_UnSplit_0
+|YYYY-MM-DD hh:mm:ss| Finding intersections. Intermediate: id_Roads_Intersections_0.
+|YYYY-MM-DD hh:mm:ss| Deleting identical intersections...
+|YYYY-MM-DD hh:mm:ss| Performing kernel density: Result saved as Road_Intersection_Hotspots.
 Adding Road_Intersection_Hotspots to Map view
 Log file closed
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)

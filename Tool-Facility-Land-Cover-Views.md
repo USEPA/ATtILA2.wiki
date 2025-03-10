@@ -216,17 +216,17 @@ Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-[YYYY-MM-DD hh:mm:ss] Creating a copy of the Facility feature. Intermediate: flcv_Facility250_0
-[YYYY-MM-DD hh:mm:ss] Deleting unnecessary fields from flcv_Facility250_0
-[YYYY-MM-DD hh:mm:ss] Assigning reporting unit ID to flcv_Facility250_0. Intermediate: flcv_FacilityRUID250_0
-[YYYY-MM-DD hh:mm:ss] Buffering flcv_FacilityRUID250_0 to 250 Meters. Intermediate: flcv_ViewBuffer250_0
-[YYYY-MM-DD hh:mm:ss] Constructing facility buffer land cover proportions table. Intermediate: flcv_ViewLCP250_0
-[YYYY-MM-DD hh:mm:ss] Constructing the ATtILA metric output table: Watersheds_FLCV
-[YYYY-MM-DD hh:mm:ss] Generating a zonal tabulate area table for view buffer areas
-[YYYY-MM-DD hh:mm:ss] Completed zonal tabulate area table. Intermediate: flcv_TabArea0
-[YYYY-MM-DD hh:mm:ss] Processing the tabulate area table and computing metric values
-[YYYY-MM-DD hh:mm:ss] Finding facilities with views below threshold limit for selected class(es)...
-[YYYY-MM-DD hh:mm:ss] Summarizing facilities with low views by Reporting Unit...
+|YYYY-MM-DD hh:mm:ss| Creating a copy of the Facility feature. Intermediate: flcv_Facility250_0
+|YYYY-MM-DD hh:mm:ss| Deleting unnecessary fields from flcv_Facility250_0
+|YYYY-MM-DD hh:mm:ss| Assigning reporting unit ID to flcv_Facility250_0. Intermediate: flcv_FacilityRUID250_0
+|YYYY-MM-DD hh:mm:ss| Buffering flcv_FacilityRUID250_0 to 250 Meters. Intermediate: flcv_ViewBuffer250_0
+|YYYY-MM-DD hh:mm:ss| Constructing facility buffer land cover proportions table. Intermediate: flcv_ViewLCP250_0
+|YYYY-MM-DD hh:mm:ss| Constructing the ATtILA metric output table: Watersheds_FLCV
+|YYYY-MM-DD hh:mm:ss| Generating a zonal tabulate area table for view buffer areas
+|YYYY-MM-DD hh:mm:ss| Completed zonal tabulate area table. Intermediate: flcv_TabArea0
+|YYYY-MM-DD hh:mm:ss| Processing the tabulate area table and computing metric values
+|YYYY-MM-DD hh:mm:ss| Finding facilities with views below threshold limit for selected class(es)...
+|YYYY-MM-DD hh:mm:ss| Summarizing facilities with low views by Reporting Unit...
 Summarizing the ATtILA metric output table to log file
 Summary complete
 Log file closed

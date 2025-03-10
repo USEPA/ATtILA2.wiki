@@ -153,12 +153,12 @@ Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-[YYYY-MM-DD hh:mm:ss] Creating temporary copy of Watersheds
-[YYYY-MM-DD hh:mm:ss] Calculating reporting unit area
-[YYYY-MM-DD hh:mm:ss] Calculating feature density
+|YYYY-MM-DD hh:mm:ss| Creating temporary copy of Watersheds
+|YYYY-MM-DD hh:mm:ss| Calculating reporting unit area
+|YYYY-MM-DD hh:mm:ss| Calculating feature density
 Start Time: Friday, November 1, 2024 6:44:03 AM
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
-[YYYY-MM-DD hh:mm:ss] Compiling calculated values into output table
+|YYYY-MM-DD hh:mm:ss| Compiling calculated values into output table
 Summarizing the ATtILA metric output table to log file
 Summary complete
 Log file closed

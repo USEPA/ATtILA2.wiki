@@ -176,21 +176,21 @@ Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-[YYYY-MM-DD hh:mm:ss] Processing BURN IN areas
-[YYYY-MM-DD hh:mm:ss] Reclassing excluded values in land cover to 1. All other values = 0
-[YYYY-MM-DD hh:mm:ss] Calculating size of excluded area patches
-[YYYY-MM-DD hh:mm:ss] Assigning -99999 to excluded area patches >= 10 cells in size
-[YYYY-MM-DD hh:mm:ss] Saving intermediate grid: np_10_BurnIn_0
-[YYYY-MM-DD hh:mm:ss] Save intermediate grid complete: np_10_BurnIn_0
-[YYYY-MM-DD hh:mm:ss] Processing neighborhood proportions grid for NI
-[YYYY-MM-DD hh:mm:ss] Reclassifying selected NI land cover class to 1. All other values = 0
-[YYYY-MM-DD hh:mm:ss] Performing focal SUM on reclassified raster using 9 x 9 cell neighborhood
-[YYYY-MM-DD hh:mm:ss] Calculating the proportion of land cover class within 9 x 9 cell neighborhood
-[YYYY-MM-DD hh:mm:ss] Burning excluded areas into proportions grid
-[YYYY-MM-DD hh:mm:ss] Saving proportions grid: NI_9_Prox_0
-[YYYY-MM-DD hh:mm:ss] Save proportions grid complete: NI_9_Prox_0
-[YYYY-MM-DD hh:mm:ss] Saving intermediate grid: NI_9_Cnt_0
-[YYYY-MM-DD hh:mm:ss] Save intermediate grid complete: NI_9_Cnt_0
+|YYYY-MM-DD hh:mm:ss| Processing BURN IN areas
+|YYYY-MM-DD hh:mm:ss| Reclassing excluded values in land cover to 1. All other values = 0
+|YYYY-MM-DD hh:mm:ss| Calculating size of excluded area patches
+|YYYY-MM-DD hh:mm:ss| Assigning -99999 to excluded area patches >= 10 cells in size
+|YYYY-MM-DD hh:mm:ss| Saving intermediate grid: np_10_BurnIn_0
+|YYYY-MM-DD hh:mm:ss| Save intermediate grid complete: np_10_BurnIn_0
+|YYYY-MM-DD hh:mm:ss| Processing neighborhood proportions grid for NI
+|YYYY-MM-DD hh:mm:ss| Reclassifying selected NI land cover class to 1. All other values = 0
+|YYYY-MM-DD hh:mm:ss| Performing focal SUM on reclassified raster using 9 x 9 cell neighborhood
+|YYYY-MM-DD hh:mm:ss| Calculating the proportion of land cover class within 9 x 9 cell neighborhood
+|YYYY-MM-DD hh:mm:ss| Burning excluded areas into proportions grid
+|YYYY-MM-DD hh:mm:ss| Saving proportions grid: NI_9_Prox_0
+|YYYY-MM-DD hh:mm:ss| Save proportions grid complete: NI_9_Prox_0
+|YYYY-MM-DD hh:mm:ss| Saving intermediate grid: NI_9_Cnt_0
+|YYYY-MM-DD hh:mm:ss| Save intermediate grid complete: NI_9_Cnt_0
 Adding NI_9_Prox_0 to Map view
 Log file closed
 Succeeded at Day, Month dd, yyyy hh:mm:ss AM/PM (Elapsed Time: ##.## units)

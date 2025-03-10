@@ -201,40 +201,40 @@ Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Created log file: workspace path\Output table_YYYYMMDD_hh-mm-ss.txt
 Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
-[YYYY-MM-DD hh:mm:ss] Creating temporary copy of Watersheds
-[YYYY-MM-DD hh:mm:ss] Calculating reporting unit area
-[YYYY-MM-DD hh:mm:ss] Calculating road density
+|YYYY-MM-DD hh:mm:ss| Creating temporary copy of Watersheds
+|YYYY-MM-DD hh:mm:ss| Calculating reporting unit area
+|YYYY-MM-DD hh:mm:ss| Calculating road density
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
-[YYYY-MM-DD hh:mm:ss] Compiling calculated values into output table
-Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
-Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
-Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
-Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
-Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
-Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
-[YYYY-MM-DD hh:mm:ss] Calculating Stream and Road Crossings (STXRD)
-Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
-Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
-Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
-Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
-[YYYY-MM-DD hh:mm:ss] Compiling calculated values into output table
+|YYYY-MM-DD hh:mm:ss| Compiling calculated values into output table
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+|YYYY-MM-DD hh:mm:ss| Calculating Stream and Road Crossings (STXRD)
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
-[YYYY-MM-DD hh:mm:ss] Calculating Roads Near Streams (RNS)
-[YYYY-MM-DD hh:mm:ss] Buffering stream features...
-[YYYY-MM-DD hh:mm:ss] Intersecting road features with stream buffers...
-[YYYY-MM-DD hh:mm:ss] Assigning reporting unit feature ID values to road segments...
-[YYYY-MM-DD hh:mm:ss] Dissolving intersection result and calculating values...
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
-[YYYY-MM-DD hh:mm:ss] Compiling calculated values into output table
+|YYYY-MM-DD hh:mm:ss| Compiling calculated values into output table
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+|YYYY-MM-DD hh:mm:ss| Calculating Roads Near Streams (RNS)
+|YYYY-MM-DD hh:mm:ss| Buffering stream features...
+|YYYY-MM-DD hh:mm:ss| Intersecting road features with stream buffers...
+|YYYY-MM-DD hh:mm:ss| Assigning reporting unit feature ID values to road segments...
+|YYYY-MM-DD hh:mm:ss| Dissolving intersection result and calculating values...
+Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
+Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
+|YYYY-MM-DD hh:mm:ss| Compiling calculated values into output table
 Start Time: Day, Month DD, YYYY hh:mm:ss AM/PM
 Succeeded at Day, Month DD, YYYY hh:mm:ss AM/PM (Elapsed Time: ##.## units)
 Summarizing the ATtILA metric output table to log file
