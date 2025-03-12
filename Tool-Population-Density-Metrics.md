@@ -63,11 +63,7 @@ In addition to the default metrics, the tool optionally calculates population ch
 	
 	  - **pdm\_\[Reporting unit feature\]\_\#** (vector) - A polygon feature class containing reporting units with a new area field in km² (AREAKM2).  
 
-      - **pdm\_\[Census feature\]\_\#** (vector) - A polygon feature class of all census polygons with fields containing population, polygon area, and population density within the census polygons.
-
-      - **pdm\_intersectOutput\_\#** (vector) - A polygon feature class with Census features intersected with reporting units.
-
-      - **pdm\_summaryTable\_\#** (table) - A table of the number of intersected Census feature polygons and the sums of the area-weighted population counts within each reporting unit.
+      - **pdm\_populationCnt\_\#** (table) - A table of the area-weighted population counts within each reporting unit.
 
       - ***NOTE**: To ensure unique filenames, intermediate filenames are typically generated using the CreateScratchName ArcPy function. This function provides a unique name for the intermediate product by appending a number to a filename prefix. The number starts at 0 and is incremented until a unique filename for the output workspace is found. The generated number is represented in this manual by the hashtag (#) symbol.*
 	  
