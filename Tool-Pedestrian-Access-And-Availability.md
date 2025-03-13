@@ -193,16 +193,16 @@ Intermediates are stored in this directory: D:\pyexamples\results.gdb
 |YYYY-MM-DD hh:mm:ss| |PER UNIT| 7) Determine Availability (Cost distance value to park area divided by surrounding population)
 ---
 |YYYY-MM-DD hh:mm:ss| Starting calculations per park...
-2 out of 20 loops, 10.0% complete, 0:00:32 elapsed, est. 0:04:48 remaining, average time per loop: 0:00:16
-4 out of 20 loops, 20.0% complete, 0:01:22 elapsed, est. 0:05:28 remaining, average time per loop: 0:00:20
-6 out of 20 loops, 30.0% complete, 0:02:12 elapsed, est. 0:05:08 remaining, average time per loop: 0:00:22
-8 out of 20 loops, 40.0% complete, 0:03:03 elapsed, est. 0:04:34 remaining, average time per loop: 0:00:22
-10 out of 20 loops, 50.0% complete, 0:03:52 elapsed, est. 0:03:52 remaining, average time per loop: 0:00:23
-12 out of 20 loops, 60.0% complete, 0:04:48 elapsed, est. 0:03:12 remaining, average time per loop: 0:00:24
-14 out of 20 loops, 70.0% complete, 0:05:39 elapsed, est. 0:02:25 remaining, average time per loop: 0:00:24
-16 out of 20 loops, 80.0% complete, 0:06:32 elapsed, est. 0:01:38 remaining, average time per loop: 0:00:24
-18 out of 20 loops, 90.0% complete, 0:07:23 elapsed, est. 0:00:49 remaining, average time per loop: 0:00:24
-20 out of 20 loops, 100.0% complete, 0:08:15 elapsed, est. 0:00:00 remaining, average time per loop: 0:00:24
+2 out of 20 loops, 10.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+4 out of 20 loops, 20.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+6 out of 20 loops, 30.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+8 out of 20 loops, 40.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+10 out of 20 loops, 50.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+12 out of 20 loops, 60.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+14 out of 20 loops, 70.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+16 out of 20 loops, 80.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+18 out of 20 loops, 90.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+20 out of 20 loops, 100.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
 |YYYY-MM-DD hh:mm:ss| Finished calculations for last park.
 |YYYY-MM-DD hh:mm:ss| Merging 20 calculated park/population rasters. Output: ParksEval_PAAA.
 |YYYY-MM-DD hh:mm:ss| Deleting 20 individual park rasters.

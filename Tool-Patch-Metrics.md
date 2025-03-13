@@ -245,20 +245,20 @@ Intermediates are stored in this directory: workspace path
 |YYYY-MM-DD hh:mm:ss| Eliminating clusters below minimum patch size...
 |YYYY-MM-DD hh:mm:ss| Patch Grid Completed for Class:for
 |YYYY-MM-DD hh:mm:ss| Calculating Patch Numbers by Reporting Unit for Class:for
-1 out of 4 loops, 25.0% complete, 0:00:05 elapsed, est. 0:00:15 remaining, average time per loop: 0:00:05
-2 out of 4 loops, 50.0% complete, 0:00:10 elapsed, est. 0:00:10 remaining, average time per loop: 0:00:05
-3 out of 4 loops, 75.0% complete, 0:00:15 elapsed, est. 0:00:05 remaining, average time per loop: 0:00:05
-4 out of 4 loops, 100.0% complete, 0:00:20 elapsed, est. 0:00:00 remaining, average time per loop: 0:00:05
+1 out of 4 loops, 25.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+2 out of 4 loops, 50.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+3 out of 4 loops, 75.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+4 out of 4 loops, 100.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
 |YYYY-MM-DD hh:mm:ss| Patch analysis has been run for Class:for
 |YYYY-MM-DD hh:mm:ss| Calculating MDCP for Class:for
 |YYYY-MM-DD hh:mm:ss| Converting raster patches to polygons...
 |YYYY-MM-DD hh:mm:ss| Dissolving patch polygons by value field...
 |YYYY-MM-DD hh:mm:ss| Converting raster patch cells to centroid points...
 |YYYY-MM-DD hh:mm:ss| Analyzing MDCP by reporting unit...
-1 out of 4 loops, 25.0% complete, 0:00:05 elapsed, est. 0:00:15 remaining, average time per loop: 0:00:05
-2 out of 4 loops, 50.0% complete, 0:00:10 elapsed, est. 0:00:10 remaining, average time per loop: 0:00:05
-3 out of 4 loops, 75.0% complete, 0:00:16 elapsed, est. 0:00:05 remaining, average time per loop: 0:00:05
-4 out of 4 loops, 100.0% complete, 0:00:21 elapsed, est. 0:00:00 remaining, average time per loop: 0:00:05
+1 out of 4 loops, 25.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+2 out of 4 loops, 50.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+3 out of 4 loops, 75.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+4 out of 4 loops, 100.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
 |YYYY-MM-DD hh:mm:ss| MDCP analysis has been run for Class:for
 Summarizing the ATtILA metric output table to log file
 Summary complete

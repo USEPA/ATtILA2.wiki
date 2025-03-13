@@ -227,10 +227,10 @@ Started: YYYY-MM-DD hh:mm:ss Setting up environment variables
 Intermediates are stored in this directory: workspace path
 |YYYY-MM-DD hh:mm:ss| Buffering input features...
 |YYYY-MM-DD hh:mm:ss| Clipping buffered features to each reporting unit: splcp_Buffer500Meters_0
-1 out of 4 loops, 25.0% complete, 0:00:01 elapsed, est. 0:00:03 remaining, average time per loop: 0:00:01
-2 out of 4 loops, 50.0% complete, 0:00:02 elapsed, est. 0:00:02 remaining, average time per loop: 0:00:01
-3 out of 4 loops, 75.0% complete, 0:00:04 elapsed, est. 0:00:01 remaining, average time per loop: 0:00:01
-4 out of 4 loops, 100.0% complete, 0:00:05 elapsed, est. 0:00:00 remaining, average time per loop: 0:00:01
+1 out of 4 loops, 25.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+2 out of 4 loops, 50.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+3 out of 4 loops, 75.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
+4 out of 4 loops, 100.0% complete, hh:mm:ss elapsed, est. hh:mm:ss remaining, average time per loop: hh:mm:ss
 |YYYY-MM-DD hh:mm:ss| Constructing the ATtILA metric output table: Watersheds_SPLCP
 |YYYY-MM-DD hh:mm:ss| Generating a zonal tabulate area table
 |YYYY-MM-DD hh:mm:ss| Processing the tabulate area table and computing metric values
