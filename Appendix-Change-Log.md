@@ -46,6 +46,7 @@ Bug Fix. Removed OID as a field choice for the Reporting unit ID field parameter
 
 Bug Fix. Altered the behavior of the Population Land Cover Views tool when determining potential view areas. In earlier versions of the tool, if any cell within a cell's potential viewable area contained a NODATA value, that cell was categorized as 'not visible'. This became problematic when the view radius became large enough to extend beyond the extent of the input land cover grid. As a result, the potential view area for a reporting unit would be underrepresented if they contained cells whose distance from the edge was within the view radius.
 
+Bug Fix. Corrected bug in the Population Density Metrics tool that caused the population count from the second input population feature class to be incorrectly calculated.
 
 ***
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Appendix][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") LCCSchema.xsd][Next]
