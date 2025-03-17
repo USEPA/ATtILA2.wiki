@@ -35,7 +35,7 @@ Version 3.0 Changes
 
 - Bug Fix. Added a Spatial Analyst needed message in the metadata for the tools that need it. Place validation checks in the respective tool's GUI to prevent them from running if Spatial Analyst is not available. 
 
-- Bug Fix. Fixed bug where there is no arcpy.mp.ArcGISProject("CURRENT") for Neighborhood Proportions and Intersection Density when running them on the High Performance Computer.
+- Bug Fix. Fixed bug where there is no arcpy.mp.ArcGISProject("CURRENT") for [Neighborhood Proportions](<Tool-Neighborhood-Proportions>) and [Intersection Density](<Tool-Intersection-Density>) when running them on the High Performance Computer.
 
 - Bug Fix. Placed a check in the scripts to see if ATtILA was running via ArcGISPro.exe before restoring environment settings via global variables. This fixed an issue when running multiple ATtILA tools consecutively using the High Performance Computer. 
 
