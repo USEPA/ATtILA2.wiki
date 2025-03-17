@@ -1,5 +1,5 @@
 # Core and Edge Metrics
-| [Summary](<aaaa_Tool-Test#Summary>) | [Usage](<aaaa_Tool-Test#USAGE>) | [Syntax](<aaaa_Tool-Test#Syntax>) | [Code Samples](aaaa_Tool-Test#Code-Samples) |
+| [Summary](<aaaa_Tool-Test#Summary>) | [Usage](<aaaa_Tool-Test#USAGE>) | [Syntax](<aaaa_Tool-Test#Syntax>) | [Code Samples](<aaaa_Tool-Test#Code-Samples>) |
 ## Summary
 
 Calculates the edge-to-area ratio within each reporting unit for selected land cover classes and creates an output table. Edge width is provided by the user.
