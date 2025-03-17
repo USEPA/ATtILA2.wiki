@@ -1,5 +1,7 @@
 # Population within Zone Metrics
 
+| [Summary](<Tool-Population-Within-Zone-Metrics#Summary>) | [Usage](<Tool-Population-Within-Zone-Metrics#USAGE>) | [Syntax](<Tool-Population-Within-Zone-Metrics#Syntax>) | [Code Samples](<Tool-Population-Within-Zone-Metrics#Code-Samples>) |
+
 Available with Spatial Analyst license.
 
 ## Summary

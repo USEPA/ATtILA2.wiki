@@ -1,5 +1,7 @@
 # Land Cover Proportions
 
+| [Summary](<Tool-Land-Cover-Proportions#Summary>) | [Usage](<Tool-Land-Cover-Proportions#USAGE>) | [Syntax](<Tool-Land-Cover-Proportions#Syntax>) | [Code Samples](<Tool-Land-Cover-Proportions#Code-Samples>) |
+
 Available with Spatial Analyst license.
 
 ## Summary

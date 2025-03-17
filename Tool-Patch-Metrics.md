@@ -1,5 +1,7 @@
 # Patch Metrics
 
+| [Summary](<Tool-Patch-Metrics#Summary>) | [Usage](<Tool-Patch-Metrics#USAGE>) | [Syntax](<Tool-Patch-Metrics#Syntax>) | [Code Samples](<Tool-Patch-Metrics#Code-Samples>) |
+
 Available with Spatial Analyst license.
 
 ## Summary

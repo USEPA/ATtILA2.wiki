@@ -1,5 +1,7 @@
 # Identify Overlapping Polygons
 
+| [Summary](<Utility-Identify-Overlapping-Polygons#Summary>) | [Usage](<Utility-Identify-Overlapping-Polygons#USAGE>) | [Syntax](<Utility-Identify-Overlapping-Polygons#Syntax>) |
+
 ## Summary
 
 Determines whether an input polygon feature layer contains overlapping polygons, and creates new non-overlapping feature layers.

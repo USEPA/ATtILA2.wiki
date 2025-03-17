@@ -1,5 +1,7 @@
 # Intersection Density  
 
+| [Summary](<Tool-Intersection-Density#Summary>) | [Usage](<Tool-Intersection-Density#USAGE>) | [Syntax](<Tool-Intersection-Density#Syntax>) | [Code Samples](<Tool-Intersection-Density#Code-Samples>) |
+
 Available with Spatial Analyst license.
 
 ## Summary  

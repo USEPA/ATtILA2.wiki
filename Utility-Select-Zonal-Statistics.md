@@ -1,5 +1,7 @@
 # Select Zonal Statistics
 
+| [Summary](<Utility-Select-Zonal-Statistics#Summary>) | [Usage](<Utility-Select-Zonal-Statistics#USAGE>) | [Syntax](<Utility-Select-Zonal-Statistics#Syntax>) | [Code Samples](<Utility-Select-Zonal-Statistics#Code-Samples>) |
+
 Available with Spatial Analyst license.
 
 ## Summary

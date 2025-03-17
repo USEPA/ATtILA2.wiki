@@ -1,5 +1,7 @@
 # Population Land Cover Views  
 
+| [Summary](<Tool-Population-Land-Cover-Views#Summary>) | [Usage](<Tool-Population-Land-Cover-Views#USAGE>) | [Syntax](<Tool-Population-Land-Cover-Views#Syntax>) | [Code Samples](<Tool-Population-Land-Cover-Views#Code-Samples>) |
+
 Available with Spatial Analyst license.
 
 ## Summary  

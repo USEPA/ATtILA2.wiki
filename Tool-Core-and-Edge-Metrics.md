@@ -1,5 +1,7 @@
 # Core and Edge Metrics
 
+| [Summary](<Tool-Core-and-Edge-Metrics#Summary>) | [Usage](<Tool-Core-and-Edge-Metrics#USAGE>) | [Syntax](<Tool-Core-and-Edge-Metrics#Syntax>) | [Code Samples](<Tool-Core-and-Edge-Metrics#Code-Samples>) |
+
 Available with Spatial Analyst license.
 
 ## Summary

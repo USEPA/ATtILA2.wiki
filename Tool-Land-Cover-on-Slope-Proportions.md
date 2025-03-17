@@ -1,5 +1,7 @@
 # Land Cover on Slope Proportions
 
+| [Summary](<Tool-Land-Cover-on-Slope-Proportions#Summary>) | [Usage](<Tool-Land-Cover-on-Slope-Proportions#USAGE>) | [Syntax](<Tool-Land-Cover-on-Slope-Proportions#Syntax>) | [Code Samples](<Tool-Land-Cover-on-Slope-Proportions#Code-Samples>) |
+
 Available with Spatial Analyst license.
 
 ## Summary

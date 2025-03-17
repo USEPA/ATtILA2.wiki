@@ -1,5 +1,7 @@
 # Road Density Metrics
 
+| [Summary](<Tool-Road-Density-Metrics#Summary>) | [Usage](<Tool-Road-Density-Metrics#USAGE>) | [Syntax](<Tool-Road-Density-Metrics#Syntax>) | [Code Samples](<Tool-Road-Density-Metrics#Code-Samples>) |
+
 ## Summary
 
 Calculates metrics based on input vector line dataset(s) for each reporting unit polygon and creates an output table.

@@ -1,5 +1,7 @@
 # Stream Density Metrics
 
+| [Summary](<Tool-Stream-Density-Metrics#Summary>) | [Usage](<Tool-Stream-Density-Metrics#USAGE>) | [Syntax](<Tool-Stream-Density-Metrics#Syntax>) | [Code Samples](<Tool-Stream-Density-Metrics#Code-Samples>) |
+
 ## Summary
 
 Calculates density metrics based on input vector line dataset(s) for each reporting unit polygon and creates an output table. Default metrics include area of the reporting unit (km²), total length (km) and line density (km/km²) within the reporting unit.

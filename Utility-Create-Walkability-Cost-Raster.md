@@ -1,5 +1,7 @@
 # Create Walkability Cost Raster
 
+| [Summary](<Utility-Create-Walkability-Cost-Raster#Summary>) | [Usage](<Utility-Create-Walkability-Cost-Raster#USAGE>) | [Syntax](<Utility-Create-Walkability-Cost-Raster#Syntax>) | [Code Samples](<Utility-Create-Walkability-Cost-Raster#Code-Samples>) |
+
 Available with Spatial Analyst license.
 
 ## Summary

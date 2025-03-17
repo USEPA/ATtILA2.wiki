@@ -1,5 +1,7 @@
 # Land Cover Diversity
 
+| [Summary](<Tool-Land-Cover-Diversity#Summary>) | [Usage](<Tool-Land-Cover-Diversity#USAGE>) | [Syntax](<Tool-Land-Cover-Diversity#Syntax>) | [Code Samples](<Tool-Land-Cover-Diversity#Code-Samples>) |
+
 Available with Spatial Analyst license.
 
 ## Summary

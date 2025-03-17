@@ -1,5 +1,7 @@
 # Population Density Metrics
 
+| [Summary](<Tool-Population-Density-Metrics#Summary>) | [Usage](<Tool-Population-Density-Metrics#USAGE>) | [Syntax](<Tool-Population-Density-Metrics#Syntax>) | [Code Samples](<Tool-Population-Density-Metrics#Code-Samples>) |
+
 ## Summary
 
 Calculates population count and density (people per km²) for each reporting unit polygon and creates an output table.

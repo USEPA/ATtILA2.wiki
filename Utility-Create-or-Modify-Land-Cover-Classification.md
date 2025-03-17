@@ -1,5 +1,7 @@
 # Create or Modify Land Cover Classification
 
+| [Summary](<Utility-Create-or-Modify-Land-Cover-Classification#Summary>) | [Usage](<Utility-Create-or-Modify-Land-Cover-Classification#USAGE>) | [Syntax](<Utility-Create-or-Modify-Land-Cover-Classification#Syntax>) |
+
 ## Summary
 
 Create custom Land Cover Classification (LCC) files or modify existing files.

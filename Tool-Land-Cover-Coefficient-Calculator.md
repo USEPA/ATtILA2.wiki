@@ -1,5 +1,7 @@
 # Land Cover Coefficient Calculator
 
+| [Summary](<Tool-Land-Cover-Coefficient-Calculator#Summary>) | [Usage](<Tool-Land-Cover-Coefficient-Calculator#USAGE>) | [Syntax](<Tool-Land-Cover-Coefficient-Calculator#Syntax>) | [Code Samples](<Tool-Land-Cover-Coefficient-Calculator#Code-Samples>) |
+
 Available with Spatial Analyst license.
 
 ## Summary

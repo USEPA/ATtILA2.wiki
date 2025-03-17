@@ -1,5 +1,7 @@
 # Neighborhood Proportions
 
+| [Summary](<Tool-Neighborhood-Proportions#Summary>) | [Usage](<Tool-Neighborhood-Proportions#USAGE>) | [Syntax](<Tool-Neighborhood-Proportions#Syntax>) | [Code Samples](<Tool-Neighborhood-Proportions#Code-Samples>) |
+
 Available with Spatial Analyst license.
 
 ## Summary

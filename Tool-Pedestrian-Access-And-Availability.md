@@ -1,5 +1,7 @@
 # Pedestrian Access and Availability
 
+| [Summary](<Tool-Pedestrian-Access-And-Availability#Summary>) | [Usage](<Tool-Pedestrian-Access-And-Availability#USAGE>) | [Syntax](<Tool-Pedestrian-Access-And-Availability#Syntax>) | [Code Samples](<Tool-Pedestrian-Access-And-Availability#Code-Samples>) |
+
 Available with Spatial Analyst license.
 
 ## Summary

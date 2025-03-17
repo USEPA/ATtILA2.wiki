@@ -1,5 +1,7 @@
 # Floodplain Land Cover Proportions  
 
+| [Summary](<Tool-Floodplain-Land-Cover-Proportions#Summary>) | [Usage](<Tool-Floodplain-Land-Cover-Proportions#USAGE>) | [Syntax](<Tool-Floodplain-Land-Cover-Proportions#Syntax>) | [Code Samples](<Tool-Floodplain-Land-Cover-Proportions#Code-Samples>) |
+
 Available with Spatial Analyst license.
 
 ## Summary

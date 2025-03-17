@@ -1,5 +1,7 @@
 # Riparian Land Cover Proportions
 
+| [Summary](<Tool-Riparian-Land-Cover-Proportions#Summary>) | [Usage](<Tool-Riparian-Land-Cover-Proportions#USAGE>) | [Syntax](<Tool-Riparian-Land-Cover-Proportions#Syntax>) | [Code Samples](<Tool-Riparian-Land-Cover-Proportions#Code-Samples>) |
+
 Available with Spatial Analyst license.
 
 ## Summary

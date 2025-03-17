@@ -1,5 +1,7 @@
 # Facility Land Cover Views  
 
+| [Summary](<Tool-Facility-Land-Cover-Views#Summary>) | [Usage](<Tool-Facility-Land-Cover-Views#USAGE>) | [Syntax](<Tool-Facility-Land-Cover-Views#Syntax>) | [Code Samples](<Tool-Facility-Land-Cover-Views#Code-Samples>) |
+
 Available with Spatial Analyst license.
 
 ## Summary  

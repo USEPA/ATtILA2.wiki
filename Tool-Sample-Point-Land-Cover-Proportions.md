@@ -1,5 +1,7 @@
 # Sample Point Land Cover Proportions
 
+| [Summary](<Tool-Sample-Point-Land-Cover-Proportions#Summary>) | [Usage](<Tool-Sample-Point-Land-Cover-Proportions#USAGE>) | [Syntax](<Tool-Sample-Point-Land-Cover-Proportions#Syntax>) | [Code Samples](<Tool-Sample-Point-Land-Cover-Proportions#Code-Samples>) |
+
 Available with Spatial Analyst license.
 
 ## Summary
