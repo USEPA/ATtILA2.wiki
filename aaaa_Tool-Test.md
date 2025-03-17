@@ -1,5 +1,5 @@
 # Core and Edge Metrics
-| [Summary](<aaaa_Tool-Test#Summary>) | [Usage](<aaaa_Tool-Test#USAGE>) | [Syntax](<aaaa_Tool-Test#Syntax>) | [Code Samples](aaaa_Tool-Test#Code-Samples>) |
+| [Summary](<aaaa_Tool-Test#Summary>) | [Usage](<aaaa_Tool-Test#USAGE>) | [Syntax](<aaaa_Tool-Test#Syntax>) | [Code Samples](aaaa_Tool-Test#Code-Samples) |
 ## Summary
 
 Calculates the edge-to-area ratio within each reporting unit for selected land cover classes and creates an output table. Edge width is provided by the user.
@@ -134,7 +134,7 @@ CAEM (Reporting\_unit\_feature, Reporting\_unit\_ID\_field, Land\_cover\_grid, L
 <details><summary><b>View Code Samples</b></summary>
 <p>
 
-## Code Samples  
+## Code Samples
 
 Core and Edge Metrics example 1 (Python window)
 
