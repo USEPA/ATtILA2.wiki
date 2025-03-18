@@ -48,8 +48,6 @@ For more information about the WorldCover 2020 dataset go to: https://worldcover
 | Agriculture | ag | 40 |
 | Row Crops | agrc | 40 |
 
-<details><summary><b>View</b> WorldCover 2020 ALL XML</summary>
-<p>
 
 ### WorldCover 2020 ALL XML
 
@@ -228,8 +226,6 @@ For more information about the WorldCover 2020 dataset go to: https://worldcover
     </classes>
 </lccSchema>
 ```
-</p>
-</details>
 
 ***
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") NLCD LAND][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") WorldCover 2020 LAND][Next]

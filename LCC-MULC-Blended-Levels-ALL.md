@@ -48,9 +48,6 @@ For US EPA EnviroAtlas community specific MULC, you can access fact sheets from 
 | Water | wtr | 10 |
 
 
-<details><summary><b>View</b> MULC Blended Levels ALL XML</summary>
-<p>
-
 ### MULC Blended Levels ALL XML
 
 ```xml
@@ -215,8 +212,6 @@ For US EPA EnviroAtlas community specific MULC, you can access fact sheets from 
     </classes>
 </lccSchema>
 ```
-</p>
-</details>
 
 ***
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") C-CAP LAND][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") MULC Blended Levels LAND][Next]

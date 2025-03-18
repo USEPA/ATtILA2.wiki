@@ -56,8 +56,6 @@ Information for the 1992 version of the NLCD has been archived, but for general 
 | Pasture/Hay | agrp | 81 |
 | Cultivated Crop | agrc | 61,82,83,84 |
 
-<details><summary><b>View</b> NLCD (1992 Beta) ALL XML</summary>
-<p>
 
 ### NLCD (1992 Beta) ALL XML
 
@@ -293,8 +291,6 @@ Information for the 1992 version of the NLCD has been archived, but for general 
     </classes>
 </lccSchema>
 ```
-</p>
-</details>
 
 ***
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") MULC Blended Levels LAND][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") NLCD (1992 Beta) LAND][Next]

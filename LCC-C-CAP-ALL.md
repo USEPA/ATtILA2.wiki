@@ -66,8 +66,6 @@ For more information about the C-CAP dataset go to: https://coast.noaa.gov/digit
 | Pasture/Hay | agrp | 7 |
 | Unclassified | UC | 1 |
 
-<details><summary><b>View</b> C-CAP ALL XML</summary>
-<p>
 
 ### C-CAP ALL XML
 
@@ -334,8 +332,6 @@ For more information about the C-CAP dataset go to: https://coast.noaa.gov/digit
     </classes>
 </lccSchema>
 ```
-</p>
-</details>
 
 ***
 [![arrow_up](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_up.png "Top of the page") Top of the page][Page Top] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_left](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_left.png "Previous page") Supplied Land Cover Classification Schemas][Previous] &nbsp; &nbsp; | &nbsp; &nbsp; [![arrow_right](/USEPA/ATtILA2/wiki/ATtILA2help/lib/arrow_right.png "Next page") C-CAP LAND][Next]
