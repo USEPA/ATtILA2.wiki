@@ -42,23 +42,33 @@ If all is correct, a message similar to the one below should appear indicating t
 If an error does exist, an error dialog will appear, and the error must be located and corrected before continuing. A couple examples of error messages are provided below.
 
   Example: End tag error. 
+  
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlToolsEndTagError.png?raw=true> "Screenshot of an XML end tag validation error")  
+  
   On line four, in the metadata element, the end-tag for the \<name\> attribute is missing a backslash. Each start-tag (e.g., **\<name\>**) must have a matching end-tag. The end-tag can be either a non-empty element, (e.g., **\</name\>**), or an empty element (**/\>**).
 
-  Example: Mismatched tags error
+  Example: Mismatched tags error  
+  
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlToolsMismatchedTagsError.png?raw=true> "Screenshot of an XML mismatched tags validation error")  
+  
   On line 45, the end-tag is \</Value\> while the start tag on line 41 was \<value\>. This causes an error because XML is case-sensitive. This error can be corrected by changing the end-tag from \</Value\> to \</value\>.  
 
   Example: Unquoted attribute error  
+  
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlToolsUnquotedAttributeError.png?raw=true> "Screenshot of XML unquoted attribute validation error")  
+  
   On line 174, the value for the Id attribute is missing quotation marks. Attribute values must be quoted. This error can be correct by changing the attribute assignment from, Id=for, to Id="for".
   
   Example: Misquoted attribute error  
+  
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlToolsMisquotedAttributeError.png?raw=true> "Screenshot of XML misquoted attribute validation error")  
+  
   On line 174, the error is caused by not closing the quotations for the Id attribute value. The value assignment of 'for' is missing its end-quote. Correct this error by changing the attribute assignment from, Id="for, to Id="for".
   
   Example: Missing bracket error  
+  
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/XmlToolsSharpBracketError.png?raw=true> "Screenshot of XML missing bracket validation error")  
+  
   On line 175, an XML Parsing error occurred. This error may be more difficult to troubleshoot than previous examples. It is caused by the class start-tag on line 174 missing its closing sharp bracket. The correct start-tag phrasing for this example is: <class Id="for" Name="Forest" filter=""**>**.  
 
 Using the information from the error message will often quickly lead to the problem area in the text, but in certain cases, such as in our last example error message, locating and correcting the cause of the error requires a careful examination of the entire XML document. If the errors are not readily apparent, forgo manually editing your LCC XML document, and perform your final edits in the [Land Cover Classification Editor](<Editor>).

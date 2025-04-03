@@ -1,12 +1,19 @@
 # Classes Window
 The Classes Window provides an expandable and collapsible view of the classes, class groups, and the land cover values that belong to the classes. This window is used to start, edit, and view the Classes tree with the following buttons:
 
-   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconStartAddSiblingClass.png?raw=true> "Start/Add Sibling Class button") **Start Tree/Add Sibling Class** - *Start a Classes tree or add a sibling class to the Classes tree*
-   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconAddChildClass.png?raw=true> "Add Child Class button") **Add Child Class** - *Add a child class to the Classes tree*
-   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconEditClass.png?raw=true> "Edit Class button") **Edit Class** - *Edit a class*
+   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconStartAddSiblingClass.png?raw=true> "Start/Add Sibling Class button") **Start Tree/Add Sibling Class** - *Start a Classes tree or add a sibling class to the Classes tree*  
+   
+   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconAddChildClass.png?raw=true> "Add Child Class button") **Add Child Class** - *Add a child class to the Classes tree*  
+   
+   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconEditClass.png?raw=true> "Edit Class button") **Edit Class** - *Edit a class*  
+   
    1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconInsertValues.png?raw=true> "Insert Values button") **Insert Values** - *Insert values into the Classes tree*
+   
    1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconRemoveClassValue.png?raw=true> "Remove Class/Value button") **Remove Class/Value** - *Remove class or value from Classes tree*
-   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconExpandTree.png?raw=true> "Expand Tree button") / ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconCollapseTree.png?raw=true> "Collapse Tree button") **Expand/Collapse** - *Expand or collapse the entire Classes tree*
+   
+   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconExpandTree.png?raw=true> "Expand Tree button")  **Expand** - Expand the entire Classes tree*
+   
+   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconCollapseTree.png?raw=true> "Collapse Tree button") **Collapse** - *Collapse the entire Classes tree*
 
   ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/LccEditorClassesWindowPro.png?raw=true> "LCC Editor CLASSES window")
 
@@ -61,7 +68,8 @@ Classes or values may be removed from the classes tree in one of two ways:
 
 To expand or collapse the Classes tree, click the Expand/Collapse Tree button. This will expand or collapse the entire tree. To expand or collapse an individual group, click the plus or minus sign next to the class name or double-click the class description.
 
-   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconExpandTree.png?raw=true> "Expand classes button") **Expand** - *Expand all classes in the Classes tree*
+   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconExpandTree.png?raw=true> "Expand classes button") **Expand** - *Expand all classes in the Classes tree*  
+   
    1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconCollapseTree.png?raw=true> "Collapse classes button") **Collapse** - *Collapse all classes in the Classes tree*
 
 ***
