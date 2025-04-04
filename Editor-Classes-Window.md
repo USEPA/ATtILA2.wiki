@@ -11,7 +11,7 @@ The Classes Window provides an expandable and collapsible view of the classes, c
    
    1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconRemoveClassValue.png?raw=true> "Remove Class/Value button") **Remove Class/Value** - *Remove class or value from Classes tree*
    
-   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconExpandTree.png?raw=true> "Expand Tree button")  **Expand** - Expand the entire Classes tree*
+   1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconExpandTree.png?raw=true> "Expand Tree button")  **Expand** - *Expand the entire Classes tree*
    
    1. ![Image](</USEPA/ATtILA2/wiki/ATtILA2help/lib/IconCollapseTree.png?raw=true> "Collapse Tree button") **Collapse** - *Collapse the entire Classes tree*
 
