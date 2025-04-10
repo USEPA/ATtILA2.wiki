@@ -58,7 +58,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 	
 	- **\[Filename\_prefix\]\_RdsIAC** - Polyline feature class of interstates, arterials, and collectors (i.e., busy roads) using procedures and selections as described below.
 	
-	- **\[Filename\_prefix\]\_AllRds** - Polyline feature class where pedestrian only and ferry routes have been removed using procedures and selections as described below.
+	- **\[Filename\_prefix\]\_RdsAll** - Polyline feature class where pedestrian only and ferry routes have been removed using procedures and selections as described below.
 	
 	- ***WARNING:** This tool will ignore the geoprocessing's 'Allow geoprocessing tools to overwrite existing datasets' setting and overwrite generated outputs.*
 
