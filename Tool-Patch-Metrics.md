@@ -85,7 +85,7 @@ Optionally, Mean Distance to Closest Patch (MDCP) within each reporting unit for
   
     - **\[class Id\]\_MDCP** - measures the shortest edge-to-edge distance between distinct patches and calculates the mean value in the reporting unit.  
 	
-    - ***NOTE**: The **\[class Id\]\_MDCP** field will populated with a value of -9999 when no patches of \[class Id\] are located in the reporting unit.*  
+    - ***NOTE**: The **\[class Id\]\_MDCP** field will populated with a value of -88888 when no patches of \[class Id\] are located in the reporting unit.*  
   
 - In **Additional Options**, the user may elect to 'Add Quality Assurance Fields', 'Retain Intermediate Layers Generated During Metric Processing', and/or 'Record Process Steps Taken During Metric Calculation'.  
 
