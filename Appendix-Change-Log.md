@@ -1,4 +1,26 @@
-Version 3.0 Changes
+### Version 3.1
+
+**New\\Enhanced Features**  
+
+- Changed the format for the ATtILA toolbox from the legacy .tbx version to the current .atbx style.
+
+- Added code for all tools to check if the output table has the same number of rows as the input reporting unit feature. This is usually caused by lack of overlap between a reporting unit and other input data layers. Adjusted these output tables to contain rows for any missing reporting units. The data value for all metric fields within these rows is set to -99999.
+
+- In [Patch Metrics](<Tool-Patch-Metrics>), if MDCP (Mean Distance to Closest Patch) is selected, the default value for when no patches are found in the reporting unit, but land cover data was present, was changed from -9999 to -88888.
+
+-  Turned off the check for the Parallel Processing Factor. ATtILA will now allow the user to enable parallel processing.
+
+- Replaced all Dissolve, Clip, and Erase operations with their Pairwise counterparts.
+
+- Culled the deprecated Arcpy functions, FeatureClassToFeatureClass, TableToTable, CostDistance, and EucDistance, from ATtILA scripts, and replaced them with ExportFeatures, ExportTable, DistanceAccumulation, and DistanceAccumulation, respectively.
+
+
+**Bug Fixes**
+
+- Made changes to the Neighborhood Proportions tool to alleviated an issue which prevented newly calculated rasters from always being saved if the overwrite outputs checkbox was selected.
+
+***
+### Version 3.0
 
 **New\\Enhanced Features**
 
