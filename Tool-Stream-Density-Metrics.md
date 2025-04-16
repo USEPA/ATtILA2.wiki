@@ -15,7 +15,7 @@ In addition to the default metrics, length and density metrics can be calculated
 
 - ***NOTE**: For the most accurate results and shortest processing times, it is highly recommended that all input layers be in the same spatial reference.*
 
-- ***NOTE**: Enabling the Parallel Processing Factor environment can improve computation time for several ATtILA tools, but we have detected, on rare occasions, doing so can lead to spurious results. As a precaution, ATtILA will disable the Parallel Processing Factor environment for this tool. We hope to return this choice to the user once the impact on operational speed and accuracy of swapping geoprocessing tools with their pairwise counterparts has been assessed.*
+- ***NOTE**: Environmental settings for Parallel Processing Factor will be honored starting with ATtILA 3.1. Earlier versions of ATtILA automatically disabled it.*
 
 - This tool is designed to use a vector line dataset that represent streams, but any vector line dataset may be used. Caution should be exercised when interpreting results, particularly when using line datasets that do not represent streams.  
 

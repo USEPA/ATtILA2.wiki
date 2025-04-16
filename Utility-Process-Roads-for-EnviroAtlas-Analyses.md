@@ -16,7 +16,7 @@ Processes road data from **ESRI StreetMap**, **NAVTEQ 2019**, and **NAVTEQ 2011*
 
 ## Usage
 
-- ***NOTE**: Enabling the Parallel Processing Factor environment can improve computation time for several ATtILA tools, but we have detected, on rare occasions, doing so can lead to spurious results. As a precaution, ATtILA will disable the Parallel Processing Factor environment for this tool. We hope to return this choice to the user once the impact on operational speed and accuracy of swapping geoprocessing tools with their pairwise counterparts has been assessed.*  
+- ***NOTE**: Environmental settings for Parallel Processing Factor will be honored starting with ATtILA 3.1. Earlier versions of ATtILA automatically disabled it.*  
 
 - The **Version** must correspond to the selected **Roads geodatabase** type.  
 

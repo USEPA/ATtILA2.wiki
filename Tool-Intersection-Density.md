@@ -19,7 +19,7 @@ Optionally, divided roads (i.e., roads of the same classification that run paral
 
 - ***NOTE:** To ensure desired results, the **Road feature** must be in a projected coordinate system with linear units of measure.*
 
-- ***NOTE**: Enabling the Parallel Processing Factor environment can improve computation time for several ATtILA tools, but we have detected, on rare occasions, doing so can lead to spurious results. As a precaution, ATtILA will disable the Parallel Processing Factor environment for this tool. We hope to return this choice to the user once the impact on operational speed and accuracy of swapping geoprocessing tools with their pairwise counterparts has been assessed.*
+- ***NOTE**: Environmental settings for Parallel Processing Factor will be honored starting with ATtILA 3.1. Earlier versions of ATtILA automatically disabled it.*
 
 -  If no specific geoprocessing environment extent is set, ATtILA will temporarily set it to match the **Road feature**. It will be reset when the tool finishes.
 
