@@ -37,7 +37,7 @@ Additionally, reporting unit boundaries can be selected to act as an absolute ba
 
 - If the **Reporting unit feature** has overlapping features, the zonal analysis will be performed for each individual feature.
 
-- If a feature in the **Reporting unit feature** zone data does not overlap any cell centers in the secondary class rasters (e.g.,**Land cover grid**), those zones will not get converted to the internal zone raster. As a result, those zones will not be represented in the **Output table**. 
+- If a feature in the **Reporting unit feature** zone data does not overlap any cell centers in the secondary class rasters (e.g.,**Land cover grid**), those zones will not get converted to the internal zone raster. As a result, all metric values for those zones will be represented in the **Output table** with the -99999 missing data value.
 
 - The **Land cover classification scheme** must correspond to the **Land cover grid**.  
 

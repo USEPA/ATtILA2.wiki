@@ -33,7 +33,7 @@ Counts for the total population in the reporting unit and within the floodplain 
 
 - If the **Reporting unit feature** has overlapping features, the zonal analysis will be performed for each individual feature.
 
-- If a feature in the **Reporting unit feature** zone data does not overlap any cell centers in the secondary class rasters (e.g.,**Land cover grid**), those zones will not get converted to the internal zone raster. As a result, those zones will not be represented in the **Output table**. 
+- If a feature in the **Reporting unit feature** zone data does not overlap any cell centers in the secondary class rasters (e.g.,**Land cover grid**), those zones will not get converted to the internal zone raster. As a result, all metric values for those zones will be represented in the **Output table** with the -99999 missing data value.
 
 - The **Population raster or polygon feature** will allow you to choose either a raster, or a polygon feature.
 
